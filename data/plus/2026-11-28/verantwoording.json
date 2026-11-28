@@ -1,0 +1,67 @@
+[
+  {
+    "passage": "**Status:** Bevestigd",
+    "beslissing": "verwerkt",
+    "toelichting": "Status aangepast naar 'Eén bron' en vermeld dat Dutch IT Channel enkel een korte melding doet en geen onafhankelijke bevestiging van de details biedt."
+  },
+  {
+    "passage": "een bijna voltooid gebouw van 30.000 m²",
+    "beslissing": "verwerkt",
+    "toelichting": "De bouwfase 'gesloten ruwbouw' is toegevoegd en kort uitgelegd."
+  },
+  {
+    "passage": "de Raad van State (het hoogste bestuursrechtbank)",
+    "beslissing": "verwerkt",
+    "toelichting": "De niet-onderbouwde kwalificatie is geschrapt; alleen 'Raad van State' blijft staan."
+  },
+  {
+    "passage": "de vraag hoeveel koelwater een datacenter uit een rivier mag halen, speelt ook elders",
+    "beslissing": "verwerkt",
+    "toelichting": "De zin is geschrapt en er staat nu dat RTBF de weigeringsreden niet noemt."
+  },
+  {
+    "passage": "het dossier toont hoe zwaar een gemeente of gewest kan wegen op de vergunningsvoorwaarden",
+    "beslissing": "verwerkt",
+    "toelichting": "De gevolgtrekking is beperkt tot het optreden van het Waals Gewest; een NAKIJKEN-opmerking vraagt een bron over Vlaamse bevoegdheden."
+  },
+  {
+    "passage": "omwonenden en milieuorganisaties kunnen via een spoedprocedure afdwingen dat een weigering ook wordt nageleefd",
+    "beslissing": "verwerkt",
+    "toelichting": "Beperkt tot de beschreven Greenpeace-actie en het stopbevel, met vermelding dat een rechterlijk bevel niet gemeld wordt."
+  },
+  {
+    "passage": "uitgevers en auteurs zien hun positie onder druk",
+    "beslissing": "verwerkt",
+    "toelichting": "Herschreven naar enkel de zorgen die ADEB uit; auteurs zijn niet meer genoemd."
+  },
+  {
+    "passage": "De brontekst brak af voor alle voorbeelden, en deze bespreking is gebaseerd op het VRT-stuk alleen.",
+    "beslissing": "verwerkt",
+    "toelichting": "Werkwijzemelding verwijderd; vervangen door de lezersgerichte opmerking dat geen tweede medium het onafhankelijk bevestigt, met de rest in een HTML-commentaar."
+  },
+  {
+    "passage": "de video toont geen resultaten",
+    "beslissing": "verwerkt",
+    "toelichting": "Beperkt tot wat de beschrijving bij de video wel of niet zegt, met een NAKIJKEN om de video zelf te bekijken."
+  },
+  {
+    "passage": "Dit is bruikbaar voor leerlingen en studenten die hun eigen cursusmateriaal willen herhalen",
+    "beslissing": "verwerkt",
+    "toelichting": "Omgezet naar 'mogelijke toepassing' met de vermelding dat werking en kwaliteit niet onafhankelijk bevestigd zijn."
+  },
+  {
+    "passage": "## Om te proberen",
+    "beslissing": "verwerkt",
+    "toelichting": "Bij elk onderwerp is een hype-meter met exact één standwoord en één zin uitleg toegevoegd, los van de triagescores."
+  },
+  {
+    "passage": "deze gratis open-sourcetool",
+    "beslissing": "verwerkt",
+    "toelichting": "Open source, datacenter en Claude zijn bij het eerste gebruik kort uitgelegd."
+  },
+  {
+    "passage": "Veel verhalen duikden eerder op",
+    "beslissing": "verwerkt",
+    "toelichting": "'duikden' is vervangen door 'doken'."
+  }
+]

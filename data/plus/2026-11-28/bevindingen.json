@@ -1,0 +1,80 @@
+[
+  {
+    "ernst": "belangrijk",
+    "passage": "**Status:** Bevestigd",
+    "probleem": "Bij het Google-onderwerp zijn twee publicaties genoemd, maar hun onafhankelijkheid is niet aangetoond. Van Dutch IT Channel is alleen een korte melding beschikbaar; die kan op dezelfde berichtgeving steunen als RTBF.",
+    "voorstel": "Controleer of beide publicaties onafhankelijk berichten. Vermeld anders expliciet dat onafhankelijke bevestiging ontbreekt."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "een bijna voltooid gebouw van 30.000 m²",
+    "probleem": "RTBF specificeert dat het gebouw vrijwel klaar was als gesloten ruwbouw. Door die bouwfase weg te laten, lijkt het alsof het datacenter vrijwel gebruiksklaar was.",
+    "voorstel": "Behoud de beperking tot de gesloten ruwbouw en leg die bouwterm kort uit."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "de Raad van State (het hoogste bestuursrechtbank)",
+    "probleem": "De juridische kwalificatie staat niet in het bronmateriaal. Bovendien is het grammaticaal 'de hoogste bestuursrechtbank'.",
+    "voorstel": "Onderbouw de uitleg met een officiële bron of laat de kwalificatie weg. Corrigeer bij behoud ook het lidwoord."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "de vraag hoeveel koelwater een datacenter uit een rivier mag halen, speelt ook elders",
+    "probleem": "Geen gebruikte bron onderbouwt dat deze vraag elders speelt. De formulering suggereert bovendien dat het toegestane watervolume de reden voor de weigering was, terwijl RTBF die reden niet specificeert.",
+    "voorstel": "Schrap de uitbreiding naar andere plaatsen of voeg daarvoor een concrete bron toe. Maak duidelijk dat RTBF de precieze weigeringsgrond niet noemt."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "het dossier toont hoe zwaar een gemeente of gewest kan wegen op de vergunningsvoorwaarden",
+    "probleem": "Het dossier beschrijft optreden van het Waals Gewest, niet van een gemeente. Het bewijst evenmin welke bevoegdheden Vlaamse gemeenten hebben. Daardoor blijft de Vlaamse vertaalslag algemeen en juridisch onvoldoende afgebakend.",
+    "voorstel": "Beperk de gevolgtrekking tot het beschreven gewestelijke optreden. Voeg voor Vlaamse gemeenten een concrete, officieel onderbouwde bevoegdheid of toepassing toe."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "omwonenden en milieuorganisaties kunnen via een spoedprocedure afdwingen dat een weigering ook wordt nageleefd",
+    "probleem": "De bron beschrijft een spoedactie van Greenpeace, gevolgd door controles en een stopbevel. Ze vermeldt geen rechterlijk bevel en onderbouwt geen algemeen afdwingingsrecht voor omwonenden.",
+    "voorstel": "Beperk de conclusie tot de beschreven actie van Greenpeace en het daaropvolgende optreden van de autoriteiten. Vermijd een algemene juridische garantie."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "uitgevers en auteurs zien hun positie onder druk",
+    "probleem": "De bronnen vermelden zorgen van uitgevers over zelfpublicatie met AI-hulp. Ze bevatten geen verklaring van auteurs over hun positie en stellen niet vast dat beide groepen daadwerkelijk onder druk staan.",
+    "voorstel": "Schrijf uitsluitend over de zorgen die ADEB uit. Voeg een auteursbron toe als hun perspectief behouden moet blijven."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "De brontekst brak af voor alle voorbeelden, en deze bespreking is gebaseerd op het VRT-stuk alleen.",
+    "probleem": "Dit beschrijft de interne werkwijze en is expliciet uitgesloten door de redactieregels. De beperking van het beschikbare bronmateriaal hoort niet in de lezerstekst.",
+    "voorstel": "Verwijder de mededeling over het afbreken. Behoud alleen de relevante beperking dat onafhankelijke bevestiging ontbreekt; gebruik voor de redactionele controle het bestaande HTML-commentaar."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "de video toont geen resultaten",
+    "probleem": "Er is alleen een beschrijving van de videomaker beschikbaar. Daaruit valt niet af te leiden wat de video wel of niet toont.",
+    "voorstel": "Beperk de vaststelling tot de beschrijving: die bevat geen evaluatie van de leerresultaten of de kwaliteit van de uitleg. Laat de video zelf controleren voordat daarover iets wordt beweerd."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Dit is bruikbaar voor leerlingen en studenten die hun eigen cursusmateriaal willen herhalen",
+    "probleem": "De tekst maakt van een promotionele beschrijving een eigen bruikbaarheidsoordeel. Er zijn geen onafhankelijke tests of leerresultaten beschikbaar. De latere kanttekeningen nemen die stellige aanbeveling niet weg.",
+    "voorstel": "Beschrijf dit als een mogelijke toepassing, niet als bewezen bruikbaarheid. Vermeld expliciet dat de werking en onderwijskwaliteit niet onafhankelijk zijn bevestigd."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "## Om te proberen",
+    "probleem": "Bij geen van de onderwerpen staat een hype-meter. Daardoor ontbreekt de vereiste afweging tussen aandacht en verwachte impact voor Vlaanderen.",
+    "voorstel": "Voeg per behandeld onderwerp één van de vijf voorgeschreven standen toe, telkens met één zin uitleg. Neem de numerieke triagescores niet automatisch over als oordeel."
+  },
+  {
+    "ernst": "klein",
+    "passage": "deze gratis open-sourcetool",
+    "probleem": "Open source wordt niet uitgelegd. Ook datacenter en Claude worden bij hun eerste vermelding niet toegelicht, terwijl de tekst voor geïnteresseerde leken bedoeld is.",
+    "voorstel": "Leg deze termen bij het eerste gebruik kort uit. Gebruik voor technische toelichting een controleerbare bron; de beschrijving bevat al een link naar de OpenMAIC-projectpagina."
+  },
+  {
+    "ernst": "klein",
+    "passage": "Veel verhalen duikden eerder op",
+    "probleem": "De verleden tijd van 'opduiken' is hier verkeerd gespeld.",
+    "voorstel": "Vervang 'duikden' door 'doken'."
+  }
+]
