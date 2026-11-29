@@ -1,0 +1,6 @@
+- Verkenner en triage: 12 kandidaat-onderwerpen uit de periode 21/11 tot 27/11/2026.
+- Analist: koos de onderwerpen en schreef het concept.
+- Vertaler: maakte de tekst leesbaar voor leken (vaktermen uitgelegd: 8).
+- Tegenspreker: bevindingen 18, waarvan kritiek 8.
+- Revisie: 18 bevindingen verwerkt, 0 gemotiveerd niet.
+- Concept voor een LinkedIn-post klaargezet (data/weken/<week>/linkedin.md).

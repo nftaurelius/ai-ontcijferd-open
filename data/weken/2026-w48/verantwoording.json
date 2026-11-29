@@ -1,0 +1,92 @@
+[
+  {
+    "passage": "Gegevens van 1,2 miljoen Vlamingen gestolen, met AI als hulpmiddel",
+    "beslissing": "verwerkt",
+    "toelichting": "De kop begint nu met 'Volgens Secutec', zodat duidelijk is dat het aantal een melding van het bedrijf is."
+  },
+  {
+    "passage": "Het CCB bevestigt alleen de orde van grootte.",
+    "beslissing": "verwerkt",
+    "toelichting": "Vervangen door de voorzichtige formulering dat het CCB het niet kan bevestigen maar acht dat het om die grootorde zou gaan; ook in de weekopening is 'bevestigt' geschrapt."
+  },
+  {
+    "passage": "De dader gebruikte AI als hulpmiddel, maar de server was slecht beveiligd.",
+    "beslissing": "verwerkt",
+    "toelichting": "De weekopening schrijft AI-gebruik en gebrekkige beveiliging nu expliciet toe aan Secutec."
+  },
+  {
+    "passage": "en dat bleef onopgemerkt tot de hacker kwam.",
+    "beslissing": "verwerkt",
+    "toelichting": "Geschrapt, want geen bron zegt wanneer of door wie de zwakke beveiliging werd opgemerkt."
+  },
+  {
+    "passage": "AI maakte het de dader volgens Secutec makkelijker, niet de gaten in de beveiliging.",
+    "beslissing": "verwerkt",
+    "toelichting": "Beperkt tot wat Secutec meldt (AI-gebruik én onvoldoende beveiliging) met de vermelding dat de precieze AI-bijdrage niet onafhankelijk is vastgesteld."
+  },
+  {
+    "passage": "krijgt veel aandacht als verklaring voor de hack bij de recyclageparken.",
+    "beslissing": "verwerkt",
+    "toelichting": "Beperkt tot de framing in de aangehaalde Data News-kop, zonder uitspraak over de hoeveelheid aandacht."
+  },
+  {
+    "passage": "Zelfstandigen: namaakshops kunnen ook de naam van echte webwinkels misbruiken.",
+    "beslissing": "verwerkt",
+    "toelichting": "Claim geschrapt omdat de bron dit risico niet noemt; ook het label Zelfstandigen is verwijderd, met een nakijkopmerking."
+  },
+  {
+    "passage": "een professioneel ogende webshop zegt minder dan vroeger over de betrouwbaarheid van de verkoper.",
+    "beslissing": "verwerkt",
+    "toelichting": "Vergelijking met vroeger geschrapt; de duiding blijft bij de huidige waarschuwing van DNS Belgium en is als onze duiding gemarkeerd."
+  },
+  {
+    "passage": "Het bericht legt niet uit hoe DNS Belgium zulke shops herkent. Het geeft ook geen concrete tips.",
+    "beslissing": "verwerkt",
+    "toelichting": "Uitspraken over wat het bericht niet bevat zijn geschrapt en vervangen door een controleopdracht in een HTML-commentaar."
+  },
+  {
+    "passage": "Onderwijs: leerlingen en leerkrachten zien letterlijke vertalingen als \"een beslissing maken\".",
+    "beslissing": "verwerkt",
+    "toelichting": "De praktijkclaims zijn geschrapt; de voorbeelden worden nu toegeschreven aan De Clercq en de onderwijstoepassing is als onze suggestie gemarkeerd."
+  },
+  {
+    "passage": "De verzameling zal dus niet representatief zijn voor alle ggebruik.",
+    "beslissing": "verwerkt",
+    "toelichting": "Herschreven als mogelijke selectiebias bij vrijwillige inzendingen, met de vermelding dat de onderzoeksopzet nog niet beschreven is."
+  },
+  {
+    "passage": "Onderschat — Weinig aandacht voor een vraag die iedereen raakt die in het Nederlands met chatbots werkt",
+    "beslissing": "verwerkt",
+    "toelichting": "Stand gewijzigd naar Terecht omdat er geen onderbouwing is voor weinig aandacht, en de uitleg is beperkt tot Vlaamse chatbotgebruikers."
+  },
+  {
+    "passage": "Terecht — Het raakt veel gebruikers, maar het is onduidelijk wanneer en in welke talen het in België komt.",
+    "beslissing": "verwerkt",
+    "toelichting": "Bereik wordt nu potentieel genoemd en de uitleg weegt de aandacht tegen de onzekere Vlaamse beschikbaarheid."
+  },
+  {
+    "passage": "Terecht — De omvang en de persoonsgegevens maken dit voor veel Vlamingen en gemeenten direct relevant, ook al zijn de cijfers nog niet bevestigd.",
+    "beslissing": "verwerkt",
+    "toelichting": "Alle hype-meteruitleggen vergelijken nu expliciet aandacht met verwachte Vlaamse impact, met behoud van de onzekerheid."
+  },
+  {
+    "passage": "Je kiest zelf welke apps je koppelt, via Search Personalization en Connected Apps.",
+    "beslissing": "verwerkt",
+    "toelichting": "De controlefuncties staan nu als 'volgens Google' en als beschrijving van de maker."
+  },
+  {
+    "passage": "Dat bleek niet voldoende zonder controle achteraf.",
+    "beslissing": "verwerkt",
+    "toelichting": "Conclusie over ontbrekende controle geschrapt; er staat nu alleen dat het charter de gemelde overtreding niet heeft voorkomen."
+  },
+  {
+    "passage": "het toont hoe een Belgische redactie haar eigen AI-regels afdwingt.",
+    "beslissing": "verwerkt",
+    "toelichting": "Het ontslag en het offline halen van de stukken worden nu gescheiden vermeld en de casus wordt niet meer als uitgewerkte handhaving voorgesteld."
+  },
+  {
+    "passage": "Het antwoord hangt sterk af van hoe je die prompt formuleert.",
+    "beslissing": "verwerkt",
+    "toelichting": "Zin geschrapt omdat geen bron de invloed van promptformulering onderbouwt."
+  }
+]

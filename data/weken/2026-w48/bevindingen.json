@@ -1,0 +1,110 @@
+[
+  {
+    "ernst": "belangrijk",
+    "passage": "Gegevens van 1,2 miljoen Vlamingen gestolen, met AI als hulpmiddel",
+    "probleem": "De kop presenteert het aantal als vastgesteld, terwijl het CCB dit niet bevestigt. De bronvermelding en onzekerheid volgen pas verderop.",
+    "voorstel": "Maak ook in de kop duidelijk dat het aantal een melding van Secutec is, geen onafhankelijk bevestigd cijfer."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "Het CCB bevestigt alleen de orde van grootte.",
+    "probleem": "VRT schrijft dat het volgens het CCB om die grootorde zou gaan. Dat is een voorzichtige inschatting, geen bevestiging.",
+    "voorstel": "Behoud de voorwaardelijke formulering van het CCB en vermijd het woord 'bevestigt'."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "De dader gebruikte AI als hulpmiddel, maar de server was slecht beveiligd.",
+    "probleem": "De weekopening presenteert beide vaststellingen zonder toeschrijving. De technische bevindingen en de beschrijving van het AI-gebruik komen volgens VRT van Secutec.",
+    "voorstel": "Schrijf ook hier expliciet dat dit volgens Secutec zo was."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "en dat bleef onopgemerkt tot de hacker kwam.",
+    "probleem": "Geen van de bronnen vermeldt wanneer de gebrekkige beveiliging werd opgemerkt of wie daarvan eerder wist.",
+    "voorstel": "Schrap deze toevoeging."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "AI maakte het de dader volgens Secutec makkelijker, niet de gaten in de beveiliging.",
+    "probleem": "Deze formulering suggereert een vastgestelde technische scheiding tussen de rol van AI en de beveiligingslekken. Een technische reconstructie ontbreekt. Ook het CCB-citaat bewijst niet dat het centrum AI als oorzaak uitsluit.",
+    "voorstel": "Beperk de conclusie tot wat is gemeld: Secutec beschrijft zowel AI-gebruik als onvoldoende beveiliging. Benoem dat de precieze bijdrage van AI niet onafhankelijk is vastgesteld."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "krijgt veel aandacht als verklaring voor de hack bij de recyclageparken.",
+    "probleem": "De bronnen tonen enkele koppen met nadruk op AI, maar onderbouwen niet hoeveel aandacht deze verklaring krijgt.",
+    "voorstel": "Beperk de observatie tot de concrete framing in de aangehaalde kop, zonder een uitspraak over de hoeveelheid aandacht."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "Zelfstandigen: namaakshops kunnen ook de naam van echte webwinkels misbruiken. Dat is onze duiding, de bron zegt het niet.",
+    "probleem": "De claim over misbruik van handelsnamen staat niet in de bron. Het label 'onze duiding' maakt een onbewezen feitelijke mogelijkheid niet bronvast.",
+    "voorstel": "Schrap de claim of voeg een bron toe die dit specifieke risico onderbouwt. Herbekijk daarna of het label Zelfstandigen nog voldoende wordt ingevuld."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "een professioneel ogende webshop zegt minder dan vroeger over de betrouwbaarheid van de verkoper.",
+    "probleem": "DNS Belgium waarschuwt dat geloofwaardige namaak eenvoudig is, maar geeft geen vergelijking met vroeger. De tekst maakt daarvan een onbewezen historische ontwikkeling.",
+    "voorstel": "Beperk de duiding tot de huidige waarschuwing: een geloofwaardige vormgeving volstaat niet om op basis van deze bron betrouwbaarheid vast te stellen."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "Het bericht legt niet uit hoe DNS Belgium zulke shops herkent. Het geeft ook geen concrete tips.",
+    "probleem": "De beschikbare tekst laat niet toe om vast te stellen wat het volledige bericht wel of niet uitlegt. Hetzelfde geldt voor de stellige uitspraak dat er geen cijfers worden genoemd.",
+    "voorstel": "Controleer het volledige bericht en de oorspronkelijke waarschuwing. Schrap deze uitspraken zolang die controle ontbreekt en houd de controleopdracht in een HTML-commentaar."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "Onderwijs: leerlingen en leerkrachten zien letterlijke vertalingen als \"een beslissing maken\". Zulke zinnen klinken verkeerd, maar de chatbot geeft geen waarschuwing.",
+    "probleem": "De Clercq noemt voorbeelden die zij op sociale media tegenkomt. De bron beschrijft geen waarnemingen bij leerlingen of leerkrachten en zegt niets over het ontbreken van waarschuwingen.",
+    "voorstel": "Schrap de onbewezen praktijkclaims. Maak een eventuele onderwijsvertaling herkenbaar als mogelijke toepassing, niet als gerapporteerde ervaring."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "De verzameling zal dus niet representatief zijn voor alle gebruik.",
+    "probleem": "Zelfselectie is een relevante methodologische kanttekening, maar het onderzoeksprotocol is niet beschreven. De stellige conclusie gaat verder dan de beschikbare informatie over de inzamelmethode.",
+    "voorstel": "Benoem vrijwillige inzendingen als risico op selectiebias, waarbij opvallende fouten vaker worden ingestuurd, zonder de uiteindelijke onderzoeksopzet definitief te beoordelen."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Onderschat — Weinig aandacht voor een vraag die iedereen raakt die in het Nederlands met chatbots werkt",
+    "probleem": "Er is geen onderbouwing voor 'weinig aandacht'. Bovendien onderzoekt UGent Vlaamse taal en context; 'iedereen' die Nederlands gebruikt is een ruimere impactclaim.",
+    "voorstel": "Onderbouw de verhouding tussen aandacht en verwachte Vlaamse impact. Beperk het bereik tot gebruikers voor wie Vlaamse taal en context relevant zijn; kies niet zonder die afweging voor Onderschat."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Terecht — Het raakt veel gebruikers, maar het is onduidelijk wanneer en in welke talen het in België komt.",
+    "probleem": "De Google-bron geeft geen gebruikersaantallen of Belgische beschikbaarheid. De uitleg stelt een groot bereik voorop terwijl de Vlaamse impact nog onzeker is.",
+    "voorstel": "Benoem het bereik als potentieel en motiveer de stand tegenover de aandacht voor de aankondiging. Maak een andere stand niet stelliger dan de beschikbare informatie toelaat."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Terecht — De omvang en de persoonsgegevens maken dit voor veel Vlamingen en gemeenten direct relevant, ook al zijn de cijfers nog niet bevestigd.",
+    "probleem": "Deze uitleg motiveert relevantie, maar vergelijkt niet de aandacht met de verwachte impact voor Vlaanderen. Ook bij DNS Belgium en Le Soir ontbreekt die vergelijking.",
+    "voorstel": "Laat elke uitleg expliciet wegen of de aandacht in verhouding staat tot de verwachte Vlaamse impact. Behoud daarbij de onzekerheid over omvang en overdraagbaarheid."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Je kiest zelf welke apps je koppelt, via Search Personalization en Connected Apps.",
+    "probleem": "Deze productwerking wordt als vastgesteld feit beschreven. Hetzelfde geldt voor het kunnen bekijken van gebruikte context. Alleen Google zelf is hiervoor de bron.",
+    "voorstel": "Schrijf bij deze opsomming expliciet 'volgens Google', zodat duidelijk blijft dat ook de controlefuncties claims van de maker zijn."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "Dat bleek niet voldoende zonder controle achteraf.",
+    "probleem": "De bron meldt een overtreding en de ontdekking ervan, maar beschrijft niet welke controles bestonden of hoe de overtreding is ontdekt. Deze conclusie over het controlebeleid is niet onderbouwd.",
+    "voorstel": "Schrap de conclusie over ontbrekende controle. Beperk de vaststelling tot het feit dat een charter de gemelde overtreding niet heeft voorkomen."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "het toont hoe een Belgische redactie haar eigen AI-regels afdwingt.",
+    "probleem": "De journalist nam volgens de bron zelf ontslag. Het offline halen van stukken is een redactionele maatregel, maar de bron beschrijft geen volledig handhavingstraject of opgelegde ontslagsanctie.",
+    "voorstel": "Onderscheid het vrijwillige ontslag van de maatregel om stukken offline te halen. Presenteer de casus niet als een uitgewerkt voorbeeld van handhaving."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "Het antwoord hangt sterk af van hoe je die prompt formuleert.",
+    "probleem": "De UGent-bron vermeldt dat prompts worden verzameld, maar onderbouwt deze algemene claim over de invloed van formulering niet.",
+    "voorstel": "Schrap de zin of voeg een passende bron toe die de invloed van promptformulering onderbouwt en afbakent."
+  }
+]

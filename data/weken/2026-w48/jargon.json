@@ -1,0 +1,42 @@
+[
+  {
+    "term": "chatbot",
+    "uitleg_leek": "Een computerprogramma waarmee je in gewone taal kunt praten of schrijven en dat antwoord geeft. Bekende voorbeelden zijn ChatGPT, Gemini en Mistral.",
+    "voorbeeld": "UGent verzamelt zinnen van chatbots die niet klinken als Vlaams Nederlands."
+  },
+  {
+    "term": "prompt",
+    "uitleg_leek": "De vraag of opdracht die je aan een AI-chatbot geeft. Hoe je die formuleert, bepaalt voor een groot deel het antwoord.",
+    "voorbeeld": "'Schrijf een mail aan de gemeente' is een prompt."
+  },
+  {
+    "term": "versleuteld",
+    "uitleg_leek": "Gegevens zijn omgezet in onleesbare code die alleen met een sleutel weer leesbaar wordt. Bij een hack zijn versleutelde gegevens veel minder bruikbaar voor de dader.",
+    "voorbeeld": "Volgens Secutec waren de gegevens van de recyclageparken niet versleuteld."
+  },
+  {
+    "term": "darkweb",
+    "uitleg_leek": "Een verborgen deel van het internet dat je niet via gewone zoekmachines vindt. Er wordt onder meer illegaal gehandeld, bijvoorbeeld in gestolen gegevens.",
+    "voorbeeld": "Een deel van de gestolen data staat volgens Secutec al te koop op het darkweb."
+  },
+  {
+    "term": "benchmark",
+    "uitleg_leek": "Een standaardtest waarmee je AI-modellen met dezelfde opdrachten vergelijkt en een score geeft. Hij meet enkel wat in de test zit.",
+    "voorbeeld": "Het UGent-onderzoek is geen benchmark, want het geeft geen scores per model."
+  },
+  {
+    "term": "opt-in",
+    "uitleg_leek": "Een functie staat standaard uit en gaat pas aan als jij er bewust voor kiest.",
+    "voorbeeld": "Je moet zelf kiezen om Google Wallet aan AI Mode te koppelen."
+  },
+  {
+    "term": "AI Mode",
+    "uitleg_leek": "Een zoekmodus van Google Search waarbij een AI-model je vraag beantwoordt in plaats van enkel een lijst links te tonen.",
+    "voorbeeld": "In AI Mode kan Google straks ook antwoorden op basis van je Wallet geven."
+  },
+  {
+    "term": "Personal Intelligence",
+    "uitleg_leek": "De naam die Google gebruikt voor antwoorden die informatie uit je eigen gekoppelde apps meenemen, zoals je mail of agenda.",
+    "voorbeeld": "Gmail, Agenda en Foto's kunnen al aan Personal Intelligence gekoppeld worden."
+  }
+]
