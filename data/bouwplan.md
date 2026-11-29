@@ -1,6 +1,6 @@
 # Bouwplan AI Ontcijferd
 
-Stand: 25 november 2026. Dit is de prioriteitenlijst voor alles wat we nog bouwen. Ze vertrekt van drie dingen:
+Stand: 29 november 2026. Dit is de prioriteitenlijst voor alles wat we nog bouwen. Ze vertrekt van drie dingen:
 
 - **De visie** (`data/visie.md`): de open plek waar Vlaanderen AI leert begrijpen, gebruiken en doorgeven.
 - **Het doelgroepenonderzoek** (25/11, samenvatting in `data/doelgroepenonderzoek.md`, volledig rapport:
@@ -41,9 +41,9 @@ Elk item scoort op vijf vragen. Hoe meer ja, hoe vroeger.
 | 3. Welke afspraken maken we? | Doos artikel 4 (met afsprakenkaart), fiche en pakket voor scholen | Eén afsprakenkaart-maker met versies voor klas, werk, gemeente, vereniging en gezin | B03 |
 | 4. Hoe leer ik het zonder tijd of expertise? | Proeverij, niveaucheck, cursus, Begin hier, draaiboeken | "Zo geef je dit" met de vragen die het publiek stelt; korte vormen | B02, B09 |
 | 5. Denk ik nog zelf? | Pakket "Wanneer geen AI?", essays in "Verder denken" | Materiaal voor studenten en scholieren | B16 |
-| 6. Wat heb ik eraan? | Wat kan AI al?, niveaucheck | Een uur AI per soort zaak; AI per job | B10, B12 |
+| 6. Wat heb ik eraan? | Wat kan AI al?, niveaucheck | Een uur AI per soort zaak; AI per job | B10, B12, B28 |
 | 7. Wat zegt de wet, wie houdt toezicht? | AI Act-kompas (Omnibus juist verwerkt), dossier 2 december | Duidelijk stuk over artikel 4 na de Omnibus; vragen voor raadsleden | B01, B06 |
-| 8. Wat met mijn job? | Dagbrief en edities (Werk) | Stand per thema "werk"; AI per job | B12, B20 |
+| 8. Wat met mijn job? | Dagbrief en edities (Werk) | Stand per thema "werk"; AI per job; zoeker per job; nieuwe profielen voor werkgevers; een barometer | B12, B20, B28, B29, B30 |
 
 Leemtes waar niemand meet: verenigingen, bibliotheekmedewerkers, raadsleden en eenmanszaken (B11).
 
@@ -116,6 +116,28 @@ buiten gaat niets voor 4 januari.
 - Staat al gepland (geplande taken 21/12, 28/12, 30/12, 4/1). Duncan schrijft "Mijn inschatting" eind december
   (ingepland).
 
+### B27 · Ankerstuk "Wat brengt 2027?" (op de homepage en als aparte nieuwsbrief) ✓ online (29/11: dossier en homepageblok; nieuwsbrief wacht op Duncan)
+- **Toegevoegd door Duncan op 29/11.** Concept 0.1 staat klaar als doc:
+  https://claude.ai/artifact/TYXyjHNZVz9Q3uKu2F4atv (feiten nagekeken op 29/11).
+- **Voor wie:** iedereen; het centrale stuk op de homepage rond de jaarwissel. Raakt vooral dwarsvragen 6, 7 en 8.
+- **Waarom:** het jaaroverzicht (B07) kijkt terug, dit stuk kijkt vooruit. Een vooruitblik die per verwachting zegt
+  wat al meetbaar is en wat speculatie of marketing is, toont waarvoor AI Ontcijferd staat: de nuchtere gids tussen
+  hype en doemdenken. Het venster is de jaarwissel; daarna is een vooruitblik minder waard.
+- **Vorm:** dossier met bijsluiter. Vertrekpunt is de video "10 Crazy AI Breakthroughs Coming in 2027" van TheAIGRID
+  (26/11), elk cijfer nagekeken in de bron. De tien punten in vier thema's (de motor versnelt zichzelf, werk verandert
+  van onderuit, AI stapt de fysieke wereld in, de interface verdwijnt), per thema "Wat betekent dit voor Vlaanderen?",
+  een hype-meter per verwachting, een tabel "meetbaar of speculatie", vier signalen om in 2027 te volgen, "Mijn
+  inschatting", bronnen. Op de site als dossier, met een vast blok op de homepage tot eind januari. Als aparte
+  nieuwsbrief via Brevo (los van het jaaroverzicht; voorstel: 31 december).
+- **Vóór publicatie:** de cijfers die snel bewegen opnieuw nakijken (Waymo, Challenger, Nvidia, Gemini-brillen,
+  1X-leveringen).
+- **Afrekening:** in december 2027 krijgt elke verwachting een oordeel in `content/terugblik.json` (klopte, te streng,
+  te mild, nog open). Herinnering inplannen bij publicatie.
+- **Wie:** agents. **Wacht op Duncan:** "Mijn inschatting", goedkeuring van de standen op de hype-meter, de datum en
+  het versturen van de nieuwsbrief.
+- **Klaar als:** dossier online met `status: klaar`, blok op de homepage, nieuwsbrief verstuurd, herinnering voor de
+  afrekening ingepland.
+
 ### B26 · Feedback van gebruikers op elk stuk ✓ (25/11: vragen, fiches, Plakcheck)
 - **Voor wie:** iedereen die iets van ons gebruikt. Nodig omdat we niet afhangen van externe testers.
 - **Waarom:** zo leren we wat werkt zonder dat iemand ons eerst moet testen. Elke reactie wordt een verbetering.
@@ -127,7 +149,7 @@ buiten gaat niets voor 4 januari.
 - **Wie:** agents. **Klaar als:** component `WerkteDit.astro` op vragen, fiches en tools; logboek en werkwijze in
   CLAUDE.md.
 
-**Poort fase 1:** startlijst nagekeken op 28 december; B01 tot B06 en B26 online of bewust verschoven.
+**Poort fase 1:** startlijst nagekeken op 28 december; B01 tot B06, B26 en B27 online of bewust verschoven.
 
 ---
 
@@ -205,6 +227,91 @@ start (voorstellen, KlasCement, LinkedIn).
 ### B15 · Verspreiding, stap 2 (uit het verspreidingsplan)
 - De Speurder, de Voorsteller, de maandelijkse samenvatting per doelgroep, de chatbot-test bij de chatbots zelf.
 
+### B28 · "Wat doet AI met mijn job?": de zoeker per job
+- **Toegevoegd door Duncan op 29/11.** Bouwt verder op B12: de taakkaarten zijn de bouwstenen, de zoeker is de ingang.
+- **Voor wie:** werknemers, werkzoekenden, scholieren en studenten die een richting kiezen, HR. Dwarsvragen 8 en 6.
+- **Waarom:** "wat met mijn job?" is een van de acht vragen die overal terugkomen. De cijfers tonen dat de druk per
+  taak en per ervaring verschilt, niet per job: in de VS werken 22- tot 25-jarigen in sterk blootgestelde beroepen
+  ongeveer 19% minder dan verwacht, ervaren werknemers niet (Stanford Digital Economy Lab, 12/8/2026). Sites die één
+  "kans dat je job verdwijnt" geven, maken mensen bang zonder dat ze iets kunnen doen. Wij tonen wat er verschuift en
+  wat je eraan doet.
+- **Vorm:** gratis tool zoals de Plakcheck (één HTML-bestand, geen netwerkverkeer, `ao-config` met bron en datum).
+  1. Je typt je job; de zoeker kent synoniemen en Vlaamse benamingen en laat je de juiste kiezen. Optioneel: starter
+     of ervaren.
+  2. Je ziet je job opgesplitst in zes tot tien taken. Per taak: wat AI vandaag doet (neemt het over, helpt, nog
+     niet), met statuslabel en bron.
+  3. Wat er gemeten is over jobs zoals de jouwe (bijvoorbeeld de cijfers over starters), met datum.
+  4. Wat je kunt doen: welke taken je naar je toe trekt, drie dingen om te leren, de taakkaart (B12), het pakket of de
+     vorming die past, de wegwijzer (VDAB-loopbaanbegeleiding).
+  5. Wat nog onzeker is.
+  Geen totaalscore of percentage; wel een samenvatting in woorden ("veel taken krijgen hulp, weinig verdwijnen").
+  Deellink `#j=`.
+- **Gegevens (bij de bouw nakijken, ook de licenties):** taken uit ESCO (de Europese beroepenclassificatie, met
+  Nederlandse benamingen) en de beroepenfiches van VDAB; blootstelling uit open studies zoals de index van de ILO en de
+  Anthropic Economic Index; per taak een eigen test door de redactie, zoals bij B12.
+- **Eerste lading:** 30 jobs: de drie van B12, plus jobs die in Vlaanderen veel voorkomen of sterk blootstaan
+  (bedienden, administratie, onderwijs, zorg, communicatie, klantendienst, boekhouding, logistiek).
+- **Grens:** geen loopbaanadvies op maat; geen opslag van wat iemand intikt.
+- **Wie:** agents. **Wacht op Duncan:** de methode en de woorden waarmee de uitkomst gemeld wordt (gevoelig: dit
+  gaat over iemands werk).
+- **Klaar als:** tool op `/mijn-job` met 30 jobs, testpaneel groen, in `TOOLS`, op `/gratis` en `/doen`, de jobpagina's
+  van B12 verwijzen ernaar en omgekeerd, feedbackblok (B26), elk kwartaal bijgewerkt.
+
+### B29 · Nieuwe profielen: welke rollen heb je nodig?
+- **Toegevoegd door Duncan op 29/11.**
+- **Voor wie:** werkgevers, HR, directies, gemeenten, scholen, verenigingen met personeel. Dwarsvraag 8, aan de kant
+  van wie aanwerft.
+- **Waarom:** werkgevers vragen welke profielen ze de komende jaren moeten zoeken. Aanwerving verschuift al: bij
+  Anthropic zakte het aandeel junioren in de technische aanwervingen van 27% naar 9% (eigen rapport, 16/10/2026).
+  Nieuwe taken ontstaan uit de AI Act (artikel 4; regels voor AI die meebeslist over mensen vanaf 2 december 2027) en
+  uit het verificatieprobleem: 76% van de ontwikkelaars maakt sneller AI-code dan ze kan nakijken (Sonar, 12/11/2026).
+- **Vorm:** een stand per thema (formaat van B20), elk kwartaal bijgewerkt. Per profiel: wat de rol doet, waarom nu
+  (met bron), voor welke organisatie (kmo, gemeente, school, groot bedrijf), voltijdse job of taak erbij, kun je
+  iemand intern laten doorgroeien en met welke vorming, kun je de rol delen (bijvoorbeeld tussen gemeenten), bewijs dat
+  de rol in Vlaanderen bestaat (vacatures, met datum) en een label: bestaat al, komt op, nog speculatief.
+- **Eerste lijst (voorstel, elk profiel na te kijken):** aanspreekpunt AI-geletterdheid of AI-coördinator; beheerder
+  van AI-agents (opzetten, bewaken, stoppen); controleur van AI-output in een vakgebied; informatie- en databeheerder;
+  inkoper en contractbeheerder voor AI-diensten; verantwoordelijke AI-risico's en naleving (AI Act, GDPR); ontwerper
+  van werkprocessen met mens en AI; regisseur digitale soevereiniteit (B17); digitale coach voor burgers, leerlingen
+  of klanten (bibliotheek, OCMW, loket); technicus voor robots en cobots (maakindustrie, logistiek); vakexpert die
+  AI-modellen test en beoordeelt.
+- **Toon:** doorgroeien vóór vervangen. We schrijven welke taken verschuiven en hoe je je mensen meeneemt, niet welke
+  mensen "niet meer relevant" zijn. Dat past bij wat de cijfers tonen (minder instroom, geen ontslaggolf) en bij onze
+  toon.
+- **Wie:** agents. **Klaar als:** stand online met minstens tien profielen, elk met bron en datum; gelinkt vanuit het
+  portaal voor werkgevers, de zoeker (B28) en de fiche artikel 4 (B01).
+
+### B30 · De AI-barometer (werktitel: Butlerian-barometer)
+- **Toegevoegd door Duncan op 29/11.**
+- **Voor wie:** iedereen, ook journalisten, beleidsmakers en lesgevers. Dwarsvraag 8 en het nieuws in het algemeen.
+- **Waarom:** twee vragen komen elke week terug: hoe ver staat AI echt op de werkvloer, en loopt het maatschappelijke
+  conflict rond AI uit de hand? Eén visueel ankerpunt, elke maand bijgewerkt en altijd met bronnen, geeft daar een
+  rustig antwoord op. Het verzet is reëel: op 18/7/2026 waren er 142 protesten tegen datacenters in 42 Amerikaanse
+  staten; over 37 landen heen verwachten meer mensen jobverlies dan jobgroei door AI, en is een mediaan van 37% eerder
+  bezorgd dan enthousiast (Pew, 17/9/2026).
+- **Vorm:** pagina `/barometer` met twee meters. Elke meter bestaat uit indicatoren met bron en datum; de drempels
+  liggen vooraf vast en staan op de pagina, zodat de stand geen gevoel is.
+  - **Meter 1. Hoe ver staat AI op de werkvloer?** Indicatoren: de lengte van taken die AI aankan (METR, met de
+    kanttekening dat het om softwaretaken gaat), het aandeel taken waarvoor AI gebruikt wordt (Anthropic Economic
+    Index), het aandeel code met AI (Sonar), de werkgelegenheid van starters in blootgestelde beroepen (Stanford,
+    maandelijks dashboard), ontslagen met AI als reden (Challenger), AI-gebruik bij Belgische bedrijven (Statbel en
+    Eurostat, jaarlijks). Weergave: een schaal van vijf standen in woorden (hulpmiddel · helpt bij taken · neemt taken
+    over · neemt rollen over · neemt beroepen over), met de positie van elke indicator. Geen enkel totaalcijfer.
+  - **Meter 2. Hoe staat de wereld tegenover AI?** Publieke opinie (Pew, Ipsos AI Monitor, Eurobarometer, de
+    vertrouwensstudie van KPMG en de Universiteit van Melbourne), conflictsignalen (protesten, moratoria op
+    datacenters, stakingen en acties tegen AI, rechtszaken, sabotage of geweld) en politieke signalen (wetten,
+    verboden). Stand in drie woorden: rustig · gespannen · ontsporend, met vooraf vastgelegde criteria per stand.
+  - Elke maand één zin "wat veranderde", en een archief met de standen door de tijd.
+- **Neutraliteit:** we meten, we kiezen geen kant. Verzet tegen datacenters is vaak lokaal en gaat over partijgrenzen
+  heen; we behandelen het niet als één "anti-AI-beweging". Bronnen van alle kanten, nooit extremistische bronnen.
+- **Naam (wacht op Duncan):** advies om "Butlerian jihad" (uit Dune) niet publiek te gebruiken. "Jihad" roept geweld
+  en religie op, botst met "Rust boven aandacht" en met onze neutraliteit, en kan lezen alsof we een strijd verwachten
+  of aanmoedigen. Voorstel: publiek "AI-barometer", intern mag "Butlerian" blijven.
+- **Wie:** agents; maandelijkse update als geplande taak. **Wacht op Duncan:** de naam, de criteria van meter 2, en
+  elke wijziging van de stand van meter 2.
+- **Klaar als:** pagina online met beide meters en gepubliceerde criteria, eerste stand in januari 2027, maandelijkse
+  geplande taak loopt, de weekeditie meldt elke standwijziging.
+
 **Poort fase 2:** iemand anders dan Duncan gaf de proeverij; elk portaal toont een pakket, een tool en werkwijzen;
 de eerste bevraging (B11) loopt.
 
@@ -239,7 +346,7 @@ de eerste bevraging (B11) loopt.
 
 ### B20 · Stand per thema
 - Blijvende pagina's die we bijwerken in plaats van nieuwe artikels: werk en jobs, onderwijs, de AI Act, digitale
-  soevereiniteit. Voedt vraag 8 en de zoeklaag.
+  soevereiniteit. Voedt vraag 8 en de zoeklaag. De nieuwe profielen (B29) zijn de eerste stand in dit formaat.
 
 ### B21 · AI voor je vereniging
 - Pas na de bevraging (B11): pakket en afsprakenkaart voor verenigingsbesturen.
@@ -253,6 +360,8 @@ de eerste bevraging (B11) loopt.
 - **B23 · Sectorpakketten met partners** (zorg, bouw, cultuur), uit de proef "Een uur AI voor je zaak" en AI per job.
 - **B24 · Redactie in een doos:** de pijplijn als open pakket voor wie zelf nuchter AI-nieuws wil maken.
 - **B25 · Luisterversie en overneemblok** voor elke editie, als vaste onderdelen.
+- **B27 (afrekening, december 2027):** de tien verwachtingen uit "Wat brengt 2027?" naast wat echt gebeurde, in
+  `content/terugblik.json`, en een nieuwe vooruitblik voor 2028.
 
 ---
 
@@ -262,17 +371,24 @@ de eerste bevraging (B11) loopt.
 | --- | --- |
 | Dagelijks | Dagbrief, verkenner, X-radar, IndexNow |
 | Wekelijks | Stand van AI en nieuwsbrief (vrijdag), verpakker, meter en bronnencheck (maandag), wegwijzer-links |
-| Maandelijks | Prijzen in de Plakcheck, chatbot-test (vanaf januari) |
-| Elk kwartaal | Terugblik op de hype-meter, wegwijzer nakijken, regels van de Plakcheck nalezen |
+| Maandelijks | Prijzen in de Plakcheck, chatbot-test (vanaf januari), AI-barometer (B30, vanaf januari) |
+| Elk kwartaal | Terugblik op de hype-meter, wegwijzer nakijken, regels van de Plakcheck nalezen, zoeker per job (B28) en nieuwe profielen (B29) bijwerken |
 | Bij AI Act-nieuws | AI Act-kompas en fiche artikel 4 (B01) nakijken |
+| December 2027 | Afrekening van "Wat brengt 2027?" (B27) |
 
 ## Wacht op Duncan
 
 - "Mijn inschatting" voor het jaaroverzicht (B07): ingepland voor eind december.
 - Versturen van de bevragingen (B11) en de voorstellen: vanaf 4 januari.
+- B27: "Mijn inschatting", goedkeuring van de standen op de hype-meter, datum en versturen van de nieuwsbrief.
+- B28: methode en woordkeuze van de uitkomsten.
+- B30: publieke naam, criteria van meter 2, en elke wijziging van de stand van meter 2.
 
 Beslist op 25/11: akkoord op AI per job (B12); geen externe testers als voorwaarde, wel feedback van gebruikers
 (B26); een leraar via contacten van de bib kan later voor B08; bevragingen vanaf 4/1; ACV blijft in de wegwijzer.
+
+Beslist op 29/11: vier nieuwe items in het plan op vraag van Duncan: het ankerstuk "Wat brengt 2027?" (B27), de zoeker
+per job (B28), de nieuwe profielen (B29) en de AI-barometer (B30).
 
 ## Volgorde voor de komende bouwsessies
 
@@ -282,11 +398,15 @@ Beslist op 25/11: akkoord op AI per job (B12); geen externe testers als voorwaar
 4. ~~B05 · fiches "Is dit echt?" en "AI-oplichting gericht op je zaak"~~ (klaar 26/11)
 5. ~~B06 · twee fiches voor gemeenten~~ (klaar 26/11)
 6. ~~B04 · waar AI Ontcijferd van afhangt~~ (klaar 26/11)
-7. B08 · pakket zesde leerjaar, getest door de redactie
-8. B11 · vragenlijsten klaarzetten
-9. B13 · AI thuis
-10. B12 · AI per job, eerste drie jobs
-11. B09, B10, B14 in januari
+7. ~~B27 · "Wat brengt 2027?"~~ (online 29/11); nog open: de nieuwsbrief, datum en versturen door Duncan
+8. B08 · pakket zesde leerjaar, getest door de redactie
+9. B11 · vragenlijsten klaarzetten
+10. B13 · AI thuis
+11. B12 · AI per job, eerste drie jobs
+12. B30 · AI-barometer, eerste stand in januari (criteria eerst langs Duncan)
+13. B09, B10, B14 in januari
+14. B28 · zoeker per job, na B12
+15. B29 · nieuwe profielen, februari
 
 ## Logboek
 
@@ -300,3 +420,5 @@ Beslist op 25/11: akkoord op AI per job (B12); geen externe testers als voorwaar
 | 26/11/2026 | B05 | Fiches "Is dit echt? Wat je doet bij twijfel" (klare taal, met invulregel voor een vertrouwenspersoon) en "AI-oplichting gericht op je zaak" (gewijzigd rekeningnummer, CEO-fraude, valse bankhelpdesk, phishing; naamcontrole van de bank), elk één A4. Drie nieuwe vragen (nieuw rekeningnummer, CEO-fraude, bank belt); twee vragen, het pakket "Echt of nep?" (v1.0.2) en de wegwijzer verwijzen naar de fiches. Het federale fraudeplan (12/11) noemt AI niet, de fiches vullen dat aan | #52 |
 | 26/11/2026 | B06 | Fiches "Tien vragen bij een AI-voorstel in de raad" (de tien vragen uit de briefing, met wat vanaf 2 december 2027 geldt als AI meebeslist over mensen: artikel 26, 27 en 49) en "AI aan het loket" (wat mag, wat nooit, zes stappen voor een inwoner die een brief of bericht niet vertrouwt), elk één A4. De briefing voor raadsleden (v1.0.2) verwijst ernaar; het portaal Lokale overheden toont ze | #53 |
 | 26/11/2026 | B04 | Blok "Waar AI Ontcijferd zelf van afhangt" op /zo-werken-we#afhankelijkheden: Vercel, GitHub, Combell, Brevo, Anthropic, OpenAI en xAI, met wat elk doet, wat er gebeurt als het wegvalt en de uitweg; open licenties en publieke kopie als sterkste uitweg; eerlijk over wat nog zwak is (vijf van de zeven diensten Amerikaans). Stand op 26/11 | #54 |
+| 29/11/2026 | B27-B30 | Op vraag van Duncan vier items toegevoegd: ankerstuk "Wat brengt 2027?" (concept 0.1 als doc, elk cijfer uit de video van TheAIGRID nagekeken; zeven cijfers verbeterd, onvindbare weggelaten), zoeker per job, nieuwe profielen, AI-barometer. Kaart, ritme, wacht-op-Duncan en volgorde bijgewerkt. Nog niet in de repo: alleen in het projectdocument | - |
+| 29/11/2026 | B27 | Dossier "Wat brengt 2027?" online op /plus/dossiers/2026-11-29-wat-brengt-2027, met "Mijn inschatting" van Duncan (omgezet, feiten nagekeken: 722 manuscripten van OpenAI, robotproductie, robotaxi's); blok "Vooruitblik" bovenaan de homepage tot 31/1/2027. Nieuwsbrief nog niet verstuurd | - |

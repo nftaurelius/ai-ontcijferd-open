@@ -16,6 +16,9 @@ const eerdere = edities.slice(1, 6);
 const dag = alleDagbrieven()[0];
 const dagOnderwerpen = dag ? (dag.items.length ? dag.items.map((i) => ({ titel: i.titel, slug: i.slug, status: i.status })) : splitsTitel(dag.titel).map((t) => ({ titel: t, slug: "", status: "" }))) : [];
 const dossier = alleDossiers()[0];
+// Ankerstuk rond de jaarwissel (bouwplan B27): bovenaan tot eind januari 2027.
+const vooruitblik = alleDossiers().find((d) => d.slug === "2026-11-29-wat-brengt-2027");
+const toonVooruitblik = vooruitblik && new Date() <= new Date("2027-01-31T23:59:59+01:00");
 const gratisTool = alleTools()[0];
 const aantalPakketten = beschikbarePakketten().length;
 ---
@@ -38,6 +41,20 @@ const aantalPakketten = beschikbarePakketten().length;
       <Inschrijven variant="kort" />
     </div>
   </section>
+
+  {toonVooruitblik && vooruitblik && (
+    <section class="rij sectie" aria-labelledby="vooruitblik">
+      <div class="kantlijn">
+        <p class="kantlijn-kop" id="vooruitblik">Vooruitblik</p>
+        <p>Dossier<br />{datumLeesbaar(vooruitblik.datum)}</p>
+      </div>
+      <div>
+        <h2 style="font-size:1.6rem;margin-top:0"><a href={`/plus/dossiers/${vooruitblik.slug}`} style="color:inherit;text-decoration:none">{vooruitblik.titel}</a></h2>
+        <p>{vooruitblik.samenvatting}</p>
+        <p><a href={`/plus/dossiers/${vooruitblik.slug}`}>Lees de tien verwachtingen</a></p>
+      </div>
+    </section>
+  )}
 
   {laatste ? (
     <section class="rij sectie" aria-labelledby="deze-week">
