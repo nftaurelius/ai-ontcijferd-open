@@ -1,0 +1,86 @@
+[
+  {
+    "ernst": "kritiek",
+    "passage": "gegevens van minstens 1,2 miljoen mensen buitgemaakt",
+    "probleem": "De bron noemt 1,2 miljoen als opgave van de beveiligingsbedrijven, niet als onafhankelijk vastgestelde ondergrens. 'Minstens' voegt zekerheid toe. In deze samenvatting en de datalekkop lijkt bovendien alleen de AI-rol aan de bedrijven toegeschreven, terwijl ook de omvang hun claim is.",
+    "voorstel": "Schrap 'minstens' en schrijf zowel de omvang als de veronderstelde AI-rol expliciet toe aan Secutec en SOCRadar. Behoud dat een nieuw totaal nog ontbreekt."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "Of de werken hervat mogen worden, hangt af van het onderzoek en de uitspraak in januari.",
+    "probleem": "De bronnen melden een zitting op 7 januari, geen uitspraak die maand. Ze stellen evenmin vast dat hervatting juridisch van precies deze twee voorwaarden afhangt.",
+    "voorstel": "Beperk dit tot de aangekondigde behandeling van het beroep op 7 januari. Schrap de voorspelling over de uitspraak en de voorwaarden voor hervatting."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Het dossier laat zien dat een wijziging van de koeling, van lucht naar water, een vergunning kan doen sneuvelen.",
+    "probleem": "Dit vervaagt het onderscheid tussen de oorspronkelijke vergunning en de vernietigde wijzigingsvergunning. De Vlaamse vertaalslag blijft bovendien algemeen en maakt niet duidelijk dat dit een Waals vergunningsdossier is.",
+    "voorstel": "Benoem dat de watervraag volgens RTBF meespeelde bij het besluit over de wijzigingsvergunning. Presenteer de relevantie voor Vlaamse gemeenten als aandachtspunt, niet als aangetoonde juridische parallel."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "Het water- en energieverbruik van datacenters is hier een zichtbaar twistpunt, tot en met een rechtszaak.",
+    "probleem": "De bronnen verbinden de juridische procedures aan de vergunningsstatus en noemen de watervraag als reden voor het ministeriële besluit. Ze tonen niet aan dat energieverbruik onderdeel van deze rechtszaak is.",
+    "voorstel": "Maak onderscheid tussen het concrete vergunningengeschil rond waterkoeling en de bredere kritiek op energieverbruik."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "Rijksregisternummer en IBAN kun je niet zomaar wijzigen.",
+    "probleem": "Het bronmateriaal zegt niets over de mogelijkheden om deze nummers te wijzigen. De tekst behandelt bovendien twee verschillende soorten identificatiegegevens alsof dezelfde beperkingen gelden.",
+    "voorstel": "Schrap deze bewering of onderbouw beide onderdelen afzonderlijk met relevante primaire bronnen."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Vraag na of jouw gemeente of intergemeentelijk verband op de lijst staat en wacht de formele melding af.",
+    "probleem": "De bron waarschuwt juist dat de lijst nog wordt onderzocht en dat onvolledige informatie gemeenten belemmert. 'Wacht de formele melding af' kan worden gelezen als advies om voorlopig niets te doen; dat advies staat niet in de bron.",
+    "voorstel": "Schrap het wachtadvies voor gemeenten. Vermeld dat ontbreken op de voorlopige lijst geen uitsluitsel geeft, omdat Secutec nog datasets controleert."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "Kanttekening: de video geeft geen stappen, die staan in een checklist op een externe pagina.",
+    "probleem": "De beschrijving verwijst naar een checklist, maar bewijst niet dat de video zelf geen stappen bevat. Ook 'Een korte video toont' presenteert de productwerking als waargenomen demonstratie, terwijl hier alleen een beschrijving van de maker beschikbaar is.",
+    "voorstel": "Schrijf de uitleg over gedeelde chats toe aan de maker. Vermeld uitsluitend dat de beschrijving naar een externe checklist verwijst; schrap de uitspraak over ontbrekende stappen."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Nate Herk zegt dat hij Claude Code (een AI-assistent die code schrijft en uitvoert) ruim 800 keer testte.",
+    "probleem": "De maker spreekt over ruim 800 kansen om ongewenst gedrag te vertonen. Dat zijn niet noodzakelijk ruim 800 afzonderlijke tests. De titel en tijdsaanduiding spreken bovendien over een test met 100 opdrachten.",
+    "voorstel": "Behoud het onderscheid tussen opdrachten en kansen op ongewenst gedrag. Zet 'ruim 800 kansen' niet om in een aantal tests zonder nadere methodologische onderbouwing."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Vijf vangrails brachten het naar nul.",
+    "probleem": "De maker claimt nul waargenomen ontsporingen in zijn proef, niet een algemeen risico van nul. De tekst legt onvoldoende uit wat de percentages niet meten. Aantallen per conditie, beoordelingscriteria en overdraagbaarheid naar andere taken zijn niet vastgesteld.",
+    "voorstel": "Schrijf ook deze uitkomst expliciet toe aan Herk en begrens haar tot zijn proef. Leg uit dat de percentages geen betrouwbare foutkans voor dagelijks gebruik aantonen. Licht 'vangrails' bij eerste gebruik toe als veiligheidsmaatregelen."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "dit is een eigen test, niet onafhankelijk herhaald",
+    "probleem": "Dat dit een eigen test is, blijkt uit de beschrijving. Dat niemand hem onafhankelijk heeft herhaald, is daarmee niet vastgesteld.",
+    "voorstel": "Beperk de kanttekening tot het ontbreken van onafhankelijke bevestiging van de genoemde resultaten."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "de video bevat reclame voor betaalde diensten van de maker",
+    "probleem": "De beschrijving bevat promotionele links, waaronder verwijzingen naar externe aanbieders. Dat bewijst niet welke reclame in de video zit of dat alle betaalde diensten van de maker zelf zijn.",
+    "voorstel": "Vermeld alleen dat de videobeschrijving promotionele links bevat."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Test of een AI-codeerassistent \"ontspoort\".",
+    "probleem": "De rubriek nodigt uit tot een praktische proef, maar geeft geen reproduceerbare werkwijze. De cruciale opdrachtzin en de vijf veiligheidsmaatregelen worden niet beschreven. Daarmee is de bruikbaarheid voor zelfstandigen en gemeentelijke diensten niet aangetoond.",
+    "voorstel": "Presenteer dit als een te beoordelen demonstratie, niet als een direct uitvoerbare tip. Publiceer een testadvies pas met een gecontroleerde werkwijze en duidelijke veiligheidsgrenzen."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Ethan Mollick zegt dat de kloof groeit tussen de beste Chinese open modellen en Amerikaanse gesloten modellen",
+    "probleem": "De samenvatting laat een belangrijke nuance weg: volgens Mollick verbeterden de Chinese modellen ook, maar de Amerikaanse sneller. Verder wordt 'open-weight', waarbij modelgewichten beschikbaar zijn, verbreed tot het minder precieze 'open'. De periode 'deze herfst' verdwijnt eveneens.",
+    "voorstel": "Behoud de periode en vermeld dat beide groepen volgens Mollick verbeterden. Gebruik 'modellen met beschikbare modelgewichten' in plaats van het ongespecificeerde 'open modellen'."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "**Status:** Bevestigd",
+    "probleem": "Bij beide hoofdonderwerpen ontbreekt de hype-meter. Een bronstatus beoordeelt de bevestiging van een bericht, niet de verhouding tussen aandacht en verwachte impact voor Vlaanderen.",
+    "voorstel": "Voeg per hoofdonderwerp één van de vijf voorgeschreven standen toe, met één zin uitleg. Onderbouw die afweging en behandel bij het datalek de onbevestigde AI-rol afzonderlijk van de gemelde gegevensdiefstal."
+  }
+]
