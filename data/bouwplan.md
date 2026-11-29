@@ -116,7 +116,7 @@ buiten gaat niets voor 4 januari.
 - Staat al gepland (geplande taken 21/12, 28/12, 30/12, 4/1). Duncan schrijft "Mijn inschatting" eind december
   (ingepland).
 
-### B27 · Ankerstuk "Wat brengt 2027?" (op de homepage en als aparte nieuwsbrief) ✓ online (29/11: dossier en homepageblok; nieuwsbrief wacht op Duncan)
+### B27 · Ankerstuk "Wat brengt 2027?" (op de homepage en als aparte nieuwsbrief) ✓ online (29/11: dossier en homepageblok; nieuwsbrief eind december)
 - **Toegevoegd door Duncan op 29/11.** Concept 0.1 staat klaar als doc:
   https://claude.ai/artifact/TYXyjHNZVz9Q3uKu2F4atv (feiten nagekeken op 29/11).
 - **Voor wie:** iedereen; het centrale stuk op de homepage rond de jaarwissel. Raakt vooral dwarsvragen 6, 7 en 8.
@@ -128,11 +128,11 @@ buiten gaat niets voor 4 januari.
   van onderuit, AI stapt de fysieke wereld in, de interface verdwijnt), per thema "Wat betekent dit voor Vlaanderen?",
   een hype-meter per verwachting, een tabel "meetbaar of speculatie", vier signalen om in 2027 te volgen, "Mijn
   inschatting", bronnen. Op de site als dossier, met een vast blok op de homepage tot eind januari. Als aparte
-  nieuwsbrief via Brevo (los van het jaaroverzicht; voorstel: 31 december).
+  nieuwsbrief via Brevo, eind december (beslist door Duncan op 29/11).
 - **Vóór publicatie:** de cijfers die snel bewegen opnieuw nakijken (Waymo, Challenger, Nvidia, Gemini-brillen,
   1X-leveringen).
 - **Afrekening:** in december 2027 krijgt elke verwachting een oordeel in `content/terugblik.json` (klopte, te streng,
-  te mild, nog open). Herinnering inplannen bij publicatie.
+  te mild, nog open). Duncan herinnert er zelf aan (29/11).
 - **Wie:** agents. **Wacht op Duncan:** "Mijn inschatting", goedkeuring van de standen op de hype-meter, de datum en
   het versturen van de nieuwsbrief.
 - **Klaar als:** dossier online met `status: klaar`, blok op de homepage, nieuwsbrief verstuurd, herinnering voor de
@@ -380,7 +380,7 @@ de eerste bevraging (B11) loopt.
 
 - "Mijn inschatting" voor het jaaroverzicht (B07): ingepland voor eind december.
 - Versturen van de bevragingen (B11) en de voorstellen: vanaf 4 januari.
-- B27: "Mijn inschatting", goedkeuring van de standen op de hype-meter, datum en versturen van de nieuwsbrief.
+- B27: de nieuwsbrief eind december versturen; de afrekening in december 2027 (Duncan herinnert er zelf aan).
 - B28: methode en woordkeuze van de uitkomsten.
 - B30: publieke naam, criteria van meter 2, en elke wijziging van de stand van meter 2.
 
@@ -398,7 +398,7 @@ per job (B28), de nieuwe profielen (B29) en de AI-barometer (B30).
 4. ~~B05 · fiches "Is dit echt?" en "AI-oplichting gericht op je zaak"~~ (klaar 26/11)
 5. ~~B06 · twee fiches voor gemeenten~~ (klaar 26/11)
 6. ~~B04 · waar AI Ontcijferd van afhangt~~ (klaar 26/11)
-7. ~~B27 · "Wat brengt 2027?"~~ (online 29/11); nog open: de nieuwsbrief, datum en versturen door Duncan
+7. ~~B27 · "Wat brengt 2027?"~~ (online 29/11); nog open: de nieuwsbrief eind december, Duncan verstuurt
 8. B08 · pakket zesde leerjaar, getest door de redactie
 9. B11 · vragenlijsten klaarzetten
 10. B13 · AI thuis
@@ -422,3 +422,4 @@ per job (B28), de nieuwe profielen (B29) en de AI-barometer (B30).
 | 26/11/2026 | B04 | Blok "Waar AI Ontcijferd zelf van afhangt" op /zo-werken-we#afhankelijkheden: Vercel, GitHub, Combell, Brevo, Anthropic, OpenAI en xAI, met wat elk doet, wat er gebeurt als het wegvalt en de uitweg; open licenties en publieke kopie als sterkste uitweg; eerlijk over wat nog zwak is (vijf van de zeven diensten Amerikaans). Stand op 26/11 | #54 |
 | 29/11/2026 | B27-B30 | Op vraag van Duncan vier items toegevoegd: ankerstuk "Wat brengt 2027?" (concept 0.1 als doc, elk cijfer uit de video van TheAIGRID nagekeken; zeven cijfers verbeterd, onvindbare weggelaten), zoeker per job, nieuwe profielen, AI-barometer. Kaart, ritme, wacht-op-Duncan en volgorde bijgewerkt. Nog niet in de repo: alleen in het projectdocument | - |
 | 29/11/2026 | B27 | Dossier "Wat brengt 2027?" online op /plus/dossiers/2026-11-29-wat-brengt-2027, met "Mijn inschatting" van Duncan (omgezet, feiten nagekeken: 722 manuscripten van OpenAI, robotproductie, robotaxi's); blok "Vooruitblik" bovenaan de homepage tot 31/1/2027. Nieuwsbrief nog niet verstuurd | - |
+| 29/11/2026 | B27 | Essay "De Butlerian Jihad" in Verder denken (akkoord Duncan); nieuwsbrief eind december; afrekening: Duncan herinnert er zelf aan | - |
