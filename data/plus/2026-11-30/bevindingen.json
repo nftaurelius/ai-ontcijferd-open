@@ -1,0 +1,80 @@
+[
+  {
+    "ernst": "belangrijk",
+    "passage": "Datalek bij Inovim treft tot 1,2 miljoen mensen in 82 gemeenten",
+    "probleem": "De kop maakt daadwerkelijke getroffenheid zeker. De bron zegt dat gegevens van mogelijk tot 1,2 miljoen mensen zijn blootgesteld. Alleen 'tot' bewaart die onzekerheid niet.",
+    "voorstel": "Neem ook in de kop 'mogelijk' op."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Het Centrum voor Cybersecurity België (CCB) noemt de aanval op Inovim de grootste cyberaanval in Vlaanderen tot nu toe.",
+    "probleem": "Dit oordeel is alleen via Brussels Times beschikbaar, niet via een rechtstreekse CCB-bron. Bovendien ontbreekt Willems' belangrijke onderscheid tussen de omvang of zichtbaarheid van het lek en de uiteindelijke schade.",
+    "voorstel": "Maak de indirecte toeschrijving aan Brussels Times expliciet en vermeld dat de grootste zichtbaarheid niet noodzakelijk de grootste schade betekent."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "criminelen hacken een leverancier en treffen zo al diens klanten",
+    "probleem": "De bron zegt dat klanten getroffen kunnen worden. Het concept maakt daarvan een automatisch gevolg voor alle klanten.",
+    "voorstel": "Vervang de zekerheid door de mogelijkheid dat klanten via de gehackte leverancier worden getroffen."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Hij zou daarbij AI van DeepSeek hebben gebruikt",
+    "probleem": "De onzekerheid is correct aangegeven, maar de bron beschrijft niet welke rol DeepSeek concreet speelde. Willems wijst bovendien op zwakke authenticatie en op defensief AI-gebruik. Zonder die begrenzing kan de AI-vermelding meer verklarende betekenis krijgen dan de bron draagt.",
+    "voorstel": "Vermeld dat de concrete bijdrage van AI onbekend blijft. Neem bij verdere duiding ook Willems' opmerking mee dat verdedigers AI gebruiken."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "wees extra alert op boetes of officiële berichten die plots opduiken",
+    "probleem": "De Vlaamse vertaalslag legt de actie bij burgers, maar laat een concreet advies aan overheden uit de bron weg: zorgen dat mensen de echtheid van officiële berichten kunnen controleren.",
+    "voorstel": "Voeg dit advies toe bij Lokale overheden, met toeschrijving aan Willems."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Google geeft je binnenkort de keuze om je zoekgeschiedenis te bewaren zonder dat die AI-modellen traint.",
+    "probleem": "Deze samenvatting is ruimer dan de aankondiging. De instelling gaat alleen over toekomstige activiteit en training van generatieve AI-modellen. Ze zegt niets over eerder bewaarde geschiedenis. Ook ontbreekt hier de toeschrijving aan Google.",
+    "voorstel": "Beperk de samenvatting tot Googles aangekondigde keuze voor toekomstige activiteit en generatieve AI-training, met uitrol over de komende maanden."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "meldt de beste score onder modellen tot 4 miljard parameters",
+    "probleem": "Dit suggereert een algemene overwinning over de 37 tests. Mistral claimt die positie specifiek voor het terugzoeken van beelden en video's. Voor videoclassificatie noemt de bron onder meer Qwen3-VL-Embedding van 2 miljard parameters als beter scorend.",
+    "voorstel": "Beperk de claim tot beeld- en videozoekprestaties. Benoem bij de uitzonderingen de taak en modelvariant, zodat duidelijk blijft dat ook een model onder 4 miljard parameters op een andere taak hoger scoort."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "Een onafhankelijke test ontbreekt nog",
+    "probleem": "De beschikbare bronnen bevatten geen onafhankelijke test, maar bewijzen niet dat er nergens een bestaat.",
+    "voorstel": "Beperk de uitspraak tot de verificatiestatus: de prestatieclaims zijn hier niet onafhankelijk bevestigd."
+  },
+  {
+    "ernst": "klein",
+    "passage": "Of Nederlands apart wordt vermeld, staat niet in de tekst.",
+    "probleem": "Dit beschrijft de tekstcontrole in plaats van de relevante onzekerheid voor de lezer. Ook 'Een bevestiging door het CCB of de gemeenten zelf staat niet in de tekst' gebruikt die werkwijzetaal.",
+    "voorstel": "Benoem rechtstreeks wat de bronnen niet bevestigen: een afzonderlijke Nederlandse testscore en een rechtstreekse bevestiging door CCB of gemeenten."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "een webshop of productiehuis met veel foto's en video kan met een open model zelf zoeken en dubbels opsporen",
+    "probleem": "Zoeken en dubbels opsporen worden door Mistral als toepassingen genoemd, maar zijn niet onafhankelijk getest in deze Vlaamse gebruikssituaties. De formulering presenteert de toepasbaarheid vrij stellig.",
+    "voorstel": "Presenteer dit expliciet als mogelijke toepassing volgens Mistral, met een praktijktest op de eigen collectie als voorwaarde."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "een Duits onderzoek naar een gekraakte RSA-2048-beveiliging, zoals die bij eID en itsme wordt gebruikt",
+    "probleem": "Zelfs de radarsamenvatting spreekt slechts over onderzoek óf AI RSA-2048 heeft gekraakt. Het concept maakt daarvan onderzoek naar een reeds gekraakte beveiliging. De koppeling met eID en itsme blijft bovendien een onbevestigde gebruikersclaim. Het algemene label 'nog niet bevestigd' voorkomt die verschuiving niet.",
+    "voorstel": "Schrap dit radaritem zolang primaire bevestiging ontbreekt, of behoud uitsluitend de expliciet toegeschreven, voorwaardelijke claim zonder een kwetsbaarheid van eID of itsme te suggereren."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "**Status:** Eén bron",
+    "probleem": "Bij geen van de drie hoofdonderwerpen staat een hype-meter. Daardoor ontbreekt de vereiste afweging tussen aandacht en verwachte impact voor Vlaanderen. De statuslabels vervangen die afweging niet.",
+    "voorstel": "Voeg per hoofdonderwerp exact één toegestane stand toe, met één verklarende zin. Neem de numerieke triagescores niet rechtstreeks over: ze onderbouwen op zichzelf geen oordeel over Vlaamse impact."
+  },
+  {
+    "ernst": "klein",
+    "passage": "Het is een open-weight model (de gewichten zijn vrij te downloaden) van 1,2 miljard parameters.",
+    "probleem": "De uitleg vervangt 'open-weight' door het eveneens onverklaarde 'gewichten'. Ook 'parameters', 'generatieve AI-modellen', 'phishing', 'AI-techstack', 'publieke preview' en 'Agents SDK' blijven bij hun eerste gebruik onverklaard.",
+    "voorstel": "Leg noodzakelijke vakwoorden kort uit in gewone taal en schrap jargon dat voor de kern niet nodig is."
+  }
+]

@@ -1,0 +1,67 @@
+[
+  {
+    "passage": "Datalek bij Inovim treft tot 1,2 miljoen mensen in 82 gemeenten",
+    "beslissing": "verwerkt",
+    "toelichting": "De kop zegt nu 'mogelijk tot 1,2 miljoen mensen' en 'getroffen', in lijn met de bron."
+  },
+  {
+    "passage": "Het Centrum voor Cybersecurity België (CCB) noemt de aanval op Inovim de grootste cyberaanval in Vlaanderen tot nu toe.",
+    "beslissing": "verwerkt",
+    "toelichting": "Nu toegeschreven aan Brussels Times, met Willems' onderscheid tussen zichtbaarheid en schade erbij."
+  },
+  {
+    "passage": "criminelen hacken een leverancier en treffen zo al diens klanten",
+    "beslissing": "verwerkt",
+    "toelichting": "Vervangen door de mogelijkheid dat klanten getroffen worden, zoals de bron zegt."
+  },
+  {
+    "passage": "Hij zou daarbij AI van DeepSeek hebben gebruikt",
+    "beslissing": "verwerkt",
+    "toelichting": "Toegevoegd dat de concrete rol van AI onbekend is, plus Willems' opmerking over verdedigers die AI gebruiken en zwakke authenticatie."
+  },
+  {
+    "passage": "wees extra alert op boetes of officiële berichten die plots opduiken",
+    "beslissing": "verwerkt",
+    "toelichting": "Willems' advies aan overheden om echtheidscontrole van officiële berichten mogelijk te maken staat nu bij Lokale overheden."
+  },
+  {
+    "passage": "Google geeft je binnenkort de keuze om je zoekgeschiedenis te bewaren zonder dat die AI-modellen traint.",
+    "beslissing": "verwerkt",
+    "toelichting": "Samenvatting beperkt tot toekomstige activiteit en generatieve AI-training, toegeschreven aan Google, met uitrol 'de komende maanden'."
+  },
+  {
+    "passage": "meldt de beste score onder modellen tot 4 miljard parameters",
+    "beslissing": "verwerkt",
+    "toelichting": "Claim beperkt tot het terugzoeken van beelden en video's, met de uitzonderingen per taak en modelgrootte erbij."
+  },
+  {
+    "passage": "Een onafhankelijke test ontbreekt nog",
+    "beslissing": "verwerkt",
+    "toelichting": "Herschreven tot: de prestatieclaims zijn niet onafhankelijk bevestigd."
+  },
+  {
+    "passage": "Of Nederlands apart wordt vermeld, staat niet in de tekst.",
+    "beslissing": "verwerkt",
+    "toelichting": "Werkwijzetaal vervangen door wat Mistral en Brussels Times niet geven: een aparte Nederlandse score en een rechtstreekse verklaring van CCB of gemeenten."
+  },
+  {
+    "passage": "een webshop of productiehuis met veel foto's en video kan met een open model zelf zoeken en dubbels opsporen",
+    "beslissing": "verwerkt",
+    "toelichting": "Nu voorzichtig geformuleerd als mogelijke toepassing volgens Mistral, met een praktijktest op de eigen collectie als voorwaarde."
+  },
+  {
+    "passage": "een Duits onderzoek naar een gekraakte RSA-2048-beveiliging, zoals die bij eID en itsme wordt gebruikt",
+    "beslissing": "verwerkt",
+    "toelichting": "Radaritem geschrapt omdat de eID/itsme-koppeling een onbevestigde gebruikersclaim is; een NAKIJKEN-notitie legt dat uit voor de eindredactie."
+  },
+  {
+    "passage": "**Status:** Eén bron",
+    "beslissing": "verwerkt",
+    "toelichting": "Per hoofdonderwerp is een hype-meter met exact één stand en één verklarende zin toegevoegd, zonder triagescores."
+  },
+  {
+    "passage": "Het is een open-weight model (de gewichten zijn vrij te downloaden) van 1,2 miljard parameters.",
+    "beslissing": "verwerkt",
+    "toelichting": "Vakwoorden (open-weight, parameters, generatieve AI, phishing, publieke preview, Agents SDK, Hugging Face) zijn nu kort in gewone taal uitgelegd; 'AI-techstack' is vervangen door een omschrijving."
+  }
+]
