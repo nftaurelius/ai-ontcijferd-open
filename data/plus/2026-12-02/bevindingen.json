@@ -1,0 +1,122 @@
+[
+  {
+    "ernst": "belangrijk",
+    "passage": "**Status:** Volgens de maker",
+    "probleem": "De hype-meter ontbreekt bij alle onderwerpen. Een bronstatus vervangt geen beoordeling van aandacht tegenover verwachte impact voor Vlaanderen.",
+    "voorstel": "Voeg per onderwerp één toegestane hype-stand toe, met één zin uitleg. Onderbouw de keuze vanuit de Vlaamse impact, niet vanuit de promotietaal van de bron."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Uit twee peilingen blijkt dat AI al gewoon is bij jobzoekers en leraren, terwijl bijna de helft van de leraren geen schoolafspraken heeft.",
+    "probleem": "De samenvatting veralgemeent de resultaten naar jobzoekers en leraren als geheel. De steekproef van Accent is niet beschreven en de onderwijspeiling betreft Teacher Tappers.",
+    "voorstel": "Beperk de conclusie tot de bevraagde groepen. Doe dat ook in de koppen over beide peilingen."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "De tests meten transcriptie en sprekersherkenning op testopnames, en tonen niet hoe het model presteert in een rumoerige klas of raadzaal. Mistral vermeldt niet hoe goed het Nederlands of Vlaamse accenten scoren.",
+    "probleem": "Bron 3 bevat niet de uitgewerkte testresultaten. Daardoor zijn uitspraken over wat de tests niet tonen en wat Mistral nergens vermeldt niet controleerbaar.",
+    "voorstel": "Controleer de volledige publicatie vóór deze conclusies. Behoud tot dan alleen dat Mistral eigen evaluaties beschrijft; zet de controlepunten in een HTML-commentaar."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Het ondersteunt 53 talen, waaronder 22 officiële EU-talen.",
+    "probleem": "De productmogelijkheden worden als vaststaande feiten gepresenteerd. Het statuslabel bovenaan maakt niet voldoende duidelijk dat ook taalondersteuning, audiolengte en prestaties bedrijfsclaims zijn. Een onafhankelijke tweede bron ontbreekt.",
+    "voorstel": "Schrijf deze specificaties expliciet toe aan Mistral en maak duidelijk dat ook de productclaims uitsluitend op de maker steunen."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Een gemeente kan notulen per spreker laten opstellen",
+    "probleem": "De bron beschrijft transcriptie met sprekerlabels, niet het opstellen van notulen. Notulen maken vergt een bijkomende selectie en verwerking van de inhoud.",
+    "voorstel": "Beperk het voorbeeld tot een transcript met sprekerlabels dat als basis voor notulen kan dienen."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "een panel is geen representatieve steekproef van alle Vlaamse leraren",
+    "probleem": "Dat een onderzoek met een panel werkt, bewijst op zichzelf niet dat het niet representatief is. Bron 11 geeft geen informatie waarmee deze stellige beoordeling kan worden onderbouwd.",
+    "voorstel": "Zeg dat de representativiteit niet wordt aangetoond en dat de percentages betrekking hebben op de bevraagde Teacher Tappers."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Voor de meerderheid zou het eerder een opluchting zijn als AI morgen verdween.",
+    "probleem": "De bron zegt 'eerder een opluchting dan een zorg' en vermeldt daarnaast een neutrale tot licht positieve houding. Door die tegenweging weg te laten, lijkt het oordeel negatiever dan in de bron.",
+    "voorstel": "Behoud de vergelijking met zorgen en vermeld ook de neutrale tot licht positieve algemene houding."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "Dat is Anthropics eigen inschatting, doorgegeven via één Vlaamse bron.",
+    "probleem": "De beschikbare tekst schrijft 'geen gevaar' toe aan Anthropic, maar niet de formulering uit de kop over uitvergrote doemscenario's. De tekst kent die uitspraak zonder bewijs aan Anthropic toe.",
+    "voorstel": "Houd de kop van Data News en de aan Anthropic toegeschreven uitspraak uit elkaar. Controleer wie de uitspraak over doemscenario's deed."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Volgens Anthropic is er geen gevaar voor je gegevens.",
+    "probleem": "Dit verbreedt een uitspraak over specifieke cryptografische bevindingen tot een algemene garantie over de gegevens van de lezer.",
+    "voorstel": "Beperk de geruststelling tot de gemelde bevindingen en vermeld dat de uitspraak via Data News komt. Trek geen algemene conclusie over gegevensveiligheid."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "Welke methodes het betreft en wat \"vertragen\" concreet inhoudt, is niet bekend.",
+    "probleem": "Uit bron 8 volgt niet dat deze informatie nergens bekend is. Hetzelfde probleem speelt bij de uitspraken over onbekende enquêtedetails en onbekende technische gegevens van Belfort Labs.",
+    "voorstel": "Controleer de volledige publicaties. Schrap tot dan de algemene onbekendheidsclaims en plaats ontbrekende verificaties in HTML-commentaren."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "Dat is een belofte van de maker, niet iets dat al is getoetst.",
+    "probleem": "Bron 9 is een bericht van Data News, geen primaire verklaring van Belfort Labs. De bron toont evenmin aan dat het product nog niet is getoetst.",
+    "voorstel": "Schrijf de beschrijving toe aan Data News. Zeg alleen dat onafhankelijke toetsing hier niet is aangetoond en zoek een primaire publicatie of audit."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Als maatstaf noemt OpenAI \"perplexity\", wat het zelf de beste benadering van \"model-IQ\" noemt.",
+    "probleem": "Perplexity wordt niet uitgelegd. Bovendien ontbreekt dat OpenAI de maatstaf samen met andere evaluaties wil gebruiken. De formulering wekt daardoor de indruk dat één score intelligentie en controleerbaarheid afdoende meet.",
+    "voorstel": "Voeg een onderbouwde uitleg toe van wat perplexity meet en niet meet. Vermeld de aanvullende evaluaties en OpenAI's voorstel om bij de eerste drempel controleerbaarheid centraal te stellen."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "maar er is nog niets dat ze kunnen toepassen",
+    "probleem": "VRT meldt dat de onderzoekers een investeerder zoeken om producten op de markt te brengen. Daaruit volgt niet dat brouwers of drankproducenten niets van de aanpak kunnen toepassen.",
+    "voorstel": "Beperk de conclusie tot de nog te zetten commercialiseringsstap. Controleer de publicatie in Nature Communications voor uitspraken over praktische toepasbaarheid."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "Alcoholvrije drank die echt naar het origineel smaakt, ligt nog niet in de winkel.",
+    "probleem": "Dit is een brede marktclaim die VRT niet onderbouwt. De bron bespreekt de commercialisering van deze onderzoekstechnologie, niet de beschikbaarheid van alle alcoholvrije dranken.",
+    "voorstel": "Beperk de uitspraak tot producten op basis van deze specifieke technologie."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "de video toont geen testresultaten",
+    "probleem": "Alleen de beschrijving van de videomaker is beschikbaar. Die volstaat niet om vast te stellen wat de video wel of niet toont.",
+    "voorstel": "Bekijk de video vóór deze uitspraak of beperk de kanttekening tot het ontbreken van onafhankelijke onderbouwing voor de prestatieclaims."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Dat het model \"slim genoeg is voor veel agentwerk\" is een bewering van de maker.",
+    "probleem": "De bron is RoboNuggets, de videomaker, niet de modelmaker. 'De maker' is hier dubbelzinnig. Ook 'open model' en 'agentwerk' blijven onverklaard.",
+    "voorstel": "Noem RoboNuggets expliciet als bron van deze claims. Licht de termen toe en zoek documentatie van Thinking Machines en Ollama voordat je dit als concrete probeerhandleiding aanbeveelt."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Artificial Analysis lanceert een Safety Index die meet hoe goed modellen schadelijke verzoeken weigeren, met Claude Fable 5.2 op één",
+    "probleem": "De beperkingen van de test ontbreken. Radar 4 noemt slechts enkele veiligheidsdomeinen en ook weerstand tegen aanvallen. De rangschikking is geen algemene beoordeling van modelveiligheid.",
+    "voorstel": "Schrijf de uitkomst expliciet toe aan Artificial Analysis, benoem de beperkte domeinen en verduidelijk dat de index niet alle veiligheidsrisico's meet."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Amazon Ergo het nieuwe leidende Amerikaanse open-weightsmodel is, met 38 op de Intelligence Index",
+    "probleem": "De score heeft geen uitgelegde schaal of testinhoud. 'Leidende' klinkt breder dan een positie op deze index. Ook 'open-weightsmodel' wordt niet verklaard.",
+    "voorstel": "Beperk de rangclaim tot de genoemde index. Leg uit wat de test meet en niet meet en wat open gewichten betekenen. Laat de score weg zolang die context niet kan worden onderbouwd."
+  },
+  {
+    "ernst": "klein",
+    "passage": "gevoelig maakten voor CAR-T-therapie",
+    "probleem": "CAR-T-therapie wordt bij het eerste gebruik niet uitgelegd. Daardoor is de betekenis van het labresultaat voor een leek moeilijk te volgen.",
+    "voorstel": "Voeg een korte, onderbouwde uitleg toe. Behoud nadrukkelijk dat het om tumorcellen in een lab gaat, niet om aangetoonde werkzaamheid bij patiënten."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Een hogeschool kan colleges laten uittypen",
+    "probleem": "De Vlaamse vertaalslag is bij Mistral concreet, maar bij meerdere andere onderwerpen blijft ze steken bij 'volgen', 'noteert' of een algemene waarschuwing. Dat maakt de verwachte impact moeilijk te beoordelen.",
+    "voorstel": "Gebruik dit concrete niveau ook elders: benoem een specifieke beslissing voor een Vlaamse school, gemeente of zaak. Laat een doelgroepblok weg als de bronnen geen concrete relevantie dragen."
+  }
+]

@@ -1,0 +1,102 @@
+[
+  {
+    "passage": "**Status:** Volgens de maker (hype-meter ontbreekt)",
+    "beslissing": "verwerkt",
+    "toelichting": "Bij de zes inhoudelijke onderwerpen staat nu één van de vijf toegestane hype-standen met één zin uitleg, gebaseerd op aandacht tegenover verwachte Vlaamse impact."
+  },
+  {
+    "passage": "Uit twee peilingen blijkt dat AI al gewoon is bij jobzoekers en leraren…",
+    "beslissing": "verwerkt",
+    "toelichting": "Samenvatting en koppen beperkt tot de bevraagde groepen (Teacher Tappers, Accent-enquête)."
+  },
+  {
+    "passage": "De tests meten transcriptie en sprekersherkenning op testopnames… Mistral vermeldt niet hoe goed het Nederlands…",
+    "beslissing": "verwerkt",
+    "toelichting": "Onbewezen uitspraken geschrapt; alleen wat Mistral over zijn eigen evaluatie zegt blijft, de controlepunten staan in HTML-commentaar."
+  },
+  {
+    "passage": "Het ondersteunt 53 talen, waaronder 22 officiële EU-talen.",
+    "beslissing": "verwerkt",
+    "toelichting": "Alle specificaties zijn expliciet aan Mistral toegeschreven en als niet onafhankelijk bevestigd benoemd."
+  },
+  {
+    "passage": "Een gemeente kan notulen per spreker laten opstellen",
+    "beslissing": "verwerkt",
+    "toelichting": "Voorbeeld beperkt tot een transcript met sprekerlabels als basis voor notulen."
+  },
+  {
+    "passage": "een panel is geen representatieve steekproef van alle Vlaamse leraren",
+    "beslissing": "verwerkt",
+    "toelichting": "Nu: representativiteit wordt niet aangetoond en de percentages gelden voor de bevraagde Teacher Tappers."
+  },
+  {
+    "passage": "Voor de meerderheid zou het eerder een opluchting zijn als AI morgen verdween.",
+    "beslissing": "verwerkt",
+    "toelichting": "Vergelijking met 'een zorg' hersteld en de neutrale tot licht positieve houding toegevoegd."
+  },
+  {
+    "passage": "Dat is Anthropics eigen inschatting, doorgegeven via één Vlaamse bron.",
+    "beslissing": "verwerkt",
+    "toelichting": "De kop van Data News en de aan Anthropic toegeschreven uitspraak zijn nu gescheiden; de herkomst van de doemscenario-uitspraak staat als nakijkpunt."
+  },
+  {
+    "passage": "Volgens Anthropic is er geen gevaar voor je gegevens.",
+    "beslissing": "verwerkt",
+    "toelichting": "Beperkt tot de uitspraak via Data News, zonder algemene conclusie over de gegevens van de lezer."
+  },
+  {
+    "passage": "Welke methodes het betreft en wat \"vertragen\" concreet inhoudt, is niet bekend.",
+    "beslissing": "verwerkt",
+    "toelichting": "Algemene onbekendheidsclaims vervangen door wat de inleiding van het artikel wel of niet noemt, plus nakijkpunten voor Anthropic, Accent en Belfort."
+  },
+  {
+    "passage": "Dat is een belofte van de maker, niet iets dat al is getoetst.",
+    "beslissing": "verwerkt",
+    "toelichting": "Nu toegeschreven aan Data News, status op Eén bron gezet en alleen gezegd dat toetsing niet uit het bericht blijkt."
+  },
+  {
+    "passage": "Als maatstaf noemt OpenAI \"perplexity\"…",
+    "beslissing": "niet verwerkt",
+    "toelichting": "Een eigen uitleg van perplexity kan niet uit de bron worden onderbouwd; wel toegevoegd dat OpenAI het niet uitlegt, dat het naast andere evaluaties wordt gebruikt en dat monitorability centraal staat."
+  },
+  {
+    "passage": "maar er is nog niets dat ze kunnen toepassen",
+    "beslissing": "verwerkt",
+    "toelichting": "Beperkt tot wat VRT zegt: de onderzoekers zoeken een investeerder en VRT noemt geen tijdpad."
+  },
+  {
+    "passage": "Alcoholvrije drank die echt naar het origineel smaakt, ligt nog niet in de winkel.",
+    "beslissing": "verwerkt",
+    "toelichting": "Beperkt tot producten op basis van deze specifieke technologie."
+  },
+  {
+    "passage": "de video toont geen testresultaten",
+    "beslissing": "verwerkt",
+    "toelichting": "Schrapt de bewering over de video-inhoud; de kanttekening gaat nu over het ontbreken van onafhankelijke bevestiging."
+  },
+  {
+    "passage": "Dat het model \"slim genoeg is voor veel agentwerk\" is een bewering van de maker.",
+    "beslissing": "verwerkt",
+    "toelichting": "RoboNuggets expliciet als bron genoemd, termen toegelicht en een nakijkpunt voor documentatie van Thinking Machines en Ollama toegevoegd."
+  },
+  {
+    "passage": "Artificial Analysis lanceert een Safety Index…",
+    "beslissing": "verwerkt",
+    "toelichting": "De beperkte domeinen zijn benoemd en de index is expliciet niet als totaaloordeel over veiligheid voorgesteld."
+  },
+  {
+    "passage": "Amazon Ergo het nieuwe leidende Amerikaanse open-weightsmodel is, met 38 op de Intelligence Index",
+    "beslissing": "verwerkt",
+    "toelichting": "Rangclaim beperkt tot de index van Artificial Analysis, open-weights uitgelegd en de score weggelaten zolang de context ontbreekt."
+  },
+  {
+    "passage": "gevoelig maakten voor CAR-T-therapie",
+    "beslissing": "verwerkt",
+    "toelichting": "CAR-T als immunotherapie toegelicht en benadrukt dat het om labproeven met cellen gaat."
+  },
+  {
+    "passage": "Een hogeschool kan colleges laten uittypen (Vlaamse vertaalslag elders vaag)",
+    "beslissing": "verwerkt",
+    "toelichting": "Doelgroepregels concreter gemaakt (schooldirectie, HR-verantwoordelijke, gemeentelijke IT-dienst, brouwerij) zonder nieuwe feiten toe te voegen."
+  }
+]
