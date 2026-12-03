@@ -236,3 +236,10 @@ tijd,rol,leverancier,model,tokens_in,tokens_uit,proefdraai
 2026-12-02T01:01:50+01:00,triage,anthropic,claude-haiku-5-5,7317,5530,nee
 2026-12-02T01:02:14+01:00,triage,anthropic,claude-haiku-5-5,7605,5774,nee
 2026-12-02T01:02:17+01:00,triage,anthropic,claude-haiku-5-5,3541,869,nee
+2026-12-03T06:03:31+01:00,xradar,xai,grok-4.7,221714,13930,nee
+2026-12-03T06:05:17+01:00,xradar,xai,grok-4.7,411481,9784,nee
+2026-12-03T06:06:02+01:00,xradar,xai,grok-4.7,72373,4651,nee
+2026-12-03T06:08:38+01:00,xradar,xai,grok-4.7,287201,14182,nee
+2026-12-03T06:09:05+01:00,triage,anthropic,claude-haiku-5-5,6747,5969,nee
+2026-12-03T06:09:31+01:00,triage,anthropic,claude-haiku-5-5,7599,6118,nee
+2026-12-03T06:09:53+01:00,triage,anthropic,claude-haiku-5-5,6854,5360,nee

@@ -1,0 +1,128 @@
+[
+  {
+    "ernst": "kritiek",
+    "passage": "De inspectiedetails zijn volgens dat artikel niet onafhankelijk bevestigd door Google.",
+    "probleem": "De bron zegt dat The Next Web de inspectiedetails niet onafhankelijk heeft bevestigd. Google is bovendien partij in het geschil, geen onafhankelijke controleur.",
+    "voorstel": "Schrijf de ontbrekende verificatie toe aan The Next Web, zoals vermeld door Hardware Busters."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Omwonenden kunnen via beroep invloed hebben op waterintensieve projecten, zoals hier gebeurde.",
+    "probleem": "De Vlaamse vertaalslag suggereert dat de Waalse beroepsprocedure rechtstreeks toepasbaar is in Vlaanderen. De bron beschrijft uitsluitend deze Waalse zaak.",
+    "voorstel": "Beperk de les tot het belang van vergunningen en inspraak. Onderbouw concrete uitspraken over Vlaamse beroepsmogelijkheden met een Vlaamse juridische bron."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Alle voorbeelden komen van OpenAI zelf en zijn niet onafhankelijk getest.",
+    "probleem": "Er is geen onafhankelijke test opgenomen, maar dat bewijst niet dat zulke tests nergens bestaan.",
+    "voorstel": "Meld dat onafhankelijke bevestiging ontbreekt, zonder te beweren dat niemand de voorbeelden heeft getest."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "maar geef je toegang tot mail en agenda, dan deel je klantgegevens met OpenAI.",
+    "probleem": "De bron vermeldt toegang tot context uit gekoppelde apps, maar beschrijft niet welke klantgegevens worden verwerkt of onder welke voorwaarden. De tekst erkent elders zelf dat Europese gegevensverwerking niet wordt toegelicht.",
+    "voorstel": "Formuleer dit als aandachtspunt: controleer vóór het koppelen welke klantgegevens toegankelijk worden en welke verwerkingsvoorwaarden gelden. Onderbouw verdere privacyclaims met productdocumentatie."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "In Vibe, een Mistral-product, staat markering altijd aan.",
+    "probleem": "De bron maakt expliciete uitzonderingen voor OCR-modellen, die tekst uit beelden herkennen, en modellen voor spraaktranscriptie. Ook kunnen bepaalde uitvoercategorieën ongemarkeerd blijven en worden de twee markeringstechnieken niet altijd gecombineerd.",
+    "voorstel": "Vermeld de uitzonderingen en verduidelijk dat een ingeschakelde functie niet betekent dat elke uitvoer beide markeringen krijgt."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "dit alleen werkt voor tekst van Mistral-modellen met markering aan",
+    "probleem": "De productbron zegt dat markering in Vibe ook geldt voor modellen van derden. Het onderzoeksbericht bespreekt bovendien tests op Qwen-modellen.",
+    "voorstel": "Baken de detectie af tot uitvoer met de ondersteunde markering, niet tot modellen die door Mistral zijn gemaakt."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "Dat laatste betekent dat gemiddeld één op duizend niet-gemarkeerde teksten onterecht als AI wordt aangemerkt.",
+    "probleem": "De test zoekt een watermerk, niet AI-gebruik in het algemeen. Niet-gemarkeerde tekst kan ook AI-uitvoer zijn. Bovendien is 0,1% in de bron een gekozen foutpositief-doel voor de test, geen aangetoond praktijkgemiddelde voor willekeurige teksten.",
+    "voorstel": "Leg uit dat bij de gekozen testdrempel ongeveer één op duizend niet-gemarkeerde teksten ten onrechte als gemarkeerd wordt herkend. Beperk die uitleg tot de testvoorwaarden."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Volgens Mistral detecteert het 91–95% van de gemarkeerde antwoorden van 256 tokens",
+    "probleem": "De bron koppelt deze percentages specifiek aan ML4-uitvoer en een vergelijking bij een gelijkgestelde diversiteitskost. De formulering maakt er een algemener detectiepercentage van.",
+    "voorstel": "Noem ML4 als het geteste model en maak duidelijk dat het om specifieke onderzoeksinstellingen gaat, niet om een algemeen succespercentage voor schoolteksten."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "Rechters in België sanctioneren steeds vaker onverantwoord AI-gebruik in processtukken",
+    "probleem": "De bron zegt dat rechters steeds vaker zulke stukken tegenkomen en geeft voorbeelden van sancties. Ze levert geen tijdreeks of telling die een toename van sancties aantoont.",
+    "voorstel": "Schrap de trendclaim over sancties. Beperk de vaststelling tot de beschreven Belgische uitspraken."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "verbood het Europees Hof voor de Rechten van de Mens een Roemeense advocate twee jaar te pleiten",
+    "probleem": "De bron beperkt het verbod tot pleiten voor dat Hof. Zonder die beperking klinkt dit als een algemeen pleitverbod.",
+    "voorstel": "Voeg expliciet toe dat het verbod alleen het optreden voor het Europees Hof voor de Rechten van de Mens betreft."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Het hof van beroep Antwerpen kende op 4 december 2025 € 7.500 toe aan de tegenpartij, de rechtbank van Charleroi op 8 september 2026 € 1.500.",
+    "probleem": "De bedragen en data kloppen, maar de rechtsgrond ontbreekt: volgens de bron ging het om schadevergoeding wegens tergend en roekeloos geding. Daardoor kan de lezer dit aanzien voor een vaste sanctie op AI-gebruik of een enkele fout.",
+    "voorstel": "Vermeld de rechtsgrond en benadruk dat de bron ongecontroleerd gebruik bespreekt, niet een verbod op AI als hulpmiddel."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "Meer gebruik van duurdere modellen zegt niets over wat het jouw zaak oplevert.",
+    "probleem": "De bron vergelijkt gebruik en modelprestaties, maar bevat geen prijsvergelijking. 'Duurdere' is dus niet onderbouwd.",
+    "voorstel": "Gebruik 'grote redeneermodellen' of voeg een passende prijsbron toe."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Een score van 79,6% op Tau Voice v2",
+    "probleem": "Google rapporteert deze score bij de hoge denkstand. Die voorwaarde ontbreekt. De score mag niet zonder meer worden gelezen als de prestatie bij de genoemde minimale reactietijd.",
+    "voorstel": "Vermeld de hoge denkstand bij de score. Maak ook duidelijk dat tijd tot de eerste audio niet hetzelfde is als tijd tot een voltooide taak."
+  },
+  {
+    "ernst": "klein",
+    "passage": "Google noemt de vergeleken modellen niet.",
+    "probleem": "Dit is te breed. Google noemt Gemini 3.8 Live en Gemini 3.5 Live Translate wel als voorgangers. Alleen de andere modellen in de beschreven vertaalvergelijking worden niet geïdentificeerd.",
+    "voorstel": "Beperk de opmerking expliciet tot de andere modellen in de vertaalbenchmark."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "Meta laat niet-gelabelde realistische AI-beelden niet langer toe in aanbevelingen op Instagram en Facebook.",
+    "probleem": "De bron beschrijft een uitsluiting uit aanbevelingen op Instagram. Voor Facebook noemt ze een aangepast paginalabel en mogelijke bereikbeperkingen voor niet-gelabelde pagina's met een AI-persoon. Dat is niet dezelfde algemene regel voor beelden.",
+    "voorstel": "Maak onderscheid tussen de Instagram-regel en de afzonderlijke Facebook-maatregelen."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "vanaf vandaag verboden zijn onder de AI Act",
+    "probleem": "De dagbrief gaat over het etmaal vóór 3 december 2026. Het relatieve 'vandaag' uit de radarpost kan daardoor een andere datum aanduiden dan de publicatiedag. Bij een juridisch verbod is die datum wezenlijk.",
+    "voorstel": "Controleer de datum en juridische grondslag. Gebruik een absolute ingangsdatum en houd de claim expliciet toegeschreven aan de Commissie zolang die verificatie ontbreekt."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Anthropic meldt een studie bij circa 2.000 gebruikers waarin de hoeveelheid AI-gebruik weinig zei over welzijn.",
+    "probleem": "Het ging om een observationele studie bij Claude-gebruikers, niet om een algemene steekproef van AI-gebruikers. De samenvatting laat ook de gemelde kleine daling in gevoelde bekwaamheid weg, die volgens de bron het sterkst was bij 18- tot 24-jarigen.",
+    "voorstel": "Benoem de onderzochte gebruikersgroep en het observationele karakter. Neem de kanttekening over gevoelde bekwaamheid mee als je het welzijnsresultaat uitlicht."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Google test in België met netbeheerder Elia",
+    "probleem": "Deze bedrijfsclaim wordt als feit geformuleerd, terwijl de enige verwijzing een X-post van @Jojostimabl is. 'Nog niet bevestigd' achteraan verduidelijkt niet wie de claim doet.",
+    "voorstel": "Schrijf de claim expliciet toe aan het genoemde account of wacht op bevestiging van Google of Elia."
+  },
+  {
+    "ernst": "klein",
+    "passage": "De presentaties konden we niet inkijken.",
+    "probleem": "Dit beschrijft de redactionele werkwijze in plaats van de informatie die de lezer kan beoordelen. Hetzelfde geldt voor 'Wij hebben de beslissingen zelf niet kunnen nalezen' en 'Deze dagbrief steunt op één artikel dat andere media samenvat'.",
+    "voorstel": "Beschrijf welke bron de informatie geeft en welke onafhankelijke bevestiging ontbreekt. Verplaats openstaande controles naar HTML-commentaar."
+  },
+  {
+    "ernst": "klein",
+    "passage": "In de API en Studio staat ze standaard uit",
+    "probleem": "API wordt bij het eerste gebruik niet uitgelegd. Ook onder meer AVG, leads, AI Act, Digital Omnibus, AI-geletterdheid, compliance en AI-agenten blijven zonder uitleg.",
+    "voorstel": "Leg noodzakelijke vakwoorden bij het eerste gebruik kort uit. Vervang vermijdbaar jargon door gewone Nederlandse woorden."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "## Vandaag in het kort",
+    "probleem": "Het concept bevat nergens de voorgeschreven hype-meter. Daardoor ontbreekt de expliciete afweging tussen aandacht en verwachte impact voor Vlaanderen.",
+    "voorstel": "Voeg bij de geanalyseerde onderwerpen een stand uit de vijf toegestane categorieën toe, telkens met één zin uitleg. Baseer die op de onderbouwde Vlaamse impact, niet alleen op de marketingclaims."
+  }
+]

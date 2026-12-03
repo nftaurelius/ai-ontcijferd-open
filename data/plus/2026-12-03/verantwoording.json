@@ -1,0 +1,107 @@
+[
+  {
+    "passage": "De inspectiedetails zijn volgens dat artikel niet onafhankelijk bevestigd door Google.",
+    "beslissing": "verwerkt",
+    "toelichting": "De ontbrekende bevestiging is nu toegeschreven aan The Next Web, zoals Hardware Busters meldt."
+  },
+  {
+    "passage": "Omwonenden kunnen via beroep invloed hebben op waterintensieve projecten, zoals hier gebeurde.",
+    "beslissing": "verwerkt",
+    "toelichting": "Beperkt tot de Waalse zaak, met vermelding dat Vlaamse beroepsmogelijkheden niet in de bron staan."
+  },
+  {
+    "passage": "Alle voorbeelden komen van OpenAI zelf en zijn niet onafhankelijk getest.",
+    "beslissing": "verwerkt",
+    "toelichting": "Vervangen door de vaststelling dat onafhankelijke bevestiging ontbreekt."
+  },
+  {
+    "passage": "maar geef je toegang tot mail en agenda, dan deel je klantgegevens met OpenAI.",
+    "beslissing": "verwerkt",
+    "toelichting": "Herschreven als aandachtspunt over wat toegankelijk wordt en onder welke voorwaarden."
+  },
+  {
+    "passage": "In Vibe, een Mistral-product, staat markering altijd aan.",
+    "beslissing": "verwerkt",
+    "toelichting": "Uitzonderingen (OCR, spraaktranscriptie), niet-gemarkeerde categorieën en de combinatie van beide lagen toegevoegd."
+  },
+  {
+    "passage": "dit alleen werkt voor tekst van Mistral-modellen met markering aan",
+    "beslissing": "verwerkt",
+    "toelichting": "Afgebakend tot uitvoer met Mistral-markering, ook van derde modellen in Vibe."
+  },
+  {
+    "passage": "Dat laatste betekent dat gemiddeld één op duizend niet-gemarkeerde teksten onterecht als AI wordt aangemerkt.",
+    "beslissing": "verwerkt",
+    "toelichting": "Uitleg beperkt tot de testdrempel en expliciet gemaakt dat niet-gemarkeerd niet gelijk is aan menselijk."
+  },
+  {
+    "passage": "Volgens Mistral detecteert het 91–95% van de gemarkeerde antwoorden van 256 tokens",
+    "beslissing": "verwerkt",
+    "toelichting": "ML4, gelijke diversiteitskost en testdrempel vermeld; ML4-uitleg staat als nakijkpunt."
+  },
+  {
+    "passage": "Rechters in België sanctioneren steeds vaker onverantwoord AI-gebruik in processtukken",
+    "beslissing": "verwerkt",
+    "toelichting": "Trendclaim geschrapt; nu 'steeds vaker geconfronteerd met', zoals de bron zegt, plus de beschreven uitspraken."
+  },
+  {
+    "passage": "verbood het Europees Hof voor de Rechten van de Mens een Roemeense advocate twee jaar te pleiten",
+    "beslissing": "verwerkt",
+    "toelichting": "Toegevoegd dat het verbod alleen voor dat Hof geldt."
+  },
+  {
+    "passage": "Het hof van beroep Antwerpen kende op 4 december 2025 € 7.500 toe aan de tegenpartij, de rechtbank van Charleroi op 8 september 2026 € 1.500.",
+    "beslissing": "verwerkt",
+    "toelichting": "Rechtsgrond (tergend en roekeloos geding), andere sancties en de nuance over ongecontroleerd gebruik toegevoegd."
+  },
+  {
+    "passage": "Meer gebruik van duurdere modellen zegt niets over wat het jouw zaak oplevert.",
+    "beslissing": "verwerkt",
+    "toelichting": "'Duurdere' vervangen door 'grote redeneermodellen'."
+  },
+  {
+    "passage": "Een score van 79,6% op Tau Voice v2",
+    "beslissing": "verwerkt",
+    "toelichting": "Hoge denkstand vermeld en onderscheid tussen eerste-audiotijd en voltooide taak toegevoegd."
+  },
+  {
+    "passage": "Google noemt de vergeleken modellen niet.",
+    "beslissing": "verwerkt",
+    "toelichting": "Beperkt tot de andere modellen in de vertaalvergelijking; voorgangers zijn nu bij naam genoemd."
+  },
+  {
+    "passage": "Meta laat niet-gelabelde realistische AI-beelden niet langer toe in aanbevelingen op Instagram en Facebook.",
+    "beslissing": "verwerkt",
+    "toelichting": "Instagram-regel en Facebook-maatregelen nu apart beschreven."
+  },
+  {
+    "passage": "vanaf vandaag verboden zijn onder de AI Act",
+    "beslissing": "verwerkt",
+    "toelichting": "'Vandaag' geschrapt, claim toegeschreven aan de Commissie, datumcontrole als NAKIJKEN-commentaar."
+  },
+  {
+    "passage": "Anthropic meldt een studie bij circa 2.000 gebruikers waarin de hoeveelheid AI-gebruik weinig zei over welzijn.",
+    "beslissing": "verwerkt",
+    "toelichting": "Claude-gebruikers, observationeel karakter en de daling in gevoelde bekwaamheid toegevoegd."
+  },
+  {
+    "passage": "Google test in België met netbeheerder Elia",
+    "beslissing": "verwerkt",
+    "toelichting": "Expliciet toegeschreven aan het X-account en vermeld dat bevestiging door Google of Elia ontbreekt."
+  },
+  {
+    "passage": "De presentaties konden we niet inkijken.",
+    "beslissing": "verwerkt",
+    "toelichting": "Werkwijzezinnen geschrapt of herschreven naar wat de bron zegt; openstaande controles verplaatst naar HTML-commentaar."
+  },
+  {
+    "passage": "In de API en Studio staat ze standaard uit",
+    "beslissing": "verwerkt",
+    "toelichting": "API, AVG, AI Act, Digital Omnibus, AI-geletterdheid, AI-agenten en andere termen kort uitgelegd of vervangen."
+  },
+  {
+    "passage": "## Vandaag in het kort",
+    "beslissing": "verwerkt",
+    "toelichting": "Bij elk geanalyseerd onderwerp een hype-meterstand met één zin uitleg toegevoegd."
+  }
+]
