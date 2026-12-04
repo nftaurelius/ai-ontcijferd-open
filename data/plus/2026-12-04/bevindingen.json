@@ -1,0 +1,122 @@
+[
+  {
+    "ernst": "kritiek",
+    "passage": "Helft van de Belgische bedrijven gebruikt AI",
+    "probleem": "De 50,3% geldt uitsluitend voor bedrijven met minstens tien werknemers. De kop en de openingssamenvatting veralgemenen dit naar alle Belgische bedrijven. De afzonderlijke cijfers voor kleinere bedrijven ondersteunen die veralgemening niet.",
+    "voorstel": "Vermeld de ondergrens van tien werknemers ook in de kop en de samenvatting. Behoud daar bovendien de bronketen: 21News bericht over Statbel-cijfers."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "Wie het niet gebruikt, is dus niet meer de uitzondering, maar ook niet de achterblijver.",
+    "probleem": "Bij 31,7% AI-gebruik is niet-gebruik nog steeds de meerderheid. 'Niet meer de uitzondering' suggereert ten onrechte een omslag. De cijfers meten bovendien geen concurrentiepositie en onderbouwen dus niet wie achterblijft. Bedrijven met twee tot negen werknemers vertegenwoordigen ook niet alle zelfstandigen.",
+    "voorstel": "Beperk de conclusie tot het aandeel gebruikers en niet-gebruikers bij bedrijven met twee tot negen werknemers. Schrap het oordeel over achterblijven."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "zit vaker met AI-tools op de werkvloer dan een jaar geleden",
+    "probleem": "Het aandeel bedrijven dat AI gebruikt zegt niet hoe vaak een individuele werknemer ermee werkt. De tekst verschuift van bedrijfsniveau naar persoonlijke blootstelling.",
+    "voorstel": "Vergelijk uitsluitend het aandeel middelgrote bedrijven: 67,2% in 2026 tegenover 54,5% in 2025. Trek geen conclusie over het gebruik door individuele werknemers."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "Hetzelfde geldt voor de uitspraak van Altman en Brockman",
+    "probleem": "Dit verwijst naar de voorafgaande bewering dat een uitspraak uitsluitend van Sanders komt en niet onafhankelijk wordt weergegeven. TechCrunch citeert Altman en Brockman echter rechtstreeks uit een gezamenlijke OpenAI-blogpost.",
+    "voorstel": "Maak onderscheid tussen Sanders' onbevestigde telling van lokale stemmingen en de door TechCrunch aangehaalde openbare verklaring van OpenAI. Die verklaring bewijst uiteraard niet dat OpenAI de toezegging zal naleven."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "de stemmingen over datacenters in de VS tonen dat ook daar plaatselijk verzet groeit",
+    "probleem": "De telling komt volgens het concept alleen van Sanders. Bovendien ontbreekt een vergelijking met eerdere jaren, waardoor groei niet is aangetoond. De bron zegt evenmin dat de overige 46 maatregelen allemaal afgewezen pro-datacentervoorstellen waren.",
+    "voorstel": "Schrap de groeiconclusie. Behoud hoogstens een duidelijk aan Sanders toegeschreven observatie over lokale stemmingen, zonder die gelijk te stellen aan het vergunningsgeschil in Farciennes."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "## Vandaag in het kort",
+    "probleem": "In het hele concept ontbreekt de verplichte hype-meter. Daardoor ontbreekt ook de expliciete afweging tussen aandacht en verwachte impact voor Vlaanderen.",
+    "voorstel": "Voeg per behandeld onderwerp één toegestane stand toe, met één zin uitleg. Baseer die op aandacht tegenover Vlaamse impact, niet uitsluitend op betrouwbaarheid of technische vooruitgang."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Cloudflare vervroegt zijn eigen deadline met twee jaar, door AI-versnelde onderzoeksresultaten.",
+    "probleem": "De samenvatting presenteert Cloudflares verklaring voor de versnelling als vastgestelde oorzaak. De blog noemt daarnaast de eigen risicoanalyse en de Amerikaanse overheidsverklaring.",
+    "voorstel": "Schrijf de motivering expliciet toe aan Cloudflare en vermijd een enkelvoudige, onafhankelijk bevestigde oorzaak te suggereren."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Dat 73% van de browserverbindingen met Cloudflare al post-quantum versleuteld is, is een cijfer van het bedrijf zelf.",
+    "probleem": "De belangrijkste kanttekening bij dit cijfer ontbreekt. Volgens Cloudflare gebruiken die verbindingen nog klassieke certificaten om de identiteit van de andere partij te controleren. Juist die identiteitscontrole krijgt in de versnelde planning nadruk.",
+    "voorstel": "Leg naast het percentage uit dat versleuteling en identiteitscontrole verschillende onderdelen zijn. Vermeld volgens Cloudflare dat de certificaten nog niet post-quantum zijn."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "In Farciennes ligt een Google-datacenter stil",
+    "probleem": "De bron beschrijft een stilgelegde bouwwerf, niet een datacenter waarvan de werking is stilgevallen.",
+    "voorstel": "Maak ook in de openingssamenvatting expliciet dat de bouw is stilgelegd."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Alle deelnemers samen hadden 55% van de beelden juist, echt of AI.",
+    "probleem": "De bron rapporteert 55% correcte beoordelingen, niet 55% van de unieke beelden. Meerdere deelnemers konden hetzelfde beeld beoordelen. De tekst verwart de eenheid van de meting.",
+    "voorstel": "Gebruik consequent 'beoordelingen' voor deze totaalscore."
+  },
+  {
+    "ernst": "klein",
+    "passage": "De betrouwbaarheidsmarge voor de 54% is 53 tot 56%.",
+    "probleem": "Het betrouwbaarheidsniveau ontbreekt. Epoch gebruikt hier een 90%-betrouwbaarheidsinterval. Zonder dat niveau is de statistische onzekerheid onvolledig beschreven.",
+    "voorstel": "Vermeld expliciet het 90%-betrouwbaarheidsinterval en leg kort uit dat het de statistische onzekerheid rond de schatting weergeeft."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "omdat elk model op enkele honderden beoordelingen rust",
+    "probleem": "Midjourney v1 is een expliciete uitzondering: daarvoor zijn er 130 beoordelingen. De overige modellen hebben elk 299 tot 352 beoordelingen.",
+    "voorstel": "Vermeld de uitzondering of beperk de formulering tot de meeste modellen."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "\"dit ziet er nep uit\" is geen betrouwbare methode meer",
+    "probleem": "De studie onderzoekt tien losse beelden per Amerikaanse deelnemer onder specifieke testomstandigheden. Ze bewijst niet dat elke visuele beoordeling onbetrouwbaar is geworden. 'Meer' suggereert bovendien een historische vergelijking van beoordelingsvaardigheid die niet is uitgevoerd.",
+    "voorstel": "Beperk de conclusie tot visuele beoordeling als onvoldoende garantie bij de onderzochte recente modellen. Presenteer herkomstcontrole als aanvullend advies, niet als een in deze studie geteste methode."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "door sommigen op 1% en door anderen op 95% geschat",
+    "probleem": "VRT geeft hier een uitspraak van Tim Verheyden weer. De percentages hebben geen genoemde schatters, tijdshorizon of methode. Het concept neemt ze over als vergelijkbare risicoschattingen en verandert 'uitroeien' bovendien in het ruimere 'bedreigen'.",
+    "voorstel": "Laat de percentages weg of schrijf ze expliciet toe aan Verheydens beschrijving van het debat. Benoem dat de bron geen basis biedt om deze kansen te vergelijken of te beoordelen."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "ongeveer 6% minder stoomverbruik per dag op een destillatiekolom in Marl en Antwerpen",
+    "probleem": "De samenvatting meldt één besparingsresultaat en afzonderlijk dat COMPAS in Marl en Antwerpen draait. Daarmee is niet aangetoond dat beide locaties elk 6% besparen. Ook ontbreekt waarmee het verbruik wordt vergeleken.",
+    "voorstel": "Scheid de gemelde besparing van de genoemde gebruikslocaties. Controleer het artikel op meetlocatie, meetperiode en vergelijkingsbasis voordat je het percentage aan Antwerpen koppelt."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Google DeepMind lanceert MedGemma 2, een open model voor gezondheids-AI, in een groot formaat voor servers en een klein formaat voor offline gebruik",
+    "probleem": "De producteigenschappen worden als feiten gebracht, terwijl alleen berichten van de maker beschikbaar zijn. 'Nog niet bevestigd' vervangt de vereiste toeschrijving niet. De details over de twee formaten komen bovendien uit een andere post dan de gelinkte.",
+    "voorstel": "Schrijf de eigenschappen toe aan Google DeepMind en link ook naar de post over de formaten: https://x.com/GoogleDeepMind/status/2128537845342130452."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "dat volgens Artificial Analysis bovenaan zijn klasse staat",
+    "probleem": "De bron beperkt de vergelijking tot modellen onder 150 miljard parameters op de Intelligence Index. 'Zijn klasse' verbergt die afbakening en kan als algemene kwaliteitsclaim worden gelezen. Wat de test meet en niet meet, wordt niet uitgelegd.",
+    "voorstel": "Noem de test en de exacte vergelijkingsgroep. Controleer de testdocumentatie voor de betekenis en beperkingen, of laat de rangschikking weg."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "de discussie over wie baat heeft bij datacenters en wie het water en de stroom levert, speelt ook dicht bij huis",
+    "probleem": "Dit is een algemene nabijheidsclaim, geen concrete Vlaamse vertaalslag. Farciennes is het enige uitgewerkte geval; de tekst geeft geen onderbouwde Vlaamse vergelijking of concrete vraag voor een lokaal dossier.",
+    "voorstel": "Maak de relevantie concreet via vragen die inwoners en gemeenten bij een datacenterdossier kunnen stellen over koeling, water en vergunningen. Presenteer die als aandachtspunten, niet als vastgestelde Vlaamse problemen."
+  },
+  {
+    "ernst": "klein",
+    "passage": "\"we ons kunnen beschermen\"",
+    "probleem": "Dit is geen letterlijk citaat: De Bruycker zegt 'We kunnen ons beschermen.' Daarnaast wordt VRT eerder al geciteerd met 'zo snel mogelijk', terwijl maximaal één kort citaat per bron is toegestaan.",
+    "voorstel": "Parafraseer deze uitspraak zonder aanhalingstekens en behoud hoogstens één letterlijk VRT-citaat."
+  },
+  {
+    "ernst": "klein",
+    "passage": "C2PA-handtekeningen op bestanden",
+    "probleem": "Meerdere vaktermen blijven bij eerste gebruik onverklaard, waaronder C2PA, NIST, metadata, open-weights en peerreviewd. Dat maakt vooral de korte berichten moeilijker toegankelijk voor de geïnteresseerde leek.",
+    "voorstel": "Leg noodzakelijke termen bij eerste gebruik in één korte bijzin uit. Schrap technische labels die voor de kern niets toevoegen."
+  }
+]

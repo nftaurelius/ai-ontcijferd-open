@@ -4,13 +4,13 @@ import { SITE_URL, auteur, uitgever, LICENTIE_URL } from "../lib/seo";
 
 // Tijdlijn na de AI Omnibus (aangenomen door Parlement en Raad in juni 2026, gepubliceerd 24 juli 2026).
 // Laatst nagekeken: zie NAGEKEKEN. Bij elke wijziging: datum aanpassen en bronnen controleren.
-const NAGEKEKEN = "23 november 2026";
+const NAGEKEKEN = "2 december 2026";
 const tijdlijn = [
   { datum: "1 augustus 2024", wat: "De AI Act treedt in werking. De regels gaan stap voor stap gelden.", status: "voorbij" },
   { datum: "2 februari 2025", wat: "Verboden AI-praktijken gelden, zoals sociale scoring en emotieherkenning op het werk en op school. Ook de plicht rond AI-geletterdheid start.", status: "voorbij" },
   { datum: "2 augustus 2025", wat: "Regels voor AI-modellen voor algemeen gebruik (zoals de modellen achter ChatGPT, Claude en Gemini) gelden. Ook de sancties en het toezichtskader.", status: "voorbij" },
   { datum: "2 augustus 2026", wat: "De AI Act geldt algemeen, waaronder de transparantieregels: je moet weten dat je met een chatbot praat, en deepfakes moeten herkenbaar zijn.", status: "voorbij" },
-  { datum: "2 december 2026", wat: "Twee nieuwe verboden: AI die zonder toestemming naaktbeelden of intieme beelden van echte mensen maakt (zoals 'nudify'-apps), en AI die beelden van seksueel misbruik van kinderen maakt. Ook moeten alle AI-generators die al vóór augustus 2026 op de markt waren, hun beelden, video, audio en tekst nu machineleesbaar markeren als door AI gemaakt (nieuwe systemen moesten dat al sinds 2 augustus).", status: "komt" },
+  { datum: "2 december 2026", wat: "Twee nieuwe verboden: AI die zonder toestemming naaktbeelden of intieme beelden van echte mensen maakt (zoals 'nudify'-apps), en AI die beelden van seksueel misbruik van kinderen maakt. Ook moeten alle AI-generators die al vóór augustus 2026 op de markt waren, hun beelden, video, audio en tekst nu machineleesbaar markeren als door AI gemaakt (nieuwe systemen moesten dat al sinds 2 augustus).", status: "voorbij" },
   { datum: "2 augustus 2027", wat: "AI-modellen voor algemeen gebruik die al vóór augustus 2025 op de markt waren, moeten voldoen. Elke lidstaat moet minstens één testomgeving (regulatory sandbox) hebben.", status: "komt" },
   { datum: "2 december 2027", wat: "De regels voor AI met een hoog risico gelden, bijvoorbeeld in onderwijs, werk en openbare dienstverlening (bijlage III). Oorspronkelijk was dit augustus 2026.", status: "komt" },
   { datum: "2 augustus 2028", wat: "De regels gelden ook voor AI in producten die al onder Europese productregels vallen, zoals medische toestellen en machines (bijlage I).", status: "komt" },
@@ -61,7 +61,7 @@ const schema = {
   "@type": "Article",
   headline: "AI Act-kompas voor Vlaanderen",
   description: "Wat de Europese AI-verordening betekent voor scholen, gemeenten, kmo's en burgers in Vlaanderen, met de tijdlijn na de AI Omnibus.",
-  dateModified: "2026-11-23",
+  dateModified: "2026-12-02",
   inLanguage: "nl-BE",
   url: `${SITE_URL}/ai-act`,
   author: { "@id": auteur["@id"], "@type": "Person", name: auteur.name },
@@ -148,6 +148,7 @@ const schema = {
     <div class="proza">
       <ul>
         <li><a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj">Verordening (EU) 2024/1689 (AI Act)</a>, EUR-Lex</li>
+        <li><a href="https://eur-lex.europa.eu/eli/reg/2026/1744/oj/nld">Verordening (EU) 2026/1744 (AI Omnibus)</a>, EUR-Lex (Publicatieblad 24 juli 2026; data in artikel 111 en 113)</li>
         <li><a href="https://digital-strategy.ec.europa.eu/en/faqs/ai-literacy-questions-answers">AI Literacy: Questions &amp; Answers</a>, Europese Commissie (bijgewerkt 20 oktober 2026)</li>
         <li><a href="https://www.europarl.europa.eu/news/en/press-room/20260611IPR45207/ai-act-ep-approves-simplification-measures-and-nudifier-app-ban">AI Act: EP approves simplification measures and "nudifier" app ban</a>, Europees Parlement</li>
 <li><a href="https://fpf.org/blog/the-ai-act-implementation-timeline-what-changes-under-the-ai-omnibus/">The AI Act implementation timeline: what changes under the AI Omnibus?</a>, Future of Privacy Forum</li>

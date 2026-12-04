@@ -1,0 +1,102 @@
+[
+  {
+    "passage": "Helft van de Belgische bedrijven gebruikt AI",
+    "beslissing": "verwerkt",
+    "toelichting": "Kop en samenvatting vermelden nu de ondergrens van tien werknemers, met Statbel via 21News."
+  },
+  {
+    "passage": "Wie het niet gebruikt, is dus niet meer de uitzondering, maar ook niet de achterblijver.",
+    "beslissing": "verwerkt",
+    "toelichting": "Het oordeel is geschrapt en vervangen door het aandeel gebruikers en niet-gebruikers bij de kleinste bedrijven."
+  },
+  {
+    "passage": "zit vaker met AI-tools op de werkvloer dan een jaar geleden",
+    "beslissing": "verwerkt",
+    "toelichting": "Nu enkel de vergelijking 67,2% tegenover 54,5% op bedrijfsniveau, met de kanttekening over individuele werknemers."
+  },
+  {
+    "passage": "Hetzelfde geldt voor de uitspraak van Altman en Brockman",
+    "beslissing": "verwerkt",
+    "toelichting": "Sanders' cijfer en de OpenAI-verklaring uit TechCrunch worden apart behandeld."
+  },
+  {
+    "passage": "de stemmingen over datacenters in de VS tonen dat ook daar plaatselijk verzet groeit",
+    "beslissing": "verwerkt",
+    "toelichting": "De groeiconclusie en de vergelijking met Farciennes zijn geschrapt; het cijfer blijft aan Sanders toegeschreven."
+  },
+  {
+    "passage": "## Vandaag in het kort",
+    "beslissing": "verwerkt",
+    "toelichting": "Bij elk onderwerp staat nu een hype-meter met één van de vijf standen en één zin uitleg."
+  },
+  {
+    "passage": "Cloudflare vervroegt zijn eigen deadline met twee jaar, door AI-versnelde onderzoeksresultaten.",
+    "beslissing": "verwerkt",
+    "toelichting": "De motivering is aan Cloudflare toegeschreven, met vermelding van de eigen risicoanalyse en de overheidsverklaring."
+  },
+  {
+    "passage": "Dat 73% van de browserverbindingen met Cloudflare al post-quantum versleuteld is, is een cijfer van het bedrijf zelf.",
+    "beslissing": "verwerkt",
+    "toelichting": "Verschil tussen versleuteling en identiteitscontrole uitgelegd en vermeld dat de certificaten nog klassiek zijn."
+  },
+  {
+    "passage": "In Farciennes ligt een Google-datacenter stil",
+    "beslissing": "verwerkt",
+    "toelichting": "De samenvatting spreekt nu van stilgelegde bouw."
+  },
+  {
+    "passage": "Alle deelnemers samen hadden 55% van de beelden juist, echt of AI.",
+    "beslissing": "verwerkt",
+    "toelichting": "Herschreven als 55% van de beoordelingen."
+  },
+  {
+    "passage": "De betrouwbaarheidsmarge voor de 54% is 53 tot 56%.",
+    "beslissing": "verwerkt",
+    "toelichting": "Het 90%-betrouwbaarheidsinterval is vermeld en kort uitgelegd."
+  },
+  {
+    "passage": "omdat elk model op enkele honderden beoordelingen rust",
+    "beslissing": "verwerkt",
+    "toelichting": "Nu 299 tot 352 beoordelingen per model, met Midjourney v1 (130) als uitzondering."
+  },
+  {
+    "passage": "\"dit ziet er nep uit\" is geen betrouwbare methode meer",
+    "beslissing": "verwerkt",
+    "toelichting": "Conclusie beperkt tot de onderzochte modellen; herkomstcontrole staat als niet-geteste aanvulling."
+  },
+  {
+    "passage": "door sommigen op 1% en door anderen op 95% geschat",
+    "beslissing": "verwerkt",
+    "toelichting": "Percentages toegeschreven aan Verheyden, met 'uitroeien' en de vermelding dat de bron geen basis geeft om ze te vergelijken."
+  },
+  {
+    "passage": "ongeveer 6% minder stoomverbruik per dag op een destillatiekolom in Marl en Antwerpen",
+    "beslissing": "verwerkt",
+    "toelichting": "Besparing en gebruikslocaties zijn gescheiden; een NAKIJKEN-opmerking voor meetlocatie en vergelijkingsbasis is toegevoegd."
+  },
+  {
+    "passage": "Google DeepMind lanceert MedGemma 2, een open model voor gezondheids-AI, in een groot formaat voor servers en een klein formaat voor offline gebruik",
+    "beslissing": "verwerkt",
+    "toelichting": "Eigenschappen zijn aan DeepMind toegeschreven en de tweede post is toegevoegd."
+  },
+  {
+    "passage": "dat volgens Artificial Analysis bovenaan zijn klasse staat",
+    "beslissing": "verwerkt",
+    "toelichting": "Vergelijkingsgroep (onder 150 miljard parameters) en Intelligence Index genoemd; wat de test meet staat niet in de bron en is aangegeven als nog na te kijken."
+  },
+  {
+    "passage": "de discussie over wie baat heeft bij datacenters en wie het water en de stroom levert, speelt ook dicht bij huis",
+    "beslissing": "verwerkt",
+    "toelichting": "Vervangen door concrete vragen over koeling, water en vergunningen, als aandachtspunten."
+  },
+  {
+    "passage": "\"we ons kunnen beschermen\"",
+    "beslissing": "verwerkt",
+    "toelichting": "Geparafraseerd zonder aanhalingstekens; alleen 'zo snel mogelijk' blijft als VRT-citaat."
+  },
+  {
+    "passage": "C2PA-handtekeningen op bestanden",
+    "beslissing": "verwerkt",
+    "toelichting": "C2PA, NIST, metadata, open-weights, multimodaal en peerreview zijn bij eerste gebruik uitgelegd."
+  }
+]
