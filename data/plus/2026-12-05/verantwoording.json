@@ -1,0 +1,72 @@
+[
+  {
+    "passage": "de prestaties zijn nog niet onafhankelijk getest",
+    "beslissing": "verwerkt",
+    "toelichting": "Vervangen door: de claims komen van de maker en zijn niet onafhankelijk bevestigd."
+  },
+  {
+    "passage": "Het heeft 35 miljard parameters, waarvan er per stap 3 miljard actief zijn.",
+    "beslissing": "verwerkt",
+    "toelichting": "20 miljard n-gram embeddings en 2 miljard MTP toegevoegd, parameters uitgelegd en geen hardwarebehoefte afgeleid uit de 3 miljard."
+  },
+  {
+    "passage": "gebruikt het minder rekenkracht dan vorige modellen",
+    "beslissing": "verwerkt",
+    "toelichting": "Beperkt tot de efficiëntieclaim van de maker, met vermelding dat vergelijkingsbasis en meetresultaten ontbreken."
+  },
+  {
+    "passage": "een model dat je op eigen servers kunt draaien houdt gevoelige dossiers binnen de eigen muren",
+    "beslissing": "verwerkt",
+    "toelichting": "Herschreven als mogelijkheid zonder privacygarantie, met expliciet dat de bron geschiktheid voor gevoelige dossiers niet aantoont."
+  },
+  {
+    "passage": "Prijzen of voorbeelden van omgebouwde kerkorgels geeft de bron niet.",
+    "beslissing": "verwerkt",
+    "toelichting": "Alleen prijzen ontbreken nog; het omgebouwde orgel met 800 pijpen is nu als bedrijfsclaim zonder bevestiging opgenomen."
+  },
+  {
+    "passage": "Dat de klant met 800 pijpen \"ongezien\" is",
+    "beslissing": "verwerkt",
+    "toelichting": "Passage gaat nu over het instrument en niet over de klant."
+  },
+  {
+    "passage": "De video bevat een affiliate-link",
+    "beslissing": "verwerkt",
+    "toelichting": "Nu 'promotionele link' met een NAKIJKEN-opmerking over een mogelijke affiliate-relatie."
+  },
+  {
+    "passage": "Claude Code-tips van Anthropic, vertaald naar niet-programmeerwerk.",
+    "beslissing": "verwerkt",
+    "toelichting": "Kop en tekst schrijven de tips nu toe aan Austin Marchese, met de opmerking dat geen primaire Anthropic-bron is gecontroleerd."
+  },
+  {
+    "passage": "er is nog geen akkoord, alleen de hoop van de Britse premier Andy Burnham op een wereldwijd akkoord",
+    "beslissing": "verwerkt",
+    "toelichting": "Herschreven: Burnham hoopt op een akkoord en VRT meldt geen nieuw gesloten akkoord."
+  },
+  {
+    "passage": "Volgens haar moeten landen afspraken maken over noodprocedures, het melden van incidenten en tests.",
+    "beslissing": "verwerkt",
+    "toelichting": "Toevoeging dat Metreweli samenwerking met China essentieel noemt, met toeschrijving."
+  },
+  {
+    "passage": "**Status:** Eén bron",
+    "beslissing": "verwerkt",
+    "toelichting": "Bij elk van de drie hoofdonderwerpen een hype-meter met één toegestane stand en één zin uitleg toegevoegd."
+  },
+  {
+    "passage": "\"mensen, en niet algoritmes, de controle moeten houden\"",
+    "beslissing": "verwerkt",
+    "toelichting": "Per bron nog maximaal één citaat; 'cognitieve oorlogsvoering' is behouden als term die erbij wordt uitgelegd, de overige citaten zijn geparafraseerd."
+  },
+  {
+    "passage": "Het heeft 35 miljard parameters",
+    "beslissing": "verwerkt",
+    "toelichting": "Parameters, n-gram embeddings, AI-agent, deny rules, AVG, AI Act en FPGA-simulator uitgelegd; het begrip benchmarkscores is vervangen door testscores."
+  },
+  {
+    "passage": "Volgens de kop van een artikel zou DoorDash klantgegevens hebben verloren",
+    "beslissing": "verwerkt",
+    "toelichting": "Item geschrapt omdat de oorspronkelijke artikelkop niet vaststaat; NAKIJKEN-commentaar toegevoegd."
+  }
+]

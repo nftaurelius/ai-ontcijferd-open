@@ -1,0 +1,86 @@
+[
+  {
+    "ernst": "kritiek",
+    "passage": "de prestaties zijn nog niet onafhankelijk getest",
+    "probleem": "De bron bevat geen onafhankelijke tests. Dat bewijst niet dat zulke tests nergens bestaan.",
+    "voorstel": "Schrijf dat de prestatieclaims van de maker komen en niet onafhankelijk bevestigd zijn."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "Het heeft 35 miljard parameters, waarvan er per stap 3 miljard actief zijn.",
+    "probleem": "De modelspecificatie noemt daarnaast 20 miljard parameters voor n-gram embeddings en 2 miljard voor MTP. De tekst stelt 35 miljard ten onrechte voor als het volledige aantal. Dat is relevant voor wie het model zelf wil draaien.",
+    "voorstel": "Vermeld de aanvullende modelonderdelen en hun omvang, met uitleg en toeschrijving aan de maker. Leid de hardwarebehoefte niet af uit alleen de 3 miljard actieve parameters."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "gebruikt het minder rekenkracht dan vorige modellen",
+    "probleem": "Qwen claimt efficiëntiewinst, maar noemt hier geen concrete vorige modellen als vergelijkingsbasis en geeft geen meetresultaten. De tekst voegt dus een niet-gespecificeerde vergelijking toe.",
+    "voorstel": "Beperk dit tot de efficiëntieclaim van de maker en vermeld dat een concrete vergelijkingsbasis en meetresultaten ontbreken."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "een model dat je op eigen servers kunt draaien houdt gevoelige dossiers binnen de eigen muren",
+    "probleem": "Zelf hosten is geen onderbouwde garantie dat gegevens binnen de organisatie blijven. De bron beschrijft geen gegevensstromen of beveiligingsvoorwaarden voor gemeentelijke dossiers.",
+    "voorstel": "Presenteer lokaal draaien als een mogelijkheid, niet als privacygarantie. Maak expliciet dat de bron niet aantoont of deze toepassing geschikt is voor gevoelige dossiers."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "Prijzen of voorbeelden van omgebouwde kerkorgels geeft de bron niet.",
+    "probleem": "Verbist geeft juist een voorbeeld: een klant reist volgens hem met een omgebouwd kerkorgel met 800 pijpen en speelt daarmee concerten.",
+    "voorstel": "Behoud alleen dat prijzen ontbreken. Benoem het omgebouwde orgel als een bedrijfsclaim zonder onafhankelijke bevestiging."
+  },
+  {
+    "ernst": "klein",
+    "passage": "Dat de klant met 800 pijpen \"ongezien\" is",
+    "probleem": "Niet de klant, maar het rondreizende instrument en de mogelijkheden ervan worden door Verbist als ongezien voorgesteld.",
+    "voorstel": "Laat de passage over het instrument of de toepassing gaan, niet over de klant."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "De video bevat een affiliate-link",
+    "probleem": "De beschrijving bevat een promotionele link naar Claude, maar vermeldt geen affiliate-overeenkomst of vergoeding. De commerciële relatie wordt hier als feit ingevuld.",
+    "voorstel": "Noem dit uitsluitend een promotionele link. Laat een eventuele affiliate-relatie vóór publicatie controleren."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Claude Code-tips van Anthropic, vertaald naar niet-programmeerwerk.",
+    "probleem": "Deze kop schrijft de tips rechtstreeks toe aan Anthropic. De beschikbare bron is de beschrijving van een onafhankelijke videomaker die zegt Anthropics advies te vertalen.",
+    "voorstel": "Maak ook in de kop duidelijk dat het om de interpretatie van Austin Marchese gaat. Verwijs pas rechtstreeks naar Anthropic na controle van een primaire bron."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "er is nog geen akkoord, alleen de hoop van de Britse premier Andy Burnham op een wereldwijd akkoord",
+    "probleem": "De bron meldt dat Burnham op een akkoord hoopt. Ze stelt niet vast dat er geen akkoord bestaat. Ook 'alleen de hoop' is te absoluut.",
+    "voorstel": "Zeg dat de speech voorstellen bevat en dat VRT geen nieuw gesloten akkoord meldt."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Volgens haar moeten landen afspraken maken over noodprocedures, het melden van incidenten en tests.",
+    "probleem": "Een belangrijke geopolitieke kanttekening ontbreekt: Metreweli noemt samenwerking met China essentieel. Dat maakt haar oproep tot wereldwijde afspraken concreter.",
+    "voorstel": "Neem die voorwaarde op, met duidelijke toeschrijving aan Metreweli."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "**Status:** Eén bron",
+    "probleem": "In geen van de drie hoofdonderwerpen staat een hype-meter. Daardoor ontbreekt de vereiste afweging tussen aandacht en verwachte impact voor Vlaanderen.",
+    "voorstel": "Voeg per hoofdonderwerp één toegestane stand toe, met één zin uitleg. Baseer die op de verwachte Vlaamse impact, niet alleen op de betrouwbaarheid van de bron."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "\"mensen, en niet algoritmes, de controle moeten houden\"",
+    "probleem": "Naast dit citaat gebruikt het MI6-onderwerp ook 'cognitieve oorlogsvoering' en 'complexe cyberverstoringen' als citaten uit dezelfde bron. Bij Decap staan eveneens meerdere citaten. Dat overschrijdt de regel van hoogstens één kort citaat per bron.",
+    "voorstel": "Behoud per bron maximaal één citaat van minder dan vijftien woorden en parafraseer de overige passages."
+  },
+  {
+    "ernst": "klein",
+    "passage": "Het heeft 35 miljard parameters",
+    "probleem": "Parameters worden niet uitgelegd. Ook AI-agent, benchmarkscores, deny rules, AVG, AI Act en FPGA-simulator blijven bij hun eerste gebruik zonder toegankelijke uitleg.",
+    "voorstel": "Leg elk noodzakelijk vakwoord bij het eerste gebruik kort uit. Schrap jargon dat voor de kern niet nodig is."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Volgens de kop van een artikel zou DoorDash klantgegevens hebben verloren",
+    "probleem": "De beschikbare titel komt uit de Future Tools-radar. De kop van BleepingComputer zelf is niet vastgesteld. Door rechtstreeks naar het artikel te verwijzen lijkt het alsof die bron al gecontroleerd is; 'nog niet bevestigd' lost die bronverwisseling niet op.",
+    "voorstel": "Controleer de oorspronkelijke artikelkop vóór opname. Laat het item anders weg; Future Tools mag alleen als radar dienen."
+  }
+]
