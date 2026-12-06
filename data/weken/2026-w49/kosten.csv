@@ -1,0 +1,6 @@
+tijd,rol,leverancier,model,tokens_in,tokens_uit,proefdraai
+2026-12-04T15:08:09+01:00,analist,anthropic,claude-sonnet-5-5,17928,18016,nee
+2026-12-04T15:08:50+01:00,vertaler,anthropic,claude-sonnet-5-5,8023,8040,nee
+2026-12-04T15:09:29+01:00,tegenspreker,openai,gpt-6-astra,13769,1796,nee
+2026-12-04T15:11:24+01:00,analist,anthropic,claude-sonnet-5-5,26052,18594,nee
+2026-12-04T15:11:33+01:00,triage,anthropic,claude-haiku-5-5,8592,2005,nee

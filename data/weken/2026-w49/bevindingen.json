@@ -1,0 +1,74 @@
+[
+  {
+    "ernst": "belangrijk",
+    "passage": "Mensen herkennen beelden van recente AI-modellen bijna niet meer",
+    "probleem": "Dit veralgemeent één test met geselecteerde beelden en een niet-representatieve Amerikaanse steekproef naar mensen in het algemeen. De beperkingen staan verderop, maar ontbreken in de openingsclaim en de sectietitel.",
+    "voorstel": "Beperk de conclusie ook in de opening en titel tot de deelnemers en beelden in deze meting."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "Dat zegt dus niets over tekst uit andere chatbots.",
+    "probleem": "De bron zegt dat de markering in Vibe ook geldt voor modellen van andere aanbieders. De relevante grens is niet uitsluitend wie het model bouwde, maar of de uitvoer via de betrokken markeringstechniek is gemarkeerd.",
+    "voorstel": "Vermeld dat ook modellen van andere aanbieders binnen Vibe onder de markering vallen. Beperk de waarschuwing tot uitvoer buiten die markering en pas ook de samenvatting aan."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "In Vibe staat markering altijd aan.",
+    "probleem": "De productwerking wordt hier als vastgesteld feit gepresenteerd. Alleen Mistral beschrijft die werking. Het bronvoorbehoud onderaan maakt dat onderscheid niet bij de concrete claim.",
+    "voorstel": "Schrijf bij de beschrijving van de productwerking expliciet 'volgens de maker'. Doe dat ook bij de praktische mogelijkheden voor gebruikers."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "Een markering kan gemist worden (fout-negatief) of onterecht gezet worden (fout-positief).",
+    "probleem": "Een fout-positief betekent hier dat de detector ongemarkeerde tekst ten onrechte als gemarkeerd herkent. De detector zet niet ten onrechte een markering.",
+    "voorstel": "Maak onderscheid tussen het aanbrengen van een markering en het ten onrechte herkennen ervan."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Dat geldt voor uitvoer van 256 tokens (woordfragmenten).",
+    "probleem": "De testcontext is onvolledig. De genoemde 91 tot 95 procent geldt voor ML4-uitvoer, specifieke Keyrings-varianten en een vergelijking bij gelijkgestelde diversiteitskosten. Alleen de tekstlengte noemen laat het resultaat algemener lijken dan de bron ondersteunt. Ook blijft onduidelijk dat fout-positieven betrekking hebben op ongemarkeerde tekst.",
+    "voorstel": "Noem de geteste modelcontext en instellingen. Leg uit dat 0,1 procent de beoogde fout-positieve detectie bij ongemarkeerde tekst betreft, niet het aandeel fouten onder alle positieve meldingen."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Lokale overheden en bedrijven die Mistral-modellen inzetten, kunnen markering zelf aanzetten.",
+    "probleem": "Dit suggereert algemene beschikbaarheid. Volgens Mistral is de uitrol op Mistral Private Cloud nog bezig. Voor een gemeente of bedrijf kan juist die inzetvorm relevant zijn.",
+    "voorstel": "Maak de beschikbaarheid afhankelijk van de inzetvorm en vermeld dat de Private Cloud-uitrol volgens Mistral nog loopt."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "Wie wil dat Google geschiedenis bewaart voor persoonlijke suggesties, hoeft die dus niet meer uit te zetten om training te vermijden.",
+    "probleem": "De bron noemt persoonlijke suggesties niet. Ze zegt evenmin dat geschiedenis uitschakelen voordien de noodzakelijke of enige manier was om training te vermijden.",
+    "voorstel": "Schrap beide toevoegingen. Beperk de uitleg tot Googles aangekondigde mogelijkheid om geschiedenis aan te laten staan en toekomstige activiteit van training uit te sluiten."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Die is in het bericht niet gepubliceerd.",
+    "probleem": "Van het sollicitatieartikel is slechts een korte passage beschikbaar. Daarmee staat niet vast dat het volledige bericht geen methode bevat. Ook de stellige uitspraken over ontbrekende steekproefgrootte, periode en regio gaan te ver.",
+    "voorstel": "Controleer het volledige artikel vóór publicatie. Zeg tot dan alleen dat de methode en representativiteit niet zijn vastgesteld, met een HTML-commentaar voor de noodzakelijke controle."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "AI-hulp bij sollicitaties lijkt gewoon te worden.",
+    "probleem": "Dit suggereert een ontwikkeling door de tijd. De bron biedt één enquête-uitkomst, zonder eerdere meting en zonder bekende regio of representativiteit. Daarmee is ook de richting voor Vlaamse werkgevers niet vastgesteld.",
+    "voorstel": "Beperk de conclusie tot het gerapporteerde gebruik in deze enquête. Maak expliciet dat hieruit geen Vlaamse trend volgt."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Onderges​chat",
+    "probleem": "De hype-uitleg bij Epoch en het kenniscentrum steunt op de bewering dat ze weinig aandacht krijgen. Bij Mistral wordt eveneens gesteld dat de aandacht niet overdreven is. Het bronmateriaal bevat geen onderbouwing van die aandacht. De standen zijn daardoor onvoldoende gemotiveerd als vergelijking tussen aandacht en Vlaamse impact.",
+    "voorstel": "Onderbouw de inschatting van aandacht of formuleer die expliciet als onzeker redactioneel oordeel. Verbind de uitleg daarnaast aan de concrete verwachte impact voor Vlaanderen; een andere stand is zonder aanvullende onderbouwing evenmin vastgesteld."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Overroepen — een stevig kopcijfer zonder zichtbare methode, van een opdrachtgever uit de sector.",
+    "probleem": "Een zwakke bewijsbasis is niet hetzelfde als overmatige aandacht tegenover de verwachte impact. De uitleg beoordeelt vooral de betrouwbaarheid van de enquête, niet de verhouding die de hype-meter moet meten. Bovendien is nog niet gecontroleerd of de volledige publicatie de methode vermeldt.",
+    "voorstel": "Controleer eerst de methode. Motiveer daarna afzonderlijk waarom de aandacht groter zou zijn dan de verwachte Vlaamse impact, of heroverweeg de stand."
+  },
+  {
+    "ernst": "klein",
+    "passage": "Voor de AI Act zeggen de organisatoren dat de Digital Omnibus enkele deadlines voor hoogrisicosystemen opschuift.",
+    "probleem": "Digital Omnibus wordt niet uitgelegd. Hoogrisicosystemen krijgt pas in de verdieping een verklaring. Daardoor blijft de praktische betekenis van deze beleidszin onduidelijk voor de geïnteresseerde leek.",
+    "voorstel": "Verklaar beide termen bij het eerste gebruik. Zoek voor de uitleg en juridische status van Digital Omnibus een primaire beleidsbron; behoud tot die controle de expliciete toeschrijving aan de organisatoren."
+  }
+]

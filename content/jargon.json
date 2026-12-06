@@ -213,5 +213,40 @@
     "term": "Personal Intelligence",
     "uitleg_leek": "De naam die Google gebruikt voor antwoorden die informatie uit je eigen gekoppelde apps meenemen, zoals je mail of agenda.",
     "voorbeeld": "Gmail, Agenda en Foto's kunnen al aan Personal Intelligence gekoppeld worden."
+  },
+  {
+    "term": "Watermerk (AI)",
+    "uitleg_leek": "Een verborgen patroon in de uitvoer van een AI, dat je niet ziet maar wel kunt opsporen met de juiste sleutel. Het toont alleen aan dat een tekst of beeld uit dat ene systeem komt.",
+    "voorbeeld": "Mistral kan zo nagaan of een tekst uit een eigen product komt, maar niet of ze uit een andere chatbot komt."
+  },
+  {
+    "term": "C2PA-metadata",
+    "uitleg_leek": "Een open standaard om extra gegevens in een bestand te zetten, met een digitale handtekening en tijdstempel. Zo zie je wie een beeld of tekst maakte en wanneer.",
+    "voorbeeld": "Een gemeente kan zo laten zien dat een beeld van een AI-programma komt, als de maker die gegevens toevoegt."
+  },
+  {
+    "term": "Generatieve AI",
+    "uitleg_leek": "AI-systemen die zelf nieuwe teksten, beelden of geluid maken op basis van een opdracht.",
+    "voorbeeld": "Een chatbot die een brief schrijft of een programma dat een foto maakt van een beschrijving."
+  },
+  {
+    "term": "Betrouwbaarheidsinterval",
+    "uitleg_leek": "De bandbreedte waarbinnen de echte waarde van een meting waarschijnlijk ligt. Hoe breder, hoe onzekerder het cijfer.",
+    "voorbeeld": "Bij 54 procent met een interval van 53 tot 56 procent ligt het echte cijfer waarschijnlijk in die bandbreedte."
+  },
+  {
+    "term": "Fout-positief / fout-negatief",
+    "uitleg_leek": "Een fout-positief is een onterechte melding, een fout-negatief is een gemiste melding.",
+    "voorbeeld": "Een detector die een door mensen geschreven tekst als AI-tekst markeert, geeft een fout-positief."
+  },
+  {
+    "term": "Hoogrisicosysteem",
+    "uitleg_leek": "Een AI-toepassing waarvoor de Europese AI Act de zwaarste eisen stelt, omdat een fout grote gevolgen kan hebben.",
+    "voorbeeld": "Een systeem dat helpt bij het selecteren van sollicitanten."
+  },
+  {
+    "term": "API",
+    "uitleg_leek": "Een koppeling waarmee bedrijven de functies van een AI-dienst in hun eigen software kunnen gebruiken.",
+    "voorbeeld": "Een webwinkel die via een API een AI-model laat antwoorden op klantvragen."
   }
 ]

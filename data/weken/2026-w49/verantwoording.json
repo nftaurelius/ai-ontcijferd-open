@@ -1,0 +1,62 @@
+[
+  {
+    "passage": "Mensen herkennen beelden van recente AI-modellen bijna niet meer",
+    "beslissing": "verwerkt",
+    "toelichting": "Opening en sectietitel zijn nu beperkt tot de deelnemers en beelden in de Epoch-meting."
+  },
+  {
+    "passage": "Dat zegt dus niets over tekst uit andere chatbots.",
+    "beslissing": "verwerkt",
+    "toelichting": "Mistral zegt dat Vibe-markering ook modellen van derden omvat; de waarschuwing geldt nu voor uitvoer buiten de markering, ook in samenvatting, titel en hype-uitleg."
+  },
+  {
+    "passage": "In Vibe staat markering altijd aan.",
+    "beslissing": "verwerkt",
+    "toelichting": "De productwerking, ook voor API en Studio, is nu expliciet aan Mistral toegeschreven ('volgens Mistral')."
+  },
+  {
+    "passage": "Een markering kan gemist worden (fout-negatief) of onterecht gezet worden (fout-positief).",
+    "beslissing": "verwerkt",
+    "toelichting": "Nu staat er dat de detector markering kan missen of ongemarkeerde tekst ten onrechte als gemarkeerd aanmerkt."
+  },
+  {
+    "passage": "Dat geldt voor uitvoer van 256 tokens (woordfragmenten).",
+    "beslissing": "verwerkt",
+    "toelichting": "ML4-uitvoer, de vergelijking bij gelijke diversiteitskost, de vergeleken methoden en de betekenis van de 0,1 procent fout-positieven zijn toegevoegd, met een nakijknotitie voor het onuitgelegde 'ML4'."
+  },
+  {
+    "passage": "Lokale overheden en bedrijven die Mistral-modellen inzetten, kunnen markering zelf aanzetten.",
+    "beslissing": "verwerkt",
+    "toelichting": "Beschikbaarheid is nu per inzetvorm beschreven, inclusief de lopende uitrol op Private Cloud en de eigen verantwoordelijkheid bij zelf hosten."
+  },
+  {
+    "passage": "Wie wil dat Google geschiedenis bewaart voor persoonlijke suggesties, hoeft die dus niet meer uit te zetten om training te vermijden.",
+    "beslissing": "verwerkt",
+    "toelichting": "Beide niet-onderbouwde toevoegingen zijn geschrapt en de uitleg blijft bij Googles aangekondigde mogelijkheid."
+  },
+  {
+    "passage": "Die is in het bericht niet gepubliceerd.",
+    "beslissing": "verwerkt",
+    "toelichting": "De tekst zegt nu dat methode en representativiteit niet zijn vastgesteld en dat de inleiding geen steekproef, periode of regio noemt, met een nakijknotitie voor het volledige artikel."
+  },
+  {
+    "passage": "AI-hulp bij sollicitaties lijkt gewoon te worden.",
+    "beslissing": "verwerkt",
+    "toelichting": "Vervangen door een beperking tot deze ene enquête, met de vermelding dat er geen trend en geen Vlaams cijfer uit volgt."
+  },
+  {
+    "passage": "Onderschat (hype-meterstanden met bewering over 'weinig aandacht')",
+    "beslissing": "verwerkt",
+    "toelichting": "Uitleg bij de standen is nu expliciet een redactionele inschatting zonder aandachtsmeting en gekoppeld aan de verwachte impact voor Vlaanderen; de standen zelf blijven."
+  },
+  {
+    "passage": "Overroepen — een stevig kopcijfer zonder zichtbare methode, van een opdrachtgever uit de sector.",
+    "beslissing": "verwerkt",
+    "toelichting": "Een zwakke bewijsbasis is geen overmatige aandacht; de stand is voorlopig naar Terecht gezet, met een nakijknotitie om na controle van de methode te herbeoordelen."
+  },
+  {
+    "passage": "Voor de AI Act zeggen de organisatoren dat de Digital Omnibus enkele deadlines voor hoogrisicosystemen opschuift.",
+    "beslissing": "verwerkt",
+    "toelichting": "Hoogrisicosystemen worden bij eerste gebruik uitgelegd en bij de Digital Omnibus staat dat de organisatoren de inhoud niet toelichten; een primaire beleidsbron is als nakijkpunt genoteerd."
+  }
+]
