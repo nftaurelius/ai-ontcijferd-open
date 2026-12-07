@@ -1829,3 +1829,35 @@ main:focus {
 .vraag-item h3 a {
   color: inherit;
 }
+
+/* ---------------------------------------------------------------- tabellen in dossiers (huisstijl 1.0) */
+.dossier .proza table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.25rem 0 1.5rem;
+  font-family: var(--ui);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+.dossier .proza th,
+.dossier .proza td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.6rem 1rem 0.6rem 0;
+  border-bottom: 1px solid var(--lijn);
+}
+.dossier .proza thead th {
+  color: var(--grijs);
+  font-weight: 400;
+}
+/* Op een telefoon schuift de tabel zelf opzij, niet de hele pagina */
+@media (max-width: 40rem) {
+  .dossier .proza table {
+    display: block;
+    overflow-x: auto;
+  }
+  .dossier .proza th,
+  .dossier .proza td {
+    min-width: 8rem;
+  }
+}
