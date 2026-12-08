@@ -9,7 +9,7 @@ deelnemers: "Leerlingen van het zesde leerjaar (11 tot 12 jaar), ook het vijfde;
 niveau: "N0–N2 · Nieuwsgierig tot Gebruiker"
 duur: "2 lessen van 50 minuten (plus een halfuur voorbereiding)"
 versie: "1.0"
-bijgewerkt: 2026-11-30
+bijgewerkt: 2026-11-30 # online sinds 2026-12-08
 licentie: "CC BY 4.0"
 maker: "AI Ontcijferd"
 getest: "Door de redactie op 30 november 2026: beide lessen doorlopen als leraar en als leerling, timing nagerekend, nagegaan tegen de minimumdoelen ICT, prompts uitgeprobeerd in Claude. Nog niet in een klas en nog niet in Gemini for Education."
