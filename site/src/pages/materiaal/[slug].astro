@@ -1,6 +1,7 @@
 ---
 import Basis from "../../layouts/Basis.astro";
 import Inschrijven from "../../components/Inschrijven.astro";
+import WerkteDit from "../../components/WerkteDit.astro";
 import { beschikbarePakketten, LICENTIES, SOORTEN, grootte, groepen, totaleGrootte, naamsvermelding, personalisatiePrompt, type Pakket } from "../../lib/materiaal";
 import { datumLeesbaar } from "../../lib/edities";
 import { SITE_URL, auteur, uitgever } from "../../lib/seo";
@@ -43,6 +44,7 @@ const schema = {
           {p.niveau && <>Niveau: {p.niveaus.length ? <a href="/niveaucheck">{p.niveau}</a> : p.niveau}<br /></>}
           Versie {p.versie}<br />
           {p.bijgewerkt && <>Bijgewerkt {datumLeesbaar(p.bijgewerkt)}<br /></>}
+          {p.getest && <>Getest: {p.getest}<br /></>}
           <a rel="license" href={lic.url}>{p.licentie}</a>
         </p>
         <p><a href="/materiaal">Alle pakketten</a></p>
@@ -76,6 +78,7 @@ const schema = {
         </div>
 
         {p.html && <Fragment set:html={p.html} />}
+        <WerkteDit titel={p.titel} versie={p.versie} pad={`/materiaal/${p.slug}`} />
       </div>
     </section>
 

@@ -15,9 +15,11 @@ verder:
   href: /werkwijzen
 - tekst: De AI-cursus
   href: /cursus
+- tekst: 'Lespakket: AI in het zesde leerjaar (prompts voor kinderen)'
+  href: /materiaal/ai-in-het-zesde-leerjaar
 bronnen: []
-nagekeken: '2026-11-25'
-versie: '1.0'
+nagekeken: '2026-11-30'
+versie: '1.0.1'
 status: gecontroleerd
 getest: Antwoord nagekeken door de redactie; nog geen feedback van gebruikers.
 ---

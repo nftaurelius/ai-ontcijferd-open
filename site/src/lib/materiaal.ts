@@ -56,6 +56,8 @@ export type Pakket = {
   bijgewerkt: string;
   licentie: string;
   maker: string;
+  /** Wie testte het en hoe; leeg = nog niet getest (bijsluiter, huisstijl 1.0). */
+  getest: string;
   volgorde: number;
   personaliseren: string;
   html: string;
@@ -198,6 +200,7 @@ export function allePakketten(): Pakket[] {
         bijgewerkt: datum(data.bijgewerkt),
         licentie: LICENTIES[String(data.licentie)] ? String(data.licentie) : "CC BY 4.0",
         maker: String(data.maker ?? "Duncan Panis"),
+        getest: String(data.getest ?? ""),
         volgorde: Number(data.volgorde ?? 100),
         personaliseren: String(data.personaliseren ?? "").trim(),
         html: content.trim() ? (marked.parse(content, { async: false, gfm: true }) as string) : "",

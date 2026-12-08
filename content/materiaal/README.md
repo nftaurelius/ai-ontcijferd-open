@@ -38,6 +38,7 @@ versie: "1.0"              # verhogen bij elke wijziging; staat in de naam van d
 bijgewerkt: 2027-01-15
 licentie: "CC BY 4.0"      # of "CC BY-SA 4.0"
 maker: "Duncan Panis"      # standaard
+getest: "Door de redactie op ...: wat we deden. Nog niet in de praktijk."   # optioneel, altijd eerlijk
 bestanden:                 # optioneel: volgorde en uitleg per bestand
   - bestand: 01-draaiboek.docx
     omschrijving: "Wat je doet en zegt, minuut per minuut, met antwoorden op vragen die vaak komen."

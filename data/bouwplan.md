@@ -158,7 +158,7 @@ buiten gaat niets voor 4 januari.
 Doel: elk doelgroepportaal toont zijn vragen, een pakket, een tool, werkwijzen en de wegwijzer. De verspreiding
 start (voorstellen, KlasCement, LinkedIn).
 
-### B08 · Lespakket "AI in het zesde leerjaar"
+### B08 · Lespakket "AI in het zesde leerjaar" ✓ (pakket v1.0 van 30/11, online sinds 8/12, getest door de redactie; KlasCement vanaf 4/1)
 - **Voor wie:** leraren lager onderwijs, ook zonder AI-ervaring. Dwarsvraag 4.
 - **Waarom:** de nieuwe eindtermen gaan stapsgewijs in vanaf schooljaar 2026-2027; tegen het einde van het zesde
   leerjaar weten leerlingen wat AI is en schrijven ze een goede prompt in een tool van de school. Meer dan de helft
@@ -399,7 +399,7 @@ per job (B28), de nieuwe profielen (B29) en de AI-barometer (B30).
 5. ~~B06 · twee fiches voor gemeenten~~ (klaar 26/11)
 6. ~~B04 · waar AI Ontcijferd van afhangt~~ (klaar 26/11)
 7. ~~B27 · "Wat brengt 2027?"~~ (online 29/11); nog open: de nieuwsbrief eind december, Duncan verstuurt
-8. B08 · pakket zesde leerjaar, getest door de redactie
+8. ~~B08 · pakket zesde leerjaar, getest door de redactie~~ (klaar 30/11, online 8/12); nog open: op KlasCement vanaf 4/1, Duncan plaatst
 9. B11 · vragenlijsten klaarzetten
 10. B13 · AI thuis
 11. B12 · AI per job, eerste drie jobs
@@ -423,3 +423,5 @@ per job (B28), de nieuwe profielen (B29) en de AI-barometer (B30).
 | 29/11/2026 | B27-B30 | Op vraag van Duncan vier items toegevoegd: ankerstuk "Wat brengt 2027?" (concept 0.1 als doc, elk cijfer uit de video van TheAIGRID nagekeken; zeven cijfers verbeterd, onvindbare weggelaten), zoeker per job, nieuwe profielen, AI-barometer. Kaart, ritme, wacht-op-Duncan en volgorde bijgewerkt. Nog niet in de repo: alleen in het projectdocument | - |
 | 29/11/2026 | B27 | Dossier "Wat brengt 2027?" online op /plus/dossiers/2026-11-29-wat-brengt-2027, met "Mijn inschatting" van Duncan (omgezet, feiten nagekeken: 722 manuscripten van OpenAI, robotproductie, robotaxi's); blok "Vooruitblik" bovenaan de homepage tot 31/1/2027. Nieuwsbrief nog niet verstuurd | - |
 | 29/11/2026 | B27 | Essay "De Butlerian Jihad" in Verder denken (akkoord Duncan); nieuwsbrief eind december; afrekening: Duncan herinnert er zelf aan | - |
+| 30/11/2026 | B08 | Lespakket "AI in het zesde leerjaar" v1.0 op /materiaal/ai-in-het-zesde-leerjaar: draaiboek (Word, PDF, Markdown), 21 dia's met notities, twee werkbladen, klasafsprakenkaart (standaard "In de klas" van de Afsprakenkaart, in kindertaal) en kaarten; drie manieren (aan het bord, schooltool, zonder schermen). Minimumdoelen nagekeken: AI valt onder ICT (8.2.5-8.2.8, 8.3), in het zesde leerjaar pas verplicht vanaf 2030-2031 (eerder vrijwillig). Leeftijden: ChatGPT en Copilot Chat vanaf 13, Gemini for Education alle leeftijden als de school het aanzet. Getest door de redactie (doorlopen, timing, minimumdoelen, prompts in Claude); nog niet in een klas, nog niet in Gemini. Pakketpagina's tonen nu "Getest" uit pakket.md en het feedbackblok (B26) | - |
+| 08/12/2026 | B08 | Pakket "AI in het zesde leerjaar" v1.0 online gezet (de versie van 30/11 was nog niet gepusht); PR #55 met een eerdere versie van 27/11 gesloten | #55 gesloten |
