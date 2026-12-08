@@ -24,22 +24,22 @@ export const VERDER: Record<string, { href: string; tekst: string }[]> = {
   N0: [
     { href: "/begin-hier", tekst: "Begin hier: AI in tien minuten" },
     { href: "/cursus/m-omjeheen", tekst: "Cursus: AI om je heen" },
-    { href: "/cursus/deel1", tekst: "Cursus, deel 1: Aan de slag met AI" },
+    { href: "/cursus/deel1", tekst: "Cursus, deel 1: Vertellen" },
   ],
   N1: [
-    { href: "/cursus/deel1", tekst: "Cursus, deel 1: Aan de slag met AI" },
+    { href: "/cursus/deel1", tekst: "Cursus, deel 1: Vertellen" },
     { href: "/plakcheck", tekst: "Plakcheck: mag dit in een chatbot?" },
   ],
   N2: [
-    { href: "/cursus/deel2", tekst: "Cursus, deel 2: Je persoonlijke assistent" },
+    { href: "/cursus/deel2", tekst: "Cursus, deel 2: Uitbesteden" },
     { href: "/werkwijzen", tekst: "Werkwijzen: prompts om te hergebruiken" },
   ],
   N3: [
-    { href: "/cursus/deel3", tekst: "Cursus, deel 3: AI als hefboom" },
+    { href: "/cursus/deel3", tekst: "Cursus, deel 3: Bouwen" },
     { href: "/werkwijzen", tekst: "Werkwijzen: prompts, skills en agents" },
   ],
   N4: [
-    { href: "/cursus/deel4", tekst: "Cursus, deel 4: Geïntegreerde systemen" },
+    { href: "/cursus/deel4", tekst: "Cursus, deel 4: Systemen" },
     { href: "/bijsluiters", tekst: "Bijsluiters: wat AI-tools met je gegevens doen" },
   ],
 };

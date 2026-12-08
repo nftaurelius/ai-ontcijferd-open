@@ -1730,10 +1730,35 @@ main:focus {
   vertical-align: top;
 }
 .cursus-tekst .fill {
-  height: auto !important;
-  min-height: 4.5rem;
-  background: repeating-linear-gradient(to bottom, transparent 0, transparent 1.9rem, var(--lijn) 1.9rem, var(--lijn) calc(1.9rem + 1px));
-  margin: 0.5rem 0 1.4rem;
+  margin: 0 0 1.6rem;
+}
+.cursus-tekst .fill .ln {
+  height: 2.1rem;
+  border-bottom: 1px solid var(--lijn);
+}
+.cursus-tekst table.form td {
+  height: 2.2rem;
+}
+/* Op een telefoon schuiven schema's en brede tabellen opzij, zodat de letters leesbaar blijven. */
+@media (max-width: 40rem) {
+  .cursus-tekst .figure {
+    overflow-x: auto;
+  }
+  .cursus-tekst .figure svg {
+    min-width: 30rem;
+  }
+  .cursus-tekst .figure .cap {
+    position: sticky;
+    left: 0;
+  }
+  .cursus-tekst table {
+    display: block;
+    overflow-x: auto;
+  }
+  .cursus-tekst th,
+  .cursus-tekst td {
+    min-width: 5.5rem;
+  }
 }
 .cursus-tekst .checks div {
   display: flex;

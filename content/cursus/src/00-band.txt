@@ -3,15 +3,19 @@ id: band
 file: 00-band-voorwerk
 kicker: AI-CURSUS · VOLLEDIGE UITGAVE
 title: De complete AI-cursus
-subtitle: Van eerste gesprek tot eigen systemen
-tagline: Een tool-onafhankelijke cursus over werken met AI, voor wie wil beginnen en voor wie verder wil. Vier delen die klimmen, tien modules die verbreden, en de naslag die je erbij houdt.
+subtitle: Vertellen, uitbesteden, bouwen, systemen
+tagline: Een cursus over werken met AI, voor wie wil beginnen en voor wie verder wil. Vier delen die klimmen, zeven modules die verbreden, en de naslag die je erbij houdt.
 foot: Alle delen, modules en naslag in één band
-version: Kernversie · oktober 2026
+version: Editie 2027 · december 2026
 runhead: De complete AI-cursus
 anchor: combo
+voor: Iedereen die met AI wil leren werken
+niveau: N0–N4 · van Nieuwsgierig tot Bouwer
+duur: In eigen tempo; Deel 1 in een namiddag
+nodig: Voor Deel 1 en 2 een gratis account
 ---
-Deze band bundelt de hele cursus: achttien documenten die ook elk afzonderlijk bestaan. Je hoeft hem niet van voor naar achter te lezen — de Wegwijzer, het eerste document, toont welke route bij jou past. Wie gewoon wil beginnen, slaat hem open op Deel 1 en doet de eerste opdracht.
+Deze band bundelt de hele cursus: veertien documenten die ook elk apart bestaan. De Wegwijzer, het eerste document, toont welke route bij jou past. Wil je gewoon beginnen, sla dan Deel 1 open en doe de eerste opdracht.
 
-**Drie dingen die je vooraf wil weten.** De cursus is tool-onafhankelijk: wat je leert, werkt in ChatGPT, Claude, Gemini, Copilot en wat er nog komt. Alles met een merknaam of prijs staat apart in de Levende Toolgids, die als enige mag verouderen. En elke les begint met doen: je leest niet over AI, je werkt ermee, vanaf de eerste bladzijde.
+**Wat deze cursus leert.** Alleen wat je nodig blijft hebben, ook als AI tien keer beter wordt. Vertellen wat je wil. Weten welke taken je uit handen geeft en welke van jou blijven. Maken wat nog niet bestaat. Zien of het klopt. Alles wat vandaag helpt en morgen overbodig is, staat apart in de Levende Toolgids, en die mag verouderen.
 
-**Wat nieuw is in deze kernversie.** De cursus is herschreven tot een algemene versie die niet op één doelpubliek mikt, met voorbeelden uit werk, thuis en vrije tijd. De nieuwe module *AI om je heen* is er voor wie AI vooral tegenkomt in plaats van zelf gebruikt, en is de enige die vóór de ladder kan staan. De Europese AI Act (labelplicht en AI-geletterdheid), wat AI verbruikt, en verborgen instructies in wat een agent leest, staan nu waar ze horen. De toolgids kreeg versie 4.0, met peildatum oktober 2026.
+**Wat nieuw is in editie 2027.** De assistenten zijn veranderd: ze stellen zelf vragen, kiezen zelf hun model en maken zelf bestanden. Lange opdrachten schrijven hoeft daardoor niet meer. Deel 1 draait nu om de braindump. Deel 2 begint bij je taken. Deel 3 is helemaal nieuw: je bouwt er je eigen software. Deel 4 gaat over systemen die zichzelf nakijken. En de nieuwe module *AI in je organisatie* brengt dat alles naar een team, een zaak of een bestuur.

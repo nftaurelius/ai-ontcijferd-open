@@ -1,7 +1,7 @@
-"""Inline SVG-diagrammen voor de AI-Cursus (kernversie okt. 2026).
+"""Inline SVG-diagrammen voor de AI-Cursus (editie 2027, huisstijl AI Ontcijferd 1.0).
 Coördinatenstelsel: 520 eenheden breed = 132 mm tekstkolom (1 eenheid ~ 0,25 mm).
 Lettergroottes daardoor: 13 ~ 9,4 pt, 11,5 ~ 8,3 pt (ondergrens).
-Generieke bouwers: ladder, methode, flow, cards, hub, bars, stack, two, knoppen, kaart, anchor."""
+Generieke bouwers: ladder, methode, flow, cards, hub, bars, stack, two, spectrum, knoppen, kaart, anchor."""
 from html import escape as _e
 
 INK="#20262b"; SOFT="#5c6368"; ACCENT="#20262b"; ACCENT2="#20262b"; GEEL="#ffd400"
@@ -12,7 +12,7 @@ def _badge(cx,cy,r,n,on=False):
     return (f'<rect x="{cx-r:.1f}" y="{cy-r:.1f}" width="{2*r:.1f}" height="{2*r:.1f}" fill="{f}"/>'
             + _t(cx,cy+4.5,n,12,700,c,"middle"))
 RULE="#cfd3cc"; LIGHT="#e8eae4"; WARM="#e8eae4"
-TONES={"g":("#e8eae4","#20262b"),"o":("#e8eae4","#20262b"),"r":("#f2f3ef","#5c6368"),
+TONES={"g":("#e8eae4","#20262b"),"o":("#e8eae4","#20262b"),"r":("#e8eae4","#20262b"),
        "b":(LIGHT,ACCENT),"w":(WARM,ACCENT2),"n":("#e8eae4","#5c6368")}
 W=520
 FT=13.2    # titels in vakken
@@ -46,16 +46,17 @@ def _t(x,y,s,size=FS,weight=400,fill=INK,anchor="start",family="Atkinson, Atkins
             f'fill="{fill}" text-anchor="{anchor}"{st}{ls}>{_e(str(s))}</text>')
 
 # ------------------------------------------------------------------ ladder
-LADDER=[("Deel 1","Aan de slag"),("Deel 2","Je persoonlijke assistent"),
-        ("Deel 3","AI als hefboom"),("Deel 4","Geïntegreerde systemen")]
+LADDER=[("Deel 1","Vertellen"),("Deel 2","Uitbesteden"),
+        ("Deel 3","Bouwen"),("Deel 4","Systemen")]
 def ladder(hl=None, note="meer draait vanzelf →"):
+    if hl==4: note=""
     gap=7; x0=4; sw=(W-2*x0-3*gap)/4; sh=50; base=40+4*sh; p=[]
     for i,(t,sub) in enumerate(LADDER):
         x=x0+i*(sw+gap); h=(i+1)*sh; y=base-h; on=(hl==i+1)
         fill="#20262b" if i%2==0 else "#353c41"
-        p.append(f'<rect x="{x:.1f}" y="{y}" width="{sw:.1f}" height="{h}" rx="0" fill="{fill}"'
+        p.append(f'<rect x="{x:.1f}" y="{y}" width="{sw:.1f}" height="{h}" fill="{fill}"'
                  + (f' stroke="{GEEL}" stroke-width="0"' if on else "")+'/>')
-        p.append(_t(x+10,y+21,t,15,700,"#fff",family="Literata, Georgia, serif"))
+        p.append(_t(x+10,y+21,t,15,700,"#fff",family="Literata, Literata Variable, Georgia, serif"))
         for j,ln in enumerate(wrap(sub,_chars(sw-18,FS))): p.append(_t(x+10,y+37+j*13,ln,FS,400,"#e6e8e3"))
         if on:
             p.append(f'<rect x="{x:.1f}" y="{y-25}" width="100" height="19" fill="{GEEL}"/>')
@@ -66,26 +67,10 @@ def ladder(hl=None, note="meer draait vanzelf →"):
 
 # ------------------------------------------------------------------ methode
 def methode(scope=1):
-    steps=["Braindump","Bronnen","Prompt-|engineer","Eerste|versie","Bijschaven","Bewaren"]
-    gap=10; x0=3; bw=(W-2*x0-5*gap)/6; y=6; bh=72; p=[]
-    for i,s in enumerate(steps):
-        x=x0+i*(bw+gap); six=(i==5); on=(scope==2 and six)
-        fill=WARM if six else LIGHT; br=ACCENT2 if six else ACCENT
-        p.append(f'<rect x="{x:.1f}" y="{y}" width="{bw:.1f}" height="{bh}" rx="0" fill="{fill}" stroke="{br}" stroke-width="{2.8 if on else 1.4}"/>')
-        p.append(_badge(x+14,y+15,9.5,i+1,six))
-        ls=s.split("|"); ty=y+52 if len(ls)==1 else y+45
-        for j,ln in enumerate(ls): p.append(_t(x+bw/2,ty+j*15,ln,12.6,700,INK,"middle"))
-        if i<5:
-            ax=x+bw; ay=y+bh/2
-            p.append(f'<path d="M{ax+1:.1f} {ay} L{ax+gap-2:.1f} {ay}" stroke="{SOFT}" stroke-width="1.6" marker-end="url(#ar)"/>')
-    by=y+bh+10
-    a0=x0; a1=x0+5*(bw+gap)-gap
-    p.append(f'<path d="M{a0} {by} L{a0} {by+6} L{a1:.1f} {by+6} L{a1:.1f} {by}" fill="none" stroke="{ACCENT}" stroke-width="1.3"/>')
-    p.append(_t((a0+a1)/2,by+22,"Deel 1 · stap 1 tot 5",12.4,700,ACCENT,"middle"))
-    b0=x0+5*(bw+gap); b1=b0+bw
-    p.append(f'<path d="M{b0:.1f} {by} L{b0:.1f} {by+6} L{b1:.1f} {by+6} L{b1:.1f} {by}" fill="none" stroke="{ACCENT2}" stroke-width="1.3"/>')
-    p.append(_t((b0+b1)/2,by+22,"Deel 2",12.4,700,SOFT,"middle"))
-    return _svg(by+30,"".join(p))
+    """Het recept: vier stappen, met een terugpijl van stap 4 naar stap 3."""
+    return flow([("Vertel","alles wat je weet en wil"),("Antwoord","op de vragen die hij stelt"),
+                 ("Stuur bij","één ding per keer"),("Kijk na","klopt het, en zou je het versturen?")],
+                hl=1,num=True)
 
 # ------------------------------------------------------------------ flow
 def flow(items, hl=None, foot=None, loop=None, num=False, tone=None, lf=None):
@@ -102,7 +87,7 @@ def flow(items, hl=None, foot=None, loop=None, num=False, tone=None, lf=None):
         x=x0+i*(bw+gap); on=(i+1) in hls
         key=tone[i] if tone and i<len(tone) else ("w" if on else "b")
         f,b=TONES[key]
-        p.append(f'<rect x="{x:.1f}" y="{y}" width="{bw:.1f}" height="{bh:.1f}" rx="0" fill="{f}" stroke="{b}" stroke-width="{2.4 if on else 1.3}"/>')
+        p.append(f'<rect x="{x:.1f}" y="{y}" width="{bw:.1f}" height="{bh:.1f}" fill="{f}"/>')
         yy=y+head+12
         if num:
             p.append(_badge(x+bw/2,y+18,10,i+1,on))
@@ -141,13 +126,13 @@ def cards(items, tone=None, num=False):
         x=x0+i*(bw+gap)
         key=tone[i] if tone and i<len(tone) else "b"
         f,b=TONES[key]
-        p.append(f'<rect x="{x:.1f}" y="{y}" width="{bw:.1f}" height="{bh:.1f}" rx="0" fill="{f}" stroke="{b}" stroke-width="1.4"/>')
+        p.append(f'<rect x="{x:.1f}" y="{y}" width="{bw:.1f}" height="{bh:.1f}" fill="{f}"/>')
         if num:
             p.append(_badge(x+pad+9,y+17,9.5,i+1))
             if it[0]: p.append(_t(x+pad+24,y+21,it[0],FK,700,b))
         elif it[0]: p.append(_t(x+pad,y+20,it[0],FK,700,b))
         yy=y+top+16
-        for j,ln in enumerate(tls[i]): p.append(_t(x+pad,yy+j*17,ln,tz,700,INK,family="Literata, Georgia, serif"))
+        for j,ln in enumerate(tls[i]): p.append(_t(x+pad,yy+j*17,ln,tz,700,INK,family="Literata, Literata Variable, Georgia, serif"))
         ly=y+top+16+tmax*17-8
         p.append(f'<line x1="{x+pad:.1f}" y1="{ly:.1f}" x2="{x+bw-pad:.1f}" y2="{ly:.1f}" stroke="{RULE}"/>')
         yy=ly+17
@@ -165,25 +150,25 @@ def hub(center, nodes, sub=""):
     for (x,y) in pos[:len(nodes)]:
         p.append(f'<line x1="{cx}" y1="{cy}" x2="{x}" y2="{y}" stroke="{RULE}" stroke-width="2" stroke-dasharray="5 4"/>')
     for (x,y),nd in zip(pos,nodes):
-        p.append(f'<rect x="{x-nw/2}" y="{y-nh/2}" width="{nw}" height="{nh}" rx="0" fill="{LIGHT}" stroke="{ACCENT}" stroke-width="1.3"/>')
+        p.append(f'<rect x="{x-nw/2}" y="{y-nh/2}" width="{nw}" height="{nh}" fill="{LIGHT}"/>')
         p.append(_t(x,y+5,nd,FT,700,INK,"middle"))
     cw=180 if len(nodes)>4 else 150
     sl=wrap(sub,_chars(cw-16,FS)) if sub else []
     ch=46+len(sl)*14
-    p.append(f'<rect x="{cx-cw/2}" y="{cy-ch/2}" width="{cw}" height="{ch}" rx="0" fill="{ACCENT}"/>')
+    p.append(f'<rect x="{cx-cw/2}" y="{cy-ch/2}" width="{cw}" height="{ch}" fill="{ACCENT}"/>')
     ty=cy-ch/2+26
-    p.append(_t(cx,ty,center,16,700,"#fff","middle",family="Literata, Georgia, serif"))
+    p.append(_t(cx,ty,center,16,700,"#fff","middle",family="Literata, Literata Variable, Georgia, serif"))
     for j,ln in enumerate(sl): p.append(_t(cx,ty+19+j*14,ln,FS,400,"#e6e8e3","middle"))
     return _svg(200,"".join(p))
 
 # ------------------------------------------------------------------ bars
 def bars(rows, hl=None, note=None):
-    mx=max(float(r[1]) for r in rows); lw=150; bw=W-lw-110; p=[]; y=4
+    mx=max(float(r[1]) for r in rows); lw=140; bw=W-lw-150; p=[]; y=4
     for i,(l,v,txt) in enumerate(rows):
         on=(hl==i+1); L=bw*float(v)/mx
         p.append(_t(0,y+15,l,12.4,700,INK))
-        p.append(f'<rect x="{lw}" y="{y+2}" width="{bw}" height="19" rx="0" fill="#e8eae4"/>')
-        p.append(f'<rect x="{lw}" y="{y+2}" width="{L:.1f}" height="19" rx="0" fill="{GEEL if on else ACCENT}"/>')
+        p.append(f'<rect x="{lw}" y="{y+2}" width="{bw}" height="19" fill="#e8eae4"/>')
+        p.append(f'<rect x="{lw}" y="{y+2}" width="{L:.1f}" height="19" fill="{GEEL if on else ACCENT}"/>')
         p.append(_t(lw+L+8,y+16,txt,12,700 if on else 400,INK))
         y+=32
     if note: p.append(_t(0,y+10,note,11,400,SOFT,style="italic")); y+=16
@@ -198,7 +183,7 @@ def stack(rows, note=None, hl=None):
     for i,(t,s) in enumerate(rows):
         x=3+i*(sw+gap); h=need+i*step; y=base-h; on=(hl==i+1)
         f,b=(WARM,ACCENT2) if on else (LIGHT,ACCENT)
-        p.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{sw:.1f}" height="{h:.1f}" rx="0" fill="{f}" stroke="{b}" stroke-width="{2.2 if on else 1.3}"/>')
+        p.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{sw:.1f}" height="{h:.1f}" fill="{f}"/>')
         p.append(_badge(x+18,y+18,10,i+1,on))
         a,bb=lines[i]; yy=y+48
         for j,ln in enumerate(a): p.append(_t(x+10,yy+j*15,ln,FT,700,INK))
@@ -217,13 +202,29 @@ def two(left, right, mid="→"):
         x=3+k*(bw+gap)
         key=side[3] if len(side)>3 and side[3] else ("b" if k==0 else "w")
         f,b=TONES[key]
-        p.append(f'<rect x="{x:.1f}" y="4" width="{bw:.1f}" height="{bh:.1f}" rx="0" fill="{f}" stroke="{b}" stroke-width="1.5"/>')
+        p.append(f'<rect x="{x:.1f}" y="4" width="{bw:.1f}" height="{bh:.1f}" fill="{f}"/>')
         p.append(_t(x+13,24,side[0],FK,700,b))
-        p.append(_t(x+13,45,side[1],16,700,INK,family="Literata, Georgia, serif"))
+        p.append(_t(x+13,45,side[1],16,700,INK,family="Literata, Literata Variable, Georgia, serif"))
         p.append(f'<line x1="{x+13:.1f}" y1="55" x2="{x+bw-13:.1f}" y2="55" stroke="{RULE}"/>')
         for j,ln in enumerate(lines[k]): p.append(_t(x+13,73+j*14.5,ln,FS,400,SOFT))
     p.append(_t(W/2,4+bh/2+8,mid,22,700,ACCENT2,"middle"))
     return _svg(bh+10,"".join(p))
+
+# ------------------------------------------------------------------ spectrum (zones naast elkaar, met pijl)
+def spectrum(items, links="", rechts="", tone="ggwon"):
+    """Het gele blokje staat bij zone 1: daar begin je."""
+    n=len(items); x0=3; gap=4; bw=(W-2*x0-gap*(n-1))/n; p=[]
+    p.append(_t(x0,14,links,FK,700,INK)); p.append(_t(W-x0,14,rechts,FK,700,SOFT,"end"))
+    p.append(f'<path d="M{x0} 24 L{W-x0-4} 24" stroke="{SOFT}" stroke-width="1.6" marker-end="url(#ar)"/>')
+    tl=[wrap(t,_chars(bw-14,12.4,True)) for t,_ in items]; sl=[wrap(s,_chars(bw-14,11)) for _,s in items]
+    tm=max(len(a) for a in tl); h=tm*15+max(len(b) for b in sl)*13.5+50
+    for i in range(n):
+        x=x0+i*(bw+gap)
+        p.append(f'<rect x="{x:.1f}" y="34" width="{bw:.1f}" height="{h:.1f}" fill="{LIGHT}"/>')
+        p.append(_badge(x+17,51,9.5,i+1,i==0))
+        for j,ln in enumerate(tl[i]): p.append(_t(x+8,78+j*15,ln,12.4,700,INK))
+        for j,ln in enumerate(sl[i]): p.append(_t(x+8,78+tm*15+j*13.5,ln,11,400,SOFT))
+    return _svg(34+h+6,"".join(p))
 
 # ------------------------------------------------------------------ drie knoppen
 def knoppen():
@@ -234,36 +235,37 @@ def knoppen():
     for i,(nm,l,r,sl,sr,pos) in enumerate(rows):
         cy=32+i*72
         p.append(_t(2,cy+5,nm,12.4,700,ACCENT))
-        p.append(f'<rect x="{tx}" y="{cy-3}" width="{tw}" height="6" rx="0" fill="{RULE}"/>')
-        p.append(f'<rect x="{tx}" y="{cy-3}" width="{tw*pos:.1f}" height="6" rx="0" fill="{ACCENT}"/>')
+        p.append(f'<rect x="{tx}" y="{cy-3}" width="{tw}" height="6" fill="{RULE}"/>')
+        p.append(f'<rect x="{tx}" y="{cy-3}" width="{tw*pos:.1f}" height="6" fill="{ACCENT}"/>')
         p.append(f'<rect x="{tx+tw*pos-9:.1f}" y="{cy-9}" width="18" height="18" fill="{GEEL}"/>')
         p.append(_t(tx,cy-13,l,12,700,INK)); p.append(_t(tx+tw,cy-13,r,12,700,INK,"end"))
         p.append(_t(tx,cy+23,sl,FS,400,SOFT)); p.append(_t(tx+tw,cy+23,sr,FS,400,SOFT,"end"))
     return _svg(230,"".join(p))
 
 # ------------------------------------------------------------------ kaart van de cursus (wegwijzer)
-MODULES=["AI om je heen","Voice & snelheid","Leren met AI","Diep onderzoek","Documenten & presentaties",
-         "Data & spreadsheets","Beeld & video","Foto's op schaal","Klussen & vakwerk","Second brain"]
+MODULES=["AI om je heen","Leren met AI","Diep onderzoek","Bestanden maken","Beeld",
+         "Klussen & vakwerk","AI in je organisatie"]
 def kaart():
     p=[]; lw=200; rx=262; rw=W-rx-2
     p.append(_t(2,14,"DE LADDER · KLIMT",FK,700,ACCENT)); p.append(_t(2,30,"in volgorde, van onder naar boven",FS,400,SOFT))
     for i,(t,s) in enumerate(reversed(LADDER)):
         y=42+i*54
-        p.append(f'<rect x="2" y="{y}" width="{lw}" height="46" rx="0" fill="#20262b"/>')
-        p.append(_t(13,y+20,t,14.5,700,"#fff",family="Literata, Georgia, serif")); p.append(_t(13,y+37,s,FS,400,"#e6e8e3"))
+        p.append(f'<rect x="2" y="{y}" width="{lw}" height="46" fill="#20262b"/>')
+        p.append(_t(13,y+20,t,14.5,700,"#fff",family="Literata, Literata Variable, Georgia, serif")); p.append(_t(13,y+37,s,FS,400,"#e6e8e3"))
     p.append(_t(lw/2+2,272,"START HIER · GEEN VOORKENNIS",FK,700,INK,"middle"))
+    p.insert(0,f'<rect x="2" y="258" width="{lw}" height="20" fill="{GEEL}"/>')
     p.append(f'<path d="M{lw+6} 152 C {lw+34} 152, {lw+30} 120, {rx-6} 120" fill="none" stroke="{ACCENT2}" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#ar2)"/>')
     p.append(_t(lw+8,172,"na Deel 2",11,700,SOFT))
     p.append(_t(rx,14,"DE MODULES · VERBREDEN",FK,700,INK)); p.append(_t(rx,30,"kies op behoefte, geen volgorde",FS,400,SOFT))
     for i,m in enumerate(MODULES):
-        y=40+i*23.5; first=(i==0)
+        y=42+i*33; first=(i==0)
         f,b=(LIGHT,ACCENT) if first else (WARM,ACCENT2)
-        p.append(f'<rect x="{rx}" y="{y:.1f}" width="{rw}" height="20" rx="0" fill="{f}" stroke="{b}" stroke-width="1"/>')
-        p.append(_t(rx+9,y+14.5,m,12.2,700,INK))
-        if first: p.append(_t(rx+rw-7,y+14.5,"ook vóór Deel 1",10.8,400,ACCENT,"end"))
-    p.append(f'<rect x="2" y="290" width="{W-4}" height="58" rx="0" fill="#e8eae4" stroke="{SOFT}" stroke-width="1"/>')
+        p.append(f'<rect x="{rx}" y="{y:.1f}" width="{rw}" height="27" fill="{f}"/>')
+        p.append(_t(rx+9,y+18,m,12.6,700,INK))
+        if first: p.append(_t(rx+rw-7,y+18,"ook vóór Deel 1",10.8,400,ACCENT,"end"))
+    p.append(f'<rect x="2" y="290" width="{W-4}" height="58" fill="#e8eae4"/>')
     p.append(_t(13,309,"DE NASLAG",FK,700,SOFT))
-    p.append(_t(13,326,"Levende Toolgids · Veiligheidskaart · AI-afspraken",13,700,INK))
+    p.append(_t(13,326,"Levende Toolgids · Veiligheidskaart",13,700,INK))
     p.append(_t(13,341,"Erbij nemen wanneer nodig. Bij de toolgids eerst de peildatum checken.",FS,400,SOFT))
     return _svg(354,"".join(p))
 
@@ -275,43 +277,43 @@ def anchor(kind, n=None):
         bw=30; gap=5; base=96
         for i in range(4):
             x=4+i*(bw+gap); h=(i+1)*21; y=base-h; on=(n==i+1)
-            p.append(f'<rect x="{x}" y="{y}" width="{bw}" height="{h}" rx="0" fill="#ffffff" fill-opacity="{1 if on else 0.28+i*0.08:.2f}"/>')
+            p.append(f'<rect x="{x}" y="{y}" width="{bw}" height="{h}" fill="#ffffff" fill-opacity="{1 if on else 0.28+i*0.08:.2f}"/>')
             p.append(f'<text x="{x+bw/2}" y="{base-6}" text-anchor="middle" font-family="Atkinson, Atkinson Hyperlegible Next, Arial, sans-serif" font-size="11" font-weight="700" fill="#20262b">{i+1}</text>')
-        p.append(f'<rect x="4" y="{base+6}" width="{4*bw+3*gap}" height="5" rx="0" fill="#cfd3cc"/>')
+        p.append(f'<rect x="4" y="{base+6}" width="{4*bw+3*gap}" height="5" fill="#cfd3cc"/>')
         return svg(150,110)
     if kind=="grid":
         for i in range(4):
             x=4+i*35
-            p.append(f'<rect x="{x}" y="30" width="30" height="62" rx="0" fill="#ffffff" fill-opacity="{0.38+i*0.14:.2f}"/>')
-        p.append('<rect x="4" y="98" width="135" height="5" rx="0" fill="#cfd3cc"/>')
+            p.append(f'<rect x="{x}" y="30" width="30" height="62" fill="#ffffff" fill-opacity="{0.38+i*0.14:.2f}"/>')
+        p.append('<rect x="4" y="98" width="135" height="5" fill="#cfd3cc"/>')
         return svg(150,110)
     if kind=="combo":
         for i in range(4):
             x=4+i*21; h=(i+1)*17; y=92-h
-            p.append(f'<rect x="{x}" y="{y}" width="17" height="{h}" rx="0" fill="#ffffff" fill-opacity="{0.35+i*0.15:.2f}"/>')
+            p.append(f'<rect x="{x}" y="{y}" width="17" height="{h}" fill="#ffffff" fill-opacity="{0.35+i*0.15:.2f}"/>')
         for r in range(3):
             for c in range(3):
-                p.append(f'<rect x="{100+c*17}" y="{30+r*17}" width="14" height="13" rx="0" fill="#cfd3cc" fill-opacity="0.85"/>')
-        p.append('<rect x="4" y="98" width="100" height="5" rx="0" fill="#cfd3cc"/>')
+                p.append(f'<rect x="{100+c*17}" y="{30+r*17}" width="14" height="13" fill="#cfd3cc" fill-opacity="0.85"/>')
+        p.append('<rect x="4" y="98" width="100" height="5" fill="#cfd3cc"/>')
         return svg(160,110)
     if kind=="sliders":
         for i,pos in enumerate([0.3,0.62,0.8]):
             y=30+i*28
-            p.append(f'<rect x="4" y="{y}" width="130" height="4" rx="0" fill="#cfd3cc" fill-opacity=".5"/>')
-            p.append(f'<rect x="4" y="{y}" width="{130*pos}" height="4" rx="0" fill="#ffffff"/>')
-            p.append(f'<circle cx="{4+130*pos}" cy="{y+2}" r="7" fill="#ffffff"/>')
+            p.append(f'<rect x="4" y="{y}" width="130" height="4" fill="#cfd3cc" fill-opacity=".5"/>')
+            p.append(f'<rect x="4" y="{y}" width="{130*pos}" height="4" fill="#ffffff"/>')
+            p.append(f'<rect x="{4+130*pos-7}" y="{y-5}" width="14" height="14" fill="#ffffff"/>')
         return svg(150,110)
     if kind=="shield":
         p.append('<path d="M70 8 L120 22 L120 58 C120 82 98 98 70 106 C42 98 20 82 20 58 L20 22 Z" fill="#ffffff" fill-opacity=".28" stroke="#cfd3cc" stroke-width="2"/>')
         for i,w in enumerate([56,48,36]):
-            p.append(f'<rect x="{70-w/2}" y="{40+i*16}" width="{w}" height="6" rx="0" fill="#ffffff" fill-opacity=".85"/>')
+            p.append(f'<rect x="{70-w/2}" y="{40+i*16}" width="{w}" height="6" fill="#ffffff" fill-opacity=".85"/>')
         return svg(150,110)
     if kind=="check":
         for i in range(4):
             y=18+i*22
-            p.append(f'<rect x="6" y="{y}" width="14" height="14" rx="0" fill="none" stroke="#ffffff" stroke-width="2"/>')
+            p.append(f'<rect x="6" y="{y}" width="14" height="14" fill="none" stroke="#ffffff" stroke-width="2"/>')
             if i<2: p.append(f'<path d="M9 {y+7} L12 {y+11} L18 {y+3}" fill="none" stroke="#ffffff" stroke-width="2.2"/>')
-            p.append(f'<rect x="30" y="{y+4}" width="{100-i*12}" height="6" rx="0" fill="#ffffff" fill-opacity=".55"/>')
+            p.append(f'<rect x="30" y="{y+4}" width="{100-i*12}" height="6" fill="#ffffff" fill-opacity=".55"/>')
         return svg(150,110)
     if kind=="eye":
         p.append('<path d="M10 55 C 40 15, 110 15, 140 55 C 110 95, 40 95, 10 55 Z" fill="none" stroke="#cfd3cc" stroke-width="2.5"/>')

@@ -90,7 +90,8 @@ const cursusLink = (code: string) => VERDER[code]?.find((v) => v.href.startsWith
                   <td><strong>{n.code}</strong><br />{n.naam}</td>
                   <td>{n.kanAl}</td>
                   <td>{n.leertHierna}</td>
-                  <td>{c ? <a href={c.href}>{n.inDeCursus}</a> : n.inDeCursus}</td>
+                  {/* De namen van de delen komen uit VERDER (editie 2027); de kolom in AO-00 volgt als dat pakket vernieuwd is. */}
+                  <td>{c ? <a href={c.href}>{c.tekst.replace(/^Cursus(, |: )/, "").replace(/^./, (x) => x.toUpperCase())}</a> : n.inDeCursus}</td>
                 </tr>
               );
             })}

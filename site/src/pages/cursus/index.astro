@@ -1,16 +1,16 @@
 ---
 import Basis from "../../layouts/Basis.astro";
-import { cursusDelen, GROEP_UITLEG, groepNaam, VOLLEDIG_PDF } from "../../lib/cursus";
+import { cursusDelen, downloads, EDITIE, GROEP_UITLEG, groepNaam, VOLLEDIG_PDF } from "../../lib/cursus";
 import { LICENTIE_URL, SITE_URL, uitgever } from "../../lib/seo";
 
 const delen = cursusDelen();
 const groepen = [...new Set(delen.map((d) => d.groep))];
 const bijsluiter = [
   ["Voor wie", "Iedereen die met AI wil leren werken: thuis, op het werk of in een vereniging"],
-  ["Niveau", "Instap tot gevorderd. De vier delen klimmen; de modules kies je zelf."],
+  ["Niveau", "N0 tot N4, van Nieuwsgierig tot Bouwer. De vier delen klimmen; de modules kies je zelf."],
   ["Duur", "Deel 1 lees en doe je in een namiddag. De rest in je eigen tempo."],
-  ["Versie", "Kernversie oktober 2026, in de huisstijl sinds 23 november 2026"],
-  ["Nagekeken op", "Oktober 2026. De Levende Toolgids heeft een eigen peildatum: kijk prijzen zelf na."],
+  ["Versie", EDITIE],
+  ["Nagekeken op", "December 2026. De Levende Toolgids heeft een eigen peildatum: kijk prijzen zelf na."],
   ["Getest", "Nog niet als open cursus. Gebruik je hem? Laat het weten."],
   ["Licentie", "CC BY 4.0, Duncan Panis en AI Ontcijferd"],
 ];
@@ -29,17 +29,17 @@ const schema = {
 };
 ---
 
-<Basis titel="De AI-cursus: leren werken met AI" beschrijving="Een volledige, gratis cursus om met AI te leren werken, zonder voorkennis. Vier delen, tien modules, een toolgids en een veiligheidskaart. Online of als PDF." schema={schema} bron="content/cursus/src">
+<Basis titel="De AI-cursus: leren werken met AI" beschrijving="Een volledige, gratis cursus om met AI te leren werken, zonder voorkennis. Vier delen, zeven modules, een toolgids en een veiligheidskaart. Online, als PDF en als Word om zelf aan te passen." schema={schema} bron="content/cursus/src">
   <section class="rij sectie">
     <div class="kantlijn"><p class="kantlijn-kop">Cursus</p><p><a href="/leren">Leren</a></p></div>
     <div class="proza">
       <h1 style="margin-top:0">De AI-cursus</h1>
-      <p class="lead"><span class="markeer">Je leert met AI werken door het te doen.</span> Elk deel begint met een opdracht die meteen werkt, en legt pas daarna uit waarom. Wat je leert, werkt in ChatGPT, Claude, Gemini, Copilot en wat er nog komt.</p>
+      <p class="lead"><span class="markeer">Je leert met AI werken door het te doen.</span> Je vertelt wat je wil, geeft taken uit handen, bouwt wat nog niet bestaat en laat het werk zichzelf nakijken. Wat je leert, werkt in ChatGPT, Claude, Gemini, Copilot en wat er nog komt.</p>
       <table class="bijsluiter">
         <tbody>{bijsluiter.map(([k, v]) => <tr><th scope="row">{k}</th><td>{v}</td></tr>)}</tbody>
       </table>
       <p><a class="knop knop-hoofd" href="/cursus/deel1">Begin bij Deel 1</a></p>
-      <p class="meta">Liever op papier? <a href={VOLLEDIG_PDF} download>De hele cursus als PDF</a> (277 bladzijden), of elk deel apart hieronder. Lesgevers vinden alles samen bij het <a href="/materiaal/ai-cursus">open lesmateriaal</a>.</p>
+      <p class="meta">Liever op papier? <a href={VOLLEDIG_PDF} download>De hele cursus als PDF</a> (201 bladzijden), of elk deel apart hieronder. Wil je hem zelf geven of aanpassen? <a href="#overnemen">Neem hem over</a>.</p>
     </div>
   </section>
   {groepen.map((g) => (
@@ -51,8 +51,8 @@ const schema = {
             <li>
               <span class="blokje">{d.nr}</span>
               <div>
-                <a href={`/cursus/${d.id}`}><strong>{d.titel}</strong></a>{d.ondertitel && <span class="meta">: {d.ondertitel}</span>}
-                <p class="meta">{d.regel} <a href={d.pdf} download>PDF</a></p>
+                <a href={`/cursus/${d.id}`}><strong>{d.korteTitel.replace(" — ", ": ")}</strong></a>{d.ondertitel && <span class="meta"> · {d.ondertitel}</span>}
+                <p class="meta">{d.regel}<br />{downloads(d.pdf).map((x, i) => <>{i > 0 && " · "}<a href={x.href} download aria-label={`${d.korteTitel} als ${x.naam}`}>{x.naam}</a></>)}</p>
               </div>
             </li>
           ))}
@@ -60,10 +60,32 @@ const schema = {
       </div>
     </section>
   ))}
-  <section class="rij sectie klein">
-    <div class="kantlijn"><p>Overnemen</p></div>
+  <section class="rij sectie">
+    <div class="kantlijn"><p class="kantlijn-kop">Nieuw</p><p>Editie 2027</p></div>
     <div class="proza">
-      <p>Geschreven door Duncan Panis. Je mag de cursus gebruiken, aanpassen en delen onder CC BY 4.0, ook in je eigen lessen. Vermeld AI Ontcijferd en zet een link naar deze pagina. De bron staat als tekstbestanden in de <a href="https://github.com/nftaurelius/ai-ontcijferd-open/tree/main/content/cursus">open repository</a>.</p>
+      <h2 style="margin-top:0">Wat er nieuw is</h2>
+      <p>De assistenten zijn veranderd: ze stellen zelf vragen, kiezen zelf hun model en maken zelf bestanden. Lange opdrachten schrijven hoeft daardoor niet meer.</p>
+      <ul>
+        <li><strong>Deel 1</strong> draait om de braindump: vertellen wat er in je hoofd zit.</li>
+        <li><strong>Deel 2</strong> begint bij je eigen taken, en welke je uit handen geeft.</li>
+        <li><strong>Deel 3</strong> is helemaal nieuw: je bouwt je eigen app, website of hulpje.</li>
+        <li><strong>Deel 4</strong> gaat over systemen die zichzelf nakijken.</li>
+        <li>De nieuwe module <a href="/cursus/m-organisatie">AI in je organisatie</a> brengt dat naar een team, een zaak of een bestuur.</li>
+      </ul>
+    </div>
+  </section>
+  <section class="rij sectie" id="overnemen">
+    <div class="kantlijn"><p class="kantlijn-kop">Overnemen</p><p>CC BY 4.0</p></div>
+    <div class="proza">
+      <h2 style="margin-top:0">Maak er je eigen cursus van</h2>
+      <p>Geef je les, leid je een team of werk je in een vereniging? Je mag de cursus gebruiken, aanpassen en delen, ook als je er geld voor vraagt. Vermeld AI Ontcijferd en zeg wat je veranderde.</p>
+      <ul>
+        <li><strong>PDF</strong> om af te drukken en uit te delen.</li>
+        <li><strong>Word</strong> om voorbeelden te vervangen en er je eigen naam op te zetten.</li>
+        <li><strong>Tekst</strong> (Markdown) om aan een AI-assistent te geven, die er een les, een quiz of een presentatie van maakt.</li>
+      </ul>
+      <p>Alles samen, met de prompt om hem aan te passen en de regel die je overneemt: <a href="/materiaal/ai-cursus">de AI-cursus als open lesmateriaal</a>. De bron staat in de <a href="https://github.com/nftaurelius/ai-ontcijferd-open/tree/main/content/cursus">open repository</a>.</p>
+      <p class="meta">Geschreven door Duncan Panis.</p>
     </div>
   </section>
 </Basis>

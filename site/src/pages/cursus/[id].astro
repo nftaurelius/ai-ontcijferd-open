@@ -1,6 +1,6 @@
 ---
 import Basis from "../../layouts/Basis.astro";
-import { cursusDelen, groepNaam, type CursusDeel } from "../../lib/cursus";
+import { cursusDelen, downloads, groepNaam, type CursusDeel } from "../../lib/cursus";
 import { LICENTIE_URL, SITE_URL, uitgever } from "../../lib/seo";
 
 export function getStaticPaths() {
@@ -38,9 +38,13 @@ const schema = {
       <p>{d.tagline}</p>
       <table class="bijsluiter">
         <tbody>
+          {d.voor && <tr><th scope="row">Voor wie</th><td>{d.voor}</td></tr>}
+          {d.niveau && <tr><th scope="row">Niveau</th><td>{/^N\d/.test(d.niveau) ? <a href="/niveaucheck">{d.niveau}</a> : d.niveau}</td></tr>}
+          {d.duur && <tr><th scope="row">Duur</th><td>{d.duur}</td></tr>}
+          {d.nodig && <tr><th scope="row">Nodig</th><td>{d.nodig}</td></tr>}
           <tr><th scope="row">Versie</th><td>{versie}</td></tr>
           <tr><th scope="row">Licentie</th><td>CC BY 4.0, Duncan Panis en AI Ontcijferd</td></tr>
-          <tr><th scope="row">Op papier</th><td><a href={d.pdf} download>Download dit deel als PDF</a></td></tr>
+          <tr><th scope="row">Download</th><td>{downloads(d.pdf).map((x, i) => <>{i > 0 && " · "}<a href={x.href} download>{x.naam}</a></>)}</td></tr>
         </tbody>
       </table>
       {d.hoofdstukken.length > 1 && (
@@ -75,7 +79,7 @@ const schema = {
         {vorige && <a href={`/cursus/${vorige.id}`}>← {vorige.titel}</a>}
         {volgende && <a href={`/cursus/${volgende.id}`}>{volgende.titel} →</a>}
       </p>
-      <p class="meta">De AI-cursus van Duncan Panis, CC BY 4.0. Fout gezien of een beter voorbeeld? <a href="/meedoen">Laat het weten</a>.</p>
+      <p class="meta">De AI-cursus van Duncan Panis, CC BY 4.0. Je mag dit deel overnemen en aanpassen: <a href="/materiaal/ai-cursus#aanpassen">zo doe je dat</a>. Fout gezien of een beter voorbeeld? <a href="/meedoen">Laat het weten</a>.</p>
     </div>
   </section>
 </Basis>

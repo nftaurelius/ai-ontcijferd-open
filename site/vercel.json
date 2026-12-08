@@ -14,6 +14,116 @@
       ],
       "destination": "https://aiontcijferd.be/:pad*",
       "permanent": true
+    },
+    {
+      "source": "/cursus/m-voice",
+      "destination": "/cursus/deel1",
+      "permanent": true
+    },
+    {
+      "source": "/cursus/m-documenten",
+      "destination": "/cursus/m-bestanden",
+      "permanent": true
+    },
+    {
+      "source": "/cursus/m-data",
+      "destination": "/cursus/m-bestanden",
+      "permanent": true
+    },
+    {
+      "source": "/cursus/m-fotos",
+      "destination": "/cursus/m-beeld",
+      "permanent": true
+    },
+    {
+      "source": "/cursus/m-brein",
+      "destination": "/cursus/deel2",
+      "permanent": true
+    },
+    {
+      "source": "/cursus/afspraken",
+      "destination": "/cursus/m-organisatie",
+      "permanent": true
+    },
+    {
+      "source": "/materiaal/ai-cursus/bestanden/02-Deel-1-Aan-de-slag-met-AI.pdf",
+      "destination": "/materiaal/ai-cursus/bestanden/02-Deel-1-Vertellen.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/materiaal/ai-cursus/bestanden/03-Deel-2-Je-persoonlijke-assistent.pdf",
+      "destination": "/materiaal/ai-cursus/bestanden/03-Deel-2-Uitbesteden.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/materiaal/ai-cursus/bestanden/04-Deel-3-AI-als-hefboom.pdf",
+      "destination": "/materiaal/ai-cursus/bestanden/04-Deel-3-Bouwen.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/materiaal/ai-cursus/bestanden/05-Deel-4-Geintegreerde-systemen.pdf",
+      "destination": "/materiaal/ai-cursus/bestanden/05-Deel-4-Systemen.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/materiaal/ai-cursus/bestanden/07-Module-Voice-en-snelheid.pdf",
+      "destination": "/materiaal/ai-cursus/bestanden/02-Deel-1-Vertellen.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/materiaal/ai-cursus/bestanden/08-Module-Leren-met-AI.pdf",
+      "destination": "/materiaal/ai-cursus/bestanden/07-Module-Leren-met-AI.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/materiaal/ai-cursus/bestanden/09-Module-Diep-onderzoek.pdf",
+      "destination": "/materiaal/ai-cursus/bestanden/08-Module-Diep-onderzoek.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/materiaal/ai-cursus/bestanden/10-Module-Documenten-en-presentaties.pdf",
+      "destination": "/materiaal/ai-cursus/bestanden/09-Module-Bestanden-maken.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/materiaal/ai-cursus/bestanden/11-Module-Data-en-spreadsheets.pdf",
+      "destination": "/materiaal/ai-cursus/bestanden/09-Module-Bestanden-maken.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/materiaal/ai-cursus/bestanden/12-Module-Beeld-en-video.pdf",
+      "destination": "/materiaal/ai-cursus/bestanden/10-Module-Beeld.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/materiaal/ai-cursus/bestanden/13-Module-Fotos-op-schaal.pdf",
+      "destination": "/materiaal/ai-cursus/bestanden/10-Module-Beeld.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/materiaal/ai-cursus/bestanden/14-Module-Klussen-en-vakwerk.pdf",
+      "destination": "/materiaal/ai-cursus/bestanden/11-Module-Klussen-en-vakwerk.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/materiaal/ai-cursus/bestanden/15-Module-Second-brain.pdf",
+      "destination": "/materiaal/ai-cursus/bestanden/03-Deel-2-Uitbesteden.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/materiaal/ai-cursus/bestanden/16-Levende-Toolgids.pdf",
+      "destination": "/materiaal/ai-cursus/bestanden/13-Levende-Toolgids.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/materiaal/ai-cursus/bestanden/17-Veiligheidskaart.pdf",
+      "destination": "/materiaal/ai-cursus/bestanden/14-Veiligheidskaart.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/materiaal/ai-cursus/bestanden/18-AI-afspraken-werkblad.pdf",
+      "destination": "/materiaal/ai-cursus/bestanden/12-Module-AI-in-je-organisatie.pdf",
+      "permanent": true
     }
   ]
 }
