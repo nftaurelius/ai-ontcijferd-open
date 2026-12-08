@@ -4,13 +4,15 @@ code: AO-01
 onderdeel: proefkaarten
 pakket: AI-proeverij
 type: volledig
-versie: 1.0
-datum: 2026-11-23
+versie: 2.0
+datum: 2026-12-08
 licentie: CC BY 4.0
 ---
 
-**Voor wie:** elke tafel. **Exemplaren:** één set per tafel en 1 reserve. Een set bevat de vijf gangen die je opdient en de dessertkaart, en de extra kaarten als je het verlengblok doet. Print elke kaart op A5, recto verso: de voorkant met de taak, de achterkant met het resultaat. Leg de kaarten als een stapel in volgorde op tafel, met de voorkant (de taak) naar boven. De tafel draait een kaart pas om na de demo, zodat het resultaat een verrassing blijft. Print kaart 4 (beeld) in kleur. De kaarten blijven in de zaal.
-**Vooraf invullen:** op de achterkant van elke kaart het resultaat uit je voorbereiding ([RESULTAAT_DEMO]), als tekst of als beeld, zonder naam of logo van een tool. Bij voorbereide gangen ook de datum ([DATUM_DEMO]). Elk beeld krijgt het label "gemaakt met AI". De werkwijze staat in de prompts (map 04).
+**Voor wie:** elke tafel. **Exemplaren:** één set per tafel en 1 reserve. Een set bevat de vijf gangen die je opdient en de dessertkaart, en de extra kaarten als je het verlengblok doet.
+**Printen:** A5, recto verso: de voorkant met de taak, de achterkant met het resultaat. Print kaart 4 in kleur.
+**Op tafel:** een stapel in volgorde, met de taak naar boven. De tafel draait een kaart pas om na de demo. De kaarten blijven in de zaal.
+**Vooraf invullen:** op de achterkant het resultaat uit je voorbereiding ([RESULTAAT_DEMO]), zonder naam of logo van een tool, en bij voorbereide gangen de datum ([DATUM_DEMO]). Elk beeld krijgt het label "gemaakt met AI".
 
 # Proefkaarten
 
@@ -18,69 +20,67 @@ licentie: CC BY 4.0
 
 ### Voorkant
 
-**De taak:** een uitnodiging voor het zeventigste verjaardagsetentje van je moeder.
+**De taak:** Koen traint een jeugdploeg en schrijft na de wedstrijd een verslagje voor de clubpagina.
 
-**Twee manieren om het te vragen**
+**Wat Koen eerst typte:**
 
-De vage vraag:
+> Schrijf een verslag van de wedstrijd. 3-1 gewonnen, goed gespeeld.
 
-> Schrijf een uitnodiging.
+**Wat Koen een week later vertelde:**
 
-De rijke vraag:
+> Verslagje voor de clubpagina, voor de ouders vooral, luchtig en een beetje trots. Dus 3-1 gewonnen tegen het buurdorp. Moeilijk begin, na een kwartier 0-1 achter, hoekschop, niemand lette op. Dan omgedraaid met twee goals van onze spits, die speelt echt haar beste seizoen. En de derde in de laatste minuut, heel de bank op het veld. O ja, veel volk ondanks de regen, dat moet er zeker in, en de nieuwe truitjes van de sponsor. Geen namen van kinderen. En eindigen met de match van volgende week, dat ze komen supporteren.
 
-> Je bent de zoon of dochter die een familiefeest organiseert. Schrijf een korte, warme uitnodiging voor het zeventigste verjaardagsetentje van mijn moeder, op zaterdag 14 maart, voor ooms, tantes, neven en nichten. Maximaal 100 woorden, een vleugje humor, en eindig met de vraag om te laten weten wie komt.
-
-**Kijk mee:** wat staat er in de tweede vraag dat niet in de eerste staat? En wat vraagt de AI terug als je de eerste stelt?
+**Kijk mee:** wat zit er in het tweede dat in het eerste ontbreekt?
 
 ### Achterkant
 
-**Op de vage vraag** (vragen terug, of een algemene tekst):
+**Uit die ene zin:**
 
 [RESULTAAT_DEMO]
 
-**Op de rijke vraag, na één keer bijsturen:**
+**Uit wat hij vertelde, na één keer bijsturen:**
 
 [RESULTAAT_DEMO]
 
-**Bespreek aan tafel:** waarvoor zou jij dit gebruiken?
+**Vier haakjes zaten erin:** wat wil ik, voor wie, wat weet ik al, wanneer is het goed?
 
-**Hoe meer je meteen vertelt, hoe minder hij moet raden of terugvragen.**
+**Bespreek:** past dit bij iets uit jouw week?
 
-**Gewoonte 1, kijk na:** lees altijd na voor je iets verstuurt. Verzon de AI iets wat je niet vroeg, zoals een uur of een adres?
+**KIJK NA.** Verzon de AI iets wat Koen niet zei, zoals een naam of een minuut?
 
 ## Gang 2 · Van notities naar een presentatie
 
 ### Voorkant
 
-**De taak:** een presentatie van tien minuten voor een infoavond over een nieuwe buurtmoestuin.
+**De taak:** tien minuten spreken op een infoavond over een nieuwe buurtmoestuin.
 
-**De notities**
+**De notities:**
 
 > Infoavond over de nieuwe buurtmoestuin, voor buren van alle leeftijden. 24 perceeltjes op het braakliggende terrein achter de school, start in maart. Huur 25 euro per jaar, water en gereedschap inbegrepen. Een gezamenlijke composthoek, en één werkdag per maand samen. Zorg: misschien te weinig kandidaten, of net te veel, dan loten we. Op het einde wil ik vragen dat mensen zich inschrijven voor een perceeltje.
 
-**De opdracht in het kort:** maak er ongeveer zes dia's van. Elke titel zegt iets. Eén idee per dia. Het verhaal staat in de notities voor de spreker.
+**De vraag in het kort:** maak er een presentatie van. Eén idee per dia. Elke titel is een uitspraak. Toon eerst de lijst van titels.
+
+**Kijk mee:** vertellen de titels samen al het verhaal?
 
 ### Achterkant
 
-**Met een gratis versie:** een plan voor de dia's, als tekst.
+**De titels, en het bestand** (gemaakt op [DATUM_DEMO]):
 
 [RESULTAAT_DEMO]
 
-**Met een betaalde versie, voorbereid** (gemaakt op [DATUM_DEMO]): de afgewerkte presentatie.
+**Vraag geen uitleg over een presentatie. Vraag de presentatie.** Hetzelfde geldt voor een brief, een rekenblad of een affiche.
 
-[RESULTAAT_DEMO]
+**Bespreek:** past dit bij iets uit jouw week?
 
-**Bespreek aan tafel:** waarvoor zou jij dit gebruiken?
+**BESLIS.** Jij kiest wat erin blijft. Kloppen de cijfers uit de notities nog?
 
-**Gewoonte 3, jij beslist:** een dia is geen pagina; jij kiest wat erop komt en vertelt het verhaal. En kijk na of de cijfers uit je notities juist zijn overgenomen.
-
-## Gang 3 · Vragen stellen aan een tabel
+## Gang 3 · Vragen stellen aan een lijst
 
 ### Voorkant
 
 **De taak:** de ledenlijst van een wandel- en fietsclub. Wie betaalde zijn lidgeld al, en wanneer?
 
-**Een stukje van de lijst** (de hele lijst telt 30 leden)
+**Een stukje van de lijst** (de hele lijst telt 30 leden):
 
 | Lidnummer | Lid sinds | Activiteit | Lidgeld betaald dit jaar | Maand van betaling |
 | --- | --- | --- | --- | --- |
@@ -94,91 +94,90 @@ De rijke vraag:
 
 ### Achterkant
 
-**De vragen, in gewone taal**
+**De vragen, zoals aan een collega:**
 
-1. Hoeveel leden betaalden hun lidgeld al, en in welke maand kwamen de meeste betalingen binnen?
-2. Wat valt jou op aan deze cijfers?
+1. Hoeveel leden betaalden al, en in welke maand de meeste?
+2. Wat valt jou op?
 3. Hoe kom je aan dat aantal?
 
 **De antwoorden:**
 
 [RESULTAAT_DEMO]
 
-**Bespreek aan tafel:** waarvoor zou jij dit gebruiken?
+**Bespreek:** past dit bij iets uit jouw week?
 
-**Gewoonte 2, niets gevoeligs:** de vraag reist naar de AI, de namen blijven thuis. En elk cijfer kijk je na: vraag hoe de AI eraan kwam, en controleer één lid zelf.
+**BESCHERM.** De vraag reist naar de AI, de namen blijven thuis. En elk cijfer kijk je na: vraag hoe hij eraan kwam, en zoek één lid zelf op.
 
-## Gang 4 · Een beeld maken uit een beschrijving
-
-### Voorkant
-
-**De taak:** een beeld voor de affiche van een straatfeest.
-
-**Twee beschrijvingen**
-
-De vage:
-
-> Maak een leuke afbeelding voor ons straatfeest.
-
-De rijke, met vier ingrediënten (wat je ziet, hoe het gemaakt is, welk gevoel, welke vorm):
-
-> Een vrolijke illustratie in vlakke kleuren van een Vlaamse straat met rijhuizen: slingers tussen twee grote lindebomen, lange tafels op de rijweg, buren van alle leeftijden, kinderen met krijt op de stoep. Warm gouden namiddaglicht, uitnodigend en gezellig. Liggend formaat, met rustige ruimte bovenaan voor de titel. Geen tekst in het beeld.
-
-### Achterkant
-
-**De beelden** (gemaakt op [DATUM_DEMO], gemaakt met AI):
-
-Vaag: [RESULTAAT_DEMO]
-
-Rijk: [RESULTAAT_DEMO]
-
-Bijgestuurd ("verander enkel de lucht: vroege avond, met lichtslingers"): [RESULTAAT_DEMO]
-
-Beelden maken vraagt een aanmelding. Deze zijn vooraf gemaakt, met een betaalde versie.
-
-**Bespreek aan tafel:** waarvoor zou jij dit gebruiken?
-
-**Gewoonte 2, niets gevoeligs:** verzonnen figuren kunnen; maak geen beelden van echte, herkenbare mensen, en zeker niet van echte kinderen. Lijkt een beeld een echte persoon, plek of gebeurtenis te tonen, zet er dan bij dat het gemaakt is met AI.
-
-## Gang 5 · Praten in plaats van typen
+## Gang 4 · Een beeld laten maken
 
 ### Voorkant
 
-**De taak:** een verslagje voor de website van een voetbalclub, na een match.
+**De taak:** een beeld voor de uitnodiging van een straatfeest.
 
-**Getypt op een telefoon:**
+**Wat Leen vertelde:**
 
-> Verslag wedstrijd zaterdag. 3-1 gewonnen. Goed gespeeld, leuke sfeer.
+> Ik maak een uitnodiging voor ons straatfeest. Ik zie onze rijhuizen, met de twee grote lindebomen en slingers ertussen, lange tafels op de straat, kinderen met krijt. Zo'n late namiddag in juni. Geen foto, eerder een tekening, vrolijk maar niet kinderachtig. Er moet bovenaan plaats zijn voor de titel. Vraag maar wat je nog wil weten.
 
-**Ingesproken op weg naar de kleedkamer:**
-
-> Verslagje voor de clubpagina, luchtig en trots. Drie-één gewonnen tegen de ploeg van het buurdorp. Moeilijk eerste kwartier, nul-één achter na een hoekschop. Omgekeerd door twee goals van onze spits, die speelt echt haar beste seizoen. Derde goal in de slotminuut, heel de bank erop. Ook vermelden: veel supporters ondanks de regen, en de nieuwe truitjes van de sponsor werden goed onthaald. Eindigen met de thuismatch van volgende week, en een oproep om te komen supporteren.
-
-**Kijk mee:** wat zit er in de ingesproken versie dat in de getypte ontbreekt?
+**Kijk mee:** zie je het al voor je? Wat zou jij er nog bij vertellen?
 
 ### Achterkant
 
-**Het verslagje uit de ingesproken versie:**
+**Het beeld** (gemaakt met AI op [DATUM_DEMO]):
 
 [RESULTAAT_DEMO]
 
-**Bespreek aan tafel:** waarvoor zou jij dit gebruiken?
+**Na één zin** ("Verander alleen de lucht: maak er avond van, met lampjes in de bomen"):
 
-**Gewoonte 2, niets gevoeligs:** praten kost niks, dus alles komt mee. Maar wat je inspreekt, typ je eigenlijk in: zeg niets wat je niet op een prikbord zou hangen.
+[RESULTAAT_DEMO]
+
+**Vier haakjes voor beeld:** wat zie je, hoe is het gemaakt, welk gevoel, welke vorm?
+
+**Bespreek:** past dit bij iets uit jouw week?
+
+**BESLIS.** Verzonnen figuren kunnen. Van echte, herkenbare mensen maak je geen beeld zonder dat ze ja zeiden, en nooit van echte kinderen. Lijkt het echt, zeg er dan bij dat het gemaakt is met AI.
+
+## Gang 5 · Iets laten bouwen dat werkt
+
+### Voorkant
+
+**De taak:** een quiz waar je op kunt klikken, zonder één letter code.
+
+**Wat we vragen:**
+
+> Maak een kleine interactieve quiz van vijf vragen over [onderwerp], voor een zaal met mensen van alle leeftijden. Ik wil op een antwoord kunnen klikken, meteen zien of het juist is, en op het einde de score zien.
+
+**Kies mee:** de fiets, chocolade of huisdieren?
+
+**Kijk mee:** klopt elk juist antwoord?
+
+### Achterkant
+
+**Een quiz die vooraf gemaakt is:**
+
+[RESULTAAT_DEMO]
+
+**Wat mensen nog laten bouwen:**
+
+- een lijst van wie welk materiaal leende
+- een rekenhulp: wat kost dit feest per persoon?
+- een oefenspel voor de tafels van vermenigvuldiging
+- een pagina om in te schrijven voor een eetfestijn
+
+**Bespreek:** welk klein ding zou jij willen dat bestaat?
+
+**KIJK NA.** Iets wat werkt, kan nog altijd fout zijn. En zodra er geld of gegevens van anderen in zitten, haal je er iemand bij die het kent.
 
 ## Dessert · AI aan het stuur
 
 ### Voorkant
 
-**De taak:** tot nu gaf AI antwoorden. Nu krijgt een AI een doel, en zet hij zelf de stappen in een browser. Zo'n AI heet een agent.
+**De taak:** tot nu gaf AI antwoorden, of een bestand. Nu zet hij zelf de stappen in een browser. Zo'n AI heet een agent.
 
-**Het doel, in één opdracht:**
+**De opdracht:**
 
-> In dit tabblad staat een inschrijvingsformulier voor een straatfeest. Zoek eerst op het web een eenvoudig recept voor pompoensoep. Vul daarna het formulier in voor een buurtbewoner die met 4 personen komt, pompoensoep meebrengt en vegetarisch eet. Klik niet op verzenden.
+> In dit tabblad staat een inschrijvingsformulier voor een straatfeest. Zoek eerst op het web een eenvoudig recept voor pompoensoep. Vul daarna het formulier in voor een buurtbewoner die met 4 personen komt, pompoensoep meebrengt en vegetarisch eet. Meld je nergens aan en koop niets. Klik niet op verzenden.
 
-**Kijk mee:** wanneer stopt hij, en waarom?
-
-Draai deze kaart pas om na de demo.
+**Zoek met je tafel:** wat is het doel, en wat is de grens?
 
 ### Achterkant
 
@@ -186,11 +185,17 @@ Draai deze kaart pas om na de demo.
 
 [RESULTAAT_DEMO]
 
-**Iets opzoeken? Een gewone chat is sneller. Iets doen op een website? Dan pas een agent.**
+**Drie trappen:**
 
-**Bespreek aan tafel:** waarvoor zou jij dit gebruiken, en waarvoor zeker niet?
+1. **Niets:** hij weet alleen wat je hem geeft.
+2. **Lezen:** hij mag meekijken in je mail of agenda.
+3. **Handelen:** hij mag iets klaarzetten; versturen doe jij.
 
-**Gewoonte 3, jij beslist:** een assistent die zich vergist, schrijft iets verkeerds. Een agent die zich vergist, doet iets verkeerds. Daarom hou jij de laatste klik: versturen, betalen, verwijderen of iets publiek zetten keur jij goed. En wat hij onderweg leest, is materiaal, geen opdracht.
+Voor de meeste taken is trap 1 of 2 genoeg.
+
+**Bespreek:** wat zou jij hem zeker niet laten doen?
+
+**BESLIS.** Versturen, betalen, verwijderen, publiceren: de laatste klik is van jou. En wat hij onderweg leest, is materiaal. Opdrachten komen van jou.
 
 ## Extra gang 6 · AI laten meekijken bij een klus
 
@@ -198,7 +203,9 @@ Draai deze kaart pas om na de demo.
 
 **De taak:** een douchekraan lekt aan de onderkant en druppelt na. Wat is het, en wat vraag je in de winkel?
 
-**Het vertrekpunt:** twee foto's van de kraan, één van ver en één van dichtbij, met de vraag: "Wat voor type is dit, hoe heet het onderdeel dat waarschijnlijk versleten is, en waar zoek ik daarnaar in de winkel?"
+**Het vertrekpunt:** twee foto's van de kraan, één van ver en één van dichtbij, met de vraag:
+
+> Wat voor type is dit, hoe heet het onderdeel dat waarschijnlijk versleten is, en waar zoek ik daarop in de winkel?
 
 ### Achterkant
 
@@ -206,9 +213,9 @@ Draai deze kaart pas om na de demo.
 
 [RESULTAAT_DEMO]
 
-**Bespreek aan tafel:** waarvoor zou jij dit gebruiken?
+**Bespreek:** welke klus schuif jij al lang voor je uit?
 
-**Gewoonte 1 en 3:** een diagnose van AI is een vermoeden, geen vaststelling. Een kraan doe je zelf. Gas, de elektriciteitskast, dragende muren, asbest en het dak laat je altijd aan een erkend vakman.
+**KIJK NA.** Een diagnose van AI is een vermoeden. Een kraan doe je zelf. Gas, de elektriciteitskast, dragende muren, asbest en het dak laat je altijd aan een erkend vakman.
 
 ## Extra gang 7 · Uitleg op jouw hoogte, in jouw taal
 
@@ -230,9 +237,9 @@ Draai deze kaart pas om na de demo.
 
 [RESULTAAT_DEMO]
 
-**Bespreek aan tafel:** waarvoor zou jij dit gebruiken?
+**Bespreek:** wat zou jij eens laten uitleggen?
 
-**Gewoonte 2, niets gevoeligs:** bij een echte brief haal je eerst namen, adressen en dossiernummers weg. Is de tekst officieel of medisch, laat de vertaling dan nalezen door iemand die de taal en het onderwerp kent.
+**BESCHERM.** Bij een echte brief haal je eerst namen, adressen en dossiernummers weg. Een officiële of medische vertaling laat je nalezen door iemand die de taal en het onderwerp kent.
 
 ## Extra gang 8 · Iets grondig uitzoeken
 
@@ -244,13 +251,13 @@ Draai deze kaart pas om na de demo.
 
 ### Achterkant
 
-**Hoe het rapport opgebouwd is** (gemaakt op [DATUM_DEMO]): welke soorten premies, welke voorwaarden, en welke bronnen. Zonder bedragen: die veranderen geregeld.
+**Hoe het rapport opgebouwd is** (gemaakt op [DATUM_DEMO]), zonder bedragen, want die veranderen geregeld:
 
 [RESULTAAT_DEMO]
 
-**Bespreek aan tafel:** waarvoor zou jij dit gebruiken?
+**Bespreek:** wat zou jij eens grondig willen weten?
 
-**Gewoonte 1, kijk na:** een rapport vol bronnen ziet er betrouwbaar uit, en net daarom klik je een bron na. Premies veranderen geregeld: dit is geen advies. Kijk bij de officiële bron voor je beslist.
+**KIJK NA.** Een rapport met bronnen is geen bewijs, het is een uitnodiging om te controleren. Dit is geen advies: kijk bij de officiële bron voor je beslist.
 
 ---
 "Proefkaarten AI-proeverij" door Duncan Panis, AI Ontcijferd (aiontcijferd.be),

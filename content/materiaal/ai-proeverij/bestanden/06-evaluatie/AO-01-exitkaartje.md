@@ -4,12 +4,12 @@ code: AO-01
 onderdeel: exitkaartje
 pakket: AI-proeverij
 type: volledig
-versie: 1.0.1
-datum: 2026-11-23
+versie: 2.0
+datum: 2026-12-08
 licentie: CC BY 4.0
 ---
 
-**Voor wie:** elke deelnemer. **Exemplaren:** één per deelnemer, op een half A4. Dit is het generieke exitkaartje, met twee vragen eigen aan de proeverij (vraag 6 en 7). Het onderste deel is een strook om af te knippen: zo blijft het kaartje zelf anoniem.
+**Voor wie:** elke deelnemer. **Exemplaren:** één per deelnemer en 2 reserve, A5. Dit is het generieke exitkaartje uit AO-00, met twee vragen eigen aan de proeverij (vraag 6 en 7). Het onderste deel is een strook om af te knippen: zo blijft het kaartje zelf anoniem.
 
 # Exitkaartje
 
@@ -42,7 +42,7 @@ ______________________________________________
 
 **6. Welke gang wil je zelf eens proberen?**
 
-☐ schrijven   ☐ presentatie   ☐ tabel   ☐ beeld   ☐ spreken   ☐ AI aan het stuur   ☐ iets anders: ______________
+☐ vertellen en een tekst krijgen   ☐ presentatie   ☐ lijst   ☐ beeld   ☐ iets bouwen   ☐ AI aan het stuur   ☐ iets anders: ______________
 
 **7. Wil je leren hoe je zelf begint, in een startsessie?**
 

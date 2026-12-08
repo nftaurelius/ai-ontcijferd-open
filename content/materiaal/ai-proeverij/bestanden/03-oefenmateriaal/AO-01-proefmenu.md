@@ -4,89 +4,79 @@ code: AO-01
 onderdeel: proefmenu
 pakket: AI-proeverij
 type: volledig
-versie: 1.0
-datum: 2026-11-23
+versie: 2.0
+datum: 2026-12-08
 licentie: CC BY 4.0
 ---
 
 **Voor wie:** elke deelnemer. **Exemplaren:** één per deelnemer en 2 reserve, A4 recto verso. Deelnemers nemen het mee naar huis.
-**Vooraf invullen:** [VOLGENDE_SESSIES], [INSCHRIJVEN], [LINK_INSCHRIJVING] en [LINK_NIVEAUCHECK] op de achterkant. Dien je andere gangen op dan het standaardmenu, pas dan de namen van de gangen aan.
+**Vooraf invullen:** [VOLGENDE_SESSIES], [INSCHRIJVEN], [LINK_INSCHRIJVING] en [LINK_NIVEAUCHECK] op de achterkant. Dien je andere gangen op, pas dan de namen aan.
 
 # Proefmenu
 
 **AI-proeverij: proef wat AI voor je kan doen**
 
-Vandaag hoef je niets te kunnen. Je proeft, zoals op een wijnproeverij. Kruis per gang aan wat je zelf eens wil proberen, en schrijf erbij waarvoor je het zou gebruiken.
+Vandaag hoef je niets te kunnen. Je proeft, zoals op een wijnproeverij.
 
-## Aperitief: je eerste gesprek
+## Jouw week
 
-Een vraag in gewone taal, een antwoord in gewone taal.
+Schrijf drie dingen op die je deze week toch moet doen. Klein mag: een mail, een verjaardag, een klus, een lijstje. Dit blad blijft van jou.
 
-## Gang 1 · Van rommelige gedachten naar een nette tekst
+1. ______________________________________________
+2. ______________________________________________
+3. ______________________________________________
 
-☐ Dit wil ik proberen
+## Wat je proeft
 
-Waarvoor zou ik het gebruiken? ______________________________________________
+Kruis per gang aan wat je zelf eens wil proberen, en waarvoor. Past het bij iets uit jouw week, schrijf dan 1, 2 of 3.
 
-## Gang 2 · Van notities naar een presentatie
+| Gang | Dit wil ik proberen | Waarvoor? |
+| --- | --- | --- |
+| **Aperitief** · laat hém beginnen | ☐ | |
+| **1** · van rommelige gedachten naar een nette tekst | ☐ | |
+| **2** · van notities naar een presentatie | ☐ | |
+| **3** · vragen stellen aan een lijst | ☐ | |
+| **4** · een beeld laten maken | ☐ | |
+| **5** · iets laten bouwen dat werkt | ☐ | |
 
-☐ Dit wil ik proberen
-
-Waarvoor zou ik het gebruiken? ______________________________________________
-
-## Gang 3 · Vragen stellen aan een tabel
-
-☐ Dit wil ik proberen
-
-Waarvoor zou ik het gebruiken? ______________________________________________
-
-## Gang 4 · Een beeld maken uit een beschrijving
-
-☐ Dit wil ik proberen
-
-Waarvoor zou ik het gebruiken? ______________________________________________
-
-## Gang 5 · Praten in plaats van typen
-
-☐ Dit wil ik proberen
-
-Waarvoor zou ik het gebruiken? ______________________________________________
-
-## Dessert · AI aan het stuur
-
-Een AI die zelf stappen zet in een browser, tot net voor de laatste klik.
-
-Wat zou ik hem zeker niet laten doen? ______________________________________________
-
-## Jouw gang
-
-Wat wilde jouw tafel AI zien doen?
+**Dessert · AI aan het stuur.** Wat zou ik hem zeker niet laten doen?
 
 ______________________________________________
 
-## Wat ik deze week probeer
+**Jouw gang.** Wat wilde jouw tafel AI zien doen?
 
-Kies één ding van dit menu dat je deze week wil proberen, voor iets wat je toch moet doen.
+______________________________________________
+
+## Dit probeer ik deze week
+
+Kies één ding. Het mag een van je drie dingen van hierboven zijn.
 
 ______________________________________________
 
 ---
 
+## Het recept dat overal terugkwam
+
+1. **Vertel.** Alles wat je weet en wil, rommelig mag.
+2. **Antwoord.** Zeg: "Stel me eerst de vragen die je nodig hebt."
+3. **Stuur bij.** Eén ding per keer.
+4. **Kijk na.** Klopt het, en zou je het versturen?
+
+## Drie gewoontes om te onthouden
+
+1. **Kijk na** wat eruit komt. AI kan iets verzinnen dat heel zeker klinkt.
+2. **Bescherm.** Zou je het op een prikbord in de supermarkt hangen? Zo niet, vertel het dan zonder naam.
+3. **Beslis.** De AI stelt voor, jij kiest. De laatste klik is van jou.
+
 ## Zo ga je verder
 
-**Wil je het zelf leren?** In een startsessie leer je de basis die in elke gang terugkwam: hoe je een goede vraag stelt, hoe je bijstuurt en hoe je veilig werkt.
+**Wil je het zelf leren?** In een startsessie doe je zelf wat je vandaag zag: vertellen wat je wil, bijsturen tot het goed is, en veilig werken.
 
 [VOLGENDE_SESSIES]
 
 Inschrijven: [INSCHRIJVEN] [LINK_INSCHRIJVING]
 
 **Niet zeker welk niveau bij je past?** Doe de niveaucheck: vijf korte vragen, anoniem. [LINK_NIVEAUCHECK]
-
-## Drie gewoontes om te onthouden
-
-1. **Kijk na wat eruit komt.** AI kan iets verzinnen dat heel zeker klinkt. Kijk feiten, cijfers en namen na voor je iets verstuurt.
-2. **Typ niets gevoeligs.** Zou je het niet op een prikbord in de supermarkt hangen? Geef het dan ook niet aan AI.
-3. **Jij beslist.** AI is je stagiair: hij helpt en adviseert, jij beslist. Jij zet je naam eronder. Laat je een AI ooit zelf iets doen, hou dan de laatste klik zelf.
 
 ---
 "Proefmenu AI-proeverij" door Duncan Panis, AI Ontcijferd (aiontcijferd.be),

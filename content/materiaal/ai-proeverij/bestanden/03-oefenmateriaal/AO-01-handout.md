@@ -4,84 +4,71 @@ code: AO-01
 onderdeel: handout
 pakket: AI-proeverij
 type: volledig
-versie: 1.0
-datum: 2026-11-23
+versie: 2.0
+datum: 2026-12-08
 licentie: CC BY 4.0
 ---
 
-**Voor wie:** elke deelnemer, om mee naar huis te nemen. **Exemplaren:** één per deelnemer, A4 recto verso. Deel uit bij het blok "Zo begin je zelf".
-**Vooraf invullen:** [TOOLTABEL] en [PEILDATUM] uit de toolbijlage van dit pakket, en [VOLGENDE_SESSIES], [INSCHRIJVEN], [LINK_INSCHRIJVING] en [LINK_NIVEAUCHECK].
+**Voor wie:** elke deelnemer, om mee naar huis te nemen. **Exemplaren:** één per deelnemer en 2 reserve, A4 recto verso. Deel uit bij "Zo begin je zelf".
+**Vooraf invullen:** [TOOLTABEL] en [PEILDATUM] uit de toolbijlage, en [VOLGENDE_SESSIES], [INSCHRIJVEN], [LINK_INSCHRIJVING] en [LINK_NIVEAUCHECK].
 
 # Zo begin je zelf
 
-Je proefde vandaag wat AI kan. Wil je zelf beginnen? Dit heb je nodig: een telefoon of computer, en een gratis account bij een AI-assistent. Meer niet.
+Je hebt een telefoon of computer nodig, en een gratis account bij een AI-assistent. Meer niet.
 
-## 1. Begin gratis
+## Je eerste gesprek
 
-De gratis versies zijn echt bruikbaar. Ze hebben wel limieten: na een aantal vragen moet je soms even wachten, en sommige dingen, zoals video maken, vragen meestal een betaalde versie. Begin gratis. Betaal pas als de gratis grenzen je echt in de weg zitten.
+Weet je niet wat je moet vragen? Laat hém beginnen. Typ of spreek dit in:
 
-## 2. Praat in gewone taal, en vertel genoeg
+> Ik gebruik je voor het eerst. Stel me drie korte vragen over mijn week. Zeg daarna één ding waarmee je mij deze week echt kunt helpen.
 
-Je hoeft geen speciale woorden te kennen. Hoe meer je vertelt, hoe beter het antwoord. Drie vragen helpen:
+Antwoord gewoon, in je eigen woorden. Laat namen en adressen weg.
 
-- **Wie** moet de AI zijn? Bijvoorbeeld: "Je bent een vriendelijke buur."
-- **Wat** wil je precies? Bijvoorbeeld: "Schrijf een korte uitnodiging voor een buurtfeest."
-- **Voor wie** is het? Bijvoorbeeld: "Voor de buren van alle leeftijden."
+## Het recept op een kaartje
 
-Zeg er ook bij hoe lang, welke toon, en wat er zeker in moet.
+| | |
+| --- | --- |
+| **1. Vertel** | Wat wil ik? Voor wie? Wat weet ik al? Wanneer is het goed? Rommelig mag. Spreek het in met de microfoonknop: wie praat, vertelt meer dan wie typt. |
+| **2. Antwoord** | Zeg: "Stel me eerst de vragen die je nodig hebt." Antwoord kort. Doet een vraag er niet toe, zeg dan "kies zelf". |
+| **3. Stuur bij** | Eén ding per keer: "De helft korter." "Warmer." "Begin met de datum." Nog niet goed na drie rondes? Begin een nieuw gesprek en vertel opnieuw. |
+| **4. Kijk na** | Klopt het? Staat er niets in wat je niet zei? Zou je het versturen? Dan pas is het af. |
 
-## 3. Stuur bij, één ding per keer
+## Probeer een van deze
 
-Het eerste antwoord is een vertrekpunt. Zeg dan concreet wat anders moet:
+Kies er één die op jouw leven lijkt, en vertel het in je eigen woorden.
 
-- "De helft korter."
-- "Schrijf het warmer, zoals je praat."
-- "Begin met …" of "Haal … eruit."
-
-Twee of drie keer bijsturen is meestal genoeg. Iets is af als jij het zonder schaamte zou versturen.
-
-## 4. Probeer een van deze vragen
-
-Kopieer er een, vul de stukjes tussen haken in, en kijk wat er gebeurt.
-
-**Een uitnodiging of aankondiging**
-
-> Je bent [rol]. Schrijf een [bericht / uitnodiging] voor [doelpubliek] over [onderwerp]. Toon: [warm / formeel]. Hou het onder [aantal] woorden, vermeld zeker [datum / plaats], en eindig met [oproep].
-
-**Iets laten uitleggen**
-
-> Leg [onderwerp] uit aan [iemand zonder voorkennis]. Gebruik eenvoudige taal en een concreet voorbeeld of vergelijking. Hou het beknopt. Vraag op het einde of ik een stuk verder uitgelegd wil.
-
-**Brainstormen**
-
-> Ik wil ideeën voor [onderwerp of doel]. Geef me 10 uiteenlopende ideeën, van voor de hand liggend tot verrassend, elk in één zin. Stel me daarna één vraag die helpt om de beste richting te kiezen.
+- **Een bericht dat je uitstelt.** De mail aan de verhuurder, de klacht aan de webwinkel.
+- **Een feest of uitstap.** Vertel wie er komt en wat je budget is, en vraag een lijst van alles wat geregeld moet worden.
+- **Een menu.** Vertel wat er in je koelkast ligt en wie wat niet lust.
+- **Een brief die je niet begrijpt.** Neem een foto, zonder naam en adres erop, en vraag wat er staat.
+- **Een keuze.** Vertel waartussen je twijfelt, en vraag welke vragen je jezelf moet stellen.
 
 ---
 
 ## Drie gewoontes
 
 1. **Kijk na wat eruit komt.** AI kan met volle overtuiging iets vertellen dat niet klopt. Kijk feiten, cijfers, namen en data na, zeker voor je iets verstuurt.
-2. **Typ niets gevoeligs.** Geen namen, adressen, wachtwoorden, rijksregisternummers of medische gegevens. Zou je het niet op een prikbord in de supermarkt hangen? Geef het dan ook niet aan AI. Je kunt het gewoon algemener zeggen: "een buurvrouw" in plaats van haar naam.
-3. **Jij beslist.** AI is je stagiair: slim en snel, maar jij beslist wat ermee gebeurt. Jij zet je naam eronder. En laat je een AI ooit zelf iets doen, zoals de agent van het dessert: hou dan de laatste klik zelf. Versturen, betalen, verwijderen of iets publiek zetten keur jij goed.
+2. **Bescherm gegevens.** Geen namen en adressen van anderen, geen wachtwoorden, rekeningnummers of medische gegevens. Zou je het op een prikbord in de supermarkt hangen? Zo niet, vertel het dan zonder naam: "een buurvrouw" in plaats van haar naam.
+3. **Beslis zelf.** De AI stelt voor, jij kiest. Laat je een AI ooit zelf iets doen, hou dan de laatste klik: versturen, betalen, verwijderen en publiceren doe jij.
+
+**Doe dit één keer:** zoek in de instellingen van je assistent naar privacy of gegevensbeheer. Zet uit dat je gesprekken gebruikt worden om het model te trainen. De drie gewoontes blijven ook dan gelden.
 
 ## AI die je niet koos
 
-Je komt AI ook tegen zonder dat je erom vraagt: bij een klantendienst, in een app, bovenaan je zoekresultaten.
-
-- **Twijfel je of je met een mens praat?** Vraag het gewoon: "Ben je een mens of een computer?" Je hebt het recht om dat te weten.
-- **Gaat het ergens om,** zoals een klacht of een fout op je rekening? Vraag naar een medewerker.
-- **Geef een chatbot nooit** wachtwoorden, codes uit je bankapp of kaartnummers, ook niet als hij erom vraagt.
-- **Zie je een beeld dat bijna te erg of te mooi is om waar te zijn?** Wacht even en vraag je af waar het vandaan komt, voor je het doorstuurt.
+- **Twijfel je of je met een mens praat?** Vraag het gewoon. Je hebt het recht om dat te weten. Gaat het ergens om, laat een mens het dan bevestigen.
+- **Geef een chatbot nooit** wachtwoorden, codes uit je bankapp of kaartnummers.
+- **Een beeld dat je boos of bang maakt?** Wacht een minuut en kijk of een bron die je kent het ook meldt.
+- **Een bekende stem die dringend geld vraagt?** Leg neer en bel zelf terug op een nummer dat je al had. Spreek met je familie een familiewoord af.
 
 ## Assistenten om gratis mee te beginnen
 
-De video, de afgewerkte presentatie en de agent van vandaag vroegen een betaald plan. Beelden maken en inspreken vragen soms een gratis account. Je hebt ze niet nodig om te beginnen. Stand op [PEILDATUM]. Namen, prijzen en limieten veranderen vaak; kijk ze na op de website van de tool zelf.
+Alleen het dessert en de videoclip vroegen vandaag een betaald plan. Je hebt ze niet nodig. De beste assistent is degene die je morgen weer opent. Nagekeken op [PEILDATUM]; namen, prijzen en limieten veranderen vaak.
 
 [TOOLTABEL]
 
 ## Zo ga je verder
 
-**Wil je het zelf leren?** In een startsessie leer je stap voor stap hoe je een goede vraag stelt, hoe je bijstuurt en hoe je veilig werkt.
+**Wil je het zelf leren?** In een startsessie doe je zelf wat je vandaag zag.
 
 [VOLGENDE_SESSIES]
 
