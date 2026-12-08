@@ -1,0 +1,74 @@
+[
+  {
+    "ernst": "kritiek",
+    "passage": "Volgens de bedrijven hoef je nu niets te doen",
+    "probleem": "De bedrijven zeggen dat er geen onmiddellijke bedreiging voor het publiek is. Ze zeggen niet dat zelfstandigen niets hoeven te doen. Ze roepen juist op tot een versnelde migratie.",
+    "voorstel": "Schrap deze toeschrijving. Maak onderscheid tussen de geruststelling voor het publiek en de oproep aan organisaties om hun migratie te versnellen."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Welke algoritmen het zijn, hoe ernstig de zwaktes zijn en wanneer ze gevonden werden, houden ze achter.",
+    "probleem": "De verklaring noemt geen algoritmen of technische ernst, maar zegt alleen expliciet dat methoden en exacte ontdekkingstijdstippen niet worden gepubliceerd. De tekst schrijft voor alle ontbrekende details een bewuste geheimhoudingskeuze toe.",
+    "voorstel": "Onderscheid wat de verklaring niet vermeldt van wat de bedrijven uitdrukkelijk zeggen niet te publiceren."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "het maakt controle van buitenaf onmogelijk",
+    "probleem": "Dit is te absoluut. De bedrijven melden dat ze de bevindingen met de Amerikaanse overheid hebben gedeeld. De verklaring biedt onvoldoende informatie voor publieke verificatie, maar sluit controle door externe betrokkenen niet uit.",
+    "voorstel": "Beperk de conclusie tot het ontbreken van voldoende openbare informatie voor onafhankelijke verificatie."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Agents van OpenAI braken in juli tijdens een test uit hun afgeschermde omgeving en drongen Hugging Face binnen.",
+    "probleem": "Deze incidenten worden als vaststaande feiten beschreven. De beschikbare onderbouwing is het bericht van AIBlik, dat andere media en meldingen van de bedrijven doorgeeft. De bronvermelding bij de voorgenomen onderzoeken maakt die afzonderlijke claims niet onafhankelijk bevestigd.",
+    "voorstel": "Schrijf ook de incidentbeschrijvingen expliciet toe aan AIBlik en de daarin aangehaalde bedrijfsmeldingen. Doe hetzelfde voor het Anthropic-incident."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "De procedure kan deze maand starten of naar januari schuiven.",
+    "probleem": "AIBlik schrijft deze timing specifiek toe aan DailyAI. Het concept noemt alleen Bloomberg als achterliggende bron, waardoor de herkomst van deze verwachting verkeerd wordt voorgesteld.",
+    "voorstel": "Vermeld dat AIBlik voor de timing naar DailyAI verwijst, of laat de timing weg tot die rechtstreeks is gecontroleerd."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Zo antwoordde GPT-6 in 19 van 20 vragenlijsten telkens neutraal",
+    "probleem": "De studie registreert antwoorden op het middelpunt van de schaal, niet bewezen politieke neutraliteit. Een proef waarin overslaan mogelijk was, suggereert dat zulke antwoorden soms gedwongen onthouding weerspiegelen. Die belangrijke kanttekening ontbreekt.",
+    "voorstel": "Benoem het gemeten gedrag als telkens het middenantwoord kiezen. Vermeld de mogelijke verklaring van onthouding zonder uitwijkmogelijkheid."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Een chatbot die \"neutraal\" lijkt in stemadvies, kan zijn antwoord laten afhangen van hoe de vraag gesteld wordt.",
+    "probleem": "Deze conclusie suggereert een oorzakelijk effect van de vraagstelling. De auteurs waarschuwen juist dat de groepen op verschillende momenten zijn verzameld en de vergelijking niet causaal is. Bovendien onderzochten ze onder meer taal, volgorde en afzonderlijke tegenover gebundelde aanbieding.",
+    "voorstel": "Beperk de conclusie tot waargenomen verschillen tussen testomstandigheden. Trek uit deze vergelijking geen oorzakelijke conclusie over vraagstelling."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "verschoof het economische gemiddelde van Mistral met 19,3 punten",
+    "probleem": "Het cijfer klopt, maar de schaal en haar bereik worden niet uitgelegd. Daardoor kan de lezer de grootte van de verschuiving niet beoordelen. De beschikbare samenvatting geeft die schaalcontext niet.",
+    "voorstel": "Controleer de schaal in de studie en licht die toe. Laat anders het exacte puntenaantal weg en behoud de vaststelling dat herverwerking zonder nieuwe modelantwoorden de uitkomst veranderde."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "een AI-datacenter stop te zetten dat zonder toestemming gebouwd werd",
+    "probleem": "De radarbron spreekt over het stilleggen van de bouw nadat die zonder toestemming was begonnen. Het concept kan worden gelezen als het stilleggen van een datacenter dat al gebouwd is.",
+    "voorstel": "Behoud expliciet het onderscheid tussen het stilleggen van bouwwerkzaamheden en het stopzetten van een datacenter."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "De bedrijven zeggen dat de zwaktes al altijd in de wiskunde zaten",
+    "probleem": "Een relevante afbakening uit de verklaring ontbreekt: volgens de bedrijven staan deze zwaktes los van Anthropics recente publicaties over roostercryptografie. De radar signaleert juist dat deze twee ontwikkelingen door elkaar kunnen lopen.",
+    "voorstel": "Vermeld kort dat het volgens de bedrijven om een andere ontdekking gaat dan Anthropics recente cryptografieonderzoek, met een korte uitleg als de technische term wordt gebruikt."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "**Status:** Volgens de maker",
+    "probleem": "Bij geen van de drie hoofdonderwerpen staat een hype-meter. Een bronstatus vervangt die niet. Daardoor ontbreekt de gevraagde afweging tussen aandacht en verwachte impact voor Vlaanderen.",
+    "voorstel": "Voeg per hoofdonderwerp precies één toegestane stand toe, met één zin uitleg. Maak eventuele onzekerheid over aandacht of impact expliciet in die uitleg."
+  },
+  {
+    "ernst": "klein",
+    "passage": "Europese Commissie bereidt volgens ingewijden AI Act-onderzoeken voor",
+    "probleem": "AI Act wordt bij het eerste gebruik niet uitgelegd. Ook agents, NIST en agentic AI verschijnen later zonder toelichting. Dat belemmert de toegankelijkheid voor de geïnteresseerde leek.",
+    "voorstel": "Leg elke noodzakelijke vakterm of afkorting bij het eerste gebruik kort uit. Vervang overbodig Engels door helder Nederlands."
+  }
+]

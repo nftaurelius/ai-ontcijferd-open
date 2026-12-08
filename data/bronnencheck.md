@@ -1,4 +1,4 @@
-# Bronnencheck 2026-11-30 17:16
+# Bronnencheck 2026-12-07 17:25
 
 | Bron | Methode | Items | Status |
 | --- | --- | --- | --- |
@@ -12,21 +12,21 @@
 | arXiv cs.AI | rss | 20 | OK |
 | Epoch AI | rss | 12 | OK |
 | Artificial Analysis | pagina | 12 | UIT (bewust) — OK |
-| Europese Commissie (digitaal beleid) | pagina | 2 | UIT (bewust) — OK |
+| Europese Commissie (digitaal beleid) | pagina | 1 | UIT (bewust) — OK |
 | Digitaal Vlaanderen | pagina | 0 | UIT (bewust) — LEEG |
 | VLAIO (thema AI) | pagina | 0 | UIT (bewust) — FOUT: HTTPError 403 Client Error: Forbidden for url: https://www.vlaio.be/nl/nieuws?thema=194 |
 | FOD BOSA | pagina | 0 | OK (vandaag geen AI-titels) |
-| VRT NWS | rss | 0 | OK (vandaag geen AI-titels) |
-| Data News | rss | 2 | OK |
+| VRT NWS | rss | 1 | OK |
+| Data News | rss | 3 | OK |
 | De Tijd (tech) | pagina | 0 | UIT (bewust) — FOUT: HTTPError 403 Client Error: Forbidden for url: https://www.tijd.be/tech-media.html |
 | De Standaard | rss | 2 | OK |
 | imec | pagina | 0 | UIT (bewust) — FOUT: HTTPError 404 Client Error: Not Found for url: https://www.imec-int.com/nl/pers |
 | Kenniscentrum Data & Maatschappij | pagina | 12 | OK |
 | Mediawijs | pagina | 0 | OK (vandaag geen AI-titels) |
 | Cultuurconnect | pagina | 12 | UIT (bewust) — OK |
-| Statbel | pagina | 0 | LEEG |
+| Statbel | pagina | 0 | OK (vandaag geen AI-titels) |
 | Klasse | pagina | 0 | OK (vandaag geen AI-titels) |
-| Future Tools (radar) | pagina | 12 | OK |
+| Future Tools (radar) | pagina | 38 | OK |
 | AI Snake Oil (kritisch) | rss | 12 | OK |
 | Import AI (Jack Clark, medeoprichter Anthropic) | rss | 10 | OK |
 | TheAIGRID (YouTube) | youtube | 12 | OK |
@@ -41,28 +41,7 @@
 | Nate Herk (YouTube) | youtube | 12 | OK |
 | David Shapiro (YouTube) | youtube | 12 | OK |
 
-1 bron(nen) vragen aandacht.
-
-## Diagnose
-
-### Statbel (statbel)
-`https://statbel.fgov.be/nl/nieuws`
-
-- HTTP 200, eind-url https://statbel.fgov.be/nl/nieuws, type text/html; charset=UTF-8
-- 218 links met tekst op hetzelfde domein, 0 passen bij het patroon
-- voorbeeldlink: https://statbel.fgov.be/nl/nieuws#page — Overslaan en naar de inhoud gaan
-- voorbeeldlink: https://statbel.fgov.be/nl/themas/consumptieprijsindex — Consumptieprijsindex
-- voorbeeldlink: https://statbel.fgov.be/nl/themas/consumptieprijsindex/consumptieprijsindex — Consumptieprijsindex
-- voorbeeldlink: https://statbel.fgov.be/nl/themas/consumptieprijsindex/gezondheidsindex — Gezondheidsindex
-- voorbeeldlink: https://statbel.fgov.be/nl/themas/consumptieprijsindex/index-search — Index search
-- voorbeeldlink: https://statbel.fgov.be/nl/themas/consumptieprijsindex/huurcalculator — Huurcalculator
-- voorbeeldlink: https://statbel.fgov.be/nl/themas/consumptieprijsindex/geharmoniseerde-consumptieprijsindex-hicp — Geharmoniseerde consumptieprijsindex (HICP)
-- voorbeeldlink: https://statbel.fgov.be/nl/themas/consumptieprijsindex/medische-index — Medische index
-- voorbeeldlink: https://statbel.fgov.be/nl/themas/bevolking/structuur-van-de-bevolking — Structuur van de bevolking
-- voorbeeldlink: https://statbel.fgov.be/nl/themas/bevolking/structuur-van-de-bevolking/bevolkingsdichtheid — Bevolkingsdichtheid
-- voorbeeldlink: https://statbel.fgov.be/nl/themas/bevolking/loop-van-de-bevolking — Loop van de bevolking
-- voorbeeldlink: https://statbel.fgov.be/nl/themas/bevolking/loop-van-de-bevolking/nationaliteitswijzigingen — Nationaliteitswijzigingen
-
+0 bron(nen) vragen aandacht.
 
 ## Wegwijzer (content/wegwijzer.yaml)
 

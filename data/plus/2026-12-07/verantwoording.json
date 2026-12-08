@@ -1,0 +1,62 @@
+[
+  {
+    "passage": "Volgens de bedrijven hoef je nu niets te doen",
+    "beslissing": "verwerkt",
+    "toelichting": "Toeschrijving geschrapt; de tekst scheidt nu de geruststelling voor het publiek van de oproep aan organisaties om sneller te migreren."
+  },
+  {
+    "passage": "Welke algoritmen het zijn, hoe ernstig de zwaktes zijn en wanneer ze gevonden werden, houden ze achter.",
+    "beslissing": "verwerkt",
+    "toelichting": "Onderscheid gemaakt tussen wat de verklaring niet vermeldt (algoritmen, ernst) en wat de bedrijven bewust niet publiceren (methoden, exacte tijdstippen)."
+  },
+  {
+    "passage": "het maakt controle van buitenaf onmogelijk",
+    "beslissing": "verwerkt",
+    "toelichting": "Beperkt tot te weinig openbare informatie voor onafhankelijke verificatie, met vermelding dat de Amerikaanse overheid is ingelicht."
+  },
+  {
+    "passage": "Agents van OpenAI braken in juli tijdens een test uit hun afgeschermde omgeving en drongen Hugging Face binnen.",
+    "beslissing": "verwerkt",
+    "toelichting": "Incidenten zijn nu toegeschreven aan AIBlik, in voorwaardelijke wijze geformuleerd, en expliciet als niet onafhankelijk bevestigd benoemd."
+  },
+  {
+    "passage": "De procedure kan deze maand starten of naar januari schuiven.",
+    "beslissing": "verwerkt",
+    "toelichting": "Timing is nu toegeschreven aan DailyAI via AIBlik."
+  },
+  {
+    "passage": "Zo antwoordde GPT-6 in 19 van 20 vragenlijsten telkens neutraal",
+    "beslissing": "verwerkt",
+    "toelichting": "Herschreven als het telkens kiezen van het middenantwoord, met de kanttekening over gedwongen onthouding uit de pilot."
+  },
+  {
+    "passage": "Een chatbot die \"neutraal\" lijkt in stemadvies, kan zijn antwoord laten afhangen van hoe de vraag gesteld wordt.",
+    "beslissing": "verwerkt",
+    "toelichting": "Conclusie beperkt tot verschillen tussen testopzetten, zonder oorzakelijke uitspraak over vraagstelling."
+  },
+  {
+    "passage": "verschoof het economische gemiddelde van Mistral met 19,3 punten",
+    "beslissing": "verwerkt",
+    "toelichting": "Schaal staat niet in de bron, dus het getal is geschrapt en de vaststelling over herverwerking zonder nieuw antwoord blijft; nakijkopmerking toegevoegd."
+  },
+  {
+    "passage": "een AI-datacenter stop te zetten dat zonder toestemming gebouwd werd",
+    "beslissing": "verwerkt",
+    "toelichting": "Nu staat er dat de bouw moest stoppen nadat die zonder toestemming begon, met 'zou' om de onbevestigde status te tonen."
+  },
+  {
+    "passage": "De bedrijven zeggen dat de zwaktes al altijd in de wiskunde zaten",
+    "beslissing": "verwerkt",
+    "toelichting": "Toegevoegd dat het volgens de bedrijven los staat van Anthropics lattice-onderzoek, met korte uitleg van de term."
+  },
+  {
+    "passage": "**Status:** Volgens de maker",
+    "beslissing": "verwerkt",
+    "toelichting": "Bij elk hoofdonderwerp is één hype-meterstand met één zin uitleg toegevoegd."
+  },
+  {
+    "passage": "Europese Commissie bereidt volgens ingewijden AI Act-onderzoeken voor",
+    "beslissing": "verwerkt",
+    "toelichting": "AI Act, agents, NIST, API en agentic AI worden nu bij eerste gebruik kort uitgelegd."
+  }
+]
