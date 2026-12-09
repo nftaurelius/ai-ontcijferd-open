@@ -1,0 +1,92 @@
+[
+  {
+    "ernst": "kritiek",
+    "passage": "Wie een onderzoeksgroep wil laten profiteren, moet ook begeleiding bieden.",
+    "probleem": "Het onderzoek test geen begeleiding. Uit het beperkte effect van gratis toegang volgt niet dat begeleiding noodzakelijk is of betere resultaten oplevert.",
+    "voorstel": "Schrap deze aanbeveling als onderzoeksconclusie. Beperk de duiding tot wat is getest: gratis toegang voor onderzoekers die coding agents nog niet gebruikten."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "Een organisatie die AI-tools aan personeel geeft, zal meer gebruik zien.",
+    "probleem": "Dit veralgemeent één experiment bij sociale wetenschappers tot een zekere uitkomst voor alle organisaties, werknemers en AI-tools.",
+    "voorstel": "Beperk de conclusie tot de onderzochte groep. Presenteer een eventuele toepassing op Vlaamse werkgevers als een open vraag, niet als een voorspeld resultaat."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Ze rondden niet méér papers af, en de kwaliteit lag niet hoger dan bij de controlegroep.",
+    "probleem": "De termijn van zes maanden ontbreekt bij deze uitkomst. Bovendien mat het onderzoek kwaliteit met een automatische AI-beoordelaar; het stelde geen algemene gelijkwaardigheid van wetenschappelijke kwaliteit vast. De latere toelichting herstelt die stellige eerste formulering onvoldoende.",
+    "voorstel": "Vermeld bij de conclusie dat na zes maanden geen hogere paperoutput werd gevonden en dat de automatische kwaliteitsscores niet te onderscheiden waren van die van de controlegroep."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "De auteurs vermoeden dat de winst vooral bij die enthousiaste vroege gebruikers zit.",
+    "probleem": "De vergelijking met vroege gebruikers toont samenhang, geen bewezen effect van coding agents. Ook ontbreekt een belangrijke verklaring uit de bron: de deelnemers gingen AI vooral voor code en databeheer gebruiken, niet voor de meeste andere onderzoekstaken, en besteedden niet minder onderzoekstijd aan coderen.",
+    "voorstel": "Maak expliciet dat de betere resultaten van vroege gebruikers niet causaal zijn aangetoond. Voeg de beperkte uitbreiding naar andere onderzoekstaken toe als mogelijke verklaring volgens de auteurs."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "YouTube rolt uit dat volledig AI-gegenereerde tracks geen deel krijgen van de uitkeringen uit muziekabonnementen.",
+    "probleem": "De lopende uitrol wordt als vastgesteld feit beschreven, terwijl de directe bron YouTube zelf is. Het statuslabel en de latere bronvermelding vervangen de vereiste toeschrijving bij de bedrijfsclaim niet.",
+    "voorstel": "Schrijf de aangekondigde uitrol en werking van de stemdetectie rechtstreeks toe aan YouTube. Maak onderscheid tussen een aankondiging en onafhankelijk vastgestelde uitvoering."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "TechCrunch bevestigt de uitsluiting van volledig AI-tracks via Suno, dat zich erbij aansluit.",
+    "probleem": "TechCrunch beschrijft dat Suno instemt met YouTubes besluit. Dat is geen onafhankelijke controle van de uitvoering of de precieze uitsluiting van abonnementsuitkeringen. Suno is bovendien zelf een betrokken bedrijf.",
+    "voorstel": "Beschrijf TechCrunch als bron voor Suno's reactie. Vermeld expliciet dat de uitvoering van YouTubes maatregelen niet onafhankelijk is bevestigd."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "YouTube en Suno scherpen de regels voor AI-muziek aan.",
+    "probleem": "YouTube kondigt beperkingen aan, maar Suno stelt een label voor dat juist ruimte moet behouden voor AI-muziek met beperkte menselijke inbreng. Beide ontwikkelingen als een aanscherping voorstellen verdoezelt dat verschil.",
+    "voorstel": "Maak in de kop en de samenvatting onderscheid tussen YouTubes beperkingen en Suno's voorstel om menselijke inbreng te labelen."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Volgens hem heeft AI veel geduld, speelt er geen emotie mee en kent het veel onderwerpen.",
+    "probleem": "Latré zegt dat emoties bij de onderhandelingen 'veel minder' meespelen. Het concept maakt daarvan de absolute claim dat er geen emotie meespeelt.",
+    "voorstel": "Behoud de beperking uit de bron en schrijf dat emoties volgens Latré minder zouden meespelen."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "https://vrtnews.be/p.WkjXdJb5W",
+    "probleem": "Beide links in het onderdeel over het conclaaf gebruiken een ander domein dan de aangeleverde VRT-bron. Daardoor is niet gewaarborgd dat de lezer de bedoelde bron opent. In de bronnenlijst staat wel het juiste adres.",
+    "voorstel": "Vervang beide links door https://vrtnws.be/p.WkjXdJb5W."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "De beloftes over privacy komen van Meta zelf.",
+    "probleem": "De privacybespreking vermeldt de scheiding van advertentiesystemen, maar laat een relevante andere gegevensbestemming weg. Meta zegt dat gebruikers kunnen kiezen of interacties voor training en verbetering van AI worden gebruikt. Het bedrijf maakt daarbij een uitzondering voor interacties met privéberichten.",
+    "voorstel": "Voeg deze trainingsinstelling en de door Meta genoemde uitzondering toe, duidelijk toegeschreven aan Meta. Maak onderscheid tussen advertentiegebruik en modeltraining."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Artificial Analysis meldt dat Muse Ember 1.1 41 scoort op zijn eigen index, maar meer hallucineert",
+    "probleem": "De score mist de vereiste uitleg over wat de index meet en niet meet. De beschikbare vergelijking van vijf punten met de voorganger ontbreekt eveneens. 'Meer hallucineert' heeft geen expliciete vergelijkingsbasis en het vakwoord wordt niet uitgelegd.",
+    "voorstel": "Geef de vergelijking met de voorganger en leg hallucineren uit als onjuiste informatie produceren. Controleer de indexmethodologie vóór publicatie; laat de losse score weg als meetbereik en beperkingen niet kunnen worden onderbouwd."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Artificial Analysis zegt dat topmodellen zijn nieuwe browserbenchmark voor kantoorwerk in Excel, Word en PowerPoint bijna perfect halen",
+    "probleem": "De test wordt te breed voorgesteld. Het gaat om 52 taken met screenshots, klikken en toetsaanslagen, niet om een algemene meting van kantoorwerk. De tekst noemt niet wat de test buiten beschouwing laat.",
+    "voorstel": "Vermeld de 52 afgebakende taken en de gebruikte bediening. Maak duidelijk dat bijna perfecte prestaties op deze test niet aantonen dat modellen alle kantoorwerk betrouwbaar uitvoeren."
+  },
+  {
+    "ernst": "klein",
+    "passage": "Ethan Mollick vraagt hoe veiligheid bij steeds sterkere open-weight-modellen moet worden aangepakt",
+    "probleem": "Het vakwoord 'open-weight-modellen' wordt niet uitgelegd. De radar bevat ook andere onverklaarde termen, zoals 'browserbenchmark' en 'codetools'.",
+    "voorstel": "Leg vakwoorden bij eerste gebruik kort uit. Open-weight-modellen zijn modellen waarvan de getrainde modelgewichten beschikbaar zijn."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "## YouTube en Suno scherpen de regels voor AI-muziek aan",
+    "probleem": "YouTubes aankondiging dateert van 4 december, buiten het etmaal waarop deze dagbrief betrekking heeft. Door haar naast Suno's aankondiging van 7 december te plaatsen zonder datum, lijkt het één actuele ontwikkeling.",
+    "voorstel": "Dateer YouTubes aankondiging en behandel die als eerdere context bij Suno's nieuwe reactie. Controleer ook de publicatiedatum van het Anthropic-werkdocument voordat het als nieuws van dit etmaal wordt gepresenteerd."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "## Vandaag in het kort",
+    "probleem": "In het volledige concept ontbreekt de voorgeschreven hype-meter. Daardoor ontbreekt ook de expliciete afweging tussen aandacht en verwachte impact voor Vlaanderen.",
+    "voorstel": "Voeg bij elk hoofdonderwerp één van de vijf toegestane standen toe, met één zin uitleg. Baseer de keuze op aandacht tegenover verwachte Vlaamse impact, niet alleen op technische mogelijkheden of bronzekerheid."
+  }
+]

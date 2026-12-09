@@ -1,0 +1,77 @@
+[
+  {
+    "passage": "Wie een onderzoeksgroep wil laten profiteren, moet ook begeleiding bieden.",
+    "beslissing": "verwerkt",
+    "toelichting": "Geschrapt; de duiding beperkt zich nu tot wat getest is, namelijk gratis toegang."
+  },
+  {
+    "passage": "Een organisatie die AI-tools aan personeel geeft, zal meer gebruik zien.",
+    "beslissing": "verwerkt",
+    "toelichting": "Vervangen door een beperking tot de onderzochte groep en een open vraag voor Vlaamse werkgevers."
+  },
+  {
+    "passage": "Ze rondden niet méér papers af, en de kwaliteit lag niet hoger dan bij de controlegroep.",
+    "beslissing": "verwerkt",
+    "toelichting": "Termijn van zes maanden toegevoegd en kwaliteit toegeschreven aan de automatische beoordelaar."
+  },
+  {
+    "passage": "De auteurs vermoeden dat de winst vooral bij die enthousiaste vroege gebruikers zit.",
+    "beslissing": "verwerkt",
+    "toelichting": "Niet-causale aard van de vergelijking benadrukt en de beperkte uitbreiding naar andere taken als mogelijke verklaring toegevoegd."
+  },
+  {
+    "passage": "YouTube rolt uit dat volledig AI-gegenereerde tracks geen deel krijgen van de uitkeringen uit muziekabonnementen.",
+    "beslissing": "verwerkt",
+    "toelichting": "Nu rechtstreeks aan YouTube toegeschreven als aankondiging, zonder onafhankelijke bevestiging van de uitvoering."
+  },
+  {
+    "passage": "TechCrunch bevestigt de uitsluiting van volledig AI-tracks via Suno, dat zich erbij aansluit.",
+    "beslissing": "verwerkt",
+    "toelichting": "TechCrunch is nu bron voor Suno's reactie; het ontbreken van onafhankelijke controle is vermeld."
+  },
+  {
+    "passage": "YouTube en Suno scherpen de regels voor AI-muziek aan.",
+    "beslissing": "verwerkt",
+    "toelichting": "Kop en samenvatting maken nu onderscheid tussen YouTubes beperking en Suno's label."
+  },
+  {
+    "passage": "Volgens hem heeft AI veel geduld, speelt er geen emotie mee en kent het veel onderwerpen.",
+    "beslissing": "verwerkt",
+    "toelichting": "Aangepast naar de bron: emoties spelen volgens Latré veel minder mee."
+  },
+  {
+    "passage": "https://vrtnews.be/p.WkjXdJb5W",
+    "beslissing": "verwerkt",
+    "toelichting": "Beide links vervangen door het juiste domein vrtnws.be."
+  },
+  {
+    "passage": "De beloftes over privacy komen van Meta zelf.",
+    "beslissing": "verwerkt",
+    "toelichting": "Trainingsinstelling en uitzondering voor privéberichten toegevoegd, toegeschreven aan Meta."
+  },
+  {
+    "passage": "Artificial Analysis meldt dat Muse Ember 1.1 41 scoort op zijn eigen index, maar meer hallucineert",
+    "beslissing": "verwerkt",
+    "toelichting": "Vergelijking met de voorganger toegevoegd, hallucineren uitgelegd en de losse score geschrapt omdat de methodologie ontbreekt."
+  },
+  {
+    "passage": "Artificial Analysis zegt dat topmodellen zijn nieuwe browserbenchmark voor kantoorwerk in Excel, Word en PowerPoint bijna perfect halen",
+    "beslissing": "verwerkt",
+    "toelichting": "52 taken en de bediening vermeld, met de beperking dat dit geen algemeen kantoorwerk meet."
+  },
+  {
+    "passage": "Ethan Mollick vraagt hoe veiligheid bij steeds sterkere open-weight-modellen moet worden aangepakt",
+    "beslissing": "verwerkt",
+    "toelichting": "Open-weight-modellen uitgelegd; de andere termen zijn in de herschreven radarpunten verduidelijkt of vervallen."
+  },
+  {
+    "passage": "## YouTube en Suno scherpen de regels voor AI-muziek aan",
+    "beslissing": "verwerkt",
+    "toelichting": "YouTubes aankondiging gedateerd op 4 december als context bij Suno; nakijkopmerking over de datum van het Anthropic-document toegevoegd."
+  },
+  {
+    "passage": "## Vandaag in het kort",
+    "beslissing": "verwerkt",
+    "toelichting": "Hype-meter met de toegestane standen en één zin uitleg per onderwerp toegevoegd."
+  }
+]
