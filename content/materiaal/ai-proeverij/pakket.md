@@ -48,7 +48,7 @@ personaliseren: |
   - Vervang de verzonnen voorbeelden door voorbeelden uit de eigen gemeente of vereniging, maar houd ze verzonnen: geen echte namen of gegevens.
   - Maak de demo's vooraf één keer zelf en zet je eigen resultaat op de plekken [RESULTAAT_DEMO] in de dia's en op de proefkaarten.
   - Laat de grenzen van het dessert staan: de agent verstuurt, koopt, publiceert en meldt zich nergens aan; de laatste klik blijft bij de lesgever.
-  - Bij [LINK_NIVEAUCHECK] kun je https://aiontcijferd.be/niveaucheck invullen, of je eigen versie van het pakket Niveaucheck (AO-00). Instap N1 bestaat nog niet als open pakket: vul bij [VOLGENDE_SESSIES] je eigen vervolgaanbod in, of schrap die regel.
+  - Bij [LINK_NIVEAUCHECK] kun je https://aiontcijferd.be/niveaucheck invullen, of je eigen versie van het pakket Niveaucheck (AO-00). Bij [VOLGENDE_SESSIES] noem je je eigen vervolgaanbod, zoals een sessie met het pakket Instap N1 (AO-02).
   - Toolnamen en prijzen staan alleen in de toolbijlage. Werk die bij met de datum van vandaag en zet [NAKIJKEN] bij wat je niet kon nagaan.
 ---
 
@@ -93,9 +93,9 @@ Elke gang duurt tien minuten: de tafel leest de taak op de proefkaart, kijkt mee
 
 Elk document zit erin als PDF om te printen, als Word-bestand om aan te passen en als platte tekst (Markdown), de bron die je het makkelijkst met AI aanpast. De presentatie zit er ook in als PowerPoint. In de zip staan de bestanden in dezelfde mappen als in de handleiding.
 
-## Wat nog volgt
+## Wat hierna komt
 
-Het pakket verwijst naar de niveaucheck en naar een startsessie (Instap N1). De [niveaucheck](/niveaucheck) staat online en is ook als [pakket](/materiaal/niveaucheck) over te nemen: vul bij [LINK_NIVEAUCHECK] de link in. Instap N1 volgt; tot dan vul je bij [VOLGENDE_SESSIES] je eigen vervolgaanbod in, of laat je die regel weg.
+Het pakket verwijst naar de niveaucheck en naar een startsessie. De [niveaucheck](/niveaucheck) staat online en is ook als [pakket](/materiaal/niveaucheck) over te nemen: vul bij [LINK_NIVEAUCHECK] de link in. De startsessie is [Instap N1](/materiaal/instap-n1): de eerste les waarin deelnemers zelf met AI werken.
 
 ## Versies
 

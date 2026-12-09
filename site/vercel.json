@@ -5,6 +5,16 @@
   "ignoreCommand": "git diff --quiet HEAD^ HEAD -- . ../content",
   "redirects": [
     {
+      "source": "/materiaal/instap-1",
+      "destination": "/materiaal/instap-n1",
+      "permanent": true
+    },
+    {
+      "source": "/materiaal/instap-1.zip",
+      "destination": "/materiaal/instap-n1.zip",
+      "permanent": true
+    },
+    {
       "source": "/:pad*",
       "has": [
         {
