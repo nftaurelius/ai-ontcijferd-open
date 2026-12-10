@@ -1,9 +1,10 @@
 ---
 titel: "AI op je werk: digitale transformatie begint bij taken"
-samenvatting: "Een lezing over wat AI verandert aan je werk. Niet de tools zijn het vertrekpunt, maar de taken in je job: welke kan AI al, welke samen, en welke blijven van jou."
+samenvatting: "Een lezing voor iedereen die met anderen samenwerkt. Hoe zet je AI zinvol in, als zelfstandige, in een kmo, een organisatie, een dienst of een afdeling? Digitale transformatie begint niet bij een tool, maar bij je taken. Samen overlopen we hoe je je takenpakket in kaart brengt, beslist wat AI kan overnemen en wat niet, en daar een plan van maakt dat je collega's mee dragen."
 soort: lezing
 status: in-voorbereiding
 volgorde: 60
-voor: ["Werk", "Bibliotheken"]
+voor: ["Werk", "Zelfstandigen", "Lokale overheden", "Bibliotheken"]
+deelnemers: "Iedereen die met anderen samenwerkt: zelfstandigen, medewerkers van kmo's, organisaties en diensten."
 licentie: "CC BY 4.0"
 ---
