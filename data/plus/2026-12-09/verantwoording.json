@@ -1,0 +1,77 @@
+[
+  {
+    "passage": "dat is de goedkoopste maatregel uit het advies",
+    "beslissing": "verwerkt",
+    "toelichting": "De kostenrangschikking is geschrapt; alleen de aanbeveling om multifactorauthenticatie in te schakelen blijft."
+  },
+  {
+    "passage": "Mediaan betekent dat de helft van de werknemers meer krijgt en de helft minder.",
+    "beslissing": "verwerkt",
+    "toelichting": "Vervangen door de mediaan als middelste waarde van gemeten stijgingen, met de vermelding dat de bron de eenheid niet noemt."
+  },
+  {
+    "passage": "Wie in tech werkt, ziet dat de mediaan stilstaat. Het extra geld gaat naar specifieke profielen zoals AI-engineers en naar instappers.",
+    "beslissing": "verwerkt",
+    "toelichting": "Nu staat er een kleine positieve stijging van 0,12 procent exclusief indexatie, en 'nog wel' budgetten voor bepaalde profielen; ook de samenvatting is aangepast."
+  },
+  {
+    "passage": "Een studie van back-upbedrijf Veeam wijst dezelfde kant op.",
+    "beslissing": "verwerkt",
+    "toelichting": "Veeam is nu een apart signaal over perceptie dat de CCB-claim niet bevestigt."
+  },
+  {
+    "passage": "Dezelfde dag meldde verzekeraar AG Insurance dat bij een beveiligingsincident mogelijk kopieën van klantgegevens zijn buitgemaakt.",
+    "beslissing": "verwerkt",
+    "toelichting": "Het incident staat in een eigen alinea met de expliciete vermelding dat de bron geen verband met AI legt."
+  },
+  {
+    "passage": "Bij SharePoint was daarvoor een account met rechten om inhoud toe te voegen of te bewerken nodig.",
+    "beslissing": "verwerkt",
+    "toelichting": "De bevinding is beperkt tot de geteste servers, toegeschreven aan OpenAI en aangevuld met de waarschuwing dat versies en configuraties het risico veranderen."
+  },
+  {
+    "passage": "en altijd vergeleken met zorg zonder AI",
+    "beslissing": "verwerkt",
+    "toelichting": "Vervangen door de genuanceerde formulering 'doorgaans' van de academies."
+  },
+  {
+    "passage": "Dit is een advies, geen regelgeving.",
+    "beslissing": "verwerkt",
+    "toelichting": "Onderscheid gemaakt met de bestaande AI-geletterdheidsplicht uit de AI-verordening die de academies aanhalen."
+  },
+  {
+    "passage": "Courthouse News koppelt de weigering in de kop aan Ecaussinnes.",
+    "beslissing": "verwerkt",
+    "toelichting": "De toeschrijving is geschrapt en er staat een NAKIJKEN-commentaar voor rechtstreekse controle."
+  },
+  {
+    "passage": "160 megawatt (het vermogen dat het gebouw vol servers zou gebruiken)",
+    "beslissing": "verwerkt",
+    "toelichting": "Alleen nog uitleg van megawatt als eenheid van vermogen, met de opmerking dat de bron de betekenis van 160 MW niet preciseert."
+  },
+  {
+    "passage": "Gemeenten die een aanvraag voor een datacenter krijgen, zien dat zo'n vergunning ook geweigerd kan worden. Waarom, weten we nog niet.",
+    "beslissing": "verwerkt",
+    "toelichting": "De 'Voor wie'-les is geschrapt; het onderwerp blijft een kort signaal met een NAKIJKEN-commentaar."
+  },
+  {
+    "passage": "De studie zelf is niet ingezien.",
+    "beslissing": "verwerkt",
+    "toelichting": "Vervangen door wat het bericht niet vermeldt, met de controle van de oorspronkelijke studies in HTML-commentaar."
+  },
+  {
+    "passage": "**Status:** Eén bron",
+    "beslissing": "verwerkt",
+    "toelichting": "Per uitgewerkt onderwerp is een hype-meterstand met één zin uitleg toegevoegd; het Wallonië-signaal is te dun voor een stand."
+  },
+  {
+    "passage": "Microsoft roept in een blog en white paper het Amerikaanse Congres op om in de eerste helft van 2027 een AI-veiligheidswet aan te nemen",
+    "beslissing": "verwerkt",
+    "toelichting": "Het label 'nog niet bevestigd' is weggehaald en vermeld is dat Microsoft de oproep zelf publiceert, met een kanttekening bij de risico-inschattingen."
+  },
+  {
+    "passage": "Daarin zouden bedrijven AI-aanvallen voor het eerst als grotere dreiging zien dan ransomware",
+    "beslissing": "verwerkt",
+    "toelichting": "Ransomware, phishing, AI-engineer, AI-geletterdheid en .NET zijn kort uitgelegd of vereenvoudigd."
+  }
+]

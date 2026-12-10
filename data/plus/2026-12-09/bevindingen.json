@@ -1,0 +1,92 @@
+[
+  {
+    "ernst": "kritiek",
+    "passage": "dat is de goedkoopste maatregel uit het advies",
+    "probleem": "De bron vergelijkt geen kosten van beveiligingsmaatregelen. Deze rangschikking is niet onderbouwd.",
+    "voorstel": "Schrap de kostenvergelijking. Behoud de aanbeveling om multifactorauthenticatie in te schakelen."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "Mediaan betekent dat de helft van de werknemers meer krijgt en de helft minder.",
+    "probleem": "De bron vermeldt niet of de mediaan over werknemers, bedrijven of andere waarnemingen is berekend. Bovendien kunnen meerdere waarnemingen gelijk zijn aan de mediaan; de verdeling is niet noodzakelijk strikt half erboven en half eronder.",
+    "voorstel": "Omschrijf de mediaan als de middelste waarde van de gerangschikte gemeten salarisstijgingen. Doe geen uitspraak over het aandeel werknemers zonder de onderzoeksmethode."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Wie in tech werkt, ziet dat de mediaan stilstaat. Het extra geld gaat naar specifieke profielen zoals AI-engineers en naar instappers.",
+    "probleem": "De gemelde stijging bedraagt 0,12 procent, niet nul, en is exclusief indexatie. Die cruciale beperking verdwijnt hier en in de samenvatting over stagnerende techlonen. De bron zegt bovendien dat budgetten 'nog wel' naar bepaalde profielen gaan, niet dat al het extra geld daarheen gaat.",
+    "voorstel": "Behoud bij de conclusie de kleine positieve stijging en de uitsluiting van indexatie. Vermijd een exclusieve verdeling van de loonbudgetten."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Een studie van back-upbedrijf Veeam wijst dezelfde kant op.",
+    "probleem": "Het CCB spreekt over snellere aanvallen en sneller misbruik van kwetsbaarheden. De Veeam-studie gaat volgens Data News over de dreigingsperceptie van bedrijven. Dat is geen bevestiging van de versnelling, ook niet met de latere kanttekening.",
+    "voorstel": "Presenteer dit als een afzonderlijk signaal over bezorgdheid bij bedrijven, niet als steunbewijs voor de CCB-claim."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Dezelfde dag meldde verzekeraar AG Insurance dat bij een beveiligingsincident mogelijk kopieën van klantgegevens zijn buitgemaakt.",
+    "probleem": "Door het incident direct onder de claim over AI-aanvallen te plaatsen, kan de indruk ontstaan dat AI bij deze aanval betrokken was. De bron maakt juist expliciet onderscheid tussen dit incident en de algemene CCB-waarschuwing.",
+    "voorstel": "Maak expliciet dat de bron geen verband legt tussen AI en het incident bij AG Insurance."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Bij SharePoint was daarvoor een account met rechten om inhoud toe te voegen of te bewerken nodig.",
+    "probleem": "OpenAI beperkt deze bevinding tot de geteste SharePoint-server. Het concept bewaart die beperking bij Exchange, maar veralgemeent vervolgens naar SharePoint als geheel. De bron benadrukt juist dat versies en configuraties het risico kunnen veranderen.",
+    "voorstel": "Beperk ook de SharePoint-bevinding tot de geteste server en schrijf haar expliciet toe aan OpenAI."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "en altijd vergeleken met zorg zonder AI",
+    "probleem": "De academies noemen zorg met AI tegenover bestaande zorg zonder AI 'doorgaans' de relevante vergelijking. 'Altijd' maakt van die genuanceerde aanbeveling een absolute eis.",
+    "voorstel": "Behoud de beperking 'doorgaans' en maak duidelijk dat het om de aanbevolen vergelijking gaat."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Dit is een advies, geen regelgeving.",
+    "probleem": "Dat klopt voor het advies zelf, maar de bron vermeldt ook een bestaande wettelijke verplichting: organisaties die AI gebruiken moeten sinds 2 februari 2025 zorgen voor voldoende AI-geletterdheid. Zonder dat onderscheid lijkt alles in dit onderdeel vrijblijvend.",
+    "voorstel": "Onderscheid de aanbevelingen van de bestaande verplichting rond AI-geletterdheid, die de academies volgens Numerikare eveneens aanhalen."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "Courthouse News koppelt de weigering in de kop aan Ecaussinnes.",
+    "probleem": "De opgegeven Courthouse News-kop luidt 'New setback for Google as Belgium data center permit rejected' en noemt Ecaussinnes niet. De plaatsnaam staat alleen in de omschrijving van de verwante berichtgeving. De bewering over wat de kop zegt, wordt dus niet gedragen.",
+    "voorstel": "Schrap deze toeschrijving aan de kop. Controleer de publicatie rechtstreeks voordat je Ecaussinnes aan Courthouse News toeschrijft."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "160 megawatt (het vermogen dat het gebouw vol servers zou gebruiken)",
+    "probleem": "De bron noemt 160 MW, maar specificeert niet of dit aansluitvermogen, IT-vermogen of totaal gepland vermogen is. De uitleg presenteert het getal ten onrechte als het vaststaande stroomverbruik van het hele gebouw.",
+    "voorstel": "Leg alleen uit dat megawatt een eenheid van vermogen is. Vermeld dat de bron niet preciseert waarop de 160 MW betrekking heeft."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Gemeenten die een aanvraag voor een datacenter krijgen, zien dat zo'n vergunning ook geweigerd kan worden. Waarom, weten we nog niet.",
+    "probleem": "Dit biedt geen concrete Vlaamse vertaalslag. Zonder weigeringsgrond of bevoegde instantie valt uit dit Waalse besluit geen bruikbare les voor een Vlaamse gemeente af te leiden.",
+    "voorstel": "Beperk het onderwerp voorlopig tot een kort signaal. Voeg pas een praktische gemeentelijke les toe wanneer de beslissingsgrond en de relevantie voor Vlaanderen zijn onderbouwd."
+  },
+  {
+    "ernst": "klein",
+    "passage": "De studie zelf is niet ingezien.",
+    "probleem": "Dit beschrijft de redactionele werkwijze in plaats van de inhoudelijke bronbeperking. Ook 'De beschikbare tekst zegt niet' bij Randstad is zo'n procesverwijzing.",
+    "voorstel": "Benoem welke relevante onderzoeksgegevens de geraadpleegde berichtgeving niet vermeldt. Zet de noodzaak om de oorspronkelijke studies te controleren in een HTML-commentaar."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "**Status:** Eén bron",
+    "probleem": "Het concept bevat nergens een hype-meter. De statuslabels geven informatie over bronzekerheid, maar beoordelen niet de verhouding tussen aandacht en verwachte impact voor Vlaanderen.",
+    "voorstel": "Voeg per uitgewerkt onderwerp een verdedigbare stand uit de voorgeschreven vijf standen toe, met één zin uitleg. Behoud de bronstatus daarnaast als afzonderlijke informatie."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Microsoft roept in een blog en white paper het Amerikaanse Congres op om in de eerste helft van 2027 een AI-veiligheidswet aan te nemen",
+    "probleem": "De toevoeging 'nog niet bevestigd' behandelt deze oproep als een onbevestigd gerucht, terwijl Microsofts eigen blog de oproep rechtstreeks documenteert. Voor de vraag óf Microsoft dit vraagt, is dat een primaire bron; voor Microsofts onderliggende risico-inschattingen niet.",
+    "voorstel": "Maak duidelijk dat Microsoft de oproep zelf publiceert. Reserveer onzekerheidslabels voor inhoudelijke claims die niet onafhankelijk zijn bevestigd."
+  },
+  {
+    "ernst": "klein",
+    "passage": "Daarin zouden bedrijven AI-aanvallen voor het eerst als grotere dreiging zien dan ransomware",
+    "probleem": "Ransomware wordt bij het eerste gebruik niet uitgelegd. Ook onder meer phishing, AI-engineer, .NET en AI-geletterdheid blijven zonder toegankelijke uitleg.",
+    "voorstel": "Licht elk noodzakelijk vakwoord bij het eerste gebruik kort toe. Schrap technische namen die voor het begrip van de kern niet nodig zijn."
+  }
+]
