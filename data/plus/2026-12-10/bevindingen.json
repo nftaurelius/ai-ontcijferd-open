@@ -1,0 +1,128 @@
+[
+  {
+    "ernst": "kritiek",
+    "passage": "het gemiddelde ligt ruim tienmaal hoger",
+    "probleem": "Voor elektriciteit is de verhouding 2,9 / 0,33 ongeveer 8,8, niet ruim tien. Bovendien blijft onduidelijk welke verbruiksmaat hier wordt vergeleken.",
+    "voorstel": "Vermeld dat het gemiddelde elektriciteitsverbruik ongeveer 8,8 keer de mediaan bedraagt."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "ongeveer 60% van de accounts die voor menselijke beoordeling in aanmerking kwamen, eerder ingrijpen gekregen",
+    "probleem": "OpenAI rapporteert geen werkelijk ontvangen ingrepen bij deze 60%. Het gaat om een retrospectieve schatting: deze accounts zouden met de nieuwe maatregelen eerder een ingreep hebben gekregen.",
+    "voorstel": "Maak de voorwaardelijke aard expliciet en schrijf dit toe aan een schatting van OpenAI."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Accounts met de ingrepen stuurden gemiddeld 43% minder berichten die op risico voor anderen wijzen.",
+    "probleem": "De vergelijkingsbasis ontbreekt. OpenAI vergelijkt tijdens de uitrol accounts met ingeschakelde maatregelen met accounts zonder die maatregelen. Dit cijfer meet risicoberichten, niet daadwerkelijk voorkomen geweld.",
+    "voorstel": "Noem de controlegroep en beperk de conclusie expliciet tot het gemeten berichtgedrag."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "De opwekking van de elektriciteit voegt mediaan 0,91 milliliter toe",
+    "probleem": "‘Voegt toe’ suggereert dat de afzonderlijke medianen optelbaar zijn. OpenAI waarschuwt uitdrukkelijk dat ze niet verschillende onderdelen van dezelfde vraag voorstellen.",
+    "voorstel": "Presenteer 0,91 milliliter als een afzonderlijke mediaan en vermeld dat de medianen niet mogen worden opgeteld."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "De opwekking van de elektriciteit voegt mediaan 0,91 milliliter toe",
+    "probleem": "Bij indirect waterverbruik ontbreekt het gemiddelde van 11 milliliter. Bij uitstoot ontbreekt het gemiddelde van 1,5 gram CO₂-equivalent. Daardoor verdwijnt daar juist het grote verschil tussen typische en gemiddelde vragen.",
+    "voorstel": "Neem ook deze gemiddelden op, met de beperking tot Amerikaanse locaties en zonder afzonderlijke medianen op te tellen."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "een typische vraag aan ChatGPT of Codex",
+    "probleem": "De meeteenheid blijft onvoldoende afgebakend. Volgens OpenAI omvat één verzoek alle stappen om het te beantwoorden, waaronder zoekopdrachten, beelden en audio, plus koeling en reservecapaciteit.",
+    "voorstel": "Leg kort uit wat OpenAI onder één vraag rekent, zodat lezers het cijfer niet uitsluitend op een korte tekstvraag betrekken."
+  },
+  {
+    "ernst": "klein",
+    "passage": "Wat het zegt over het trainen van modellen, is hier niet te zien.",
+    "probleem": "Dit beschrijft de redactionele informatiepositie in plaats van de reikwijdte van de gepubliceerde cijfers.",
+    "voorstel": "Beperk de zichtbare tekst tot wat de cijfers meten: het beantwoorden van verzoeken in juli 2026. Laat de controle op trainingskosten in het HTML-commentaar."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "**Status:** Bevestigd",
+    "probleem": "Bij het Google-dossier is niet vastgesteld dat AFP en het signaal via Le Soir onafhankelijk zijn. Het HTML-commentaar maakt die beperking niet zichtbaar voor de lezer, terwijl twee onafhankelijke bronnen vereist zijn of hun ontbreken expliciet moet worden gemeld.",
+    "voorstel": "Controleer de onafhankelijkheid vóór publicatie of vermeld zichtbaar dat onafhankelijke bevestiging naast AFP ontbreekt. Gebruik de verwijzing naar Le Soir niet als bewezen tweede bevestiging."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "een vergunningsinstantie kan één volledig project eisen in plaats van een aanvraag die achteraf sterk wordt herzien",
+    "probleem": "De bron beschrijft wat een Waalse woordvoerder in dit dossier eist. Dat onderbouwt geen algemene bevoegdheid van vergunningsinstanties, en zeker geen toepassing op het Vlaamse vergunningsrecht.",
+    "voorstel": "Beperk de vaststelling tot dit Waalse dossier. Formuleer een eventuele Vlaamse toepassing als aandachtspunt of vraag, niet als algemene juridische les."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "Het advies is niet bindend.",
+    "probleem": "Medi-Sfeer vermeldt de juridische status van het advies niet. De kwalificatie is dus niet onderbouwd door de beschikbare bron.",
+    "voorstel": "Schrap de uitspraak of verifieer de juridische status in een primaire bron."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Wat de aanbevelingen concreet voor Vlaamse ziekenhuizen betekenen, staat er niet bij.",
+    "probleem": "De bron noemt wel concrete taken voor zorginstellingen: selectie, aankoop, monitoring, incidentbeheer, updates en stopzetting organiseren. Ook noemt ze AI-geletterdheid en deskundig menselijk toezicht. De formulering verbergt die bruikbare vertaalslag.",
+    "voorstel": "Onderscheid het ontbreken van Vlaamse uitvoeringsbesluiten van de concrete aanbevelingen die Vlaamse ziekenhuizen kunnen beoordelen."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "Het is een preprint (nog niet door vakgenoten beoordeeld).",
+    "probleem": "De arXiv-pagina toont een indiening, maar vermeldt niet of het onderzoek elders door vakgenoten is beoordeeld. Publicatie op arXiv bewijst op zichzelf niet dat zo'n beoordeling ontbreekt.",
+    "voorstel": "Beperk dit tot publicatie op arXiv, of controleer de beoordelingsstatus voordat je die expliciet ontkent."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "kan voor beveiligingsupdates niet op een AI-agent vertrouwen",
+    "probleem": "Dit veralgemeent een specifieke test naar alle beveiligingsupdates en alle AI-agenten. PatchlessBench onderzoekt het herkennen van ernstige fixes vóór een officiële waarschuwing, met acht geteste configuraties.",
+    "voorstel": "Beperk de waarschuwing tot uitsluitend vertrouwen op de geteste soort agenten voor het ontdekken van nog niet aangekondigde beveiligingsfixes."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "31 fixes werden door geen enkele agent opgemerkt",
+    "probleem": "Een belangrijke verdieping ontbreekt: bij 22 van die 31 fixes was minstens 90% van de gewijzigde code tijdens minstens één poging aan een agent getoond. De missers zijn dus niet simpelweg te verklaren doordat de code nooit werd bekeken.",
+    "voorstel": "Voeg deze kanttekening toe en vermeld dat elke configuratie drie pogingen kreeg."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Dat is een tweede hand-bericht over andermans oordeel, geen onderzocht feit.",
+    "probleem": "De bron laat niet toe vast te stellen of de kritiek op Anthropic onderzocht is. Dat VRT andermans twijfels rapporteert, maakt die kritiek niet automatisch ononderzocht.",
+    "voorstel": "Behoud de toeschrijving aan VRT en de genoemde critici. Zeg hoogstens dat hiermee niet vaststaat dat Anthropic zijn principes schendt."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "de video toont geen kwaliteit bij dialect of lawaai",
+    "probleem": "Alleen de beschrijving van RoboNuggets is beschikbaar. Daaruit kan niet worden vastgesteld wat de video wel of niet toont.",
+    "voorstel": "Beperk de kanttekening tot de beschrijving: die geeft geen informatie over prestaties bij dialect, lawaai of de verwerking van opgenomen spraak."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Volgens de maker van de [video]",
+    "probleem": "De productclaims komen van RoboNuggets, niet rechtstreeks van Google. Het herhaalde ‘volgens de maker’ kan worden gelezen als bevestiging door de productmaker. Beschikbaarheid in Vlaanderen en ondersteuning van Nederlands zijn evenmin vastgesteld.",
+    "voorstel": "Noem RoboNuggets expliciet als videokanaal. Controleer de genoemde Google-aankondiging en lokale beschikbaarheid voordat je dit als direct uitprobeerbare toepassing aanbeveelt."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "vier modellen scoren elk 84,6%",
+    "probleem": "De score verliest zijn betekenis zonder de scoringsregel: volgens Artificial Analysis slaagt 84,6% van de scenario's in alle vijf runs. Ook ontbreekt wat deze test niet aantoont.",
+    "voorstel": "Vermeld de scoringsregel en verduidelijk dat de score geen bewezen betrouwbaarheid voor elke echte agenda of inbox betekent."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Gemini Transcribe 1 en Transcribe Live 1: spraak-naar-tekst voor opnames tot 8 uur, 93 talen en tot 8 sprekers",
+    "probleem": "De formulering schrijft de specificaties aan beide modellen toe. De bron koppelt de acht uur, 93 talen en acht sprekers uitsluitend aan Transcribe 1.",
+    "voorstel": "Koppel deze specificaties expliciet aan Transcribe 1 en schrijf ze toe aan Google DeepMind."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "## Vandaag in het kort",
+    "probleem": "Het concept bevat nergens een hype-meter, hoewel de redactionele regels een stand met één zin uitleg voorschrijven.",
+    "voorstel": "Voeg bij de beoordeelde onderwerpen een van de vijf toegestane standen toe. Onderbouw die met de verhouding tussen aandacht en verwachte impact voor Vlaanderen; verzin geen gegevens over die aandacht."
+  },
+  {
+    "ernst": "klein",
+    "passage": "AI-agenten",
+    "probleem": "Meerdere vakwoorden worden niet bij hun eerste gebruik uitgelegd, waaronder AI-agenten, open-sourcecode, softwarebibliotheken, API en CO₂-equivalent. Dat beperkt de toegankelijkheid voor de geïnteresseerde leek.",
+    "voorstel": "Geef bij het eerste gebruik telkens een korte uitleg in een bijzin, of vervang het vakwoord door gewone taal."
+  }
+]

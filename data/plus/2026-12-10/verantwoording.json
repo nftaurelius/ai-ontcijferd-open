@@ -1,0 +1,107 @@
+[
+  {
+    "passage": "het gemiddelde ligt ruim tienmaal hoger",
+    "beslissing": "verwerkt",
+    "toelichting": "Vervangen door de correcte verhouding van ongeveer 8,8 voor elektriciteit, met vermelding van de maat."
+  },
+  {
+    "passage": "ongeveer 60% van de accounts die voor menselijke beoordeling in aanmerking kwamen, eerder ingrijpen gekregen",
+    "beslissing": "verwerkt",
+    "toelichting": "Nu als schatting van OpenAI en als terugblik geformuleerd, niet als werkelijk gegeven ingrepen."
+  },
+  {
+    "passage": "Accounts met de ingrepen stuurden gemiddeld 43% minder berichten",
+    "beslissing": "verwerkt",
+    "toelichting": "Vergelijking met accounts zonder maatregelen vermeld en conclusie beperkt tot berichtgedrag."
+  },
+  {
+    "passage": "De opwekking van de elektriciteit voegt mediaan 0,91 milliliter toe",
+    "beslissing": "verwerkt",
+    "toelichting": "Nu als afzonderlijke mediaan weergegeven, met OpenAI's waarschuwing dat medianen niet opgeteld mogen worden."
+  },
+  {
+    "passage": "De opwekking van de elektriciteit voegt mediaan 0,91 milliliter toe (gemiddelden ontbreken)",
+    "beslissing": "verwerkt",
+    "toelichting": "Gemiddelden van 11 milliliter en 1,5 gram toegevoegd, met de beperking tot Amerikaanse locaties."
+  },
+  {
+    "passage": "een typische vraag aan ChatGPT of Codex",
+    "beslissing": "verwerkt",
+    "toelichting": "Korte uitleg toegevoegd over wat OpenAI onder één vraag rekent."
+  },
+  {
+    "passage": "Wat het zegt over het trainen van modellen, is hier niet te zien.",
+    "beslissing": "verwerkt",
+    "toelichting": "Zichtbare zin vervangen door de reikwijdte van de cijfers; controle op training blijft in het HTML-commentaar."
+  },
+  {
+    "passage": "**Status:** Bevestigd",
+    "beslissing": "verwerkt",
+    "toelichting": "Onafhankelijkheid van Le Soir ten opzichte van AFP is niet vastgesteld, dus status 'Eén bron' en dit zichtbaar gemaakt."
+  },
+  {
+    "passage": "een vergunningsinstantie kan één volledig project eisen in plaats van een aanvraag die achteraf sterk wordt herzien",
+    "beslissing": "verwerkt",
+    "toelichting": "Beperkt tot wat de Waalse woordvoerder in dit dossier eist; Vlaamse toepassing blijft een open vraag."
+  },
+  {
+    "passage": "Het advies is niet bindend.",
+    "beslissing": "verwerkt",
+    "toelichting": "Geschrapt omdat de bron de juridische status niet vermeldt."
+  },
+  {
+    "passage": "Wat de aanbevelingen concreet voor Vlaamse ziekenhuizen betekenen, staat er niet bij.",
+    "beslissing": "verwerkt",
+    "toelichting": "De concrete taken voor zorginstellingen uit de bron toegevoegd; alleen het ontbreken van Vlaamse uitvoeringsregels blijft vermeld."
+  },
+  {
+    "passage": "Het is een preprint (nog niet door vakgenoten beoordeeld).",
+    "beslissing": "verwerkt",
+    "toelichting": "Beperkt tot publicatie op arXiv en de vaststelling dat de bron niets over beoordeling zegt."
+  },
+  {
+    "passage": "kan voor beveiligingsupdates niet op een AI-agent vertrouwen",
+    "beslissing": "verwerkt",
+    "toelichting": "Waarschuwing beperkt tot de geteste soort agenten en het ontdekken van nog niet aangekondigde fixes."
+  },
+  {
+    "passage": "31 fixes werden door geen enkele agent opgemerkt",
+    "beslissing": "verwerkt",
+    "toelichting": "Kanttekening over de 22 fixes waarvan de code getoond werd en de drie pogingen per configuratie toegevoegd."
+  },
+  {
+    "passage": "Dat is een tweede hand-bericht over andermans oordeel, geen onderzocht feit.",
+    "beslissing": "verwerkt",
+    "toelichting": "Vervangen door toeschrijving aan VRT en critici, met de beperking dat een schending niet vaststaat."
+  },
+  {
+    "passage": "de video toont geen kwaliteit bij dialect of lawaai",
+    "beslissing": "verwerkt",
+    "toelichting": "Kanttekening teruggebracht tot wat de beschrijving wel en niet vermeldt."
+  },
+  {
+    "passage": "Volgens de maker van de [video]",
+    "beslissing": "verwerkt",
+    "toelichting": "RoboNuggets nu expliciet genoemd, beschikbaarheid in Vlaanderen als onzeker aangegeven en een NAKIJKEN-commentaar toegevoegd."
+  },
+  {
+    "passage": "vier modellen scoren elk 84,6%",
+    "beslissing": "verwerkt",
+    "toelichting": "Scoringsregel (geslaagd in alle vijf runs) toegevoegd, plus dat dit geen betrouwbaarheid in de praktijk bewijst."
+  },
+  {
+    "passage": "Gemini Transcribe 1 en Transcribe Live 1: spraak-naar-tekst voor opnames tot 8 uur, 93 talen en tot 8 sprekers",
+    "beslissing": "verwerkt",
+    "toelichting": "Specificaties alleen aan Transcribe 1 gekoppeld en aan Google DeepMind toegeschreven."
+  },
+  {
+    "passage": "## Vandaag in het kort",
+    "beslissing": "verwerkt",
+    "toelichting": "Hype-meter met één van de vijf standen en één zin uitleg toegevoegd bij elk nieuwsonderwerp, zonder verzonnen aandachtscijfers."
+  },
+  {
+    "passage": "AI-agenten",
+    "beslissing": "verwerkt",
+    "toelichting": "AI-agenten, open-sourcecode, softwarebibliotheken, API, CO₂-equivalent en AI-gateway bij eerste gebruik kort uitgelegd."
+  }
+]
