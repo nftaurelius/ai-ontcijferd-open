@@ -1,0 +1,110 @@
+[
+  {
+    "ernst": "kritiek",
+    "passage": "Terminal-Bench meet hoe goed een model taken in een opdrachtvenster uitvoert",
+    "probleem": "De bronnen noemen Terminal-Bench 4.1, maar beschrijven niet welke taken deze test bevat. Deze uitleg is daardoor niet onderbouwd.",
+    "voorstel": "Controleer de testomschrijving bij de benchmarkbeheerder en voeg die primaire bron toe. Vermeld vervolgens wat de test wel en niet meet."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Voor het eerst verwerkt het model geluid en beweging rechtstreeks, zonder eerst te transcriberen.",
+    "probleem": "Dit is een onbevestigde productclaim. Bovendien slaat 'voor het eerst' bij OpenAI op de eigen modellen, niet op AI-modellen in het algemeen.",
+    "voorstel": "Schrijf de claim expliciet toe aan OpenAI en begrens de primeur tot zijn eigen modellen."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "OpenAI zegt ook niet hoe de kosten per taak zijn berekend.",
+    "probleem": "De beschikbare broninformatie bevat geen berekening, maar bewijst niet dat OpenAI die nergens toelicht. De formulering doet een te absolute uitspraak over de volledige publicatie.",
+    "voorstel": "Laat de volledige publicatie en eventuele benchmarkbijlagen controleren. Zet dit controlepunt in een HTML-commentaar en vermijd voorlopig de absolute uitspraak."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "Wie al met ChatGPT of Codex werkt, krijgt volgens OpenAI meer gebruiksruimte",
+    "probleem": "De verdrievoudiging geldt volgens de bron voor ChatGPT Plus, Pro en Business. De afzonderlijke uitrolmelding voor Codex onderbouwt geen ruimere gebruikslimieten voor Codex. Ook geldt de claim niet voor alle ChatGPT-gebruikers.",
+    "voorstel": "Beperk de claim over meer gebruiksruimte tot de drie genoemde ChatGPT-abonnementen."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Onderzoek naar AI-vooroordelen bij cv-screening blijkt fragiel",
+    "probleem": "De studie onderzoekt specifiek generatieve AI bij cv-screening. De titel en verdere tekst verbreden de conclusie naar alle AI-systemen voor cv-screening.",
+    "voorstel": "Begrens de conclusie tot generatieve AI en leg die term bij het eerste gebruik kort uit."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "Dit is een preprint, dus nog niet door andere onderzoekers getoetst.",
+    "probleem": "Een preprint betekent niet dat andere onderzoekers het werk nog nooit hebben getoetst. Bovendien vermeldt de beschikbare arXiv-informatie geen expliciete beoordelingsstatus.",
+    "voorstel": "Controleer de publicatiestatus. Maak onderscheid tussen formele collegiale beoordeling voor publicatie en onafhankelijke toetsing of replicatie."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "In sommige situaties kon een model de uitkomst van nieuwe testopzetten voorspellen (R² van 0,779).",
+    "probleem": "R² wordt niet uitgelegd. De bron noemt een gemiddelde voorspellende R² op apart gehouden testopzetten. Zonder die context kan de lezer dit aanzien voor een percentage correcte voorspellingen of een maat voor eerlijkheid.",
+    "voorstel": "Leg uit wat R² hier meet, vermeld dat het om een gemiddelde op niet eerder gebruikte testopzetten gaat en verduidelijk dat dit geen eerlijkheidsscore is."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "HR-teams die AI-tools voor selectie overwegen, kunnen een leverancier niet afrekenen op één biastest, in beide richtingen.",
+    "probleem": "Dit is stelliger dan de onderzoeksconclusie. De auteurs stellen dat afzonderlijke evaluaties beperkt inzicht kunnen geven, niet dat één test nooit grond voor een leveranciersbeslissing kan zijn.",
+    "voorstel": "Adviseer om de gevoeligheid voor andere redelijke testopzetten te onderzoeken. Vermijd een algemeen verbod om op één test te handelen en leg 'biastest' uit."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "In simulaties verminderde CANOS-PST de overbelasting met 31%, evenveel als een klassieke optimalisatie maar 2 tot 3 ordes van grootte sneller. CANOS-Switch haalde 21%.",
+    "probleem": "De resultaten staan als vastgestelde feiten, terwijl alleen DeepMind ze rapporteert. Ook ontbreekt bij CANOS-Switch de vergelijking uit de bron: 10% voor een snelle benaderende methode en 20% voor een tragere, nauwkeurige methode.",
+    "voorstel": "Schrijf de resultaten expliciet toe aan DeepMind en geef de vergelijkingscontext voor CANOS-Switch. Vervang '2 tot 3 ordes van grootte' door het begrijpelijkere '100 tot 1.000 keer'."
+  },
+  {
+    "ernst": "klein",
+    "passage": "maar geeft in het fragment geen bron voor dat cijfer.",
+    "probleem": "De tekst verwijst naar de interne bronverwerking. Dat is expliciet uitgesloten voor lezersgerichte tekst. Uit de beschikbare informatie volgt bovendien niet dat de volledige publicatie geen onderliggende bron bevat.",
+    "voorstel": "Verplaats de controle van de onderliggende kostenschatting naar een HTML-commentaar. Behoud bij eventueel gebruik de expliciete toeschrijving aan DeepMind."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "Netcongestie speelt ook bij lokale projecten voor zon en wind.",
+    "probleem": "Binnen de Vlaamse vertaalslag leest dit als een vaststelling over lokale Vlaamse projecten. De bron bespreekt een algemeen planningsvoorbeeld en levert geen Vlaamse onderbouwing.",
+    "voorstel": "Voeg een primaire Vlaamse bron toe of presenteer dit uitsluitend als een hypothetisch toepassingsvoorbeeld. Maak duidelijk dat de tests transmissienetten betreffen en niet aantonen dat Vlaamse lokale projecten geholpen zijn."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Mozilla zegt in 2026 ongeveer acht keer zoveel bugs te vinden en te herstellen als in 2025.",
+    "probleem": "De bron situeert deze melding in oktober en laat het cijfer slaan op Mozilla's bredere beveiligingsprogramma. In deze context lijkt het een volledig jaarresultaat of een effect van GPT-6 Cyber alleen.",
+    "voorstel": "Vermeld de rapportage in oktober, de reikwijdte van het bredere beveiligingsprogramma en dat de bron deze stijging niet uitsluitend aan GPT-6 Cyber toeschrijft."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "DNS Belgium waarschuwt dat AI-gegenereerde nepwebwinkels toenemen in aanloop naar de feestdagen.",
+    "probleem": "De link verwijst niet naar DNS Belgium, maar naar een bericht van NewsRamp_Alerts. De rechtstreekse toeschrijving verbergt die extra bronstap; 'nog niet bevestigd' maakt niet duidelijk wat precies onbevestigd is.",
+    "voorstel": "Zoek de oorspronkelijke waarschuwing van DNS Belgium. Schrijf de melding tot dan expliciet toe aan het account dat haar verspreidt, of laat het item weg."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Gary Marcus citeert de Wall Street Journal over spanningen in de Amerikaanse AI-investering, zoals vertraagde datacenterbouw en voorzichtigere financiers.",
+    "probleem": "Hier worden inhoudelijke details uit een WSJ-artikel via een sociale-mediapost doorgegeven. De bronregels staan bij betalende media alleen de kop als signaal toe; een tussenpersoon heft die beperking niet op.",
+    "voorstel": "Beperk het item tot een controleerbare kop als signaal, of onderbouw de inhoudelijke details met rechtstreeks toegankelijke bronnen."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "**Status:** Volgens de maker",
+    "probleem": "De editie bevat statuslabels, maar nergens een hype-meter. Een bronstatus beoordeelt niet of de aandacht in verhouding staat tot de verwachte impact voor Vlaanderen.",
+    "voorstel": "Voeg per uitgewerkt onderwerp één van de vijf toegestane standen toe, met één zin uitleg. Onderbouw de afweging en benoem onzekerheid; de beschikbare informatie rechtvaardigt niet automatisch een bepaalde stand."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Het model belooft vlotter ontwerp-, video- en programmeerwerk, maar test eerst of de kwaliteit bij jouw opdrachten standhoudt en wat het abonnement kost.",
+    "probleem": "De Vlaamse vertaalslag blijft hier een algemeen testadvies dat overal toepasbaar is. Een concrete taak of beslissing voor een Vlaamse zelfstandige ontbreekt.",
+    "voorstel": "Maak de relevantie concreet met één duidelijk hypothetische opdracht in een Vlaamse zaak en benoem welke kwaliteit, tijd of kosten je daarbij zou vergelijken. Presenteer geen verzonnen praktijkresultaat."
+  },
+  {
+    "ernst": "klein",
+    "passage": "Een AI-agent zoekt kwetsbaarheden, een tweede agent controleert ze, en een ingenieur beoordeelt de oplossing.",
+    "probleem": "'AI-agent' wordt niet uitgelegd. De samenvatting laat bovendien de tweede menselijke controle weg: volgens de bron beoordeelt nog een andere ingenieur de uiteindelijke oplossing.",
+    "voorstel": "Leg de term bij het eerste gebruik kort uit en behoud de twee menselijke controlestappen, omdat die essentieel zijn voor de veiligheidscontext."
+  },
+  {
+    "ernst": "klein",
+    "passage": "Een demo van OpenAI over een tenniswissel bevat volgens onderzoeker Arvind Narayanan een fout",
+    "probleem": "De bron vermeldt dat de geanalyseerde tennisvideo zelf door AI is gegenereerd. Zonder dat detail kan de lezer denken dat het om analyse van een echte wedstrijdopname gaat.",
+    "voorstel": "Vermeld dat de demo een AI-gegenereerde tennisvideo gebruikt en behoud de toeschrijving van de foutmelding aan Narayanan."
+  }
+]

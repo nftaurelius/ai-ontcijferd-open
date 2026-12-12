@@ -1,0 +1,92 @@
+[
+  {
+    "passage": "Terminal-Bench meet hoe goed een model taken in een opdrachtvenster uitvoert",
+    "beslissing": "verwerkt",
+    "toelichting": "Onderbouwde uitleg geschrapt, vervangen door een algemene omschrijving van een benchmark en een NAKIJKEN-commentaar."
+  },
+  {
+    "passage": "Voor het eerst verwerkt het model geluid en beweging rechtstreeks, zonder eerst te transcriberen.",
+    "beslissing": "verwerkt",
+    "toelichting": "Nu toegeschreven aan OpenAI en beperkt tot zijn eigen modellen, in lijn met 'until now, our models'."
+  },
+  {
+    "passage": "OpenAI zegt ook niet hoe de kosten per taak zijn berekend.",
+    "beslissing": "verwerkt",
+    "toelichting": "Absolute uitspraak geschrapt en als controlepunt in een HTML-commentaar gezet."
+  },
+  {
+    "passage": "Wie al met ChatGPT of Codex werkt, krijgt volgens OpenAI meer gebruiksruimte",
+    "beslissing": "verwerkt",
+    "toelichting": "Claim beperkt tot ChatGPT Plus, Pro en Business."
+  },
+  {
+    "passage": "Onderzoek naar AI-vooroordelen bij cv-screening blijkt fragiel",
+    "beslissing": "verwerkt",
+    "toelichting": "Titel en tekst begrensd tot generatieve AI, met korte uitleg van de term."
+  },
+  {
+    "passage": "Dit is een preprint, dus nog niet door andere onderzoekers getoetst.",
+    "beslissing": "verwerkt",
+    "toelichting": "Vervangen door een neutrale omschrijving van de preprint en een opmerking dat de pagina geen beoordelingsstatus vermeldt; controlepunt toegevoegd."
+  },
+  {
+    "passage": "In sommige situaties kon een model de uitkomst van nieuwe testopzetten voorspellen (R² van 0,779).",
+    "beslissing": "verwerkt",
+    "toelichting": "R² uitgelegd, gemiddelde op niet eerder geziene testopzetten vermeld en verduidelijkt dat het geen eerlijkheidsscore is."
+  },
+  {
+    "passage": "HR-teams die AI-tools voor selectie overwegen, kunnen een leverancier niet afrekenen op één biastest, in beide richtingen.",
+    "beslissing": "verwerkt",
+    "toelichting": "Stellige uitspraak vervangen door het advies de gevoeligheid voor andere testopzetten na te vragen, met uitleg van 'biastest'."
+  },
+  {
+    "passage": "In simulaties verminderde CANOS-PST de overbelasting met 31%, evenveel als een klassieke optimalisatie maar 2 tot 3 ordes van grootte sneller. CANOS-Switch haalde 21%.",
+    "beslissing": "verwerkt",
+    "toelichting": "Toegeschreven aan DeepMind, vergelijkingscijfers voor CANOS-Switch toegevoegd en 'ordes van grootte' vervangen door '100 tot 1.000 keer'."
+  },
+  {
+    "passage": "maar geeft in het fragment geen bron voor dat cijfer.",
+    "beslissing": "verwerkt",
+    "toelichting": "Verwijzing naar de bronverwerking geschrapt, controle naar een HTML-commentaar verplaatst, cijfer toegeschreven aan DeepMind."
+  },
+  {
+    "passage": "Netcongestie speelt ook bij lokale projecten voor zon en wind.",
+    "beslissing": "verwerkt",
+    "toelichting": "Herschreven als toepassingsvoorbeeld van DeepMind en expliciet gemaakt dat het niet aangetoond is voor Vlaamse projecten."
+  },
+  {
+    "passage": "Mozilla zegt in 2026 ongeveer acht keer zoveel bugs te vinden en te herstellen als in 2025.",
+    "beslissing": "verwerkt",
+    "toelichting": "Reikwijdte (bredere beveiligingsprogramma), oktobermelding en het ontbreken van een exclusieve toeschrijving aan GPT-6 Cyber vermeld."
+  },
+  {
+    "passage": "DNS Belgium waarschuwt dat AI-gegenereerde nepwebwinkels toenemen in aanloop naar de feestdagen.",
+    "beslissing": "verwerkt",
+    "toelichting": "Nu toegeschreven aan het account dat het bericht verspreidt, met vermelding dat de oorspronkelijke waarschuwing niet is gecontroleerd."
+  },
+  {
+    "passage": "Gary Marcus citeert de Wall Street Journal over spanningen in de Amerikaanse AI-investering, zoals vertraagde datacenterbouw en voorzichtigere financiers.",
+    "beslissing": "verwerkt",
+    "toelichting": "Inhoudelijke details uit het WSJ-artikel geschrapt; enkel nog het signaal dat Marcus naar het artikel verwijst."
+  },
+  {
+    "passage": "**Status:** Volgens de maker",
+    "beslissing": "verwerkt",
+    "toelichting": "Per uitgewerkt onderwerp een hype-meter met één van de vijf stand-woorden en één zin uitleg toegevoegd."
+  },
+  {
+    "passage": "Het model belooft vlotter ontwerp-, video- en programmeerwerk, maar test eerst of de kwaliteit bij jouw opdrachten standhoudt en wat het abonnement kost.",
+    "beslissing": "verwerkt",
+    "toelichting": "Vervangen door een expliciet hypothetisch voorbeeld van een Vlaamse webdesigner met concrete vergelijkingscriteria."
+  },
+  {
+    "passage": "Een AI-agent zoekt kwetsbaarheden, een tweede agent controleert ze, en een ingenieur beoordeelt de oplossing.",
+    "beslissing": "verwerkt",
+    "toelichting": "'AI-agent' uitgelegd en beide menselijke controlestappen opgenomen."
+  },
+  {
+    "passage": "Een demo van OpenAI over een tenniswissel bevat volgens onderzoeker Arvind Narayanan een fout",
+    "beslissing": "verwerkt",
+    "toelichting": "Vermeld dat de analyse een AI-gegenereerde tennisvideo betreft, met behoud van toeschrijving aan Narayanan."
+  }
+]
