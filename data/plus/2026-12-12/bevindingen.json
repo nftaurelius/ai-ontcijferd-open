@@ -1,0 +1,146 @@
+[
+  {
+    "ernst": "kritiek",
+    "passage": "Meer dan 153.000 Vlamingen testten hoe goed ze AI-beelden en -geluid herkennen.",
+    "probleem": "De bron telt 153.215 starts, niet aantoonbaar evenveel unieke deelnemers of afgewerkte tests. De kop van het concept maakt dezelfde gelijkstelling.",
+    "voorstel": "Gebruik het aantal starts in de opening en de kop. Vermeld unieke deelnemers alleen als VRT dat afzonderlijk bevestigt."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "Wie meedoet, is waarschijnlijk al geïnteresseerd in het onderwerp",
+    "probleem": "De bron bevat geen gegevens over de belangstelling of selectie van deelnemers. Ook de stellige kwalificatie 'geen representatieve steekproef' gaat verder dan de beschreven methode.",
+    "voorstel": "Schrap de veronderstelling over belangstelling. Beperk de kanttekening tot het ontbreken van informatie over representativiteit en de onmogelijkheid om deze deelnemersscores zomaar te veralgemenen."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Slechts 20 procent vond de echte vogelfoto uit drie, en 35 procent herkende het Clouseau-fragment correct.",
+    "probleem": "Alleen de twee moeilijke vragen worden uitgelicht. De bron vermeldt ook 84 procent correcte antwoorden bij Papaoutai en 82 procent bij de Lukaku-foto. Die tegenbalans ontbreekt.",
+    "voorstel": "Neem minstens één goed beantwoorde vraag op en maak duidelijk dat de herkenning sterk verschilt per testvoorbeeld."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "Eind lente 2027 volgt een evaluatie",
+    "probleem": "De bron zegt voorjaar 2027, niet eind voorjaar. 'Final evaluation' slaat op een eindevaluatie, niet op het einde van het seizoen.",
+    "voorstel": "Verwijder 'Eind' en behoud voorjaar 2027."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Het geeft elke straat een score van 0 tot 5 op een kleurenkaart.",
+    "probleem": "De tekst legt niet uit wat deze score weergeeft en wat niet. De bron beschrijft een netheidsindex op basis van gedetecteerd afval. Dat is geen bewijs dat de straten dankzij het systeem schoner worden.",
+    "voorstel": "Benoem de betekenis van de netheidsscore en onderscheid die van een gemeten verbetering door het project."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Het kan voor het eerst geluid en beweging rechtstreeks verwerken, zonder eerst te transcriberen.",
+    "probleem": "Dit is een onbevestigde productclaim zonder lokale toeschrijving. 'Voor het eerst' kan bovendien als een primeur voor de hele sector worden gelezen, terwijl OpenAI over zijn eigen modellen spreekt.",
+    "voorstel": "Schrijf de claim expliciet aan OpenAI toe en beperk de primeur tot de eigen modellen."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Betalende ChatGPT-gebruikers krijgen drie keer meer gebruiksruimte dan bij GPT-6.2 Astra.",
+    "probleem": "OpenAI noemt specifiek Plus, Pro en Business, niet alle betalende gebruikers. 'Drie keer meer' is bovendien dubbelzinnig tegenover de aangekondigde verdrievoudiging.",
+    "voorstel": "Noem de drie abonnementen en omschrijf dit als volgens OpenAI driemaal zoveel gebruiksruimte."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Volgens OpenAI scoort het op Terminal-Bench 4.1 hoger dan Gemini 4 Neon en Claude Fable 5.2",
+    "probleem": "De rangschikking wordt gepubliceerd zonder uit te leggen wat deze test meet en niet meet. De latere vaststelling dat die uitleg ontbreekt en het HTML-commentaar lossen dat publicatieprobleem niet op.",
+    "voorstel": "Controleer de testbeschrijving vóór publicatie en voeg de reikwijdte toe, of laat de benchmarkvergelijking weg."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "een onafhankelijke bevestiging ligt hier niet bij",
+    "probleem": "Dit beschrijft de redactionele werkwijze. Bovendien is er wel een afzonderlijk signaal van Artificial Analysis: Astra staat volgens die post tweede op een andere index. Dat bevestigt de specifieke OpenAI-claims niet, maar nuanceert het beeld.",
+    "voorstel": "Benoem welke claims nog niet onafhankelijk bevestigd zijn. Controleer het bericht van Artificial Analysis als mogelijke tegenstem en houd de verschillende tests en kostenvergelijkingen strikt gescheiden."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "Een model dat audio en video rechtstreeks verwerkt, maakt het moeilijker om aan opnames te zien wat echt is of door AI bewerkt.",
+    "probleem": "Hier wordt een vermogen om opnames te analyseren gelijkgesteld aan een vermogen om overtuigender vervalsingen te maken. Dat causale verband staat niet in de bron.",
+    "voorstel": "Schrap deze gevolgtrekking. Baseer de onderwijsduiding op een daadwerkelijk beschreven toepassing, met toeschrijving aan OpenAI."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "Anthropic-onderzoekers: AI-vooruitgang kan sterk versnellen",
+    "probleem": "De bron noemt zes auteurs en publicatie op de Anthropic-site, maar geeft geen affiliaties waarmee alle auteurs als Anthropic-onderzoekers kunnen worden aangeduid. Ook 'het onderzoek komt wel van het bedrijf' is daardoor te stellig.",
+    "voorstel": "Onderscheid de auteurs van het publicatieplatform. Controleer hun affiliaties voordat je het onderzoek als bedrijfsonderzoek bestempelt."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "In de meeste van 219 doorgerekende scenario's passeert de index AECI eind 2028 de 300",
+    "probleem": "AECI wordt pas later gedeeltelijk toegelicht. De tekst zegt niet welke capaciteiten de index meet, wat de schaal betekent en wat deze niet aantoont. Daardoor blijven 300 en 110 punten inhoudelijk onduidelijk.",
+    "voorstel": "Leg de index bij het eerste gebruik uit met gecontroleerde informatie over bereik en beperkingen. Laat de exacte indexwaarden weg als die uitleg niet kan worden onderbouwd."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Dit zijn scenario's, geen voorspellingen",
+    "probleem": "De algemene onzekerheidswaarschuwing vervangt de concrete remmende factoren uit het onderzoek niet. Afnemende opbrengsten, moeilijker vindbare ideeën en moeilijk automatiseerbare onderzoekstaken ontbreken.",
+    "voorstel": "Voeg de belangrijkste remmende mechanismen toe. Maak ook duidelijk dat een meerderheid van gekozen scenario's geen berekende waarschijnlijkheid is."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "maar er ligt nog geen voorstel",
+    "probleem": "Er ligt wel een politiek voorstel: publieke Europese modellen. De bron bevat alleen geen uitgewerkt financierings- of bestuursplan. Het ontbreken daarvan in één bericht bewijst bovendien niet dat nergens een plan bestaat.",
+    "voorstel": "Onderscheid een politiek voorstel van een uitgewerkt beleidsplan. Beperk uitspraken over ontbrekende uitwerking tot wat 21News beschrijft."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Het debat over arbeidsduur en AI-productiviteit staat hiermee op de politieke agenda",
+    "probleem": "De bron toont dat één politicus het debat wil openen. Ze toont geen parlementaire agendering, regeringsbesluit of bredere politieke opvolging.",
+    "voorstel": "Beperk de conclusie tot Magnettes oproep om dit debat te voeren."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Medische informatie loopt via het beveiligde platform van Helpper.",
+    "probleem": "De beveiliging en werking worden als feiten gepresenteerd, terwijl Medi-Sfeer uitsluitend een persbericht weergeeft. Het statuslabel en de latere bronwaarschuwing maken vooral deze veiligheidsclaim niet onafhankelijk vastgesteld.",
+    "voorstel": "Schrijf de werking en beveiligingsclaim rechtstreeks aan Helpper toe. Vermijd de indruk dat de gegevensbescherming is gecontroleerd."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "Poetshulpen en thuiszorgers kunnen signalen sneller doorgeven",
+    "probleem": "De bron beschrijft een communicatiekanaal, maar bevat geen meting of vergelijking die sneller doorgeven aantoont.",
+    "voorstel": "Verwijder de snelheidsclaim of presenteer die uitsluitend als een beoogd voordeel volgens Helpper."
+  },
+  {
+    "ernst": "klein",
+    "passage": "eerst vragen stellen over je project",
+    "probleem": "Het is onduidelijk wie de vragen stelt. De beschreven gewoonte is dat de gebruiker Claude vragen stelt over het project voordat die wijzigingen vraagt.",
+    "voorstel": "Maak de richting van het vragen stellen expliciet."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "de talen en kosten staan niet in de video",
+    "probleem": "De titel vermeldt juist expliciet dat er geen cursusgeld is. Dat wordt eerder in het concept ook correct toegeschreven. Eventuele kosten voor benodigde AI-tools zijn iets anders dan cursusgeld.",
+    "voorstel": "Onderscheid cursusgeld, eventuele gebruikskosten van tools en beschikbare talen. Link voor het proberen ook rechtstreeks naar de opgegeven cursuspagina's van Anthropic."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "6 miljoen dollar jaarlijks terugkerende omzet",
+    "probleem": "De radarsamenvatting noemt 6 miljoen ARR, maar specificeert geen valuta. Dollar is toegevoegd zonder bron.",
+    "voorstel": "Controleer de valuta in een primaire bron of laat het bedrag weg totdat die vaststaat."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "met enterprise-omzet 42 procent onder target",
+    "probleem": "Dit is inhoud uit een betaalde WSJ-publicatie, doorgegeven via een geciteerd bericht en een reactie. De bronregels laten van betalende media alleen de kop als signaal toe. Een omweg via X en 'nog niet bevestigd' veranderen dat niet.",
+    "voorstel": "Schrap het percentage en andere inhoudelijke details uit de betaalde publicatie. Gebruik hoogstens een gecontroleerde kop als signaal, of zoek onafhankelijke openbare onderbouwing."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "bijna 200.000 transcripten publiceren",
+    "probleem": "De bron vermeldt uitdrukkelijk dat het gaat om transcripten van deelnemers die toestemming gaven. Die relevante privacykanttekening ontbreekt.",
+    "voorstel": "Voeg toe dat volgens Jack Clark alleen transcripten met toestemming worden gepubliceerd."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "**Status:** Eén bron",
+    "probleem": "Het concept bevat statuslabels, maar nergens een hype-meter. De voorgeschreven beoordeling van aandacht tegenover verwachte impact voor Vlaanderen ontbreekt dus volledig.",
+    "voorstel": "Voeg per beoordeeld onderwerp één van de vijf toegestane standen toe, met één zin uitleg. Houd bronzekerheid en hypebeoordeling gescheiden."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Dit is een reden om scenario's voor je sector te bekijken",
+    "probleem": "De Vlaamse vertaalslag bij het Anthropic-onderzoek blijft algemeen. Er staat geen concrete beslissing voor een Vlaamse werkgever of school, en het label Onderwijs krijgt geen uitwerking.",
+    "voorstel": "Maak de relevantie concreet met een duidelijk als hypothetisch gemarkeerde beslissituatie, zonder gevolgen voor banen of onderwijs uit de index af te leiden. Schrap het onderwijslabel als die duiding ontbreekt."
+  }
+]
