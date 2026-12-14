@@ -5,9 +5,9 @@ export const LINKEDIN = ""; // url van de LinkedIn-pagina van AI Ontcijferd, als
 // Hoofdmenu: de vier ingangen uit de visie (Volgen, Leren, Doen, Lesgeven) en de doelgroepen dwars erdoor.
 // `ook` = paden die onder dezelfde ingang vallen (voor de markering in het menu).
 export const MENU = [
-  { href: "/volgen", tekst: "Volgen", uitleg: "Wat gebeurt er? De Stand van AI, de dagbrief, dossiers en praktijkvoorbeelden.", ook: ["/edities", "/plus", "/wat-kan-ai", "/terugblik"] },
+  { href: "/volgen", tekst: "Volgen", uitleg: "Wat gebeurt er? De Stand van AI, de dagbrief, dossiers en praktijkvoorbeelden.", ook: ["/edities", "/plus", "/wat-kan-ai", "/barometer", "/terugblik"] },
   { href: "/leren", tekst: "Leren", uitleg: "Hoe werkt het? Begin hier, het AI Act-kompas en de jargonfilter.", ook: ["/begin-hier", "/vragen", "/niveaucheck", "/ai-act", "/jargon", "/naslag", "/wegwijzer"] },
-  { href: "/doen", tekst: "Doen", uitleg: "Wat kan ik ermee? De Plakcheck, de afsprakenkaart, bijsluiters van AI-tools, prompts en skills, en fiches.", ook: ["/plakcheck", "/afsprakenkaart", "/bijsluiters", "/werkwijzen", "/fiches", "/gratis"] },
+  { href: "/doen", tekst: "Doen", uitleg: "Wat kan ik ermee? De Plakcheck, de afsprakenkaart, bijsluiters van AI-tools, prompts en skills, en fiches.", ook: ["/plakcheck", "/afsprakenkaart", "/bijsluiters", "/werkwijzen", "/jobs", "/fiches", "/gratis"] },
   { href: "/lesgeven", tekst: "Lesgeven", uitleg: "Hoe geef ik het door? Open lespakketten om zelf te geven, en alles om over te nemen.", ook: ["/materiaal", "/overnemen"] },
   { href: "/voor", tekst: "Voor jou", uitleg: "Alleen wat jouw sector raakt: onderwijs, werk, gemeenten, zelfstandigen, bibliotheken, burgers.", ook: [] as string[] },
 ];
@@ -23,6 +23,7 @@ export const INGANGEN: Record<string, { titel: string; vraag: string; lead: stri
       { href: "/edities", tekst: "Stand van AI", uitleg: "De week in AI in vijf minuten, met een hype-meter per onderwerp.", ritme: "Elke vrijdag" },
       { href: "/plus", tekst: "Dagbrief en dossiers", uitleg: "Elke dag een korte dagbrief met een status per onderwerp, en dossiers die één ontwikkeling grondig uitleggen.", ritme: "Elke dag" },
       { href: "/wat-kan-ai", tekst: "Wat kan AI al?", uitleg: "Demo's en praktijkvoorbeelden, met bron en wat ze niet tonen." },
+      { href: "/barometer", tekst: "AI-barometer", uitleg: "Hoe ver staat AI op de werkvloer, en hoe staat de wereld ertegenover? Twee meters met vaste drempels en bronnen.", ritme: "Elke maand" },
       { href: "/terugblik", tekst: "Terugblik", uitleg: "Klopte onze hype-meter achteraf? Elk kwartaal kijken we terug." },
       { href: "/nieuwsbrief", tekst: "Nieuwsbrief", uitleg: "De Stand van AI elke vrijdag in je mailbox. Gratis." },
     ],
@@ -49,6 +50,7 @@ export const INGANGEN: Record<string, { titel: string; vraag: string; lead: stri
       { href: "/plakcheck", tekst: "Plakcheck en Urenrekening", uitleg: "Mag dit in een chatbot? En loont het dan nog? Alles draait in je browser." },
       { href: "/afsprakenkaart", tekst: "Afsprakenkaart", uitleg: "Eén pagina met jullie afspraken over AI, voor de klas, het werk, de gemeente, de vereniging of thuis." },
       { href: "/bijsluiters", tekst: "Bijsluiters van AI-tools", uitleg: "Wat ChatGPT, Claude, Gemini, Copilot en Mistral met je invoer doen, en wat ze kosten." },
+      { href: "/jobs", tekst: "AI per job", uitleg: "Taakkaarten voor je job: wat AI wel en niet kan bij een concrete taak, met een prompt en wat je er nooit in zet." },
       { href: "/werkwijzen", tekst: "Werkwijzen", uitleg: "Prompts, skills en agents om AI verstandig te gebruiken, met wat je zelf nakijkt." },
       { href: "/fiches", tekst: "Fiches", uitleg: "Praktische checklists om af te drukken." },
     ],

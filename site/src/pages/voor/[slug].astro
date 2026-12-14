@@ -9,6 +9,8 @@ import { datumLeesbaar } from "../../lib/edities";
 import { plusVoor } from "../../lib/plus";
 import { wegwijzersVoor, prijsLeesbaar } from "../../lib/wegwijzer";
 import { vragenVoor } from "../../lib/vragen";
+import { jobsVoor } from "../../lib/jobs";
+import BarometerBlok from "../../components/BarometerBlok.astro";
 
 export function getStaticPaths() {
   return DOELGROEPEN.map((d) => ({ params: { slug: d.slug }, props: { d } }));
@@ -21,6 +23,7 @@ const voorbeelden = toepassingenVoor(d.label);
 const plus = plusVoor(d.label).slice(0, 8);
 const elders = wegwijzersVoor(d.slug);
 const vragen = vragenVoor(d.slug);
+const jobs = jobsVoor(d.slug);
 ---
 
 <Basis titel={`AI voor ${d.label.toLowerCase()}`} beschrijving={`Wat betekent AI voor ${d.wie} in Vlaanderen? Alle onderwerpen uit de Stand van AI voor ${d.label.toLowerCase()}, zonder hype.`}>
@@ -45,6 +48,30 @@ const vragen = vragenVoor(d.slug);
           ))}
         </ul>
         {vragen.length > 6 && <p class="meta"><a href={`/vragen?voor=${d.slug}`}>Nog {vragen.length - 6} vragen</a></p>}
+      </div>
+    </section>
+  )}
+
+  {d.slug === "werk" && (
+    <section class="rij sectie">
+      <div class="kantlijn"><p>De werkvloer<br />elke maand</p></div>
+      <div><BarometerBlok /></div>
+    </section>
+  )}
+
+  {jobs.length > 0 && (
+    <section class="rij sectie">
+      <div class="kantlijn"><p>AI in je job<br /><a href="/jobs">Alle jobs</a></p></div>
+      <div>
+        {jobs.map((j) => (
+          <div style="margin-bottom:1rem">
+            <a href={`/jobs/${j.slug}`}><strong>{j.titel}</strong></a>
+            <p class="meta" style="margin:0.2rem 0 0.4rem">{j.taken.length} taakkaarten, elk uitgeprobeerd door de redactie</p>
+            <ul class="editielijst">
+              {j.taken.map((t) => <li><a href={`/jobs/${j.slug}/${t.slug}`}>{t.taak}</a></li>)}
+            </ul>
+          </div>
+        ))}
       </div>
     </section>
   )}

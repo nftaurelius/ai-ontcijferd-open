@@ -1,0 +1,64 @@
+---
+// Overzicht van de bevragingen (bouwplan B11: meten waar niemand meet).
+import Basis from "../../layouts/Basis.astro";
+import BevragingPrivacy from "../../components/BevragingPrivacy.astro";
+import { alleBevragingen } from "../../lib/bevragingen";
+import { datumLeesbaar } from "../../lib/edities";
+
+const lijsten = alleBevragingen();
+const van = lijsten.map((b) => b.openVan).sort()[0];
+const tot = lijsten.map((b) => b.openTot).sort().at(-1)!;
+---
+
+<Basis titel="Bevragingen: meten waar niemand meet" beschrijving="Vier korte, anonieme vragenlijsten over AI voor verenigingen, bibliotheekmedewerkers, raadsleden en eenmanszaken. Tien vragen, vijf minuten. De resultaten en alle antwoorden komen open online.">
+  <section class="rij sectie">
+    <div class="kantlijn"><p class="kantlijn-kop">Bevragingen</p><p>Open van {datumLeesbaar(van)} tot {datumLeesbaar(tot)}</p></div>
+    <div class="proza">
+      <h1 style="margin-top:0">Meten waar niemand meet</h1>
+      <p class="lead"><span class="markeer">Over AI bij verenigingen, bibliotheekmedewerkers, raadsleden en eenmanszaken weten we bijna niets.</span> Daarom vragen we het zelf.</p>
+      <p>
+        Er zijn goede cijfers over AI bij Vlamingen in het algemeen, bij scholieren en bij bedrijven met personeel. Voor
+        deze vier groepen vonden we niets, of alleen cijfers over digitale vaardigheden in het algemeen. Toch beslissen ze
+        mee over hoe AI in Vlaanderen gebruikt wordt: in de raad, aan de balie, in het bestuur van een club en in de eigen
+        zaak. Elke vragenlijst telt tien vragen en duurt vijf minuten. Zeven vragen zijn voor iedereen dezelfde, zodat we de
+        groepen kunnen vergelijken.
+      </p>
+
+      {lijsten.map((b) => (
+        <div class="bkaart">
+          <h2><a href={`/bevraging/${b.slug}`}>{b.titel}</a></h2>
+          <p class="meta">Voor: {b.voor}</p>
+          <p>{b.kort}</p>
+          <p><a class="knop" href={`/bevraging/${b.slug}`}>Naar de vragen</a></p>
+        </div>
+      ))}
+
+      <h2>Hoe het werkt</h2>
+      <p>
+        Je vult de vragen in op de site. Je browser zet je antwoorden in een mail aan de redactie, die je eerst kunt
+        nalezen en zelf verstuurt. Er is geen formulier dat iets opslaat en geen enquêtedienst die meekijkt. Dat kost je één
+        klik meer, maar zo blijven je antwoorden bij jou tot je ze zelf verstuurt.
+      </p>
+
+      <BevragingPrivacy />
+
+      <h2>Wat je terugkrijgt</h2>
+      <p>
+        Na het sluiten publiceren we per groep de resultaten, met alle antwoorden als open tabel onder CC BY 4.0. De vragen
+        die mensen stellen, krijgen een antwoord in de <a href="/vragen">vragenbank</a>. En wat de groepen missen, maken we:
+        een fiche, een afsprakenkaart of een sessie.
+      </p>
+      <p>
+        Eerlijk vooraf: wie zo'n vragenlijst invult, is zelf al geïnteresseerd in AI. De resultaten zeggen dus iets over wie
+        antwoordde, niet over alle verenigingen of alle raadsleden. Dat zetten we er ook zo bij.
+      </p>
+
+      <h2>Voor koepels en organisaties</h2>
+      <p>
+        Je mag de vragenlijsten overnemen en in je eigen tool zetten, onder CC BY 4.0. Bij elke vragenlijst staat een
+        versie met codeboek en een leeg antwoordblad. Stuur ons de antwoorden zonder namen of adressen, dan nemen we ze mee
+        in de resultaten en vermelden we wie ze verzamelde. Je kunt ook gewoon de link delen.
+      </p>
+    </div>
+  </section>
+</Basis>

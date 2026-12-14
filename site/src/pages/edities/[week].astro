@@ -8,6 +8,7 @@ import { overneemEditie } from "../../lib/overnemen";
 import { kaderVlaanderen, markeerEerste } from "../../lib/opmaak";
 import { alleEdities, datumLeesbaar, weekNummer, type Editie } from "../../lib/edities";
 import { LICENTIE_URL, SITE_URL, auteur, uitgever } from "../../lib/seo";
+import { standWijzigingRond, METER2_LABEL } from "../../lib/barometer";
 
 export function getStaticPaths() {
   return alleEdities().map((editie) => ({ params: { week: editie.week }, props: { editie } }));
@@ -15,6 +16,8 @@ export function getStaticPaths() {
 
 const { editie } = Astro.props as { editie: Editie };
 const url = `${SITE_URL}/edities/${editie.week}`;
+// AI-barometer (B30): melding als een stand veranderde in de week van deze editie.
+const barometer = standWijzigingRond(editie.datum);
 const inhoud = [
   ...editie.onderwerpen.map((o) => ({ href: `#${o.slug}`, tekst: o.titel, extra: o.hype?.stand })),
   ...(editie.ruis ? [{ href: "#ruis", tekst: "Ruis van de week" }] : []),
@@ -82,6 +85,17 @@ const schema = {
         </div>
       </section>
     ))}
+
+    {barometer && (
+      <section class="rij sectie" id="barometer">
+        <div class="kantlijn"><p>AI-barometer<br />stand van {datumLeesbaar(barometer.stand.datum)}</p></div>
+        <div class="proza rubriek">
+          <h2>De AI-barometer veranderde</h2>
+          {barometer.wat.map((w) => <p>{w}</p>)}
+          <p>De wereld staat nu op <strong>{METER2_LABEL[barometer.stand.meter2].toLowerCase()}</strong>. <a href="/barometer">Bekijk de meters, de drempels en de bronnen</a>.</p>
+        </div>
+      </section>
+    )}
 
     {editie.ruis && (
       <section class="rij sectie" id="ruis">

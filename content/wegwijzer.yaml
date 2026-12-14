@@ -483,6 +483,95 @@ wegwijzer:
     status: gecontroleerd
     bron: "VLAIO-nieuws over de editie van 20/10/2026"
 
+  # ------------------------------------------------------------------ Cyberveiligheid (bouwplan B37, 14/12/2026)
+  # Niet over AI zelf, maar de basis eronder: AI maakt phishing en oplichting overtuigender.
+  - slug: safeonweb
+    naam: "Safeonweb en verdacht@safeonweb.be"
+    aanbieder: Centrum voor Cybersecurity België (CCB)
+    url: https://safeonweb.be
+    soort: hulp
+    wat: >-
+      Tips en waarschuwingen over phishing en online oplichting voor iedereen, een browserextensie, en het adres
+      verdacht@safeonweb.be: stuur een verdacht bericht door en de links worden geblokkeerd voor wie er later op klikt.
+      In 2025 kwamen er bijna 10 miljoen berichten binnen.
+    doelgroepen: [Burgers, Zelfstandigen, Werk, Bibliotheken]
+    ingang: doen
+    niveau: "N0–N2"
+    prijs: gratis
+    licentie: niet vermeld
+    taal: nl
+    verwijs_als: "je een verdacht bericht kreeg, of wilt weten welke oplichting nu rondgaat"
+    bij_ons: {tekst: "fiche Cyberveilig in tien stappen", href: "/fiches/cyberveilig-in-tien-stappen"}
+    verhouding: aanvulling
+    laatstGecontroleerd: 2026-12-14
+    status: gecontroleerd
+    bron: "ccb.belgium.be (Key figures 2025, nieuws over Safeonweb); safeonweb.be"
+
+  - slug: safeonweb-at-work
+    naam: "Safeonweb@work"
+    aanbieder: Centrum voor Cybersecurity België (CCB)
+    url: https://atwork.safeonweb.be/
+    soort: tool
+    wat: >-
+      Voor Belgische bedrijven en organisaties: waarschuwingen bij cyberdreigingen, een vragenlijst die je niveau meet
+      en vergelijkt, en sjablonen voor beleid, instructies en inventarissen. Registreren geeft extra diensten.
+    doelgroepen: [Zelfstandigen, Werk, Lokale overheden, Bibliotheken]
+    ingang: doen
+    niveau: "N1–N3"
+    prijs: gratis
+    licentie: niet vermeld
+    taal: nl
+    verwijs_als: "je organisatie geen IT-dienst heeft en je wilt weten waar je staat en waar je begint"
+    bij_ons: {tekst: "pakket Veilig digitaal werken", href: "/materiaal/veilig-digitaal-werken"}
+    verhouding: aanvulling
+    laatstGecontroleerd: 2026-12-14
+    status: gecontroleerd
+    bron: "news.belgium.be (lancering, alle diensten gratis); ccb.belgium.be/organisations-and-companies"
+
+  - slug: ccb-cyberfundamentals
+    naam: "CyberFundamentals (CyFun), startniveau Small"
+    aanbieder: Centrum voor Cybersecurity België (CCB)
+    url: https://cyberguide.ccb.belgium.be
+    soort: kader
+    wat: >-
+      Het Belgische kader voor cyberveiligheid in vier niveaus: Small, Basic, Important en Essential. Small is bedoeld
+      voor micro-organisaties en wie weinig technische kennis heeft, en telt acht pagina's. De hogere niveaus sluiten
+      aan bij de NIS2-wet.
+    doelgroepen: [Zelfstandigen, Werk, Lokale overheden]
+    ingang: doen
+    niveau: "N1–N4"
+    prijs: gratis
+    licentie: niet vermeld
+    taal: nl en en
+    verwijs_als: "je een officiële checklist zoekt om de basis op orde te zetten"
+    bij_ons: {tekst: "fiche Cyberveilig in tien stappen", href: "/fiches/cyberveilig-in-tien-stappen"}
+    verhouding: bron
+    laatstGecontroleerd: 2026-12-14
+    status: gecontroleerd
+    bron: "CyFun Small (pdf, maart 2023) en cyberguide.ccb.belgium.be"
+
+  - slug: vlaio-cybersecurity-verbetertrajecten
+    naam: "Cybersecurity verbetertrajecten"
+    aanbieder: VLAIO
+    url: https://www.vlaio.be/nl/subsidies-financiering/subsidiedatabank/maatregelen/cybersecurity-subsidies
+    soort: hulp
+    wat: >-
+      Een traject met een door VLAIO erkende dienstverlener om je cyberveiligheid te verbeteren. VLAIO betaalt de helft
+      voor kmo's, maatwerkbedrijven en vzw's, en 35% voor grotere ondernemingen die onder NIS2 vallen. Voor kleinere
+      opleidingen en adviezen kan ook de kmo-portefeuille.
+    doelgroepen: [Zelfstandigen, Werk]
+    ingang: doen
+    niveau: "N1–N3"
+    prijs: gemengd
+    prijs_tekst: "50% subsidie voor kmo's, maatwerkbedrijven en vzw's"
+    licentie: niet van toepassing
+    taal: nl
+    verwijs_als: "je een specialist wilt inschakelen en steun zoekt"
+    verhouding: aanvulling
+    laatstGecontroleerd: 2026-12-14
+    status: gecontroleerd
+    bron: "vlaio.be, Cybersecurity subsidies en Welke financiële steun kan je krijgen?"
+
   # ------------------------------------------------------------------ Bibliotheken
   - slug: librai
     naam: "LIBRA.I.: handboek AI in openbare bibliotheken"

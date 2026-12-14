@@ -1,0 +1,83 @@
+# De kernvragen van de bevragingen (bouwplan B11). Elke vragenlijst gebruikt ze met `kern: <id>`, zodat de vier
+# groepen vergelijkbaar blijven. {bij} en {wie} vult de vragenlijst zelf in. Een lijst mag `tekst` of `hint`
+# overschrijven als de zin anders niet loopt; de antwoordopties blijven dan gelijk, tenzij er een goede reden is
+# (staat dan in de vragenlijst bij `opmerking`).
+#
+# Soorten: keuze (één antwoord), meer (alles wat past), max2 (hoogstens twee), open (korte tekst, max 300 tekens).
+# De antwoordcodes zijn de letters a, b, c ... in de volgorde van de opties. Verander je de volgorde of de opties,
+# verhoog dan de versie van elke vragenlijst die de vraag gebruikt: de antwoorden van vroeger horen bij de oude versie.
+
+gebruik:
+  soort: keuze
+  tekst: "Hoe vaak gebruik je zelf een AI-chatbot {bij}?"
+  hint: "Bijvoorbeeld ChatGPT, Copilot, Gemini, Claude of Vibe (vroeger Le Chat)."
+  opties:
+    - Nooit
+    - Ik probeerde het een of twee keer
+    - Een paar keer per maand
+    - Elke week
+    - (Bijna) elke dag
+
+waarvoor:
+  soort: meer
+  tekst: "Waarvoor gebruik je AI {bij}?"
+  opties:
+    - Teksten schrijven of herschrijven
+    - Lange teksten samenvatten
+    - Vertalen
+    - Ideeën zoeken
+    - Informatie opzoeken
+    - Beelden of affiches maken
+    - Rekenwerk, tabellen of administratie
+    - Iets anders
+    - Ik gebruik het niet
+
+afspraken:
+  soort: keuze
+  tekst: "Zijn er afspraken over wat wel en niet mag met AI {bij}?"
+  opties:
+    - Ja, op papier
+    - Ja, mondeling
+    - Nee, maar we hebben het er al over gehad
+    - Nee
+    - Ik weet het niet
+
+gegevens:
+  soort: keuze
+  tekst: "Zette jij of iemand anders al gegevens van {wie} in een chatbot?"
+  hint: "Bijvoorbeeld namen, adressen, een lijst of een mail met persoonlijke details. Je antwoord is anoniem."
+  opties:
+    - Ja
+    - Nee
+    - Ik weet het niet
+    - Liever niet zeggen
+
+zorgen:
+  soort: max2
+  tekst: "Waar maak je je het meest zorgen over?"
+  opties:
+    - Nepberichten en oplichting
+    - "Privacy: wat er met gegevens gebeurt"
+    - Fouten in de antwoorden
+    - Dat mensen minder zelf nadenken
+    - Jobs en werk
+    - Afhankelijkheid van grote techbedrijven
+    - Energie en milieu
+    - Ik maak me geen zorgen
+
+hulp:
+  soort: max2
+  tekst: "Welke hulp zou je het meest gebruiken?"
+  opties:
+    - Een kort antwoord op een concrete vraag
+    - Een fiche of model om af te drukken
+    - Een voorbeeld van afspraken
+    - Een sessie van een uur
+    - Een vorming van een halve of hele dag
+    - Een vast aanspreekpunt om iets te vragen
+    - Ik heb geen hulp nodig
+
+vraag:
+  soort: open
+  tekst: "Welke vraag over AI wil je beantwoord zien?"
+  hint: "Eén vraag volstaat. Noem geen namen. Goede vragen krijgen een antwoord op aiontcijferd.be/vragen."

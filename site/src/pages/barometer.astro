@@ -1,0 +1,192 @@
+---
+// AI-barometer (bouwplan B30). Gegevens en criteria: content/barometer/barometer.yaml; lib: src/lib/barometer.ts.
+import Basis from "../layouts/Basis.astro";
+import WerkteDit from "../components/WerkteDit.astro";
+import { datumLeesbaar } from "../lib/edities";
+import { SITE_URL, uitgever } from "../lib/seo";
+import { barometer, huidigeStand, meter1InWoorden, METER2_LABEL } from "../lib/barometer";
+
+const b = barometer();
+const s = huidigeStand();
+const url = `${SITE_URL}/barometer`;
+const volgende = (() => {
+  const d = new Date(s.datum);
+  const v = new Date(d.getFullYear(), d.getMonth() + 1, 1);
+  return v.toLocaleDateString("nl-BE", { month: "long", year: "numeric" });
+})();
+const naamStand = (n: number) => b.schaal.find((x) => x.stand === n)!.naam;
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": url,
+  url,
+  name: "AI-barometer: hoe ver staat AI op de werkvloer, en hoe staat de wereld ertegenover?",
+  description: "Twee meters, elke maand bijgewerkt, met vooraf vastgelegde drempels en bronnen.",
+  inLanguage: "nl-BE",
+  dateModified: s.datum,
+  publisher: { "@id": uitgever["@id"], "@type": "NewsMediaOrganization", name: uitgever.name },
+};
+---
+
+<Basis
+  titel="AI-barometer"
+  beschrijving="Hoe ver staat AI echt op de werkvloer, en loopt het maatschappelijke conflict rond AI uit de hand? Twee meters, elke maand bijgewerkt, met vaste drempels en bronnen."
+  schema={schema}
+  bron="content/barometer/barometer.yaml"
+>
+  <section class="rij sectie">
+    <div class="kantlijn">
+      <p>Stand van {datumLeesbaar(s.datum)}<br />Over {s.periode}<br />Volgende stand: begin {volgende}</p>
+    </div>
+    <div class="proza">
+      <h1 style="margin-top:0">AI-barometer</h1>
+      <p class="lead">
+        Twee vragen komen elke week terug. Hoe ver staat AI echt op de werkvloer? En loopt het maatschappelijke conflict
+        rond AI uit de hand? Deze barometer geeft er een rustig antwoord op, elke maand opnieuw, met bronnen.
+      </p>
+      <p>
+        De drempels liggen vooraf vast en staan onderaan deze pagina, zodat de stand uit de cijfers volgt en niet uit een
+        gevoel. We meten, we kiezen geen kant.
+      </p>
+      <div class="bm-samen">
+        <a class="bm-samen-vak" href="#werkvloer">
+          <span class="meta">Meter 1 · De werkvloer</span>
+          <strong>{meter1InWoorden(s)}</strong>
+          <span class="meta">Zes indicatoren, elk met een eigen stand. Geen totaalcijfer.</span>
+        </a>
+        <a class="bm-samen-vak" href="#wereld">
+          <span class="meta">Meter 2 · De wereld</span>
+          <strong>{METER2_LABEL[s.meter2]}</strong>
+          <span class="meta">{s.aantalSignalen} van de 3 signalen spelen.</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="rij sectie" aria-labelledby="werkvloer">
+    <div class="kantlijn"><p class="kantlijn-kop">Meter 1</p><p>Hoe ver staat AI op de werkvloer?</p></div>
+    <div>
+      <h2 id="werkvloer" style="margin-top:0">Hoe ver staat AI op de werkvloer?</h2>
+      <p>
+        Vijf standen, van <em>hulpmiddel</em> tot <em>neemt beroepen over</em>. Elke indicator meet iets anders en krijgt
+        zijn eigen plaats. Sommige kunnen maar een deel van de schaal meten; dat deel is gearceerd.
+      </p>
+      <ol class="bm-schaal-uitleg" aria-label="De vijf standen">
+        {b.schaal.map((x) => <li><strong>{x.naam}.</strong> {x.uitleg}</li>)}
+      </ol>
+      <div class="bm-meter" role="list">
+        <div class="bm-kop" aria-hidden="true">
+          {b.schaal.map((x) => <span>{x.stand}<span class="bm-kop-naam"> {x.naam}</span></span>)}
+        </div>
+        {s.meter1.map((m) => (
+          <article class="bm-indicator" role="listitem" id={`indicator-${m.id}`}>
+            <h3>{m.indicator.naam}</h3>
+            <div class="bm-balk" aria-label={`Stand ${m.stand} van 5: ${naamStand(m.stand)}`}>
+              {b.schaal.map((x) => (
+                <span class:list={["bm-vak", { "bm-aan": x.stand === m.stand, "bm-buiten": x.stand > m.indicator.hoogst }]}>
+                  {x.stand === m.stand ? naamStand(m.stand) : ""}
+                </span>
+              ))}
+            </div>
+            <p class="bm-waarde"><strong>{m.waarde}</strong> · {m.uitleg}</p>
+            <p class="meta">
+              Stand van {datumLeesbaar(m.datum)} · {m.bronnen.map((br, i) => <>{i > 0 && " · "}<a href={br.url}>{br.naam}</a></>)}
+            </p>
+            <details class="bm-details">
+              <summary>Wat dit meet en waar je op let</summary>
+              <p>{m.indicator.meet}</p>
+              <ul>{m.indicator.drempels.map((d) => <li>{d}</li>)}</ul>
+              <p><strong>Let op:</strong> {m.indicator.kanttekening}</p>
+            </details>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="rij sectie" aria-labelledby="wereld">
+    <div class="kantlijn"><p class="kantlijn-kop">Meter 2</p><p>Hoe staat de wereld tegenover AI?</p></div>
+    <div>
+      <h2 id="wereld" style="margin-top:0">Hoe staat de wereld tegenover AI?</h2>
+      <div class="bm-drie" role="list">
+        {b.meter2Standen.map((x) => (
+          <div role="listitem" class:list={["bm-drie-vak", { "bm-aan": x.stand === s.meter2 }]} aria-current={x.stand === s.meter2 ? "true" : undefined}>
+            <strong>{METER2_LABEL[x.stand]}</strong>
+            <span>{x.uitleg}</span>
+          </div>
+        ))}
+      </div>
+      <h3>De drie signalen</h3>
+      <ul class="bm-signalen">
+        {s.signalen.map((x) => (
+          <li>
+            <p><span class:list={["bm-label", { "bm-label-aan": x.speelt }]}>{x.speelt ? "Speelt" : "Speelt niet"}</span> <strong>{x.vraag}</strong></p>
+            <p>{x.uitleg}</p>
+            <p class="meta">{x.bronnen.map((br, i) => <>{i > 0 && " · "}<a href={br.url}>{br.naam}</a></>)}</p>
+          </li>
+        ))}
+      </ul>
+      <h3>Ontsporend?</h3>
+      <p><strong>{s.ontsporend.vastgesteld ? "Ja." : "Nee."}</strong> {s.ontsporend.uitleg}</p>
+      {s.ontsporend.bronnen.length > 0 && <p class="meta">{s.ontsporend.bronnen.map((br, i) => <>{i > 0 && " · "}<a href={br.url}>{br.naam}</a></>)}</p>}
+      <div class="bm-bij-ons">
+        <h3 style="margin-top:0">En bij ons?</h3>
+        <p>{s.bijOns.tekst}</p>
+        <p class="meta">{s.bijOns.bronnen.map((br, i) => <>{i > 0 && " · "}<a href={br.url}>{br.naam}</a></>)}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="rij sectie" aria-labelledby="hoe">
+    <div class="kantlijn"><p class="kantlijn-kop">Hoe we meten</p></div>
+    <div class="proza">
+      <h2 id="hoe" style="margin-top:0">Hoe de stand bepaald wordt</h2>
+      <p>
+        <strong>Meter 1</strong> kijkt naar zes indicatoren: vijf internationale en één Belgische. Elke indicator krijgt een
+        stand volgens de drempels bij die indicator (open "Wat dit meet" hierboven). We tellen ze niet op tot één cijfer:
+        ze meten verschillende dingen, en een gemiddelde zou meer zekerheid suggereren dan er is.
+      </p>
+      <p>
+        <strong>Meter 2</strong> staat op <em>gespannen</em> als minstens twee van de drie signalen spelen, en anders op
+        <em>rustig</em>. Op <em>ontsporend</em> staat ze bij herhaald geweld of sabotage tegen mensen of AI-infrastructuur, in
+        meerdere landen, binnen één maand, of bij brede ontwrichting: grote stakingen of blokkades rond AI die een economie
+        of een overheid stilleggen. Aanvallen in een oorlog tussen staten tellen niet mee.
+      </p>
+      <p>
+        <strong>Wie beslist:</strong> rustig en gespannen volgen de criteria. Naar <em>ontsporend</em> gaat de meter alleen
+        met het akkoord van de eindredacteur. De criteria zijn vastgelegd op 11 december 2026; verandert er een drempel, dan
+        staat dat hier met datum.
+      </p>
+      <p>
+        <strong>Neutraal:</strong> de barometer zegt niet of verzet tegen AI terecht is. Hij meet hoe groot het is. We
+        behandelen protest niet als één beweging, gebruiken bronnen van verschillende kanten en nooit extremistische bronnen.
+      </p>
+      <p>
+        <strong>Elke maand</strong> komt er een nieuwe stand bij; de vorige blijven hieronder staan. Verandert een stand,
+        dan meldt de Stand van AI het die week. De eerste nieuwsbrief van elke maand toont beide meters.
+      </p>
+    </div>
+  </section>
+
+  <section class="rij sectie" aria-labelledby="archief">
+    <div class="kantlijn"><p class="kantlijn-kop">Archief</p></div>
+    <div>
+      <h2 id="archief" style="margin-top:0">Alle standen</h2>
+      <table class="bm-archief">
+        <thead><tr><th>Stand van</th><th>De werkvloer</th><th>De wereld</th><th>Wat veranderde</th></tr></thead>
+        <tbody>
+          {b.standen.map((x) => (
+            <tr>
+              <td>{datumLeesbaar(x.datum)}</td>
+              <td>{x.meter1.map((m) => `${m.stand}`).join(" · ")}</td>
+              <td>{METER2_LABEL[x.meter2]}</td>
+              <td>{x.watVeranderde}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p class="meta">De cijfers bij "De werkvloer" zijn de standen van de zes indicatoren, in de volgorde van meter 1.</p>
+      <WerkteDit titel="AI-barometer" versie={s.datum} pad="/barometer" />
+    </div>
+  </section>
+</Basis>

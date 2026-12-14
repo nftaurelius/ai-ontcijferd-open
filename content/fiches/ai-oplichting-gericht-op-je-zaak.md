@@ -4,9 +4,9 @@ samenvatting: "Een factuur die er precies uitziet als die van je leverancier, de
 voor: ["Zelfstandigen", "Werk", "Lokale overheden"]
 niveau: "N1 · Starter"
 duur: "5 minuten lezen"
-versie: "1.0"
-bijgewerkt: 2026-11-26
-nagekeken: 2026-11-26
+versie: "1.0.1"
+bijgewerkt: 2026-12-14
+nagekeken: 2026-12-14
 getest: "Nagekeken door de redactie bij de bronnen; nog geen feedback van gebruikers"
 bronnen:
   - naam: "Febelfin: Betaalfraude en ondernemingen (brochure 2026)"
@@ -51,4 +51,4 @@ De trucs zijn oud: een vals rekeningnummer, een dringende vraag van "de baas". A
 4. **Verander wachtwoorden en codes.** Was een mailbox gehackt? Laat je IT-hulp meekijken.
 5. **Stuur verdachte berichten door** naar verdacht@safeonweb.be.
 
-*Meer tips en gratis hulpmiddelen voor organisaties: Safeonweb@work van het Centrum voor Cybersecurity België.*
+*De basis eronder (tweestapsverificatie, back-ups, wat als het misgaat): fiche [Cyberveilig in tien stappen](/fiches/cyberveilig-in-tien-stappen). Gratis hulpmiddelen: Safeonweb@work van het CCB.*

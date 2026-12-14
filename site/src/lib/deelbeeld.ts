@@ -1,5 +1,6 @@
 // Deelafbeeldingen (1200 x 630) per editie, dossier, dagbrief, pakket en vaste pagina.
 // Gemaakt bij het bouwen met satori (tekst wordt vorm, dus geen lettertypen nodig op de server) en sharp.
+import { huidigeStand, METER2_LABEL } from "./barometer";
 import fs from "node:fs";
 import path from "node:path";
 import satori from "satori";
@@ -12,12 +13,14 @@ import { alleVragen, DWARSVRAGEN } from "./vragen";
 
 export type Deelbeeld = { pad: string; soort: string; titel: string; onder: string };
 
+const datumBarometer = () => { const [j, m, d] = huidigeStand().datum.split("-"); return `${Number(d)}/${Number(m)}/${j}`; };
 const VAST: Deelbeeld[] = [
   { pad: "/plakcheck", soort: "Gratis tool", titel: "Mag dit in een chatbot? En loont het dan nog?", onder: "Plakcheck en Urenrekening · draait in je browser" },
   { pad: "/afsprakenkaart", soort: "Gratis tool", titel: "Welke afspraken over AI maken we?", onder: "Klas · werk · gemeente · vereniging · thuis" },
   { pad: "/bijsluiters", soort: "Bijsluiters", titel: "Wat doen AI-tools met wat je intypt, en wat kosten ze?", onder: "ChatGPT · Claude · Gemini · Copilot · Mistral" },
   { pad: "/niveaucheck", soort: "Niveaucheck", titel: "Op welk niveau sta je met AI?", onder: "Vijf vragen · N0 tot N4 · anoniem" },
   { pad: "/vragen", soort: "Vragen over AI", titel: "Echte vragen, nagekeken antwoorden", onder: "Privacy · nepbeelden · afspraken · de wet · je job" },
+  { pad: "/barometer", soort: "AI-barometer", titel: "Hoe ver staat AI op de werkvloer, en hoe staat de wereld ertegenover?", onder: `Stand van ${datumBarometer()} · wereld: ${METER2_LABEL[huidigeStand().meter2].toLowerCase()}` },
   { pad: "/wegwijzer", soort: "Wegwijzer", titel: "Waar kun je elders terecht met vragen over AI?", onder: "Richtlijnen, lesmateriaal, opleidingen en hulp in Vlaanderen" },
   { pad: "/begin-hier", soort: "Begin hier", titel: "AI in tien minuten", onder: "Wat het is, waar je op let, waar je verder kunt" },
   { pad: "/ai-act", soort: "AI Act-kompas", titel: "Wat geldt wanneer, en wat betekent het voor jou?", onder: "Voor scholen, gemeenten, kmo's en burgers" },

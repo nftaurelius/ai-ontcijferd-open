@@ -1,0 +1,36 @@
+---
+// AI per job (bouwplan B12): overzicht van de jobs met taakkaarten.
+import Basis from "../../layouts/Basis.astro";
+import { alleJobs, aantalTaken } from "../../lib/jobs";
+import { CONTACT_EMAIL } from "../../lib/site";
+
+const jobs = alleJobs();
+const mis = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("AI per job: mijn job ontbreekt")}&body=${encodeURIComponent("Mijn job: \nEen taak waarbij ik hulp van AI zou willen: \n")}`;
+---
+
+<Basis titel="AI per job" beschrijving="Concrete taken uit je werk, met wat AI wel en niet kan, een werkwijze met prompt, wat je er nooit in zet en wat de redactie zag toen ze het uitprobeerde.">
+  <section class="rij sectie">
+    <div class="kantlijn"><p class="kantlijn-kop">AI per job</p><p>{jobs.length} jobs, {aantalTaken()} taakkaarten</p></div>
+    <div class="proza">
+      <h1 style="margin-top:0">AI per job</h1>
+      <p class="lead"><span class="markeer">Niet "wat kan AI", maar: wat kan AI bij deze taak, in jouw job?</span></p>
+      <p>
+        Elke taakkaart neemt één taak die je echt doet. Je ziet wat AI daarbij goed doet en wat niet, een werkwijze met
+        een prompt om over te nemen, wat je er nooit in zet, welke regels gelden, en wat de redactie zag toen ze de taak
+        uitprobeerde met een verzonnen voorbeeld. We beginnen met drie jobs.
+      </p>
+      {jobs.map((j) => (
+        <div class="bkaart">
+          <h2><a href={`/jobs/${j.slug}`}>{j.titel}</a></h2>
+          <p class="meta">{j.wie}</p>
+          <p>{j.kort}</p>
+          <ul class="meta">
+            {j.taken.map((t) => <li><a href={`/jobs/${j.slug}/${t.slug}`}>{t.taak}</a></li>)}
+          </ul>
+        </div>
+      ))}
+      <h2>Mis je jouw job?</h2>
+      <p>We voegen jobs en taken toe op basis van wat lezers vragen. <a href={mis}>Laat ons weten welke job en welke taak</a>.</p>
+    </div>
+  </section>
+</Basis>

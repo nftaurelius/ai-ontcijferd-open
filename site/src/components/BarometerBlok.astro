@@ -1,0 +1,23 @@
+---
+// Kort blok met de stand van de AI-barometer (B30): startpagina, /volgen en /voor/werk.
+import { huidigeStand, meter1InWoorden, METER2_LABEL } from "../lib/barometer";
+import { datumLeesbaar } from "../lib/edities";
+interface Props { kop?: string }
+const { kop = "AI-barometer" } = Astro.props;
+const s = huidigeStand();
+---
+<aside class="bm-blok" aria-label="AI-barometer">
+  <p class="kantlijn-kop" style="margin:0">{kop} · stand van {datumLeesbaar(s.datum)}</p>
+  <div class="bm-blok-rij">
+    <div>
+      <span class="meta">Hoe ver staat AI op de werkvloer?</span>
+      <strong>{meter1InWoorden(s)}</strong>
+    </div>
+    <div>
+      <span class="meta">Hoe staat de wereld tegenover AI?</span>
+      <strong>{METER2_LABEL[s.meter2]}</strong>
+      <span class="meta">{s.aantalSignalen} van de 3 signalen spelen</span>
+    </div>
+  </div>
+  <p style="margin:0"><a href="/barometer">Bekijk de meters, de drempels en de bronnen</a></p>
+</aside>

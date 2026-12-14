@@ -1,6 +1,6 @@
 # Bouwplan AI Ontcijferd
 
-Stand: 29 november 2026. Dit is de prioriteitenlijst voor alles wat we nog bouwen. Ze vertrekt van drie dingen:
+Stand: 11 december 2026. Dit is de prioriteitenlijst voor alles wat we nog bouwen. Ze vertrekt van drie dingen:
 
 - **De visie** (`data/visie.md`): de open plek waar Vlaanderen AI leert begrijpen, gebruiken en doorgeven.
 - **Het doelgroepenonderzoek** (25/11, samenvatting in `data/doelgroepenonderzoek.md`, volledig rapport:
@@ -21,6 +21,10 @@ Stand: 29 november 2026. Dit is de prioriteitenlijst voor alles wat we nog bouwe
 - Elk nieuw stuk volgt de vaste regels: bijsluiter (voor wie, niveau, duur, laatst nagekeken, licentie, versie),
   bron en datum bij alles wat verandert, huisstijl 1.0, CC BY 4.0, en "getest" altijd eerlijk.
 - Nieuwe inzichten of ideeën: bij `data/ideeen.md`, en pas in dit plan als Duncan ze een plaats geeft.
+- **Aanvullend, niet concurrerend** (beslist door Duncan op 11/12). AI Ontcijferd maakt open materiaal dat anderen
+  geven; we geven (voorlopig) zelf geen les en organiseren geen workshops. Opleiders zoals DEN (Nederland) zijn
+  inspiratie, geen concurrent: we nemen hun vorm en opbouw over, nooit hun materiaal, en vullen aan waar iets
+  ontbreekt of niet open is.
 
 ## Hoe we kiezen
 
@@ -46,6 +50,9 @@ Elk item scoort op vijf vragen. Hoe meer ja, hoe vroeger.
 | 8. Wat met mijn job? | Dagbrief en edities (Werk) | Stand per thema "werk"; AI per job; zoeker per job; nieuwe profielen voor werkgevers; een barometer | B12, B20, B28, B29, B30 |
 
 Leemtes waar niemand meet: verenigingen, bibliotheekmedewerkers, raadsleden en eenmanszaken (B11).
+
+Leemtes op het niveau van de organisatie en in cyberveiligheid (doorlichting van de DEN Academie, 11/12): B31 tot
+B43. Digitale transformatie, verandermanagement en cyberveiligheid krijgen voorrang (Duncan, 11/12).
 
 ---
 
@@ -197,8 +204,11 @@ start (voorstellen, KlasCement, LinkedIn).
 - **Wie:** agents maken vragenlijst en privacytekst nu. Verspreiden vanaf 4 januari (akkoord Duncan 25/11), via
   De Federatie, Socius, VVBAD, VVSG, UNIZO; Duncan verstuurt, zoals elke mail naar een organisatie.
 - **Klaar als:** eerste bevraging gesloten en resultaten gepubliceerd.
+- **Stand 10/12:** vier vragenlijsten klaar op `/bevraging` (open van 4 januari tot en met 28 februari 2027,
+  resultaten in maart), met privacytekst, versie voor koepels en verwerkingsscript. Begeleidende teksten staan bij de
+  voorstellen voor 4 januari. Nog open: verspreiden (Duncan), verwerken, resultaten publiceren.
 
-### B12 · AI per job: proef met drie jobs
+### B12 · AI per job: proef met drie jobs (11/12: gebouwd, test in gratis tools nog open)
 - **Goedgekeurd door Duncan op 25/11.** Geen externe testers nodig: de redactie kiest de jobs en test elke taakkaart
   zelf; feedback van gebruikers (B26) stuurt bij.
 - **Voor wie:** wie met een concrete taak komt. Dwarsvragen 6 en 8.
@@ -210,8 +220,12 @@ start (voorstellen, KlasCement, LinkedIn).
 - **Testen door de redactie:** elke taak echt uitvoeren met een verzonnen maar realistisch voorbeeld (nooit echte
   gegevens), in minstens twee gratis tools, en noteren wat werkte en wat niet. Dat staat bij "getest".
 - **Klaar als:** drie jobpagina's met elk vijf taakkaarten, getest door de redactie, met feedbackblok (B26).
+- **Stand 11/12:** drie jobpagina's met elk vijf taakkaarten op `/jobs`, met feedbackblok, kopieerknop voor de prompt
+  en een blok "AI in je job" op de portalen Lokale overheden, Onderwijs en Zelfstandigen. Elke kaart is uitgevoerd
+  met een verzonnen voorbeeld, maar alleen in Claude; "getest" zegt dat. **Nog open:** elke kaart in twee gratis
+  tools uitvoeren (bv. ChatGPT zonder account en Copilot) en "getest" en "Uitgeprobeerd" bijwerken.
 
-### B13 · AI thuis
+### B13 · AI thuis ✓ (10/12: pakket v1.0 klaar, Gezinsbond in het contactenboek met dit als aanbod)
 - **Voor wie:** ouders. Geen enkel aanbod voor hen bij ons, en weinig elders.
 - **Waarom:** kinderen gebruiken chatbots niet alleen voor huiswerk; sommigen praten er makkelijker mee over persoonlijke
   zaken dan met mensen. Ouders vragen wat hun kind ermee doet en welke afspraken ze thuis maken.
@@ -281,7 +295,7 @@ start (voorstellen, KlasCement, LinkedIn).
 - **Wie:** agents. **Klaar als:** stand online met minstens tien profielen, elk met bron en datum; gelinkt vanuit het
   portaal voor werkgevers, de zoeker (B28) en de fiche artikel 4 (B01).
 
-### B30 · De AI-barometer (werktitel: Butlerian-barometer)
+### B30 · De AI-barometer ✓ (gebouwd 14/12; keuzes van Duncan op 11/12)
 - **Toegevoegd door Duncan op 29/11.**
 - **Voor wie:** iedereen, ook journalisten, beleidsmakers en lesgevers. Dwarsvraag 8 en het nieuws in het algemeen.
 - **Waarom:** twee vragen komen elke week terug: hoe ver staat AI echt op de werkvloer, en loopt het maatschappelijke
@@ -301,16 +315,145 @@ start (voorstellen, KlasCement, LinkedIn).
     vertrouwensstudie van KPMG en de Universiteit van Melbourne), conflictsignalen (protesten, moratoria op
     datacenters, stakingen en acties tegen AI, rechtszaken, sabotage of geweld) en politieke signalen (wetten,
     verboden). Stand in drie woorden: rustig · gespannen · ontsporend, met vooraf vastgelegde criteria per stand.
+    Gebied: één stand voor de wereld, met een apart kader "En bij ons?" voor België en Europa.
   - Elke maand één zin "wat veranderde", en een archief met de standen door de tijd.
 - **Neutraliteit:** we meten, we kiezen geen kant. Verzet tegen datacenters is vaak lokaal en gaat over partijgrenzen
   heen; we behandelen het niet als één "anti-AI-beweging". Bronnen van alle kanten, nooit extremistische bronnen.
-- **Naam (wacht op Duncan):** advies om "Butlerian jihad" (uit Dune) niet publiek te gebruiken. "Jihad" roept geweld
-  en religie op, botst met "Rust boven aandacht" en met onze neutraliteit, en kan lezen alsof we een strijd verwachten
-  of aanmoedigen. Voorstel: publiek "AI-barometer", intern mag "Butlerian" blijven.
-- **Wie:** agents; maandelijkse update als geplande taak. **Wacht op Duncan:** de naam, de criteria van meter 2, en
-  elke wijziging van de stand van meter 2.
-- **Klaar als:** pagina online met beide meters en gepubliceerde criteria, eerste stand in januari 2027, maandelijkse
-  geplande taak loopt, de weekeditie meldt elke standwijziging.
+- **Beslist door Duncan op 11/12:**
+  - **Naam:** publiek "AI-barometer"; intern mag "Butlerian" blijven.
+  - **Meter 1:** één schaal van vijf standen; elke indicator krijgt een eigen positie. Geen totaalcijfer, geen
+    samengevatte stand.
+  - **Meter 2, gespannen:** als twee van deze drie signalen spelen: (1) in de recentste peilingen zijn meer mensen
+    bezorgd dan enthousiast over AI; (2) aanhoudende protesten of moratoria tegen AI of datacenters in meerdere
+    landen; (3) stakingen of rechtszaken die zich tegen AI richten. Minder dan twee: rustig.
+  - **Meter 2, ontsporend:** herhaald geweld of sabotage tegen mensen of AI-infrastructuur, in meerdere landen, binnen
+    één maand; of brede ontwrichting: grote stakingen of blokkades rond AI die een economie of overheid stilleggen.
+  - **Wie beslist:** rustig en gespannen volgen de criteria; de agent past de stand toe en meldt het. Naar
+    "ontsporend" gaat de meter alleen na Duncans akkoord (de maandelijkse update komt dan als PR).
+  - **Zichtbaar:** `/barometer`, een blok op de homepage, een melding in de weekeditie als een stand verandert, beide
+    standen in de eerste nieuwsbrief van elke maand, en op de ingang Volgen en het portaal Werk.
+  - **Eerste stand:** zo snel mogelijk, zodra de pagina gebouwd is (dus ook vóór 4 januari; verspreiden pas vanaf
+    4/1, zoals alles).
+- **Wie:** agents; maandelijkse update als geplande taak. **Wacht op Duncan:** alleen een stand "ontsporend".
+- **Klaar als:** pagina online met beide meters en gepubliceerde criteria, eerste stand online, blokken op homepage,
+  Volgen en portaal Werk, maandelijkse geplande taak loopt, de weekeditie meldt elke standwijziging en de eerste
+  nieuwsbrief van de maand toont beide standen.
+- **Stand 14/12:** gebouwd. Gegevens, drempels en standen in `content/barometer/barometer.yaml`, lib
+  `site/src/lib/barometer.ts` (berekent meter 2 uit de signalen; de bouw weigert "ontsporend" zonder `akkoordDuncan`),
+  pagina `/barometer` met criteria, bronnen en archief, blok `BarometerBlok.astro` op de startpagina, /volgen en
+  /voor/werk, melding op de editiepagina en in de mail als een stand in die week veranderde, beide meters in de eerste
+  nieuwsbrief van de maand, deelafbeelding. Eerste stand (14/12): meter 1 tussen stand 2 en 3 (METR 3, Anthropic 2,
+  Sonar 3, Stanford 3, Challenger 3, Statbel 2); meter 2 gespannen (3 van 3 signalen); ontsporend niet vastgesteld.
+  Geplande taak "AI-barometer maandstand" op de 4e van elke maand om 9.37 u: maakt een PR, verstuurt niets.
+  **Ter controle voor Duncan:** de drempels per indicator (voorstel van de redactie) en de regel dat aanvallen in een
+  oorlog tussen staten niet meetellen voor "ontsporend".
+
+### Voorrang: digitale transformatie, verandermanagement en cyberveiligheid
+
+**Toegevoegd door Duncan op 11/12**, uit de doorlichting van de DEN Academie (Claude Docs "DEN Academie als
+inspiratie voor open lespakketten": https://claude.ai/artifact/Kwq5T6Sg6LNZVaEnbAh56C). Onze pakketten zijn sterk
+voor personen, maar op het niveau van de organisatie hebben we afspraken en nog geen beleid, proef, meting of
+verandertraject. Cyberveiligheid is de grootste leemte. Duncan specialiseert zich in digitale transformatie en
+verandermanagement en geeft daarover de lezing "AI op je werk" (`content/materiaal/ai-op-je-werk`). Overal geldt:
+DEN levert alleen de vorm (hun materiaal heeft geen open licentie, het Focusmodel staat onder CC BY-ND); de inhoud
+schrijven we zelf, voor Vlaanderen en met Belgisch recht.
+
+Vaste werkvormen die DEN goed doet en die we in deze pakketten meteen gebruiken: deelnemers per twee uit dezelfde
+organisatie, een korte opdracht vooraf, een eigen casus, "je gaat naar huis met" een document, en een terugkommoment
+van een uur na vier weken (zie ook B42).
+
+### B31 · Kennisbasis digitale transformatie en verandermanagement
+- **Voor wie:** wie AI in een organisatie wil invoeren: leidinggevenden, kmo's, lokale besturen, scholen,
+  bibliotheken, verenigingen. Dwarsvragen 6 en 8.
+- **Waarom:** de pakketten B32 tot B36 en Duncans lezing hebben een gedeeld, nagekeken fundament nodig. Wie AI in een
+  organisatie invoert, botst zelden op de tool en vaak op taken, afspraken en mensen.
+- **Vorm:** (a) een stand per thema "Digitale transformatie" (formaat B20): de begrippen digitisering, digitalisering
+  en digitale transformatie; waarom transformatie bij taken begint (de lijn van de lezing); hoe verandering in
+  organisaties verloopt, in eigen woorden met bron (verandermodellen met een merknaam noemen we, we nemen ze niet over);
+  wat onderzoek zegt over het invoeren van AI in organisaties, met Vlaamse en Belgische cijfers waar ze bestaan;
+  (b) de begrippen in het jargon; (c) vijf vragen in de vragenbank (bv. "Waar begin ik met AI in mijn organisatie?",
+  "Mijn collega's willen niet mee, wat nu?").
+- **Wie:** agents zoeken, controleren en schrijven. **Wacht op Duncan:** de lijn van zijn lezing; de stand volgt die,
+  niet omgekeerd.
+- **Klaar als:** stand online met bronnen en datum, vijf vragen `gecontroleerd`, de lezing en B32 verwijzen ernaar.
+
+### B32 · Pakket "Collega's meenemen: veranderen met AI"
+- **Voor wie:** wie AI in een team of dienst wil invoeren. Werk, Lokale overheden, Onderwijs, Bibliotheken,
+  Zelfstandigen met personeel. Niveau N1–N3.
+- **Waarom:** de lezing "AI op je werk" zegt waarom en wat; dit pakket is het hoe. Verandermanagement ontbreekt nu
+  helemaal in ons aanbod.
+- **Vorm:** workshop van een halve dag. Waar weerstand vandaan komt, hoe je omgaat met angst om je job (dwarsvraag 8),
+  klein beginnen, wie je eerst meeneemt, hoe je afspraken laat landen. Deelnemers per twee met een eigen casus.
+  Draaiboek, presentatie, werkblad, draaiboek voor het terugkommoment na vier weken. Je gaat naar huis met een
+  veranderplan van één pagina voor je eigen team.
+- **Wie:** agents, op basis van B31. **Klaar als:** pakket op `/materiaal`, getest door de redactie, feedbackblok
+  (B26), de lezing verwijst ernaar als vervolg.
+
+### B33 · Organisatiescan: waar staat jouw organisatie met AI?
+- **Voor wie:** elke organisatie, ook verenigingen en lokale besturen. Alle niveaus.
+- **Waarom:** de Niveaucheck zegt waar een persoon staat; voor een organisatie bestaat dat bij ons niet. DEN stuurt
+  bezoekers eerst door een scan en dan naar het juiste aanbod; dat werkt.
+- **Vorm:** tool in `site/public/organisatiescan/app/` (zelfde regels als de andere tools: geen netwerkverkeer,
+  `ao-config`, testpaneel). Ongeveer tien minuten. Vijf onderdelen: mensen en vaardigheden, afspraken en beleid,
+  data en privacy, tools en afhankelijkheden, proeven en meten. Per onderdeel een fase in woorden en een verwijzing
+  naar ons materiaal. Het onderdeel afhankelijkheden is de eerste stap van de afhankelijkheidsscan uit B17 (b).
+  Daarnaast een papierversie als pakket (soort `fundament`).
+- **Wie:** agents; de indeling in fases langs Duncan. **Klaar als:** tool online, in `TOOLS` en op `/gratis`,
+  testpaneel groen, Niveaucheck en scan verwijzen naar elkaar.
+
+### B34 · Pakket "Van afspraken naar AI-beleid"
+- **Voor wie:** organisaties die de afsprakenkaart of de doos al gebruikten. Niveau N1–N3.
+- **Waarom:** de doos geeft in een uur afspraken; beleid met thema's, eigenaars en een herziening ontbreekt.
+- **Vorm:** workshop van een halve dag, deelnemers per twee (een van hen met mandaat), opdracht van een uur vooraf
+  (welke tools gebruiken we al, wie beslist). Thema per thema: AI-geletterdheid (artikel 4, B01), privacy, auteursrecht,
+  transparantie, betrouwbaarheid, impact op werk, duurzaamheid, afhankelijkheid (B17). Je gaat naar huis met een
+  beleidstekst van twee pagina's. Terugkommoment na vier weken. Eigen indeling, niet die van DEN.
+- **Wie:** agents. **Klaar als:** pakket op `/materiaal`, getest door de redactie, de doos en de afsprakenkaart
+  verwijzen ernaar als volgende stap.
+
+### B35 · Trajectkit "AI-proef in 90 dagen"
+- **Voor wie:** een bibliotheek, regio, koepel of gemeente die vijf tot tien organisaties samen begeleidt.
+- **Waarom:** een losse workshop verandert zelden iets; een traject met een echte taak wel (zoals Digitale Daadkracht
+  bij DEN). Wij geven het niet zelf: we leveren de kit waarmee anderen het organiseren.
+- **Vorm:** vijf sessies over drie maanden: de proef kiezen, data en privacy, de proef ontwerpen, een terugkommoment
+  met casusronde, resultaten delen. Elke organisatie komt als duo en werkt aan één taak. Draaiboek voor de begeleider,
+  werkbladen, planning, uitnodiging. De meetinstrumenten komen uit B36.
+- **Wie:** agents, na B32 en B36. **Klaar als:** kit op `/materiaal` (soort traject), getest door de redactie.
+
+### B36 · Zelfstudie "Werkt het echt? Een AI-proef eerlijk evalueren"
+- **Voor wie:** wie een AI-proef deed of plant. Niveau N1–N3.
+- **Waarom:** wie AI invoert, meet zelden eerlijk wat het opleverde. Dat past bij onze hype-meter.
+- **Vorm:** gratis zelfstudie in stappen (ongeveer drie uur) met werkbladen: nulmeting, tijd eerlijk tellen (met de
+  Urenrekening), kwaliteit beoordelen, kosten, wat misging, een verslag dat ook de tegenvallers toont.
+- **Wie:** agents. **Klaar als:** online op `/materiaal`, werkbladen als Word, PDF en Markdown, de Urenrekening
+  verwijst ernaar.
+
+### B37 · Cyberveiligheid: de basis, ook in tijden van AI ✓ (14/12: pakket, fiche, vijf vragen, wegwijzer)
+- **Voor wie:** zelfstandigen, kmo's, verenigingen, lokale besturen, scholen, bibliotheken, burgers. Dwarsvragen 1 en 2.
+- **Waarom:** de grootste leemte in ons aanbod (Duncan, 11/12). AI maakt phishing en oplichting overtuigender, en wie
+  AI-tools invoert, opent nieuwe deuren. Nu hebben we alleen "Echt of nep?" en de fiche over oplichting.
+- **Vorm:** (a) pakket "Veilig digitaal werken" van anderhalf uur: wat je niet mag verliezen (je kroonjuwelen),
+  wachtwoorden en tweestapsverificatie, updates en back-ups, phishing met AI, wat je niet in een AI-tool zet
+  (Plakcheck); (b) fiche "Cyberveilig in tien stappen" op één A4; (c) vijf vragen in de vragenbank; (d) de
+  wegwijzer aanvullen met Belgische en Vlaamse adressen, alleen na eigen controle (bv. Safeonweb en de
+  Cyberfundamentals van het Centrum voor Cybersecurity België).
+- **Wie:** agents. **Klaar als:** pakket, fiche en vragen online, wegwijzer aangevuld, "Echt of nep?" en de
+  oplichtingsfiche verwijzen ernaar.
+- **Stand 14/12:** pakket "Veilig digitaal werken" v1.0 (draaiboek, 15 dia's, werkblad "Mijn kroonjuwelen en mijn
+  plan", oefenberichten "Echt of vals?"), fiche "Cyberveilig in tien stappen" (één A4), vijf vragen (phishing met AI,
+  tweestapsverificatie, waar begin ik, AI-assistent met toegang tot je mail, gehackt), vier adressen in de wegwijzer
+  (Safeonweb, Safeonweb@work, CyberFundamentals, VLAIO-verbetertrajecten). Getest door de redactie; nog niet gegeven.
+  Wat snel verandert (cijfers, Windows 10, VLAIO-steun) staat met datum in het draaiboek: elk kwartaal nakijken.
+
+### B38 · "Wat als het misgaat?" Een incidentkaart voor AI en cyber
+- **Voor wie:** dezelfde doelgroepen als B37. Niveau N0–N2.
+- **Waarom:** organisaties weten zelden wat ze in het eerste uur doen. DEN geeft er een workshop over; wij maken het
+  open en voegen AI-incidenten toe.
+- **Vorm:** fiche van één A4 en een uur in een draaiboek: per scenario wat je meteen doet, wie je verwittigt en hoe je
+  herstelt. Scenario's: persoonsgegevens in een chatbot geplakt, een gehackt account, een fout van AI gepubliceerd,
+  een deepfake of CEO-fraude, gijzelsoftware. Een sjabloon voor een incident- en herstelplan van één pagina.
+  Belgische meldpunten bij de bouw nakijken.
+- **Wie:** agents, na B37. **Klaar als:** fiche en draaiboek online, de doos verwijst ernaar.
 
 **Poort fase 2:** iemand anders dan Duncan gaf de proeverij; elk portaal toont een pakket, een tool en werkwijzen;
 de eerste bevraging (B11) loopt.
@@ -351,6 +494,28 @@ de eerste bevraging (B11) loopt.
 ### B21 · AI voor je vereniging
 - Pas na de bevraging (B11): pakket en afsprakenkaart voor verenigingsbesturen.
 
+### B39 · Bouwdag: van ergernis naar hulpmiddel
+- **Toegevoegd door Duncan op 11/12** (doorlichting DEN).
+- **Voor wie:** wie al met AI werkt en iets wil bouwen zonder te programmeren. Niveau N2–N4.
+- **Vorm:** een dag of twee halve dagen, per twee, rond een taak uit het eigen werk: een quiz, checklist, formulier
+  of eenvoudige pagina. Met "Zelf bouwen: wanneer wel, wanneer niet" (onderhoud, veiligheid, persoonsgegevens; B17 (d)).
+  Natuurlijke volgende stap na "In gesprek met een maker", dat eindigt met een plan van één bladzijde.
+- **Wacht op Duncan:** wordt dit de vorm voor Instap 3? Instap 3 is van hem.
+- **Klaar als:** pakket op `/materiaal`, getest door de redactie.
+
+### B40 · "Welke AI-tool kies je?"
+- Sessie van een uur: tools vergelijken op privacy, kosten, duurzaamheid en waar je gegevens heen gaan, met onze
+  bijsluiters. Sluit aan bij digitale soevereiniteit (B17). Inspiratie: de Bewust met AI-tour van DEN.
+
+### B41 · Korte sessies van 45 minuten
+- Een nieuwe soort op `/materiaal`: lunchversies van bestaande pakketten (eerst "Echt of nep?" en "Werken met een
+  chatbot zonder risico"). Dwarsvraag 4 vraagt om korte vormen.
+
+### B42 · Vaste werkvormen in elk pakket
+- Samen met B09. In elk pakket voor organisaties: deelname per twee met taakverdeling, "Je gaat naar huis met" in de
+  bijsluiter, een optioneel terugkommoment na vier weken, een vaste plek "Lokaal voorbeeld" met een prompt om er een
+  te vinden, en de casusronde (drie minuten vertellen, twee vragen, één tip).
+
 ---
 
 ## Fase 4. Najaar 2027 en later
@@ -360,6 +525,8 @@ de eerste bevraging (B11) loopt.
 - **B23 · Sectorpakketten met partners** (zorg, bouw, cultuur), uit de proef "Een uur AI voor je zaak" en AI per job.
 - **B24 · Redactie in een doos:** de pijplijn als open pakket voor wie zelf nuchter AI-nieuws wil maken.
 - **B25 · Luisterversie en overneemblok** voor elke editie, als vaste onderdelen.
+- **B43 · Jouw werk in 2030:** een scenarioworkshop van een halve dag op basis van "Wat brengt 2027?" (B27) en de
+  AI-barometer (B30). Toegevoegd op 11/12; lagere prioriteit.
 - **B27 (afrekening, december 2027):** de tien verwachtingen uit "Wat brengt 2027?" naast wat echt gebeurde, in
   `content/terugblik.json`, en een nieuwe vooruitblik voor 2028.
 
@@ -371,7 +538,7 @@ de eerste bevraging (B11) loopt.
 | --- | --- |
 | Dagelijks | Dagbrief, verkenner, X-radar, IndexNow |
 | Wekelijks | Stand van AI en nieuwsbrief (vrijdag), verpakker, meter en bronnencheck (maandag), wegwijzer-links |
-| Maandelijks | Prijzen in de Plakcheck, chatbot-test (vanaf januari), AI-barometer (B30, vanaf januari) |
+| Maandelijks | Prijzen in de Plakcheck, chatbot-test (vanaf januari), AI-barometer (B30, vanaf de eerste stand) |
 | Elk kwartaal | Terugblik op de hype-meter, wegwijzer nakijken, regels van de Plakcheck nalezen, zoeker per job (B28) en nieuwe profielen (B29) bijwerken |
 | Bij AI Act-nieuws | AI Act-kompas en fiche artikel 4 (B01) nakijken |
 | December 2027 | Afrekening van "Wat brengt 2027?" (B27) |
@@ -382,13 +549,21 @@ de eerste bevraging (B11) loopt.
 - Versturen van de bevragingen (B11) en de voorstellen: vanaf 4 januari.
 - B27: de nieuwsbrief eind december versturen; de afrekening in december 2027 (Duncan herinnert er zelf aan).
 - B28: methode en woordkeuze van de uitkomsten.
-- B30: publieke naam, criteria van meter 2, en elke wijziging van de stand van meter 2.
+- B30: een stand "ontsporend" op meter 2 (naam en criteria beslist op 11/12); de drempels per indicator en de
+  uitsluiting van oorlogsdaden nakijken (voorstel van 14/12).
+- B31: de lijn van de lezing "AI op je werk"; de kennisbasis volgt die.
+- B33: de indeling in fases van de organisatiescan.
+- B39: wordt de bouwdag de vorm voor Instap 3?
 
 Beslist op 25/11: akkoord op AI per job (B12); geen externe testers als voorwaarde, wel feedback van gebruikers
 (B26); een leraar via contacten van de bib kan later voor B08; bevragingen vanaf 4/1; ACV blijft in de wegwijzer.
 
 Beslist op 29/11: vier nieuwe items in het plan op vraag van Duncan: het ankerstuk "Wat brengt 2027?" (B27), de zoeker
 per job (B28), de nieuwe profielen (B29) en de AI-barometer (B30).
+
+Beslist op 11/12: alle voorstellen uit de doorlichting van de DEN Academie in het plan (B31 tot B43), met voorrang
+voor digitale transformatie, verandermanagement en cyberveiligheid; AI Ontcijferd is aanvullend, niet concurrerend,
+en geeft (voorlopig) zelf geen les.
 
 ## Volgorde voor de komende bouwsessies
 
@@ -400,13 +575,21 @@ per job (B28), de nieuwe profielen (B29) en de AI-barometer (B30).
 6. ~~B04 · waar AI Ontcijferd van afhangt~~ (klaar 26/11)
 7. ~~B27 · "Wat brengt 2027?"~~ (online 29/11); nog open: de nieuwsbrief eind december, Duncan verstuurt
 8. ~~B08 · pakket zesde leerjaar, getest door de redactie~~ (klaar 30/11, online 8/12); nog open: op KlasCement vanaf 4/1, Duncan plaatst
-9. B11 · vragenlijsten klaarzetten
-10. B13 · AI thuis
-11. B12 · AI per job, eerste drie jobs
-12. B30 · AI-barometer, eerste stand in januari (criteria eerst langs Duncan)
-13. B09, B10, B14 in januari
-14. B28 · zoeker per job, na B12
-15. B29 · nieuwe profielen, februari
+9. ~~B11 · vragenlijsten klaarzetten~~ (klaar 10/12); nog open: verspreiden vanaf 4/1 (Duncan verstuurt), resultaten in maart
+10. ~~B13 · AI thuis~~ (klaar 10/12); nog open: aanbieden aan de Gezinsbond vanaf 4/1 (Duncan verstuurt)
+11. ~~B12 · AI per job, eerste drie jobs~~ (gebouwd 11/12); nog open: test in twee gratis tools
+12. B31 · kennisbasis digitale transformatie en verandermanagement (voorrang; volgt de lijn van Duncans lezing)
+13. ~~B37 · cyberveiligheid: de basis~~ (klaar 14/12); nog open: geven, feedback
+14. ~~B30 · AI-barometer~~ (gebouwd 14/12); nog open: Duncan keurt de drempels goed
+15. B09, B10, B14 in januari, met B42
+16. B32 · collega's meenemen (voorrang, na B31)
+17. B38 · incidentkaart (voorrang, na B37)
+18. B33 · organisatiescan
+19. B34 · van afspraken naar AI-beleid
+20. B28 · zoeker per job, na B12
+21. B29 · nieuwe profielen, februari
+22. B36 en B35 · eerlijk evalueren, dan de trajectkit (maart)
+23. Fase 3: B39 tot B41 naast B16 tot B21
 
 ## Logboek
 
@@ -425,3 +608,10 @@ per job (B28), de nieuwe profielen (B29) en de AI-barometer (B30).
 | 29/11/2026 | B27 | Essay "De Butlerian Jihad" in Verder denken (akkoord Duncan); nieuwsbrief eind december; afrekening: Duncan herinnert er zelf aan | - |
 | 30/11/2026 | B08 | Lespakket "AI in het zesde leerjaar" v1.0 op /materiaal/ai-in-het-zesde-leerjaar: draaiboek (Word, PDF, Markdown), 21 dia's met notities, twee werkbladen, klasafsprakenkaart (standaard "In de klas" van de Afsprakenkaart, in kindertaal) en kaarten; drie manieren (aan het bord, schooltool, zonder schermen). Minimumdoelen nagekeken: AI valt onder ICT (8.2.5-8.2.8, 8.3), in het zesde leerjaar pas verplicht vanaf 2030-2031 (eerder vrijwillig). Leeftijden: ChatGPT en Copilot Chat vanaf 13, Gemini for Education alle leeftijden als de school het aanzet. Getest door de redactie (doorlopen, timing, minimumdoelen, prompts in Claude); nog niet in een klas, nog niet in Gemini. Pakketpagina's tonen nu "Getest" uit pakket.md en het feedbackblok (B26) | - |
 | 08/12/2026 | B08 | Pakket "AI in het zesde leerjaar" v1.0 online gezet (de versie van 30/11 was nog niet gepusht); PR #55 met een eerdere versie van 27/11 gesloten | #55 gesloten |
+| 10/12/2026 | B11 | Vier bevragingen op /bevraging (verenigingen, bibliotheekmedewerkers, raadsleden, eenmanszaken): tien vragen elk, zeven gedeelde kernvragen, anoniem. Geen enquêtedienst: de browser zet de antwoorden in een mail die de invuller zelf verstuurt; testmodus met #test. Versie voor koepels (Markdown met codeboek, leeg antwoordblad), privacytekst op elke lijst en op /privacy, ingang op /meedoen, verwerkingsscript `pipeline/bevraging.py` (inlezen zonder adressen, telling). Waarom deze groepen, nagekeken: Statbel telt vanaf 10 werknemers, de Vlaamse AI-barometer vanaf 5; UNIZO en DigLib bevroegen breder dan AI. Open van 4/1 tot 28/2/2027 | #61 |
+| 10/12/2026 | B13 | Pakket "AI thuis" v1.0 op /materiaal/ai-thuis (soort gesprek): draaiboek voor een ouderavond van 60 minuten (Word, PDF, Markdown) met uitnodiging, demo, vragen die ouders stellen en een tabel met leeftijden en ouderlijk toezicht per app (ChatGPT, Gemini, Copilot, My AI, Meta AI, Character.AI; stand 10/12, met bronnen); 14 dia's met notities; gesprekskaart per leeftijd, gezinsafsprakenkaart (letterlijk de afspraken "Thuis" van de Afsprakenkaart, goedgekeurd 26/11) en ouderfiche, elk één A4. QR-codes nagekeken. Vraag afspraken-thuis-met-kind (v1.2) verwijst ernaar; Gezinsbond in het contactenboek met dit als aanbod. Getest door de redactie; nog niet gegeven voor ouders | #62 |
+| 11/12/2026 | B12 | AI per job op /jobs: medewerker van een gemeente, leraar secundair, zelfstandige met een kleine zaak, elk met vijf taakkaarten (wat AI goed doet, wat het niet kan, wat er nooit in gaat, prompt met kopieerknop, nakijken, uitgeprobeerd met een verzonnen voorbeeld, regels, bronnen, feedbackblok). Blok "AI in je job" op drie portalen, ingang Doen. Uitgevoerd in Claude; nog niet in twee gratis tools | #63 |
+| 11/12/2026 | B31-B43 | Doorlichting van de DEN Academie verwerkt (Claude Docs: https://claude.ai/artifact/Kwq5T6Sg6LNZVaEnbAh56C): dertien nieuwe items, voorrang voor digitale transformatie, verandermanagement en cyberveiligheid (B31 tot B38 in fase 2); regel "aanvullend, niet concurrerend" | #64 |
+| 11/12/2026 | B30 | Keuzes van Duncan: naam AI-barometer, criteria voor gespannen (twee van drie signalen) en ontsporend (geweld of sabotage, of brede ontwrichting), wereld met kader "En bij ons?", meter 1 per indicator, alleen "ontsporend" langs Duncan, zichtbaar op homepage, weekeditie, nieuwsbrief, Volgen en portaal Werk; eerste stand zo snel mogelijk | #65 |
+| 14/12/2026 | B30 | AI-barometer op /barometer: twee meters met vooraf vastgelegde drempels, bronnen en archief; eerste stand (werkvloer stand 2 tot 3, wereld gespannen); blokken op startpagina, Volgen en portaal Werk; melding in weekeditie en mail; maandelijkse geplande taak. Alle bronnen geopend en nagekeken; drempels en uitsluiting van oorlogsdaden ter controle voor Duncan | #69 |
+| 14/12/2026 | B37 | Pakket "Veilig digitaal werken" v1.0 op /materiaal/veilig-digitaal-werken (workshop van 90 minuten: kroonjuwelen, tweestapsverificatie, wachtwoordmanager, updates en 3-2-1-back-ups, phishing met AI, prompt injection bij AI-assistenten, wat als het misgaat); draaiboek (Word, PDF, Markdown), 15 dia's, werkblad en oefenberichten van één A4, QR-codes nagekeken. Fiche "Cyberveilig in tien stappen" (één A4). Vijf vragen. Wegwijzer: sectie Cyberveiligheid met Safeonweb, Safeonweb@work, CyberFundamentals en de VLAIO-verbetertrajecten. Oplichtingsfiche (v1.0.1) en Echt of nep verwijzen ernaar. Feiten nagekeken: ENISA 2025 (60% phishing, 80% AI), CCB 2025 (bijna 10 miljoen meldingen), Windows 10 ESU tot oktober 2027, meldplichten (72 uur, VTC voor Vlaamse overheden, NIS2 24 uur). Getest door de redactie; nog niet gegeven | #68 |

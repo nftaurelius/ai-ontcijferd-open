@@ -1,0 +1,71 @@
+code: B11-EEN
+titel: "AI in je zaak"
+voor: "Zelfstandigen zonder personeel en zaken met een of twee mensen, in hoofd- of bijberoep"
+kort: "Tien vragen, vijf minuten, anoniem. Wat doe je met AI in je zaak, welke regels hanteer je, en kreeg je al verdachte berichten?"
+waarom: >-
+  De officiële cijfers over AI in bedrijven tellen alleen ondernemingen met minstens tien werknemers (Statbel) of
+  minstens vijf (de Vlaamse AI-barometer). UNIZO bevraagt ook zelfstandigen zonder personeel, maar over digitale
+  fitheid in het algemeen. Wat wie alleen werkt concreet met AI doet, weten we nauwelijks. Met jouw antwoorden maken we
+  materiaal op maat van een kleine zaak.
+bronnen:
+  - naam: "Statbel, ICT en e-commerce in ondernemingen (ondernemingen met minstens 10 werknemers)"
+    url: "https://statbel.fgov.be/en/themes/enterprises/ict-and-e-commerce-enterprises"
+  - naam: "Departement WEWIS, AI-barometer, situatie 2025 (bedrijven met minstens 5 werknemers)"
+    url: "https://publicaties.vlaanderen.be/view-file/82914"
+  - naam: "UNIZO, Digitaal Fitte Kmo's 2026 (persbericht, 25/11/2026)"
+    url: "https://www.unizo.be/berichten/pers/unizo-vlaams-brabant-brussel-bij-digitalisering-stilstaan-achteruitgaan"
+bij: "in je zaak"
+wie: "klanten"
+versie: "1.0"
+nagekeken: 2026-12-10
+status: klaar
+open_van: 2027-01-04
+open_tot: 2027-02-28
+resultaten: "maart 2027"
+opmerking: >-
+  De vraag over afspraken heeft hier andere opties: wie alleen werkt, maakt geen afspraken met collega's maar heeft
+  hoogstens eigen regels.
+vragen:
+  - id: sector
+    soort: keuze
+    tekst: "In welke sector werk je?"
+    opties:
+      - Bouw, renovatie of techniek
+      - Handel of winkel
+      - Horeca
+      - Kapper, schoonheid of andere persoonlijke dienst
+      - Zorg of vrij beroep (bijvoorbeeld boekhouder, therapeut, advocaat)
+      - Creatief werk, communicatie of IT
+      - Landbouw
+      - Transport
+      - Iets anders
+  - id: omvang
+    soort: keuze
+    tekst: "Hoe werk je?"
+    opties:
+      - Alleen, in hoofdberoep
+      - Alleen, in bijberoep
+      - Met een of twee mensen (personeel of meewerkende partner)
+  - kern: gebruik
+  - kern: waarvoor
+  - kern: afspraken
+    tekst: "Heb je voor jezelf vaste regels over wat je wel en niet in een chatbot zet?"
+    opties:
+      - Ja, opgeschreven
+      - Ja, in mijn hoofd
+      - Nee
+      - Ik heb er nog niet over nagedacht
+  - kern: gegevens
+    tekst: "Zette je al gegevens van klanten in een chatbot?"
+  - id: oplichting
+    soort: keuze
+    tekst: "Kreeg je al een verdacht bericht dat met AI gemaakt leek?"
+    hint: "Bijvoorbeeld een nagemaakte stem van een leverancier, een valse factuur of een mail die heel echt leek."
+    opties:
+      - Ja, en ik trapte er (bijna) in
+      - Ja, maar ik herkende het
+      - Nee
+      - Ik weet het niet
+  - kern: zorgen
+  - kern: hulp
+  - kern: vraag

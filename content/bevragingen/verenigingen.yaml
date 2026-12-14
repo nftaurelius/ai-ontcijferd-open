@@ -1,0 +1,54 @@
+code: B11-VER
+titel: "AI in je vereniging"
+voor: "Bestuursleden, vrijwilligers en medewerkers van verenigingen: sport, cultuur, jeugd, buurt, sociaal-cultureel werk"
+kort: "Tien vragen, vijf minuten, anoniem. Wat doen verenigingen met AI, welke afspraken maken ze en welke hulp missen ze?"
+waarom: >-
+  Over AI in verenigingen vonden we geen enkele meting. Toch schrijven veel besturen hun nieuwsbrief, affiches en
+  ledenmails al met een chatbot, vaak zonder afspraken. Met jouw antwoorden weten we welk materiaal verenigingen echt
+  nodig hebben, en kunnen we dat aan de koepels tonen.
+bronnen: []
+bij: "voor je vereniging"
+wie: "leden, vrijwilligers of deelnemers"
+versie: "1.0"
+nagekeken: 2026-12-10
+status: klaar
+open_van: 2027-01-04
+open_tot: 2027-02-28
+resultaten: "maart 2027"
+vragen:
+  - id: soort
+    soort: keuze
+    tekst: "Wat voor vereniging is het?"
+    hint: "Ben je actief in meer dan één, kies dan de vereniging waaraan je dacht bij deze vragenlijst."
+    opties:
+      - Sport
+      - Cultuur of hobby
+      - Jeugdwerk
+      - Sociaal-cultureel werk of beweging
+      - Buurt, wijk of oudercomité
+      - Zorg of welzijn
+      - Iets anders
+  - id: rol
+    soort: keuze
+    tekst: "Wat is je rol?"
+    opties:
+      - Bestuurslid
+      - Vrijwilliger met een vaste taak
+      - Lid
+      - Betaalde medewerker
+  - kern: gebruik
+  - kern: waarvoor
+  - id: communicatie
+    soort: keuze
+    tekst: "Maakt je vereniging met AI teksten of beelden voor leden of publiek, zoals een nieuwsbrief, affiche of bericht op sociale media?"
+    opties:
+      - Ja, en we zeggen erbij dat AI hielp
+      - Ja, zonder het te vermelden
+      - Nee
+      - Ik weet het niet
+  - kern: afspraken
+    tekst: "Zijn er in je vereniging afspraken over wat wel en niet mag met AI?"
+  - kern: gegevens
+  - kern: zorgen
+  - kern: hulp
+  - kern: vraag

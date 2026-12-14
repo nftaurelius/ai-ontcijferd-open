@@ -1,0 +1,200 @@
+---
+// Eén vragenlijst (bouwplan B11). De browser zet de antwoorden in een mail; de site slaat niets op.
+// Voor de opening testen kan met #test achter het adres (het onderwerp van de mail begint dan met TEST).
+import Basis from "../../layouts/Basis.astro";
+import BevragingPrivacy from "../../components/BevragingPrivacy.astro";
+import { alleBevragingen, stand, SOORT_UITLEG, MAX_OPEN, type Bevraging } from "../../lib/bevragingen";
+import { datumLeesbaar } from "../../lib/edities";
+import { CONTACT_EMAIL } from "../../lib/site";
+
+export function getStaticPaths() {
+  return alleBevragingen().map((b) => ({ params: { slug: b.slug }, props: { b } }));
+}
+const { b } = Astro.props as { b: Bevraging };
+const nu = stand(b);
+const pad = `/bevraging/${b.slug}`;
+const config = {
+  code: b.code,
+  versie: b.versie,
+  pad,
+  adres: CONTACT_EMAIL,
+  openVan: b.openVan,
+  openTot: b.openTot,
+  vragen: b.vragen.map((v) => ({ id: v.id, soort: v.soort, tekst: v.tekst, opties: v.opties })),
+};
+---
+
+<Basis titel={b.titel} beschrijving={`${b.kort} Bevraging van AI Ontcijferd voor ${b.voor.toLowerCase()}.`} bron={`content/bevragingen/${b.slug}.yaml`}>
+  <article class="rij sectie">
+    <div class="kantlijn">
+      <p class="kantlijn-kop"><a href="/bevraging">Bevragingen</a></p>
+      <p>
+        Voor: {b.voor}<br />
+        Duur: vijf minuten<br />
+        Open van {datumLeesbaar(b.openVan)} tot {datumLeesbaar(b.openTot)}<br />
+        Resultaten: {b.resultaten}<br />
+        Versie {b.versie}, nagekeken op {datumLeesbaar(b.nagekeken)}<br />
+        Licentie: CC BY 4.0
+      </p>
+    </div>
+    <div class="proza">
+      <p class="meta" style="margin-top:0"><a href="/bevraging">Bevragingen</a> · {b.code}</p>
+      <h1 style="margin-top:0">{b.titel}</h1>
+      <p class="lead"><span class="markeer">{b.kort}</span></p>
+      <p>{b.waarom}</p>
+      {b.bronnen.length > 0 && <p class="meta">Bronnen: {b.bronnen.map((x, i) => <>{i > 0 && " · "}<a href={x.url} rel="noopener">{x.naam}</a></>)}</p>}
+
+      <div class="bevraging-stand" data-stand={nu} id="stand" role="status">
+        <p data-als="binnenkort">Deze bevraging opent op <strong>{datumLeesbaar(b.openVan)}</strong>. Je kunt de vragen nu al lezen; versturen kan vanaf dan.</p>
+        <p data-als="open">De bevraging loopt tot en met <strong>{datumLeesbaar(b.openTot)}</strong>. Alle vragen zijn vrij: sla over wat je niet wilt beantwoorden.</p>
+        <p data-als="gesloten">Deze bevraging is gesloten. De resultaten volgen in {b.resultaten} op <a href="/bevraging">de pagina Bevragingen</a>.</p>
+        <p data-als="test"><strong>Testmodus.</strong> Je kunt versturen; het onderwerp van de mail begint met TEST, zodat de redactie het niet meetelt.</p>
+      </div>
+
+      <form class="bevraging" id="bevraging" novalidate>
+        {b.vragen.map((v) => (
+          <fieldset class="bvraag" data-id={v.id} data-soort={v.soort}>
+            <legend><span class="bvraag-nr">{v.nr}</span> {v.tekst}</legend>
+            <p class="meta bvraag-hint">{v.hint ? `${v.hint} ` : ""}{v.soort !== "open" && SOORT_UITLEG[v.soort]}</p>
+            {v.soort === "open" ? (
+              <>
+                <label class="verborgen" for={`v-${v.id}`}>{v.tekst}</label>
+                <textarea id={`v-${v.id}`} name={v.id} rows="3" maxlength={MAX_OPEN}></textarea>
+                <p class="meta"><span data-teller={v.id}>0</span> van {MAX_OPEN} tekens</p>
+              </>
+            ) : (
+              <ul class="bopties">
+                {v.opties.map((o) => (
+                  <li>
+                    <label>
+                      <input type={v.soort === "keuze" ? "radio" : "checkbox"} name={v.id} value={o.code} />
+                      <span>{o.tekst}</span>
+                    </label>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </fieldset>
+        ))}
+      </form>
+
+      <section class="bverstuur" aria-labelledby="verstuur-kop">
+        <h2 id="verstuur-kop">Versturen</h2>
+        <p>Je mailprogramma opent met je antwoorden erin. Verstuur de mail zoals hij is. In de mail staan alleen korte codes; hieronder zie je wat ze betekenen.</p>
+        <p class="bverstuur-knoppen">
+          <a class="knop knop-hoofd" id="mail" href={`mailto:${CONTACT_EMAIL}`} aria-disabled="true">Verstuur mijn antwoorden</a>
+          <button type="button" class="knop" id="kopieer">Kopieer de antwoorden</button>
+        </p>
+        <p class="meta" id="kopieer-uitleg">Opent er geen mail? Kopieer de antwoorden en plak ze in een mail aan <strong>{CONTACT_EMAIL}</strong>, met als onderwerp "Bevraging {b.code}".</p>
+        <details class="bvoorbeeld">
+          <summary>Bekijk wat je verstuurt</summary>
+          <pre id="mailtekst"></pre>
+          <ol class="meta" id="leesbaar"></ol>
+        </details>
+        <noscript><p class="meta">Deze vragenlijst heeft JavaScript nodig om de mail klaar te zetten. Zonder JavaScript kun je de antwoorden ook zelf mailen naar {CONTACT_EMAIL}: per vraag het nummer en de letter van je antwoord.</p></noscript>
+      </section>
+
+      <BevragingPrivacy />
+      {b.opmerking && <p class="meta">{b.opmerking}</p>}
+
+      <h2>Voor koepels en organisaties</h2>
+      <p>
+        Wil je deze vragen aan je eigen leden stellen, in je eigen tool? Dat mag, onder CC BY 4.0. Neem de
+        <a href={`${pad}.md`}>vragenlijst met codeboek</a> over (Markdown) en gebruik het
+        <a href={`${pad}.csv`}>lege antwoordblad</a> (CSV, één rij per invuller). Stuur ons de antwoorden zonder namen of
+        adressen, dan nemen we ze op in de resultaten, met vermelding van wie ze verzamelde. Je kunt ook gewoon de link naar
+        deze pagina delen.
+      </p>
+    </div>
+  </article>
+</Basis>
+
+<script is:inline define:vars={{ config }}>
+  (function () {
+    const vandaag = new Date();
+    const iso = `${vandaag.getFullYear()}-${String(vandaag.getMonth() + 1).padStart(2, "0")}-${String(vandaag.getDate()).padStart(2, "0")}`;
+    const test = location.hash === "#test";
+    const stand = test ? "test" : iso < config.openVan ? "binnenkort" : iso > config.openTot ? "gesloten" : "open";
+    const kan = stand === "open" || stand === "test";
+    document.getElementById("stand").dataset.stand = stand;
+
+    const form = document.getElementById("bevraging");
+    const mail = document.getElementById("mail");
+    const kopieer = document.getElementById("kopieer");
+    const pre = document.getElementById("mailtekst");
+    const leesbaar = document.getElementById("leesbaar");
+
+    function antwoord(v) {
+      if (v.soort === "open") {
+        const t = form.elements[v.id].value.replace(/\s+/g, " ").trim();
+        return { code: t, tekst: t };
+      }
+      const gekozen = [...form.querySelectorAll(`input[name="${v.id}"]:checked`)].map((i) => i.value);
+      return {
+        code: gekozen.join(","),
+        tekst: gekozen.map((c) => v.opties.find((o) => o.code === c).tekst).join("; "),
+      };
+    }
+
+    function bouw() {
+      const regels = [`AI Ontcijferd, bevraging ${config.code}, versie ${config.versie}${test ? " (TEST)" : ""}`];
+      leesbaar.innerHTML = "";
+      let ingevuld = 0;
+      for (const v of config.vragen) {
+        const a = antwoord(v);
+        if (a.code) ingevuld++;
+        regels.push(`${v.id}: ${a.code || "-"}`);
+        const li = document.createElement("li");
+        li.textContent = `${v.tekst} → ${a.tekst || "niet beantwoord"}`;
+        leesbaar.appendChild(li);
+      }
+      regels.push("", `De letters horen bij de antwoorden op https://aiontcijferd.be${config.pad}`);
+      const romp = regels.join("\n");
+      const onderwerp = `${test ? "TEST " : ""}Bevraging ${config.code} (versie ${config.versie})`;
+      pre.textContent = romp;
+      const klaar = kan && ingevuld > 0;
+      mail.setAttribute("aria-disabled", String(!klaar));
+      mail.href = klaar
+        ? `mailto:${config.adres}?subject=${encodeURIComponent(onderwerp)}&body=${encodeURIComponent(romp)}`
+        : `mailto:${config.adres}`;
+      kopieer.disabled = !klaar;
+      return romp;
+    }
+
+    // Hoogstens twee: de andere vakjes gaan dicht zodra er twee aangevinkt zijn.
+    form.addEventListener("change", (e) => {
+      const fs = e.target.closest("fieldset");
+      if (fs && fs.dataset.soort === "max2") {
+        const vakjes = [...fs.querySelectorAll("input")];
+        const twee = vakjes.filter((i) => i.checked).length >= 2;
+        vakjes.forEach((i) => (i.disabled = twee && !i.checked));
+      }
+      bouw();
+    });
+    form.addEventListener("input", (e) => {
+      if (e.target.tagName === "TEXTAREA") {
+        const t = document.querySelector(`[data-teller="${e.target.name}"]`);
+        if (t) t.textContent = String(e.target.value.length);
+      }
+      bouw();
+    });
+    mail.addEventListener("click", (e) => {
+      if (mail.getAttribute("aria-disabled") === "true") e.preventDefault();
+    });
+    kopieer.addEventListener("click", async () => {
+      const romp = bouw();
+      try {
+        await navigator.clipboard.writeText(romp);
+        kopieer.textContent = "Gekopieerd";
+      } catch {
+        document.querySelector(".bvoorbeeld").open = true;
+        const r = document.createRange();
+        r.selectNodeContents(pre);
+        getSelection().removeAllRanges();
+        getSelection().addRange(r);
+        kopieer.textContent = "Geselecteerd: kopieer met Ctrl+C";
+      }
+    });
+    bouw();
+  })();
+</script>

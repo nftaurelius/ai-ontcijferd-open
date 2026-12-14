@@ -31,4 +31,4 @@ Oplichting met AI wordt overtuigender: een stem die klinkt als je kleinzoon, een
 
 Je hoeft geen AI-expert te zijn. Het draaiboek zegt wat je doet en zegt, minuut per minuut.
 
-Twee fiches van één A4 passen erbij, om mee te geven of uit te leggen in de bibliotheek, het OCMW of de vereniging: [Is dit echt? Wat je doet bij twijfel](/fiches/is-dit-echt), in klare taal, en [AI-oplichting gericht op je zaak](/fiches/ai-oplichting-gericht-op-je-zaak), voor zelfstandigen en organisaties.
+Twee fiches van één A4 passen erbij, om mee te geven of uit te leggen in de bibliotheek, het OCMW of de vereniging: [Is dit echt? Wat je doet bij twijfel](/fiches/is-dit-echt), in klare taal, en [AI-oplichting gericht op je zaak](/fiches/ai-oplichting-gericht-op-je-zaak), voor zelfstandigen en organisaties. Wil je verder dan herkennen, met tweestapsverificatie, back-ups en wat je doet als het misgaat? Dan is [Veilig digitaal werken](/materiaal/veilig-digitaal-werken) het vervolg, met de fiche [Cyberveilig in tien stappen](/fiches/cyberveilig-in-tien-stappen).

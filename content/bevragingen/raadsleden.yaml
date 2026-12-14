@@ -1,0 +1,57 @@
+code: B11-RAA
+titel: "AI en je mandaat"
+voor: "Gemeenteraadsleden, schepenen en burgemeesters in Vlaanderen"
+kort: "Tien vragen, vijf minuten, anoniem. Gebruik je AI voor je mandaat, kreeg je er uitleg over, en kwam het al in je raad?"
+waarom: >-
+  Gemeenten beslissen steeds vaker over software met AI, en vanaf 2 december 2027 gelden strengere regels als AI
+  meebeslist over inwoners. Over wat raadsleden zelf van AI weten en gebruiken, vonden we geen enkele meting. Met jouw
+  antwoorden maken we betere briefings voor de raad.
+bronnen:
+  - naam: "VVSG, Artificiële intelligentie in het lokaal bestuur"
+    url: "https://www.vvsg.be/node/1686"
+bij: "voor je mandaat"
+wie: "inwoners"
+versie: "1.0"
+nagekeken: 2026-12-10
+status: klaar
+open_van: 2027-01-04
+open_tot: 2027-02-28
+resultaten: "maart 2027"
+opmerking: >-
+  We vragen bewust niet naar je gemeente, je partij of de grootte van je gemeente: samen met je mandaat kan dat
+  naar een persoon wijzen.
+vragen:
+  - id: mandaat
+    soort: keuze
+    tekst: "Wat is je mandaat?"
+    opties:
+      - Gemeenteraadslid
+      - Schepen of burgemeester
+      - Een ander mandaat
+  - id: vorming
+    soort: keuze
+    tekst: "Kreeg je als mandataris al uitleg of vorming over AI?"
+    opties:
+      - Ja, van de gemeente
+      - Ja, van mijn partij of fractie
+      - Ja, van een koepel zoals de VVSG
+      - Ja, op eigen houtje
+      - Nee
+  - kern: gebruik
+    hint: "Bijvoorbeeld om een raadsdossier samen te vatten of een tussenkomst voor te bereiden, met ChatGPT, Copilot, Gemini, Claude of Vibe."
+  - kern: waarvoor
+  - id: voorstel
+    soort: keuze
+    tekst: "Kwam er in je raad of college al een voorstel of dossier met AI?"
+    hint: "Bijvoorbeeld een chatbot voor inwoners, software die aanvragen sorteert of camera's met beeldherkenning."
+    opties:
+      - Ja, en ik begreep goed wat het systeem doet
+      - Ja, maar het was me niet helemaal duidelijk
+      - Nee
+      - Ik weet het niet
+  - kern: afspraken
+    tekst: "Zijn er in je gemeente of fractie afspraken over AI-gebruik door mandatarissen?"
+  - kern: gegevens
+  - kern: zorgen
+  - kern: hulp
+  - kern: vraag

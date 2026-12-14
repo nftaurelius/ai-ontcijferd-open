@@ -1,0 +1,182 @@
+# AI-barometer (bouwplan B30). Pagina /barometer, blokken op de startpagina, /volgen en /voor/werk.
+#
+# Twee meters, elke maand bijgewerkt (geplande taak). De drempels liggen vooraf vast en staan op de pagina:
+# de stand volgt uit de cijfers, niet uit een gevoel. Een drempel wijzigen = een redactionele keuze van Duncan,
+# met een regel in de toelichting op de pagina (veld `drempelsGewijzigd`).
+#
+# Meter 1 · Hoe ver staat AI op de werkvloer?
+#   Een schaal van vijf standen. Elke indicator krijgt zijn eigen plaats; er is geen totaalcijfer (beslist 11/12/2026).
+#   Sommige indicatoren meten maar een deel van de schaal: `hoogst` is de hoogste stand die ze kunnen tonen.
+#
+# Meter 2 · Hoe staat de wereld tegenover AI?
+#   rustig · gespannen · ontsporend, met de criteria van Duncan (11/12/2026):
+#   - gespannen: minstens twee van de drie signalen spelen (peilingen, protesten of moratoria, stakingen of rechtszaken);
+#   - ontsporend: herhaald geweld of sabotage tegen mensen of AI-infrastructuur in meerdere landen binnen één maand,
+#     of brede ontwrichting (grote stakingen of blokkades rond AI die een economie of overheid stilleggen).
+#   Rustig en gespannen volgen de criteria. "Ontsporend" vraagt altijd het akkoord van Duncan (veld akkoordDuncan);
+#   de site weigert te bouwen zonder.
+#
+# Een nieuwe maand: voeg bovenaan `standen` een nieuwe stand toe (de vorige blijft staan als archief), met
+# `watVeranderde` in één zin. Nooit een oude stand aanpassen; een fout herstel je met een regel in content/correcties.json.
+
+schaal:
+  - {stand: 1, naam: "Hulpmiddel", uitleg: "AI is een gereedschap dat mensen af en toe gebruiken."}
+  - {stand: 2, naam: "Helpt bij taken", uitleg: "AI helpt mensen geregeld bij een deel van hun werk; de mens doet het werk."}
+  - {stand: 3, naam: "Neemt taken over", uitleg: "AI doet hele taken zelf; mensen sturen en kijken na."}
+  - {stand: 4, naam: "Neemt rollen over", uitleg: "Er verdwijnen functies of instapjobs omdat AI het werk doet."}
+  - {stand: 5, naam: "Neemt beroepen over", uitleg: "Hele beroepen krimpen sterk, ook voor ervaren mensen."}
+
+meter2Standen:
+  - {stand: rustig, uitleg: "Minder dan twee van de drie signalen spelen."}
+  - {stand: gespannen, uitleg: "Minstens twee van de drie signalen spelen."}
+  - {stand: ontsporend, uitleg: "Herhaald geweld of sabotage in meerdere landen binnen één maand, of brede ontwrichting. Alleen met akkoord van de eindredacteur."}
+
+indicatoren:
+  - id: metr
+    naam: "Hoe lange taken AI zelf afwerkt"
+    meet: "De taakduur (in werkuren van een vakmens) die de beste AI-modellen in de helft van de gevallen zelf afwerken, gemeten door METR."
+    hoogst: 5
+    drempels:
+      - "Stand 1: korter dan een uur"
+      - "Stand 2: een uur tot een werkdag (8 uur)"
+      - "Stand 3: een werkdag tot een werkmaand (160 uur)"
+      - "Stand 4: een werkmaand tot een werkjaar (1.700 uur)"
+      - "Stand 5: langer dan een werkjaar"
+    kanttekening: "Het gaat vooral om software- en onderzoekstaken die je automatisch kunt nakijken, en om een slaagkans van 50%. Op open taken die oordeel vragen, scoren de modellen duidelijk zwakker."
+  - id: anthropic
+    naam: "Hoe breed AI meewerkt in jobs"
+    meet: "Het aandeel jobs waarin minstens een kwart van de taken al met Claude gebeurt, en of mensen AI vooral laten helpen of laten overnemen (Anthropic Economic Index)."
+    hoogst: 3
+    drempels:
+      - "Stand 1: minder dan een kwart van de jobs"
+      - "Stand 2: minstens een kwart van de jobs, en mensen laten AI vooral helpen (meer dan de helft van de gesprekken)"
+      - "Stand 3: minstens een kwart van de jobs, en AI neemt vooral over (meer dan de helft van de gesprekken)"
+      - "Hoger kan deze indicator niet: hij meet taken, geen functies"
+    kanttekening: "Gemeten bij gebruikers van één AI-tool (Claude), vooral in rijke landen en met veel programmeerwerk. Het zegt hoe breed AI meewerkt, niet of er jobs verdwijnen."
+  - id: sonar
+    naam: "Hoeveel code AI schrijft"
+    meet: "Het aandeel van de code die ontwikkelaars indienen dat AI schreef of grotendeels hielp schrijven (State of Code-bevraging van Sonar)."
+    hoogst: 3
+    drempels:
+      - "Stand 1: minder dan 10%"
+      - "Stand 2: 10% tot 50%"
+      - "Stand 3: 50% of meer"
+      - "Hoger kan deze indicator niet: hij meet code, geen jobs van ontwikkelaars"
+    kanttekening: "Een bevraging bij ontwikkelaars die AI-tools gebruiken, door een bedrijf dat software verkoopt om code na te kijken. Software is de sector waar AI het verst staat; andere sectoren volgen trager."
+  - id: stanford
+    naam: "Werk voor starters in blootgestelde beroepen"
+    meet: "Hoeveel lager de tewerkstelling van 22- tot 25-jarigen in de beroepen die het meest aan AI blootstaan ligt, in vergelijking met leeftijdsgenoten in minder blootgestelde beroepen (Stanford Digital Economy Lab, VS)."
+    hoogst: 5
+    drempels:
+      - "Stand 2: minder dan 5% achterstand"
+      - "Stand 3: 5% tot 25% achterstand"
+      - "Stand 4: 25% of meer achterstand bij starters"
+      - "Stand 5: ook ervaren werknemers 10% of meer achterstand"
+    kanttekening: "Amerikaanse loongegevens, en een samenhang, geen bewezen oorzaak. De achterstand komt vooral uit minder aanwervingen, niet uit ontslagen. Bij ervaren werknemers ziet Stanford geen vergelijkbare kloof."
+  - id: challenger
+    naam: "Ontslagen waarbij AI als reden genoemd wordt"
+    meet: "Het aandeel van de aangekondigde ontslagen in de VS waarbij werkgevers AI als reden noemen, sinds 1 januari (Challenger, Gray & Christmas)."
+    hoogst: 4
+    drempels:
+      - "Stand 2: minder dan 5%"
+      - "Stand 3: 5% tot 25%"
+      - "Stand 4: 25% of meer"
+      - "Hoger kan deze indicator niet: hij telt aankondigingen, geen verdwenen beroepen"
+    kanttekening: "Aankondigingen, geen uitgevoerde ontslagen, en de reden is wat werkgevers zelf opgeven. AI noemen kan ook een manier zijn om besparingen te verkopen."
+  - id: statbel
+    naam: "Belgische bedrijven die AI gebruiken"
+    meet: "Het aandeel Belgische ondernemingen met minstens tien werkenden dat minstens één AI-technologie gebruikt (Statbel, jaarlijks, in het kader van Eurostat)."
+    hoogst: 2
+    drempels:
+      - "Stand 1: minder dan een kwart"
+      - "Stand 2: een kwart of meer"
+      - "Hoger kan deze indicator niet: hij meet hoe breed, niet hoe diep"
+    kanttekening: "Eén gebruikte technologie volstaat, bijvoorbeeld tekstanalyse. Het zegt niets over hoeveel werk AI in die bedrijven doet. Het enige Belgische cijfer in deze meter."
+
+signalen:
+  - {id: peilingen, vraag: "Zijn er in de recentste grote peilingen meer mensen bezorgd dan enthousiast over AI?"}
+  - {id: protesten, vraag: "Zijn er aanhoudende protesten of moratoria tegen AI of datacenters, in meerdere landen?"}
+  - {id: stakingen, vraag: "Zijn er stakingen of rechtszaken die zich tegen AI richten?"}
+
+standen:
+  - datum: 2026-12-14
+    periode: "november en begin december 2026"
+    watVeranderde: "Eerste stand van de barometer."
+    meter1:
+      - id: metr
+        stand: 3
+        waarde: "Ongeveer 40 uur: een werkweek"
+        uitleg: "GPT-6 Astra haalt ongeveer 40 uur en Claude Opus 5.5 39 uur; een halfjaar eerder was dat zo'n 16 uur. De foutenmarge is zeer breed (van ongeveer 12 tot meer dan 1.000 uur). Die duur verdubbelt ongeveer elke 3,6 maanden."
+        datum: 2026-11-20
+        bronnen:
+          - {naam: "METR: Q4 2026 capability update (20 november 2026)", url: "https://metr.org/blog/2026-11-20-q4-2026-capability-update/"}
+          - {naam: "N Globe: METR update, frontier AI models now finish week-long tasks about half the time (22 november 2026)", url: "https://nglobenews.com/en/article/us-metr-ai-time-horizon-40-hours-2026-11-22"}
+      - id: anthropic
+        stand: 2
+        waarde: "49% van de jobs"
+        uitleg: "In ongeveer de helft van de jobs gebeurt al minstens een kwart van de taken met Claude. In november 2025 was 52% van de gesprekken samenwerken (leren, bijsturen, feedback) en 45% overlaten; in februari 2026 nam het samenwerken nog licht toe."
+        datum: 2026-03-24
+        bronnen:
+          - {naam: "Anthropic Economic Index: Learning curves (maart 2026, gegevens van februari)", url: "https://www.anthropic.com/research/economic-index-march-2026-report"}
+          - {naam: "Anthropic Economic Index: Economic primitives (15 januari 2026, gegevens van november 2025)", url: "https://www.anthropic.com/research/anthropic-economic-index-january-2026-report"}
+      - id: sonar
+        stand: 3
+        waarde: "65% van de code"
+        uitleg: "Een jaar eerder was dat 42%. Drie op de vier ontwikkelaars zeggen dat ze sneller AI-code maken dan ze kunnen nakijken."
+        datum: 2026-11-12
+        bronnen:
+          - {naam: "Sonar: State of Code Developer Survey 2027 (12 november 2026)", url: "https://www.sonarsource.com/blog/state-of-code-developer-survey-report-2027/"}
+      - id: stanford
+        stand: 3
+        waarde: "19% achterstand bij starters"
+        uitleg: "Geen brede verdringing over de hele economie, wel een groeiende achterstand voor jonge werknemers in blootgestelde beroepen (een jaar eerder 15%). Ervaren werknemers tonen geen vergelijkbare kloof."
+        datum: 2026-08-12
+        bronnen:
+          - {naam: "Stanford Digital Economy Lab: the AI employment gap for young workers has widened to 19% (12 augustus 2026)", url: "https://digitaleconomy.stanford.edu/news/canariesaug26/"}
+      - id: challenger
+        stand: 3
+        waarde: "21% van de aangekondigde ontslagen"
+        uitleg: "Van januari tot november 2026 noemden Amerikaanse werkgevers AI bij 142.393 van de 692.510 aangekondigde ontslagen. In november alleen was dat 28%."
+        datum: 2026-12-03
+        bronnen:
+          - {naam: "CFO Dive: AI-related job cuts resurge in November (3 december 2026)", url: "https://www.cfodive.com/news/ai-related-job-cuts-resurge-november-layoffs/876337/"}
+          - {naam: "International Business Times: nearly 700,000 US job cuts announced in 2026 (7 december 2026)", url: "https://www.ibtimes.com/us-job-cuts-ai-november-2026-3810542"}
+      - id: statbel
+        stand: 2
+        waarde: "50,3% van de bedrijven"
+        uitleg: "In 2024 was dat nog 24,7% en in 2025 34,5%: op twee jaar verdubbeld. Bij grote bedrijven bijna negen op de tien."
+        datum: 2026-12-03
+        bronnen:
+          - {naam: "Forum for the Future: AI en Belgische ondernemingen (cijfers van Statbel per bedrijfsgrootte)", url: "https://blog.forumforthefuture.be/nl/article/ai-en-belgische-ondernemingen-/33222"}
+          - {naam: "ITdaily: Statbel, half of Belgian companies use AI (4 december 2026)", url: "https://itdaily.com/blogs/software/belgian-companies-ai-use-statbel/"}
+    meter2:
+      signalen:
+        - id: peilingen
+          speelt: true
+          uitleg: "Over 37 landen is een mediaan van 37% meer bezorgd dan enthousiast over meer AI in het dagelijks leven, en 41% even bezorgd als enthousiast. Meer enthousiast dan bezorgd is maar zo'n 13 à 14%. In 34 van de 37 landen verwachten mensen eerder minder dan meer jobs door AI (Pew, bevraging van februari tot mei 2026)."
+          bronnen:
+            - {naam: "Pew Research Center: Globally, more people expect AI to cause job loss than growth (17 september 2026)", url: "https://www.pewresearch.org/global/2026/09/17/globally-more-people-expect-ai-to-cause-job-loss-than-growth/"}
+            - {naam: "Pew Research Center: Concerns about AI are especially widespread in high-income countries (17 september 2026)", url: "https://www.pewresearch.org/global/2026/09/17/concerns-about-ai-are-especially-widespread-in-high-income-countries/"}
+        - id: protesten
+          speelt: true
+          uitleg: "In november 2026 voerden actiegroepen in verschillende Europese landen gecoördineerd actie onder de naam Stop Dirty Data Centres. In Finland betoogden volgens de organisatoren zo'n 3.000 mensen en legde de overheid twee werven tijdelijk stil; in Ierland vragen actiegroepen een moratorium op nieuwe datacenters; in België werd de werf van Google bij Charleroi stilgelegd (zie En bij ons?)."
+          bronnen:
+            - {naam: "Euronews: Europe's data centre boom faces growing backlash from local communities (30 november 2026)", url: "https://www.euronews.com/2026/11/30/europes-data-centre-boom-faces-growing-backlash-from-local-communities"}
+        - id: stakingen
+          speelt: true
+          uitleg: "Er lopen tientallen rechtszaken over AI en auteursrecht, met nieuwe klachten in november 2026 tegen onder meer Anthropic en Meta, Suno en de AI-tak van SpaceX (xAI). Op 8 april 2026 staakten journalisten van ProPublica 24 uur, volgens Nieman Lab de eerste keer dat een grote Amerikaanse redactie (mee) over AI staakte."
+          bronnen:
+            - {naam: "Mishcon de Reya: Generative AI intellectual property cases and policy tracker (bijgewerkt 10 december 2026)", url: "https://www.mishcon.com/news/publications/brand-matters-issue-31/generative-ai-intellectual-property-cases-and-policy-tracker"}
+            - {naam: "Nieman Lab: ProPublica journalists walk off the job in first US newsroom strike over AI (9 april 2026)", url: "https://niemanlab.org/2026/04/propublica-journalists-walk-off-the-job-in-first-u-s-newsroom-strike-over-ai"}
+      ontsporend:
+        vastgesteld: false
+        uitleg: "In november 2026 vonden we geen herhaald geweld of sabotage tegen mensen of AI-infrastructuur in meerdere landen, en geen brede ontwrichting. Eerder dit jaar waren er wel losse gewelddadige incidenten rond AI in de Verenigde Staten, onder meer in april tegen de woning van een gemeenteraadslid dat voor een datacenter had gestemd, en tegen de woning van een leidinggevende van een AI-bedrijf. Aanvallen in een oorlog tussen staten, zoals drone-aanvallen op datacenters in het Midden-Oosten en Rusland, tellen voor deze meter niet mee."
+        bronnen:
+          - {naam: "Newsweek: Data center backlash, threats and violence as anger spreads (19 juni 2026)", url: "https://www.newsweek.com/data-center-backlash-threats-violence-anger-spreads-12091889"}
+          - {naam: "Counter Extremism Project: Anti-tech extremism and the data center challenge (31 augustus 2026)", url: "https://www.counterextremism.com/blog/anti-tech-extremism-and-data-center-challenge"}
+      bijOns:
+        tekst: "In België liet de Waalse overheid op 26 november 2026 de werken aan het datacenter van Google in Farciennes en Aiseau-Presles stilleggen. De gewijzigde vergunning was in augustus ingetrokken na beroep van buurtbewoners, met het waterverbruik als kern van de zaak; Google bevestigde de stop en vecht de intrekking aan bij de Raad van State, die de zaak op 7 januari 2027 behandelt. In de Eurobarometer Digital Decade 2026 wil 80% van de Belgen dat AI zorgvuldig gereguleerd wordt, ook als dat ontwikkelaars beperkt."
+        bronnen:
+          - {naam: "DatacenterDynamics: Construction paused at Google data center in Farciennes, Belgium", url: "https://datacenterdynamics.com/en/news/construction-paused-at-google-data-center-in-farciennes-belgium"}
+          - {naam: "Unite.AI: Greenpeace reports construction halt at Google's Belgian data center (27 november 2026)", url: "https://unite.ai/greenpeace-reports-construction-halt-at-googles-belgian-data-center"}
+          - {naam: "Brussels Times: Deepfakes, sovereignty and generative tools, what do Belgians think of AI? (22 juni 2026)", url: "https://brusselstimes.com/belgium/2200056/deepfakes-sovereignty-and-generative-tools-what-do-belgians-think-of-ai/"}

@@ -4,6 +4,7 @@
 
 import { HYPE_STANDEN, datumLeesbaar, weekNummer, type Editie } from "./edities";
 import { SITE_URL } from "./seo";
+import { meter1InWoorden, standWijzigingRond, barometer, METER2_LABEL } from "./barometer";
 
 const K = {
   buiten: "#e8eae4",
@@ -72,6 +73,26 @@ function knop(href: string, tekst: string): string {
 
 export function onderwerpregel(e: Editie): string {
   return `${weekNummer(e.week).replace(/^week/, "Stand van AI, week").replace(/, \d{4}$/, "")}: ${e.onderwerpen.map((o) => o.titel.split(/[,:]/)[0]).join(" · ")}`;
+}
+
+/** AI-barometer (B30): beide meters in de eerste nieuwsbrief van de maand, en altijd een melding als een stand veranderde. */
+export function barometerInMail(e: Editie): string {
+  if (!barometer().standen.length) return "";
+  const dag = Number(e.datum.slice(8, 10));
+  const wijziging = standWijzigingRond(e.datum);
+  if (dag > 7 && !wijziging) return "";
+  const s = wijziging?.stand ?? barometer().standen.find((x) => x.datum <= e.datum);
+  if (!s) return ""; // de barometer bestond nog niet bij deze editie
+  const regels = wijziging ? wijziging.wat.map((w) => `<p style="margin:0 0 8px 0;font-family:${UI};font-size:14px;line-height:1.5;">${w}</p>`).join("") : "";
+  return blok(
+    kader(
+      wijziging ? "De AI-barometer veranderde" : `AI-barometer · stand van ${datumLeesbaar(s.datum)}`,
+      `${regels}<p style="margin:0 0 6px 0;font-family:${UI};font-size:14px;line-height:1.5;"><strong>Werkvloer:</strong> ${meter1InWoorden(s)}.</p>
+<p style="margin:0 0 6px 0;font-family:${UI};font-size:14px;line-height:1.5;"><strong>Wereld:</strong> ${METER2_LABEL[s.meter2].toLowerCase()} (${s.aantalSignalen} van de 3 signalen).</p>
+<p style="margin:0 0 12px 0;font-family:${UI};font-size:14px;"><a href="${SITE_URL}/barometer" style="color:${K.link};font-weight:bold;">Bekijk de meters en de bronnen &rarr;</a></p>`,
+    ),
+    { boven: 28 },
+  );
 }
 
 export function nieuwsbriefMail(e: Editie): string {
@@ -155,6 +176,7 @@ ${blok(
 
 ${onderwerpen}
 
+${barometerInMail(e)}
 ${rubriek("Ruis van de week", e.ruis)}
 ${rubriek("Woord van de week", e.woord)}
 

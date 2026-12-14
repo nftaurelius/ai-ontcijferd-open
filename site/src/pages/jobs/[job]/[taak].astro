@@ -1,0 +1,77 @@
+---
+// Eén taakkaart (bouwplan B12): wat AI wel en niet kan, werkwijze met prompt, wat er nooit in gaat, regels, uitgeprobeerd.
+import Basis from "../../../layouts/Basis.astro";
+import WerkteDit from "../../../components/WerkteDit.astro";
+import { alleJobs, inline, type Job, type Taak } from "../../../lib/jobs";
+import { datumLeesbaar } from "../../../lib/edities";
+
+export function getStaticPaths() {
+  return alleJobs().flatMap((j) => j.taken.map((t) => ({ params: { job: j.slug, taak: t.slug }, props: { j, t } })));
+}
+const { j, t } = Astro.props as { j: Job; t: Taak };
+const pad = `/jobs/${j.slug}/${t.slug}`;
+const andere = j.taken.filter((x) => x.slug !== t.slug);
+---
+
+<Basis titel={`${t.taak} · ${j.titel}`} beschrijving={t.kort} bron={`content/jobs/${j.slug}/${String(t.nr).padStart(2, "0")}-${t.slug}.md`}>
+  <article class="rij sectie">
+    <div class="kantlijn">
+      <p class="kantlijn-kop">Taakkaart</p>
+      <p>
+        Voor: <a href={`/jobs/${j.slug}`}>{j.titel.toLowerCase()}</a><br />
+        {t.niveau && <>Niveau {t.niveau} (<a href="/niveaucheck">wat is dat?</a>)<br /></>}
+        {t.duur && <>Duur: {t.duur}<br /></>}
+        Nagekeken op {datumLeesbaar(t.nagekeken)}<br />
+        Versie {t.versie}<br />
+        Licentie: CC BY 4.0
+      </p>
+      {t.getest && <p>Getest: {t.getest}</p>}
+    </div>
+    <div class="proza">
+      <p class="meta" style="margin-top:0"><a href="/jobs">AI per job</a> · <a href={`/jobs/${j.slug}`}>{j.titel}</a></p>
+      <h1 class="taaktitel" style="margin-top:0">{t.taak}</h1>
+      <p class="lead">{t.kort}</p>
+
+      <div class="taakblokken">
+        <div><h2>Wat AI hier goed doet</h2><ul>{t.kan.map((x) => <li set:html={inline(x)} />)}</ul></div>
+        <div><h2>Wat AI niet kan</h2><ul>{t.kanNiet.map((x) => <li set:html={inline(x)} />)}</ul></div>
+        <div class="taakblok-nooit"><h2>Wat er nooit in gaat</h2><ul>{t.nietPlakken.map((x) => <li set:html={inline(x)} />)}</ul></div>
+      </div>
+
+      <div class="taakkaart-tekst"><Fragment set:html={t.html} /></div>
+
+      {t.regels.length > 0 && (
+        <>
+          <h2>Regels en afspraken</h2>
+          <ul>{t.regels.map((x) => <li set:html={inline(x)} />)}</ul>
+          <p class="meta">Dit is geen juridisch advies.</p>
+        </>
+      )}
+      {t.bronnen.length > 0 && <p class="meta">Bronnen: {t.bronnen.map((b, i) => <>{i > 0 && " · "}<a href={b.url} rel="noopener">{b.naam}</a></>)}</p>}
+
+      <WerkteDit titel={`Taakkaart: ${t.taak}`} versie={t.versie} pad={pad} />
+
+      {andere.length > 0 && (
+        <>
+          <h2>Andere taken voor {j.titel.toLowerCase()}</h2>
+          <ul>{andere.map((x) => <li><a href={`/jobs/${j.slug}/${x.slug}`}>{x.taak}</a></li>)}</ul>
+        </>
+      )}
+    </div>
+  </article>
+</Basis>
+
+<script is:inline>
+  // Kopieerknop bij elke prompt.
+  document.querySelectorAll(".taakkaart-tekst pre").forEach((pre) => {
+    const knop = document.createElement("button");
+    knop.type = "button";
+    knop.className = "knop kopieer-prompt";
+    knop.textContent = "Kopieer de prompt";
+    knop.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(pre.innerText); knop.textContent = "Gekopieerd"; }
+      catch { knop.textContent = "Selecteer de tekst en kopieer met Ctrl+C"; }
+    });
+    pre.after(knop);
+  });
+</script>

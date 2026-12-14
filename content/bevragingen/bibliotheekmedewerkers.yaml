@@ -1,0 +1,57 @@
+code: B11-BIB
+titel: "AI in de bibliotheek"
+voor: "Medewerkers van openbare bibliotheken in Vlaanderen en Brussel, aan de balie of achter de schermen"
+kort: "Tien vragen, vijf minuten, anoniem. Welke vragen over AI krijg je van bezoekers, en hoe klaar voel je je om te helpen?"
+waarom: >-
+  Bibliotheken worden een plek waar mensen met vragen over AI terechtkunnen. Het Europese project DigLib bevroeg
+  bibliotheekmedewerkers in vier landen, ook in Vlaanderen, over digitale vaardigheden in het algemeen. Een meting over
+  wat Vlaamse bibliotheekmedewerkers zelf met AI doen en welke vragen ze krijgen, vonden we niet. Met jouw antwoorden
+  maken we materiaal dat aan de balie werkt.
+bronnen:
+  - naam: "DigLib, Digital libraries for inclusive learning (2025)"
+    url: "https://digital-skills-jobs.europa.eu/en/learning-space/resources/diglib-research-report-digital-libraries-inclusive-learning-cross-national"
+bij: "in je werk in de bibliotheek"
+wie: "leners of bezoekers"
+versie: "1.0"
+nagekeken: 2026-12-10
+status: klaar
+open_van: 2027-01-04
+open_tot: 2027-02-28
+resultaten: "maart 2027"
+vragen:
+  - id: rol
+    soort: keuze
+    tekst: "Wat doe je vooral in de bibliotheek?"
+    opties:
+      - Balie en uitlening
+      - Collectie en catalogus
+      - Activiteiten, educatie of digitale hulp
+      - Communicatie
+      - Leiding
+      - Iets anders
+  - kern: gebruik
+  - kern: waarvoor
+  - id: bezoekersvragen
+    soort: keuze
+    tekst: "Hoe vaak krijg je vragen van bezoekers over AI?"
+    hint: "Bijvoorbeeld: is dit bericht echt, mag ik dit in ChatGPT zetten, hoe begin ik eraan?"
+    opties:
+      - Nooit
+      - Een paar keer per jaar
+      - Een paar keer per maand
+      - Elke week
+      - Bijna elke dag
+  - id: klaar
+    soort: keuze
+    tekst: "Voel je je klaar om een bezoeker met zo'n vraag te helpen?"
+    opties:
+      - Ja
+      - Grotendeels
+      - Een beetje
+      - Nee
+  - kern: afspraken
+    tekst: "Zijn er in je bibliotheek afspraken over wat medewerkers wel en niet mogen met AI?"
+  - kern: gegevens
+  - kern: zorgen
+  - kern: hulp
+  - kern: vraag

@@ -1,0 +1,51 @@
+---
+// Eén job met zijn taakkaarten (bouwplan B12).
+import Basis from "../../layouts/Basis.astro";
+import { alleJobs, type Job } from "../../lib/jobs";
+import { datumLeesbaar } from "../../lib/edities";
+
+export function getStaticPaths() {
+  return alleJobs().map((j) => ({ params: { job: j.slug }, props: { j } }));
+}
+const { j } = Astro.props as { j: Job };
+---
+
+<Basis titel={`AI voor ${j.titel.toLowerCase()}`} beschrijving={j.kort} bron={`content/jobs/${j.slug}/job.md`}>
+  <article class="rij sectie">
+    <div class="kantlijn">
+      <p class="kantlijn-kop"><a href="/jobs">AI per job</a></p>
+      <p>
+        Portaal: <a href={`/voor/${j.doelgroep.slug}`}>{j.doelgroep.label}</a><br />
+        {j.taken.length} taakkaarten<br />
+        Nagekeken op {datumLeesbaar(j.nagekeken)}<br />
+        Versie {j.versie}<br />
+        Licentie: CC BY 4.0
+      </p>
+    </div>
+    <div class="proza">
+      <p class="meta" style="margin-top:0"><a href="/jobs">AI per job</a></p>
+      <h1 style="margin-top:0">{j.titel}</h1>
+      <p class="lead">{j.wie}</p>
+      <Fragment set:html={j.html} />
+
+      <h2>Taakkaarten</h2>
+      <ol class="taaklijst">
+        {j.taken.map((t) => (
+          <li>
+            <a href={`/jobs/${j.slug}/${t.slug}`}>{t.taak}</a>
+            <p style="margin:0.2rem 0 0">{t.kort}</p>
+            <p class="meta" style="margin:0.2rem 0 0">{t.niveau}{t.duur && ` · ${t.duur}`}</p>
+          </li>
+        ))}
+      </ol>
+
+      {j.verder.length > 0 && (
+        <>
+          <h2>Verder</h2>
+          <ul>{j.verder.map((v) => <li><a href={v.href}>{v.tekst}</a></li>)}</ul>
+        </>
+      )}
+      {j.bronnen.length > 0 && <p class="meta">Bronnen: {j.bronnen.map((b, i) => <>{i > 0 && " · "}<a href={b.url} rel="noopener">{b.naam}</a></>)}</p>}
+    </div>
+  </article>
+</Basis>

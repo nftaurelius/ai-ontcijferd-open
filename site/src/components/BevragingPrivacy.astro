@@ -1,0 +1,14 @@
+---
+// Wat we met antwoorden op een bevraging doen (bouwplan B11). Dezelfde tekst op /bevraging, elke vragenlijst en /privacy.
+interface Props { kop?: boolean }
+const { kop = true } = Astro.props;
+---
+{kop && <h2 id="privacy">Wat we met je antwoorden doen</h2>}
+<ul>
+  <li>De vragenlijst draait in je browser. De site bewaart niets en stuurt niets door: <strong>jij</strong> verstuurt de antwoorden, met een mail die je eerst ziet.</li>
+  <li>We vragen geen naam, gemeente of organisatie. Je e-mailadres zien we wel, omdat je ons mailt.</li>
+  <li>We nemen alleen de antwoorden over in een tabel, zonder naam, e-mailadres of datum. De mail zelf wissen we uiterlijk een maand nadat de bevraging sloot.</li>
+  <li>Open antwoorden lezen we na. Een naam of iets wat naar een persoon of organisatie wijst, halen we eruit.</li>
+  <li>De tabel met alle antwoorden publiceren we onder CC BY 4.0, samen met de resultaten. Zo kan iedereen nagaan wat we ermee doen.</li>
+  <li>We gebruiken je adres niet om je te mailen, tenzij je in je mail zelf om een antwoord vraagt.</li>
+</ul>

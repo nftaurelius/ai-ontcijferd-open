@@ -1,9 +1,10 @@
 ---
+import BevragingPrivacy from "../components/BevragingPrivacy.astro";
 import Basis from "../layouts/Basis.astro";
 import { CONTACT_EMAIL } from "../lib/site";
 
 // Pas deze datum aan bij elke inhoudelijke wijziging van de tekst hieronder.
-const BIJGEWERKT = "26 november 2026";
+const BIJGEWERKT = "10 december 2026";
 ---
 
 <Basis titel="Privacy" beschrijving="Welke gegevens AI Ontcijferd verwerkt: je e-mailadres voor de nieuwsbrief en bezoekcijfers zonder cookies. Geen advertenties, geen profielen.">
@@ -79,6 +80,18 @@ const BIJGEWERKT = "26 november 2026";
         je voornaam erbij mag. De vraag zelf gaat door onze keten van AI-modellen (van Anthropic en OpenAI), zonder je
         naam of e-mailadres. Zet dus geen persoonlijke gegevens in de vraag zelf.
       </p>
+    </div>
+  </section>
+
+  <section class="rij sectie">
+    <div class="kantlijn"><p>Als je een bevraging invult</p></div>
+    <div class="proza">
+      <h2>Bevragingen</h2>
+      <p>
+        Met de <a href="/bevraging">bevragingen</a> vragen we verenigingen, bibliotheekmedewerkers, raadsleden en
+        eenmanszaken wat ze met AI doen. Er is geen enquêtedienst en de site bewaart niets.
+      </p>
+      <BevragingPrivacy kop={false} />
     </div>
   </section>
 

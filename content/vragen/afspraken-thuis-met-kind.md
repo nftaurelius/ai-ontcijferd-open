@@ -7,6 +7,8 @@ doelgroepen:
 dwarsvraag: 3
 niveau: N0
 verder:
+- tekst: 'Pakket: AI thuis (ouderavond, gesprekskaart en gezinsafsprakenkaart)'
+  href: /materiaal/ai-thuis
 - tekst: 'Maak een afsprakenkaart voor thuis'
   href: /afsprakenkaart
 - tekst: 'Vraag: Er circuleert een vals naaktbeeld. Wat nu?'
@@ -16,8 +18,8 @@ verder:
 bronnen:
 - naam: 'Mediawijs: De kracht en keerzijde van AI'
   url: https://www.mediawijs.be/nl/dossiers/artificiele-intelligentie
-nagekeken: '2026-11-26'
-versie: '1.1'
+nagekeken: '2026-12-10'
+versie: '1.2'
 status: gecontroleerd
 getest: Antwoord nagekeken door de redactie; nog geen feedback van gebruikers.
 ---
@@ -36,5 +38,5 @@ controleren.
 ## Wat je doet
 
 - Vraag je kind om te tonen hoe het AI gebruikt. Je leert er zelf ook van.
-- Leg de afspraken op papier en hang ze bij de computer.
+- Leg de afspraken op papier en hang ze bij de computer. De gezinsafsprakenkaart en een gesprekskaart met vragen per leeftijd zitten in het pakket [AI thuis](/materiaal/ai-thuis).
 - Gaat het mis (pesten met nepbeelden, oplichting)? Zie de vraag over valse naaktbeelden hieronder.

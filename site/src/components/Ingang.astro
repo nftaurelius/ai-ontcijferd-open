@@ -4,6 +4,7 @@ import Basis from "../layouts/Basis.astro";
 import { INGANGEN, MENU } from "../lib/site";
 import { SITE_URL, uitgever } from "../lib/seo";
 import VerderDenken from "./VerderDenken.astro";
+import BarometerBlok from "./BarometerBlok.astro";
 
 interface Props { sleutel: "volgen" | "leren" | "doen" | "lesgeven" }
 const { sleutel } = Astro.props;
@@ -40,6 +41,12 @@ const schema = {
       ))}
     </ul>
   </section>
+  {sleutel === "volgen" && (
+    <section class="rij sectie">
+      <div class="kantlijn"><p>Elke maand</p></div>
+      <div><BarometerBlok /></div>
+    </section>
+  )}
   {(sleutel === "leren" || sleutel === "volgen") && <VerderDenken />}
   <section class="rij sectie klein">
     <div class="kantlijn"><p>Ook</p></div>

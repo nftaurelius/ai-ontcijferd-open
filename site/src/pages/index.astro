@@ -9,6 +9,7 @@ import { markeerEerste, splitsTitel } from "../lib/opmaak";
 import { MENU } from "../lib/site";
 import { alleTools } from "../lib/tools";
 import { beschikbarePakketten } from "../lib/materiaal";
+import BarometerBlok from "../components/BarometerBlok.astro";
 
 const edities = alleEdities();
 const laatste = edities[0];
@@ -55,6 +56,11 @@ const aantalPakketten = beschikbarePakketten().length;
       </div>
     </section>
   )}
+
+  <section class="rij sectie" aria-label="AI-barometer">
+    <div class="kantlijn"><p class="kantlijn-kop">Elke maand</p></div>
+    <div><BarometerBlok /></div>
+  </section>
 
   {laatste ? (
     <section class="rij sectie" aria-labelledby="deze-week">
