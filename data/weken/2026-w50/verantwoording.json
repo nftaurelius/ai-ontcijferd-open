@@ -1,0 +1,107 @@
+[
+  {
+    "passage": "Voor een halve liter water zijn ongeveer 250.000 mediane vragen nodig, of 500 vragen uit de zwaarste tien procent.",
+    "beslissing": "verwerkt",
+    "toelichting": "De vergelijking vermeldt nu direct dat ze alleen het water in het datacenter betreft en niet het water voor stroomopwekking."
+  },
+  {
+    "passage": "500 vragen uit de zwaarste tien procent",
+    "beslissing": "verwerkt",
+    "toelichting": "Herschreven naar vragen die elk het waterverbruik op de grens van het 90e percentiel halen, met uitleg in de verdieping."
+  },
+  {
+    "passage": "de helft van de bedrijven zit eronder, de helft erboven",
+    "beslissing": "verwerkt",
+    "toelichting": "Waarnemingseenheid is open gelaten, ook bij het woord van de week, en de onduidelijkheid staat in de verdieping met een nakijkopdracht."
+  },
+  {
+    "passage": "de bedrijven zeggen dat het publiek nu niets hoeft te doen",
+    "beslissing": "verwerkt",
+    "toelichting": "Beperkt tot de bewering uit de verklaring dat er geen onmiddellijke dreiging voor het publiek is."
+  },
+  {
+    "passage": "onder de Europese AI Act moeten aanbieders van de grootste algemene modellen evaluaties uitvoeren en documenteren",
+    "beslissing": "verwerkt",
+    "toelichting": "Nu 'algemene AI-modellen met systeemrisico', toegeschreven aan de auteurs, met een nakijkopdracht voor de wettekst."
+  },
+  {
+    "passage": "Die gegevens kunnen ontbreken als een bestand wordt hergebruikt of omgezet. De bron zegt daar niets over.",
+    "beslissing": "verwerkt",
+    "toelichting": "De onbronde bewering over verlies van herkomstgegevens is geschrapt."
+  },
+  {
+    "passage": "Nederlandstalige tests komen er niet in voor.",
+    "beslissing": "verwerkt",
+    "toelichting": "Beperkt tot de politieke vragenlijst; de talen van de cv-studie staan open in een nakijkopmerking."
+  },
+  {
+    "passage": "hoe dit uitpakt voor datacenters in Europa, waar de bron geen cijfers geeft",
+    "beslissing": "verwerkt",
+    "toelichting": "Nu: geen afzonderlijke Europese uitsplitsing, en enkel water voor stroomopwekking en uitstoot zijn beperkt tot Amerikaanse sites."
+  },
+  {
+    "passage": "gemeenten bewaren inwonersgegevens versleuteld",
+    "beslissing": "verwerkt",
+    "toelichting": "Omgezet naar een voorwaardelijke formulering zonder algemene claim over gemeenten."
+  },
+  {
+    "passage": "OpenAI en Anthropic vonden zwaktes in internetversleuteling",
+    "beslissing": "verwerkt",
+    "toelichting": "De kop zegt nu dat de bedrijven zwaktes melden."
+  },
+  {
+    "passage": "de impact vooral een langetermijnagenda",
+    "beslissing": "verwerkt",
+    "toelichting": "Stand Terecht behouden, maar gemotiveerd met de versnelde overstap naar H1 2027, kritieke systemen eerder, en de onbekende details."
+  },
+  {
+    "passage": "er is weinig aandacht",
+    "beslissing": "verwerkt",
+    "toelichting": "Nu expliciet een redactionele inschatting; ook de andere hype-meterzinnen zijn als inschatting geformuleerd."
+  },
+  {
+    "passage": "een gewone vraag is volgens OpenAI zuinig",
+    "beslissing": "verwerkt",
+    "toelichting": "Waardeoordeel vervangen door de afgebakende vergelijking en de waarschuwing dat lage cijfers per vraag niets zeggen over de totale voetafdruk."
+  },
+  {
+    "passage": "Een onafhankelijke toetsing is er nog niet.",
+    "beslissing": "verwerkt",
+    "toelichting": "Nu 'OpenAI vermeldt geen onafhankelijke toetsing', ook in de ruis-rubriek."
+  },
+  {
+    "passage": "een leerkracht kan een verdacht beeld laten nakijken",
+    "beslissing": "verwerkt",
+    "toelichting": "Voorwaardelijk herschreven omdat Google de toegang tot de Detector niet vermeldt, met een nakijkopdracht."
+  },
+  {
+    "passage": "Een andere ontwerpkeuze veranderde de conclusie tot 81 procent van de tijd.",
+    "beslissing": "verwerkt",
+    "toelichting": "Gekoppeld aan de 762 alternatieve evaluaties en als maximum benoemd, niet als algemeen foutpercentage."
+  },
+  {
+    "passage": "R² van 0,779, een maat waarbij 1 een perfecte voorspelling is",
+    "beslissing": "verwerkt",
+    "toelichting": "Vermeldt nu het gemiddelde op ongeziene opzetten en dat de score niets zegt over de eerlijkheid van cv-selectie."
+  },
+  {
+    "passage": "GPT-6 koos in 19 van 20 reeksen steeds het middelste antwoord",
+    "beslissing": "verwerkt",
+    "toelichting": "Voorlopige bevinding van de auteurs over mogelijk gedwongen onthouding toegevoegd."
+  },
+  {
+    "passage": "Water voor stroomopwekking (enkel VS): mediaan 0,91 ml, gemiddelde 11 ml.",
+    "beslissing": "verwerkt",
+    "toelichting": "Aparte regel toegevoegd dat de medianen afzonderlijk zijn berekend en niet mogen worden opgeteld."
+  },
+  {
+    "passage": "die we hier niet konden nalezen",
+    "beslissing": "verwerkt",
+    "toelichting": "Werkwijze-taal vervangen door wat de bedrijven zeggen over de overheidsaankondiging; de controleopdracht staat in HTML-commentaar."
+  },
+  {
+    "passage": "getest is op bias",
+    "beslissing": "verwerkt",
+    "toelichting": "Bias, AI-engineer, scorer en NIST krijgen nu een korte uitleg of een gewoon Nederlands woord; de NIST-omschrijving staat in een nakijkopdracht."
+  }
+]

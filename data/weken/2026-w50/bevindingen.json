@@ -1,0 +1,128 @@
+[
+  {
+    "ernst": "kritiek",
+    "passage": "Voor een halve liter water zijn ongeveer 250.000 mediane vragen nodig, of 500 vragen uit de zwaarste tien procent.",
+    "probleem": "De vergelijking omvat uitsluitend waterverbruik in het datacenter. OpenAI sluit water voor stroomopwekking hier expliciet uit. Zonder die beperking lijkt dit het totale waterverbruik.",
+    "voorstel": "Vermeld de uitsluiting direct bij de vergelijking, niet alleen verderop in de verdieping."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "500 vragen uit de zwaarste tien procent",
+    "probleem": "De bron rekent met 500 vragen op het 90e percentiel, niet met willekeurige of gemiddelde vragen uit de zwaarste tien procent. Die kunnen aanzienlijk meer verbruiken.",
+    "voorstel": "Beschrijf dit als 500 vragen met elk het waterverbruik op de grens van het 90e percentiel, of schrap deze vergelijking."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "de helft van de bedrijven zit eronder, de helft erboven",
+    "probleem": "Data News vermeldt een mediane salarisstijging, maar zegt niet of werknemers, salarissen of bedrijven de waarnemingseenheid zijn. Het concept kiest zonder onderbouwing voor bedrijven. Die aanname keert terug bij het woord van de week.",
+    "voorstel": "Laat de waarnemingseenheid open totdat de Randstad-methodologie is gecontroleerd. Schrap ook de verwijzing naar een doorsnee bedrijf bij het woord van de week."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "de bedrijven zeggen dat het publiek nu niets hoeft te doen",
+    "probleem": "De verklaring zegt dat de zwaktes geen onmiddellijke dreiging voor het publiek vormen. Ze zegt niet dat burgers niets hoeven te doen. Dat is een verdergaande, ten onrechte toegeschreven aanbeveling.",
+    "voorstel": "Beperk dit tot de mededeling dat er volgens de bedrijven geen onmiddellijke dreiging voor het publiek is."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "onder de Europese AI Act moeten aanbieders van de grootste algemene modellen evaluaties uitvoeren en documenteren",
+    "probleem": "De studie noemt algemene AI-modellen met systeemrisico, niet simpelweg de grootste modellen. Het concept vervangt een juridische categorie door een onnauwkeurige omvangsaanduiding.",
+    "voorstel": "Gebruik de categorie uit de studie, leg systeemrisico kort uit en schrijf de juridische duiding expliciet aan de auteurs toe. Controleer de verplichting bij voorkeur ook in de wet zelf."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "Die gegevens kunnen ontbreken als een bestand wordt hergebruikt of omgezet. De bron zegt daar niets over.",
+    "probleem": "Het concept erkent zelf dat Google deze technische bewering niet onderbouwt. De claim over verlies van herkomstgegevens heeft dus geen bron.",
+    "voorstel": "Schrap de bewering of voeg na controle een primaire technische bron over Content Credentials toe."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "Nederlandstalige tests komen er niet in voor.",
+    "probleem": "De politieke studie noemt vier talen zonder Nederlands. De samenvatting van de cv-studie vermeldt geen onderzochte talen. Daaruit volgt niet dat beide studies geen Nederlandstalige tests bevatten.",
+    "voorstel": "Beperk de uitspraak tot de politieke vragenlijst en laat de talen van de cv-studie open."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "hoe dit uitpakt voor datacenters in Europa, waar de bron geen cijfers geeft",
+    "probleem": "Alleen de cijfers over water voor stroomopwekking en uitstoot zijn expliciet beperkt tot Amerikaanse locaties. De bron zegt niet dat Europese datacenters uit alle overige cijfers ontbreken.",
+    "voorstel": "Zeg dat een afzonderlijke Europese uitsplitsing ontbreekt en dat de indirecte water- en uitstootcijfers uitsluitend Amerikaanse locaties betreffen."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "gemeenten bewaren inwonersgegevens versleuteld",
+    "probleem": "De verklaring bevat geen informatie over de opslagpraktijken van Vlaamse gemeenten. De lokale vertaalslag introduceert hier een algemene feitelijke claim zonder bron.",
+    "voorstel": "Maak er een voorwaardelijk praktijkvoorbeeld van, of onderbouw de uitspraak met een relevante Vlaamse bron."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "OpenAI en Anthropic vonden zwaktes in internetversleuteling",
+    "probleem": "De kop presenteert de bedrijfsclaim als vastgesteld feit, terwijl onafhankelijke bevestiging ontbreekt. De nuancering in de verdieping herstelt die stellige kop niet volledig.",
+    "voorstel": "Maak in de kop duidelijk dat de bedrijven zwaktes melden."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "de impact vooral een langetermijnagenda",
+    "probleem": "De verklaring benadrukt versnelling en noemt voltooiing in de eerste helft van 2027, met kritieke systemen nog eerder. Vanuit december 2026 is dat geen loutere langetermijnagenda. De gematigde aandacht wordt bovendien niet onderbouwd.",
+    "voorstel": "Behoud eventueel Terecht, maar motiveer die stand met de concrete versnelde migratie en de onzekerheid over de bevindingen. Vermeld dat kritieke systemen volgens de bedrijven eerder overstappen."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "er is weinig aandacht",
+    "probleem": "De twee studies leveren bewijs over evaluatieproblemen, niet over hoeveel publieke aandacht die krijgen. De onderbouwing van Onderschat wordt als feit gepresenteerd zonder aandachtsgegevens.",
+    "voorstel": "Maak de beperkte aandacht expliciet tot een voorzichtige redactionele inschatting en motiveer de verwachte Vlaamse impact concreet. Onderbouw ook vergelijkbare aandachtsclaims bij de andere hype-meters."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "een gewone vraag is volgens OpenAI zuinig",
+    "probleem": "Zuinig is een waardeoordeel zonder duidelijke vergelijkingsbasis. Bovendien zijn training, hardwareproductie en andere onderdelen uitgesloten, en zegt de bron dat de studie de totale voetafdruk niet toont.",
+    "voorstel": "Gebruik de gemeten hoeveelheid met haar afbakening in plaats van het oordeel zuinig. Vermeld expliciet dat lage cijfers per vraag geen uitspraak over de totale voetafdruk toelaten."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Een onafhankelijke toetsing is er nog niet.",
+    "probleem": "De OpenAI-publicatie vermeldt geen onafhankelijke toetsing. Dat bewijst niet dat er nergens een bestaat. Het concept maakt van ontbrekende informatie een absolute uitspraak.",
+    "voorstel": "Zeg dat OpenAI geen onafhankelijke toetsing vermeldt. Hanteer dezelfde afbakening bij vergelijkbare uitspraken elders."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "een leerkracht kan een verdacht beeld laten nakijken",
+    "probleem": "Google beschrijft de functie, maar vermeldt hier geen toegangsvoorwaarden voor SynthID Detector. Algemene beschikbaarheid wordt alleen voor de Verify AI API genoemd. De praktische aanbeveling veronderstelt toegang voor leerkrachten.",
+    "voorstel": "Controleer de toegang tot Detector voordat je dit als direct bruikbaar hulpmiddel aanbeveelt. Formuleer de toepassing tot dan voorwaardelijk."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Een andere ontwerpkeuze veranderde de conclusie tot 81 procent van de tijd.",
+    "probleem": "Het maximum slaat op de eigen alternatieve evaluaties van de onderzoekers ten opzichte van gereproduceerde evaluaties. De huidige plaatsing kan suggereren dat 81 procent rechtstreeks een aandeel van de 40 onderzochte papers is.",
+    "voorstel": "Koppel het percentage meteen aan de 762 alternatieve evaluaties en vermeld dat het een maximum binnen de onderzochte opzetten is, geen algemeen foutpercentage van AI-tests."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "R² van 0,779, een maat waarbij 1 een perfecte voorspelling is",
+    "probleem": "De bron specificeert een gemiddelde voorspellende R² op niet voor training gebruikte evaluatieopzetten. Die context ontbreekt. Ook blijft onvoldoende duidelijk dat de score testuitkomsten voorspelt en niet de kwaliteit of eerlijkheid van cv-selectie meet.",
+    "voorstel": "Vermeld het gemiddelde en de toetsing op ongeziene opzetten. Leg expliciet uit wat deze score niet aantoont."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "GPT-6 koos in 19 van 20 reeksen steeds het middelste antwoord",
+    "probleem": "De aantallen kloppen, maar een relevante kanttekening ontbreekt: een proef waarin overslaan mocht, suggereert dat sommige middenantwoorden gedwongen onthouding kunnen zijn in plaats van politieke gematigdheid.",
+    "voorstel": "Neem die mogelijke verklaring op als voorlopige bevinding van de auteurs."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Water voor stroomopwekking (enkel VS): mediaan 0,91 ml, gemiddelde 11 ml.",
+    "probleem": "De afzonderlijke medianen staan bij elkaar zonder de expliciete waarschuwing van OpenAI dat ze niet mogen worden opgeteld. Ze beschrijven niet noodzakelijk dezelfde vraag.",
+    "voorstel": "Vermeld bij de cijfers dat elke mediaan afzonderlijk is berekend en dat de medianen geen optelbare onderdelen van één typische vraag zijn."
+  },
+  {
+    "ernst": "klein",
+    "passage": "die we hier niet konden nalezen",
+    "probleem": "Dit beschrijft de redactionele werkwijze in plaats van wat de bron wel of niet zegt. Hetzelfde geldt voor de formulering over de aangehaalde passage bij Randstad.",
+    "voorstel": "Verplaats de controleopdracht naar een HTML-commentaar. Beschrijf voor de lezer alleen dat de bedrijven naar de overheidsaankondiging verwijzen."
+  },
+  {
+    "ernst": "klein",
+    "passage": "getest is op bias",
+    "probleem": "Bias wordt niet bij het eerste gebruik uitgelegd. Ook NIST, AI-engineer, scorer en metadata blijven zonder directe uitleg staan.",
+    "voorstel": "Gebruik waar mogelijk gewone Nederlandse woorden en licht noodzakelijke vaktermen bij hun eerste gebruik kort toe."
+  }
+]

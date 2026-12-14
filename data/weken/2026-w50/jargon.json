@@ -1,0 +1,42 @@
+[
+  {
+    "term": "post-quantumversleuteling",
+    "uitleg_leek": "Versleuteling die ontworpen is om ook te blijven werken als er krachtige quantumcomputers bestaan. Zulke computers rekenen op een andere manier dan gewone computers.",
+    "voorbeeld": "Een gemeente die inwonersgegevens bewaart, vraagt haar IT-leverancier of die al een plan heeft voor post-quantumversleuteling."
+  },
+  {
+    "term": "preprint",
+    "uitleg_leek": "Een onderzoeksartikel dat openbaar staat, maar waarvan niet bekend is dat andere wetenschappers het al hebben beoordeeld. De conclusies zijn dus nog voorlopig.",
+    "voorbeeld": "De twee studies over AI-testscores staan op arXiv als preprint."
+  },
+  {
+    "term": "peer review",
+    "uitleg_leek": "Beoordeling van een onderzoek door vakgenoten voordat het officieel verschijnt. Ze controleren of de methode en de conclusies standhouden.",
+    "voorbeeld": "Voor de cv-studie is geen peer review bekend, dus houd je best een slag om de arm."
+  },
+  {
+    "term": "benchmark",
+    "uitleg_leek": "Een vaste test waarmee je AI-modellen met elkaar vergelijkt. De score zegt iets over die test, niet automatisch over gebruik in de praktijk.",
+    "voorbeeld": "Een leverancier zegt dat zijn cv-tool goed scoort op een bias-test, maar met een andere opzet kan de uitkomst anders zijn."
+  },
+  {
+    "term": "mediaan",
+    "uitleg_leek": "De middelste waarde als je alles op volgorde zet: de helft zit eronder, de helft erboven. Uitschieters wegen minder zwaar door dan bij een gemiddelde.",
+    "voorbeeld": "De mediane loonstijging in Belgische tech is 0,12 procent: de helft van de bedrijven zit daaronder."
+  },
+  {
+    "term": "pretraining",
+    "uitleg_leek": "De eerste en grootste trainingsfase van een AI-model, waarin het uit enorme hoeveelheden tekst leert. Daarna volgen nog verfijningen.",
+    "voorbeeld": "OpenAI telt de pretraining niet mee in het verbruik per vraag, maar geeft er wel een schatting voor."
+  },
+  {
+    "term": "API",
+    "uitleg_leek": "Een koppeling waarmee andere software automatisch gebruik kan maken van een dienst. Mensen typen dan niets zelf in.",
+    "voorbeeld": "Een bedrijf laat zijn eigen app via een API vragen stellen aan een AI-model."
+  },
+  {
+    "term": "watermerk (SynthID)",
+    "uitleg_leek": "Een onzichtbare markering die bij het maken van een AI-beeld, -video of -audio in het bestand wordt aangebracht. Een detector kan ze later terugvinden.",
+    "voorbeeld": "Een leerkracht laat een verdacht beeld controleren. Zonder watermerk blijft de detector leeg, ook als het beeld door AI is gemaakt."
+  }
+]
