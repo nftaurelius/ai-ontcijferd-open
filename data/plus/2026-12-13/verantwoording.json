@@ -1,0 +1,57 @@
+[
+  {
+    "passage": "volgens OpenAI zelf sneller en goedkoper is dan zijn concurrenten",
+    "beslissing": "verwerkt",
+    "toelichting": "Samenvatting beperkt tot de testvergelijking met Gemini 4 Neon en Fable; de snelheidsclaim staat apart in het hoofdartikel."
+  },
+  {
+    "passage": "Eerdere modellen hadden daarvoor eerst een transcript of losse beelden nodig.",
+    "beslissing": "verwerkt",
+    "toelichting": "Beperkt tot eerdere OpenAI-modellen, met transcriptie en losse beelden als voorbeelden van hulpmiddelen."
+  },
+  {
+    "passage": "Het model kan ook geluid en video rechtstreeks verwerken",
+    "beslissing": "verwerkt",
+    "toelichting": "De functie wordt nu in samenvatting en hoofdartikel expliciet aan OpenAI toegeschreven."
+  },
+  {
+    "passage": "In de API, de technische koppeling voor ontwikkelaars, draait het model 25% sneller.",
+    "beslissing": "verwerkt",
+    "toelichting": "Herschreven naar de serveersnelheid in standaard- en snelle modus, met vermelding dat vergelijkingsbasis en effect op taakduur ontbreken."
+  },
+  {
+    "passage": "OpenAI legt in dit bericht niet uit wat Terminal-Bench 4.1 precies meet.",
+    "beslissing": "niet verwerkt",
+    "toelichting": "Een primaire bron over de testopzet ontbreekt in het bronmateriaal; de claim blijft expliciet als ongeduid en onbevestigd staan, met een NAKIJKEN-opmerking voor de eindredactie."
+  },
+  {
+    "passage": "de voorkeur voor Astra-websites in \"bijna vier op de vijf\" vergelijkingen (855 prompts)",
+    "beslissing": "verwerkt",
+    "toelichting": "GPT-6.2 Astra als tegenpartij genoemd, aangegeven dat OpenAI de beoordelaars niet noemt en dat voorkeur geen algemene kwaliteitsmaat is."
+  },
+  {
+    "passage": "Een test duurde gemiddeld 16 minuten en kostte naar schatting 7,48 dollar tegen de API-tarieven van OpenAI.",
+    "beslissing": "verwerkt",
+    "toelichting": "Toegevoegd dat het om gemiddelde Astra-kosten gaat en dat Higgsfield-credits er volgens Herk niet in zitten; ook de montage-opdracht is niet langer als een van de zeven testen gepresenteerd."
+  },
+  {
+    "passage": "Dat maakt het bruikbaar voor zelfstandigen en kleine teams die willen weten wat zo'n taak aan API-kosten oplevert.",
+    "beslissing": "verwerkt",
+    "toelichting": "Vervangen door een beperking tot illustratie van Herks eigen proeven; een kostenraming voor eigen taken is hiermee niet mogelijk."
+  },
+  {
+    "passage": "Wie echte mails of klantopnames door een API haalt, moet eerst nagaan wat dat voor de gegevensbescherming (GDPR) betekent.",
+    "beslissing": "verwerkt",
+    "toelichting": "Geschrapt wegens ontbrekende bron; een NAKIJKEN-opmerking vraagt om een bron zoals de Gegevensbeschermingsautoriteit."
+  },
+  {
+    "passage": "**Status:** Volgens de maker",
+    "beslissing": "verwerkt",
+    "toelichting": "Hype-meter toegevoegd met de stand Overroepen en één zin uitleg."
+  },
+  {
+    "passage": "Ontwikkel- en engineeringteams kunnen de claims over code-migratie en technische tekeningen op eigen projecten testen voor ze iets omgooien.",
+    "beslissing": "verwerkt",
+    "toelichting": "Aangevuld met een uitdrukkelijk hypothetische proef bij een Vlaamse softwarezaak, niet als bewezen toepassing."
+  }
+]

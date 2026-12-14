@@ -1,0 +1,68 @@
+[
+  {
+    "ernst": "kritiek",
+    "passage": "volgens OpenAI zelf sneller en goedkoper is dan zijn concurrenten",
+    "probleem": "De bron onderbouwt deze algemene vergelijking niet. De snelheidsclaim gaat over OpenAI's eigen dienstverlening. De kostenvergelijking betreft specifieke tests; de factor tien geldt alleen tegenover Fable op Terminal-Bench 4.1.",
+    "voorstel": "Beperk de samenvatting tot de specifieke testvergelijking en behandel de snelheidsclaim afzonderlijk. Schrijf niet dat Astra algemeen sneller en goedkoper is dan concurrenten."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "Eerdere modellen hadden daarvoor eerst een transcript of losse beelden nodig.",
+    "probleem": "OpenAI spreekt uitsluitend over zijn eigen eerdere modellen. Het concept maakt daarvan een uitspraak over eerdere modellen in het algemeen. Bovendien noemt de bron transcripties en losse beelden als voorbeelden van hulpmiddelen, niet als uitputtende lijst.",
+    "voorstel": "Beperk de claim tot eerdere OpenAI-modellen en behoud de formulering dat die volgens OpenAI hulpmiddelen gebruikten, zoals transcripties of afzonderlijke videobeelden."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Het model kan ook geluid en video rechtstreeks verwerken",
+    "probleem": "Deze productmogelijkheid wordt in de samenvatting als vastgesteld feit gepresenteerd. De voorafgaande kanttekening betreft alleen cijfers, terwijl ook deze mogelijkheid hier uitsluitend door OpenAI wordt beschreven.",
+    "voorstel": "Schrijf ook deze mogelijkheid expliciet toe aan OpenAI. Doe dat eveneens bij de stellige introductie van deze functie in het hoofdartikel."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "In de API, de technische koppeling voor ontwikkelaars, draait het model 25% sneller.",
+    "probleem": "OpenAI claimt een verhoging van de bedieningssnelheid in zowel de standaardmodus als de snelle modus. 'Draait het model 25% sneller' kan worden gelezen als een gemeten versnelling van volledige taken. De vergelijkingsbasis wordt niet vermeld.",
+    "voorstel": "Behoud de beperktere claim over de snelheid waarmee OpenAI het model via de API aanbiedt. Vermeld dat OpenAI de vergelijkingsbasis en gevolgen voor de totale taakduur niet specificeert."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "OpenAI legt in dit bericht niet uit wat Terminal-Bench 4.1 precies meet.",
+    "probleem": "De onzekerheid wordt correct benoemd, maar de test wordt wel gebruikt om een prestatievergelijking te dragen zonder uitleg van wat hij meet en niet meet. Dat voldoet niet aan de benchmarkregel.",
+    "voorstel": "Voeg vóór publicatie een primaire bron over de testopzet en beperkingen toe, of laat de prestatievergelijking op deze test weg."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "de voorkeur voor Astra-websites in \"bijna vier op de vijf\" vergelijkingen (855 prompts)",
+    "probleem": "De vergelijkingsbasis ontbreekt: de beoordelaars verkozen deze websites boven websites van GPT-6.2 Astra. Zonder die context kan de lezer dit opvatten als een vergelijking met concurrenten. Ook is onvoldoende duidelijk dat een voorkeursoordeel geen algemene maat voor websitekwaliteit is.",
+    "voorstel": "Noem GPT-6.2 Astra als tegenpartij en verduidelijk dat het om voorkeuren van beoordelaars gaat, niet om een aangetoonde algemene kwaliteits- of betrouwbaarheidswinst."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Een test duurde gemiddeld 16 minuten en kostte naar schatting 7,48 dollar tegen de API-tarieven van OpenAI.",
+    "probleem": "De expliciete kostencaveat uit Herks beschrijving ontbreekt: Higgsfield-credits staan los van de genoemde Astra-kosten. Juist bij een aanbeveling rond videowerk kan de lezer het bedrag daardoor voor de volledige kostprijs aanzien.",
+    "voorstel": "Vermeld dat 7,48 dollar de geschatte gemiddelde Astra-API-kosten per uitvoering betreft en dat eventuele Higgsfield-credits daar niet in zitten."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Dat maakt het bruikbaar voor zelfstandigen en kleine teams die willen weten wat zo'n taak aan API-kosten oplevert.",
+    "probleem": "Een gemiddelde over zeven uiteenlopende proeven geeft geen betrouwbare kostenraming voor een specifieke taak. De beschrijving bevat geen uitsplitsing per taak, terwijl het concept het bedrag wel als praktisch kostenhouvast aanbeveelt.",
+    "voorstel": "Beperk de conclusie tot een illustratie van Herks eigen proeven. Benoem dat je hiermee de kosten van een eigen montage-, mail- of programmeertaak niet kunt ramen."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "Wie echte mails of klantopnames door een API haalt, moet eerst nagaan wat dat voor de gegevensbescherming (GDPR) betekent.",
+    "probleem": "Deze juridische aanbeveling heeft geen ondersteunende bron in de tekst. Geen van de gebruikte bronnen behandelt gegevensbescherming. Bovendien wordt GDPR niet als Europese privacyverordening uitgelegd.",
+    "voorstel": "Onderbouw de waarschuwing vóór publicatie met een relevante primaire bron, bijvoorbeeld van de Gegevensbeschermingsautoriteit, en leg de afkorting uit. Zet de ontbrekende bron als redactioneel HTML-commentaar klaar."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "**Status:** Volgens de maker",
+    "probleem": "De verplichte hype-meter ontbreekt. Een bronstatus beoordeelt niet de verhouding tussen aandacht en verwachte impact voor Vlaanderen.",
+    "voorstel": "Voeg een afzonderlijke hype-meter toe met exact één toegestane stand en één zin uitleg. 'Overroepen' is verdedigbaar tegenover de aangehaalde promotionele aandacht, zolang duidelijk blijft dat de Vlaamse praktijkimpact nog niet onafhankelijk is aangetoond."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Ontwikkel- en engineeringteams kunnen de claims over code-migratie en technische tekeningen op eigen projecten testen voor ze iets omgooien.",
+    "probleem": "De Vlaamse vertaalslag blijft algemeen. 'Op eigen projecten testen' maakt niet concreet welke taak een Vlaamse zaak kan onderzoeken of waaraan zij bruikbaarheid moet toetsen.",
+    "voorstel": "Maak de aanbeveling concreet met een uitdrukkelijk hypothetische proef bij een Vlaamse onderneming, bijvoorbeeld één bestaand programmaonderdeel omzetten en de werking controleren. Presenteer dit niet als een bewezen toepassing."
+  }
+]
