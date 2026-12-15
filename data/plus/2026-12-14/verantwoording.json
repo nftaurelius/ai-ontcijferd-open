@@ -1,0 +1,97 @@
+[
+  {
+    "passage": "Wat er met schermgegevens gebeurt, staat niet in de aankondiging.",
+    "beslissing": "verwerkt",
+    "toelichting": "Stellige afwezigheidsclaim geschrapt omdat de bron is afgekapt; een NAKIJKEN-commentaar voor privacy en veiligheidsmaatregelen toegevoegd."
+  },
+  {
+    "passage": "Volgens OpenAI reageert Skydive 17 keer sneller dan de bestaande computerfunctie van ChatGPT, of 26 keer sneller op de duurste snelheidsstand.",
+    "beslissing": "verwerkt",
+    "toelichting": "Gemeten handeling, vergelijkingsbasis (GPT‑6.1 Terra op Fast) en de beperking van de Fastest-stand tot Pro 500 benoemd, gescheiden van de taaktijd."
+  },
+  {
+    "passage": "Het gebruik loopt via je bestaande ChatGPT-limieten.",
+    "beslissing": "verwerkt",
+    "toelichting": "Nu vermeld dat zowel ChatGPT- als Codex-limieten gelden en dat ook luisteren meetelt."
+  },
+  {
+    "passage": "maar de limiet van 5 uur per week maakt het geen dagelijkse oplossing.",
+    "beslissing": "verwerkt",
+    "toelichting": "Conclusie vervangen door de feitelijke opmerking dat de gebruiksruimte gedeeld wordt met andere functies."
+  },
+  {
+    "passage": "Die functie staat standaard uit, en je moet per app toestemming geven.",
+    "beslissing": "verwerkt",
+    "toelichting": "Waarborgen gekoppeld aan DeepSeek Harness, met vermelding van de instelling voor automatische toegang en andere toepassingen."
+  },
+  {
+    "passage": "Op Terminal-Bench 4.1, een test voor codeeragenten, haalt het 61,1 tegenover 39,2 voor de vorige versie.",
+    "beslissing": "verwerkt",
+    "toelichting": "Flash-1017 genoemd, Claude Code als testomgeving vermeld en uitgelegd dat dit geen betrouwbaarheid op eigen werkprocessen aantoont."
+  },
+  {
+    "passage": "Op wiskundige onderzoeksvragen blijft het ver achter op die twee.",
+    "beslissing": "verwerkt",
+    "toelichting": "Beperkt tot THU-ResearchMath, met cijfers, omvang (65 problemen) en het niet-openbare karakter."
+  },
+  {
+    "passage": "Zo'n groot model vraagt wel stevige hardware of een externe aanbieder.",
+    "beslissing": "verwerkt",
+    "toelichting": "Onderbouwde hardwareclaim geschrapt; alleen vermeld dat DeepSeek instructies voor lokaal draaien geeft en dat de vereisten eerst uitgezocht moeten worden."
+  },
+  {
+    "passage": "IT-teams kunnen de computerfunctie testen op een afgeschermde machine voordat ze iets op echte werkdata loslaten.",
+    "beslissing": "verwerkt",
+    "toelichting": "Systeemvereisten, ontbrekende ondersteuning en de controle op toegestane automatisering toegevoegd."
+  },
+  {
+    "passage": "De auteurs testen dit op ongeveer 799.000 sollicitaties voor 3.608 vacatures.",
+    "beslissing": "verwerkt",
+    "toelichting": "Duidelijk gemaakt dat het om menselijke beslissingen gaat die het model illustreren, en dat de 26% een geschatte kans is, geen waargenomen schade."
+  },
+  {
+    "passage": "grote AI-datacenters halen 100 MW gemiddeld na 31 maanden",
+    "beslissing": "verwerkt",
+    "toelichting": "Kop en tekst gebruiken nu 'mediaan', met uitleg in de tekst."
+  },
+  {
+    "passage": "100 megawatt aan rekenvermogen",
+    "beslissing": "verwerkt",
+    "toelichting": "Vervangen door 'elektrisch vermogen voor IT-apparatuur (chips en servers)'."
+  },
+  {
+    "passage": "De mediaan is 31 maanden (90%-betrouwbaarheidsinterval: 28 tot 33).",
+    "beslissing": "verwerkt",
+    "toelichting": "Selectieperiode (bouwstart 2022 of later), peildatum 1 december 2026 en de behandeling van lopende projecten toegevoegd."
+  },
+  {
+    "passage": "Epoch noemt de schattingen aan de trage kant onzeker",
+    "beslissing": "verwerkt",
+    "toelichting": "Mogelijke onderschatting door satellietbeelden en de onzekerheid in vermogens- en datumschattingen toegevoegd."
+  },
+  {
+    "passage": "kan met deze meting nagaan of de beloofde bouwplanning realistisch is.",
+    "beslissing": "verwerkt",
+    "toelichting": "Herschreven als buitenlandse referentie met uitleg over begin- en eindpunt; geen validatie van een Belgische planning."
+  },
+  {
+    "passage": "de video toont niet wat het kost, welke gegevens je zo met twee aanbieders deelt, of hoe goed de koppeling in de praktijk werkt.",
+    "beslissing": "verwerkt",
+    "toelichting": "Beperkt tot wat de beschrijving van de maker niet vermeldt, plus een NAKIJKEN-commentaar om de video te controleren."
+  },
+  {
+    "passage": "**Status:** Eén bron",
+    "beslissing": "verwerkt",
+    "toelichting": "Per hoofdonderwerp één hype-stand met één zin uitleg toegevoegd, naast de bronstatus."
+  },
+  {
+    "passage": "DeepSeek brengt een open model uit dat volgens de maker bij agenttaken in de buurt komt van gesloten topmodellen.",
+    "beslissing": "verwerkt",
+    "toelichting": "Vakwoorden (agenttaken, gesloten modellen, EER, modelgewichten, preprint, mediaan, betrouwbaarheidsinterval) bij eerste gebruik kort uitgelegd."
+  },
+  {
+    "passage": "Volgens een gebruiker zit in de begrotingstabel van De Wever 250 miljoen aan besparingen via digitalisering en AI",
+    "beslissing": "verwerkt",
+    "toelichting": "Radarpunt geschrapt omdat periode, begroting en eenheid ontbreken, met een NAKIJKEN-commentaar voor de eindredactie."
+  }
+]

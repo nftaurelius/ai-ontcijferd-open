@@ -1,0 +1,116 @@
+[
+  {
+    "ernst": "kritiek",
+    "passage": "Wat er met schermgegevens gebeurt, staat niet in de aankondiging.",
+    "probleem": "De beschikbare OpenAI-tekst eindigt midden in de technische toelichting. Daarmee is niet vastgesteld dat de volledige aankondiging niets over schermgegevens zegt.",
+    "voorstel": "Schrap deze stellige afwezigheidsclaim en laat de volledige aankondiging en privacydocumentatie controleren via een HTML-commentaar."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Volgens OpenAI reageert Skydive 17 keer sneller dan de bestaande computerfunctie van ChatGPT, of 26 keer sneller op de duurste snelheidsstand.",
+    "probleem": "Dit betreft de gemeten tijd om nieuwe scherminformatie te verwerken en te klikken, niet de algemene reactiesnelheid. De vergelijking gebruikt hetzelfde model, GPT‑6.1 Terra, in de bestaande functie op de Fast-stand. Fastest is bovendien alleen beschikbaar voor Pro 500.",
+    "voorstel": "Benoem de gemeten handeling, de vergelijkingsbasis en de abonnementsbeperking. Houd deze cijfers duidelijk gescheiden van de tijd voor volledige taken."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Het gebruik loopt via je bestaande ChatGPT-limieten.",
+    "probleem": "OpenAI noemt zowel ChatGPT- als Codex-limieten. Ook luisteren verbruikt gebruiksruimte, niet alleen acties uitvoeren. Dat ontbreekt bij de uitleg van de vijf uur.",
+    "voorstel": "Vermeld beide gedeelde gebruikslimieten en dat ook luisteren meetelt."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "maar de limiet van 5 uur per week maakt het geen dagelijkse oplossing.",
+    "probleem": "Deze conclusie volgt niet uit de limiet. Vijf uur per week kan dagelijkse inzet voor korte taken toelaten.",
+    "voorstel": "Beperk de conclusie tot beperkte gebruiksduur en het delen van de gebruiksruimte met andere functies."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "Die functie staat standaard uit, en je moet per app toestemming geven.",
+    "probleem": "De standaardinstelling geldt specifiek voor DeepSeek Harness, niet voor het model of iedere toepassing die het gebruikt. De documentatie beschrijft bovendien een instelling waarmee app-toegang automatisch kan worden toegestaan.",
+    "voorstel": "Koppel deze waarborgen expliciet aan DeepSeek Harness en de standaardconfiguratie. Vermeld dat andere toepassingen en instellingen andere toestemmingsregels kunnen gebruiken."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Op Terminal-Bench 4.1, een test voor codeeragenten, haalt het 61,1 tegenover 39,2 voor de vorige versie.",
+    "probleem": "De beperking van deze benchmark ontbreekt. De bron vermeldt dat de codeertests met Claude Code als uitvoeromgeving zijn uitgevoerd; de scores zeggen niet rechtstreeks hoe het model in een andere werkomgeving presteert. 'De vorige versie' is minder precies dan de genoemde versie Flash-1017.",
+    "voorstel": "Noem Flash-1017 als vergelijkingsbasis, vermeld de testomgeving en leg uit dat deze test geen algemene betrouwbaarheid op eigen werkprocessen aantoont."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Op wiskundige onderzoeksvragen blijft het ver achter op die twee.",
+    "probleem": "Dit veralgemeent een resultaat op THU-ResearchMath naar wiskundige onderzoeksvragen in het algemeen. Volgens DeepSeek betreft het een niet-openbare test met 65 onderzoeksproblemen van Tsinghua University.",
+    "voorstel": "Beperk de uitspraak tot deze specifieke test en vermeld de omvang, het niet-openbare karakter en de beperkte generaliseerbaarheid."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "Zo'n groot model vraagt wel stevige hardware of een externe aanbieder.",
+    "probleem": "De bronnen geven hier geen concrete hardwarevereisten. De omvang die Lambert noemt, onderbouwt zonder verdere technische gegevens niet deze praktische gebruiksclaim.",
+    "voorstel": "Controleer de lokale uitvoerinstructies en onderbouw de hardwarevereisten, of schrap deze conclusie voorlopig."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "IT-teams kunnen de computerfunctie testen op een afgeschermde machine voordat ze iets op echte werkdata loslaten.",
+    "probleem": "De praktische uitleg mist relevante beperkingen uit de documentatie: ondersteuning voor macOS 14 of later en Windows 11 x64, geen WSL en geen ondersteuning voor sommige systeemapps. Ook vraagt DeepSeek te controleren of automatisering volgens de appvoorwaarden mag.",
+    "voorstel": "Neem de belangrijkste systeemvereisten en de controle op toegestane automatisering op bij dit testadvies."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "De auteurs testen dit op ongeveer 799.000 sollicitaties voor 3.608 vacatures.",
+    "probleem": "De auteurs zeggen dat ze het model illustreren met beslissingen van recruiters en hiring managers. De formulering suggereert een empirische test van een AI-screeningstool op deze sollicitaties. Dat blijkt niet uit het abstract.",
+    "voorstel": "Maak duidelijk dat de gegevens menselijke beslissingen uit twee selectiestappen bevatten en dienen om het wiskundige model te illustreren. Presenteer de 26% niet als waargenomen schade door een ingezette AI-tool."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "grote AI-datacenters halen 100 MW gemiddeld na 31 maanden",
+    "probleem": "Epoch rapporteert een geschatte mediaan, geen rekenkundig gemiddelde. De kop verwisselt twee verschillende statistische maten.",
+    "voorstel": "Gebruik 'mediaan' en leg uit dat dit de geschatte tijd is waarbinnen de helft de drempel bereikt."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "100 megawatt aan rekenvermogen",
+    "probleem": "Megawatt meet hier elektrisch vermogen dat beschikbaar is voor IT-apparatuur, niet de hoeveelheid rekenwerk die de computers kunnen uitvoeren. De latere uitleg herstelt deze verkeerde eenheid niet volledig.",
+    "voorstel": "Gebruik consequent 'elektrisch vermogen voor IT-apparatuur' of een even precieze omschrijving."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "De mediaan is 31 maanden (90%-betrouwbaarheidsinterval: 28 tot 33).",
+    "probleem": "De tekst laat weg dat alleen projecten met een bouwstart vanaf 2022 zijn onderzocht en dat 23 van de 65 locaties op 1 december 2026 de drempel nog niet hadden bereikt. De mediaan is daardoor een statistische schatting die ook lopende projecten verwerkt, geen simpele samenvatting van 65 voltooide bouwtijden.",
+    "voorstel": "Vermeld de selectieperiode, de peildatum en hoe nog lopende projecten meetellen zonder hun voorspelde opleverdata als feiten te gebruiken."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Epoch noemt de schattingen aan de trage kant onzeker",
+    "probleem": "Andere wezenlijke onzekerheden ontbreken. Satellietbeelden kunnen de bouwstart te laat zichtbaar maken en zo de doorlooptijd onderschatten. Epoch noemt daarnaast onzekerheid in het geschatte IT-vermogen en de operationele datum.",
+    "voorstel": "Voeg minstens de mogelijke onderschatting van bouwtijden en de onzekerheid van de capaciteits- en datumschattingen toe."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "kan met deze meting nagaan of de beloofde bouwplanning realistisch is.",
+    "probleem": "Dit maakt de Vlaamse toepasbaarheid groter dan de bron rechtvaardigt. De steekproef is overwegend Amerikaans en meet vanaf de eerste bouwwerken, niet vanaf een vergunningsaanvraag. Ook is 100 MW bereiken niet hetzelfde als volledige oplevering.",
+    "voorstel": "Presenteer de cijfers uitsluitend als buitenlandse referentie. Maak duidelijk welke begin- en eindpunten een gemeente moet vergelijken en dat hiermee een Belgische planning niet kan worden gevalideerd."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "de video toont niet wat het kost, welke gegevens je zo met twee aanbieders deelt, of hoe goed de koppeling in de praktijk werkt.",
+    "probleem": "Alleen de beschrijving van de maker is beschikbaar voor deze controle. Daarmee is niet vastgesteld wat de video zelf wel of niet toont.",
+    "voorstel": "Beperk de uitspraak tot wat de maker in de beschrijving niet vermeldt, of laat de video controleren voordat je uitspraken over de inhoud doet."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "**Status:** Eén bron",
+    "probleem": "De statuslabels vervangen geen hype-meter. Bij geen van de vier hoofdonderwerpen staat een van de vijf voorgeschreven standen met een uitleg die aandacht afweegt tegen verwachte impact voor Vlaanderen.",
+    "voorstel": "Voeg per hoofdonderwerp één toegestane hype-stand toe met één onderbouwende zin. Behoud de bronstatus afzonderlijk."
+  },
+  {
+    "ernst": "klein",
+    "passage": "DeepSeek brengt een open model uit dat volgens de maker bij agenttaken in de buurt komt van gesloten topmodellen.",
+    "probleem": "Vakwoorden als 'agenttaken' en 'gesloten topmodellen' worden bij hun eerste gebruik niet uitgelegd. Ook 'EER', 'modelgewichten', 'preprint', 'mediaan' en '90%-betrouwbaarheidsinterval' blijven zonder korte uitleg.",
+    "voorstel": "Leg noodzakelijke vaktermen bij het eerste gebruik in één bijzin uit en vervang vermijdbaar jargon door gewone woorden."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Volgens een gebruiker zit in de begrotingstabel van De Wever 250 miljoen aan besparingen via digitalisering en AI",
+    "probleem": "Het bedrag mist een begrotingsjaar of periode en een duidelijke omschrijving van de betrokken begroting. Het label 'nog niet bevestigd' vervangt die context niet.",
+    "voorstel": "Controleer de oorspronkelijke begrotingstabel en specificeer periode, begroting en eenheid. Laat het bedrag weg zolang die context niet vaststaat."
+  }
+]
