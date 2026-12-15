@@ -40,6 +40,19 @@ export type Bestand = {
   url: string;
 };
 
+export type Organisatie = {
+  /** Wat deelnemers mee naar huis nemen: een document of besluit (staat ook in de bijsluiter). */
+  naarHuisMet: string;
+  /** Hoe je met twee deelneemt of geeft, en wie wat doet. */
+  perTwee: string;
+  /** Korte opdracht vooraf (optioneel). */
+  vooraf: string;
+  /** Terugkommoment na vier weken (optioneel). */
+  terugkommoment: string;
+  /** Het onderwerp voor de prompt "Lokaal voorbeeld". */
+  lokaalOnderwerp: string;
+};
+
 export type Pakket = {
   slug: string;
   titel: string;
@@ -58,6 +71,12 @@ export type Pakket = {
   maker: string;
   /** Wie testte het en hoe; leeg = nog niet getest (bijsluiter, huisstijl 1.0). */
   getest: string;
+  /** "Zo geef je dit" (bouwplan B09): ruwe velden uit de frontmatter; zie zoGeefJeDit() in lib/zogeefjedit.ts. */
+  zoGeefJeDitRuw: Record<string, unknown> | null;
+  /** Vaste werkvormen voor pakketten voor organisaties (bouwplan B42); null als het pakket voor personen is. */
+  organisatie: Organisatie | null;
+  /** Map met de bestanden, voor wie ze bij het bouwen moet lezen (zoals het lesgeversdossier). */
+  map: string;
   volgorde: number;
   personaliseren: string;
   html: string;
@@ -201,6 +220,17 @@ export function allePakketten(): Pakket[] {
         licentie: LICENTIES[String(data.licentie)] ? String(data.licentie) : "CC BY 4.0",
         maker: String(data.maker ?? "Duncan Panis"),
         getest: String(data.getest ?? ""),
+        zoGeefJeDitRuw: data.zo_geef_je_dit && typeof data.zo_geef_je_dit === "object" ? (data.zo_geef_je_dit as Record<string, unknown>) : null,
+        organisatie: data.organisatie && typeof data.organisatie === "object"
+          ? {
+              naarHuisMet: String((data.organisatie as any).naar_huis_met ?? ""),
+              perTwee: String((data.organisatie as any).per_twee ?? ""),
+              vooraf: String((data.organisatie as any).vooraf ?? ""),
+              terugkommoment: String((data.organisatie as any).terugkommoment ?? ""),
+              lokaalOnderwerp: String((data.organisatie as any).lokaal_onderwerp ?? ""),
+            }
+          : null,
+        map: path.join(map, slug),
         volgorde: Number(data.volgorde ?? 100),
         personaliseren: String(data.personaliseren ?? "").trim(),
         html: content.trim() ? (marked.parse(content, { async: false, gfm: true }) as string) : "",

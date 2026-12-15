@@ -23,6 +23,27 @@ personaliseren: |
   - Kies quizbeelden die passen bij je groep; gebruik geen beelden van echte, herkenbare mensen.
   - Kijk de nummers en adressen op dia 8 en op het werkblad na voor je de sessie geeft.
   - Pas de voorbeelden van oplichting aan wat je groep kent, met dezelfde boodschap: stop, check, bel.
+zo_geef_je_dit:
+  vragen:
+  - nepvideo-herkennen
+  - stem-van-familielid-vraagt-geld
+  - bank-belt-app-installeren
+  - phishing-met-ai-herkennen
+  - nepnaaktbeeld-wat-nu
+  - ceo-fraude-baas-vraagt-betaling
+  - nieuw-rekeningnummer-leverancier
+  - ai-beelden-vermelden
+  - gehackt-wat-nu
+  werkvorm:
+    titel: eerst stemmen, dan uitleggen
+    wat: 'Begin met de drie beelden: welk is met AI gemaakt? Laat de groep stemmen voor je iets uitlegt. Meestal twijfelt de helft of zit ze ernaast, en dat maakt het punt: herkennen lukt niet altijd, dus leer je wat je doet bij twijfel.'
+  misloopt:
+  - als: Iemand vertelt dat hij of zij slachtoffer werd.
+    dan: Bedank, oordeel niet, en geef de nummers van dia 8. Bied aan om na de sessie apart te praten.
+  - als: De quiz werkt niet omdat het internet uitvalt.
+    dan: Druk de drie beelden vooraf af.
+  - als: De groep wil vooral over politiek of nepnieuws praten.
+    dan: 'Erken het: dezelfde gewoonte helpt. Breng het terug naar stop, check, bel.'
 ---
 
 ## Waarvoor dient dit pakket?

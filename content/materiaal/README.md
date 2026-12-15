@@ -76,6 +76,32 @@ Een pdf erbij voor wie meteen wil afdrukken, mag.
 - **Versie:** verhoog `versie` en `bijgewerkt` bij elke wijziging. Een fout verbeteren is een kleine stap (1.0 → 1.1), een nieuwe opbouw een grote (1.1 → 2.0).
 - **Licentie:** standaard CC BY 4.0, zoals de rest van de site. Kies CC BY-SA 4.0 als aangepaste versies ook open moeten blijven.
 
+### Zo geef je dit (en wat organisaties eruit halen)
+
+Elk pakket dat je als sessie geeft, krijgt op zijn pagina een blok "Zo geef je dit". Het komt uit de frontmatter:
+
+```yaml
+zo_geef_je_dit:
+  dossier: 01-draaiboek/AO-01-lesgeversdossier.md   # optioneel: de site telt de vragen (V1...) en toont de situaties (M1...)
+  vragen: [nooit-ai-gebruikt-waar-beginnen, ...]   # tot tien vragen uit de vragenbank (content/vragen)
+  misloopt:                                         # nodig als er geen lesgeversdossier is
+    - als: "Geen internet."
+      dan: "Toon de schermafbeeldingen."
+  werkvorm:                                         # één werkvorm die toont in plaats van vertelt
+    titel: "een vraag die hij niet kan weten"
+    wat: "..."
+organisatie:                                        # alleen voor pakketten die organisaties geven
+  per_twee: "Wie wat doet als je met twee deelneemt of geeft."
+  vooraf: "Een korte opdracht vooraf."
+  naar_huis_met: "Het document of besluit waarmee deelnemers vertrekken (staat ook in de bijsluiter)."
+  terugkommoment: "Wat je na vier weken samen bekijkt."
+  lokaal_onderwerp: "het onderwerp voor de prompt die een voorbeeld van dichtbij zoekt"
+```
+
+De bouw stopt als een vraag niet bestaat of niet gecontroleerd is, of als het dossier niet gevonden wordt. Houd
+`misloopt` gelijk met het draaiboek: wijzigt het draaiboek, pas dan ook dit aan. Het blok verandert niets aan de
+bestanden, dus `versie` hoeft er niet voor omhoog.
+
 ## Publiceren
 
 Zoals alles op de site: via een pull request. Samenvoegen in `main` is publiceren. Vercel bouwt opnieuw omdat er iets in `content/` verandert.

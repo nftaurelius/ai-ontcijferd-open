@@ -50,6 +50,20 @@ personaliseren: |
   - Laat de volgorde staan: eerst proberen, dan zeggen wat je zag, dan de uitleg. Het prikbord komt vóór de eerste zin, nakijken en beschermen vóór de eigen taak.
   - Bij [LINK_NIVEAUCHECK] kun je https://aiontcijferd.be/niveaucheck invullen, of je eigen versie van het pakket Niveaucheck (AO-00). Bij [VOLGENDE_SESSIES] vul je je eigen vervolgaanbod in.
   - Toolnamen en prijzen staan alleen in de toolbijlage. Werk die bij met de datum van vandaag.
+zo_geef_je_dit:
+  dossier: 01-draaiboek/AO-02-lesgeversdossier.md
+  vragen:
+  - goede-prompt-schrijven
+  - antwoord-van-ai-controleren
+  - traint-chatbot-op-wat-ik-intik
+  - moeilijke-brief-begrijpen
+  - werkgegevens-in-chatgpt
+  - neemt-ai-mijn-job-over
+  - nooit-ai-gebruikt-waar-beginnen
+  - wat-leer-ik-best-bij
+  werkvorm:
+    titel: vertellen in duo
+    wat: In de eerste blokken leg je niets uit. Per duo vertelt één persoon een eigen taak en typt de ander. Wat de assistent teruggeeft, is de les.
 ---
 
 ## Waarvoor dit pakket dient

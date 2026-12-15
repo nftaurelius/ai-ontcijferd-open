@@ -46,6 +46,19 @@ personaliseren: |
   - Laat de vijf controles op het bouwwerk van de gast staan, en de grenzen voor gast en moderator.
   - Bij [LINK_NIVEAUCHECK] kun je https://aiontcijferd.be/niveaucheck invullen. Bij [VOLGENDE_SESSIES] vul je je eigen vervolgaanbod in.
   - Toolnamen en prijzen staan alleen in de toolbijlage. Werk die bij met de datum van vandaag.
+zo_geef_je_dit:
+  dossier: 01-draaiboek/AO-04-lesgeversdossier.md
+  vragen:
+  - werkgegevens-in-chatgpt
+  - traint-chatbot-op-wat-ik-intik
+  - ai-assistent-toegang-mail-bestanden
+  - antwoord-van-ai-controleren
+  - ai-in-mijn-kleine-zaak
+  - neemt-ai-mijn-job-over
+  - wat-leer-ik-best-bij
+  werkvorm:
+    titel: het plan van de zaal
+    wat: Na het verhaal van de gast kiest de zaal één idee en maakt het samen met de assistent een plan van één bladzijde, live op het scherm. Iedereen ziet hoe een idee een plan wordt.
 ---
 
 ## Waarvoor dit pakket dient

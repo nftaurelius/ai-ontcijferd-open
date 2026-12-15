@@ -23,6 +23,32 @@ personaliseren: |
   - Vervang [naam van de school] en [datum].
   - Leg de afspraken naast wat je onderwijsnet of koepel al aanraadt.
   - Laat de velden van het werkblad tussen vierkante haken staan: die vult het team samen in.
+zo_geef_je_dit:
+  vragen:
+  - ai-afspraken-op-school-beginnen
+  - leerlingengegevens-in-chatbot
+  - leer-ik-nog-iets-met-ai
+  - ai-beelden-vermelden
+  - antwoord-van-ai-controleren
+  - wanneer-geen-ai
+  - artikel-4-werkgever
+  - sessie-geven-zonder-expert
+  werkvorm:
+    titel: een taak van een chatbot
+    wat: 'Laat vooraf een chatbot een korte taak maken zoals een leerling dat zou doen, met een opdracht uit je eigen school en zonder namen. Lees ze voor bij het begin en vraag: had je het gemerkt? Dat opent het gesprek beter dan een cijfer.'
+  misloopt:
+  - als: De discussie blijft hangen bij één vraag.
+    dan: Noteer de twee standpunten en spreek af dat de directie beslist na overleg.
+  - als: Iemand vindt het allemaal overbodig.
+    dan: 'Erken het: niet elke leraar hoeft AI te gebruiken. De afspraken gaan over wat leerlingen mogen en hoe we eerlijk blijven.'
+  - als: Te weinig tijd.
+    dan: Werk vraag 1, 2 en 4 af. Vraag 3 en 5 kunnen in een vakgroep.
+organisatie:
+  per_twee: 'Trek de vergadering met twee: één leidt het gesprek, één noteert op het werkblad en houdt de tijd. Bij voorkeur iemand van de directie en een leraar.'
+  vooraf: Vraag twee of drie collega's hoe ze AI nu gebruiken en hoe ze het bij leerlingen zien.
+  naar_huis_met: een voorstel van schoolafspraken op één pagina, met wie het afwerkt en tegen wanneer
+  terugkommoment: 'Een kwartier op een volgende personeelsvergadering: zijn de afspraken bij de leerlingen geraakt, en wat botst in de praktijk?'
+  lokaal_onderwerp: afspraken over AI op scholen of AI-gebruik door leerlingen
 ---
 
 ## Waarvoor dient dit pakket?

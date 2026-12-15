@@ -50,6 +50,20 @@ personaliseren: |
   - Iedereen werkt in het eigen, persoonlijke account, met alleen eigen gegevens. Koppelingen worden alleen getoond, niet ingesteld.
   - Bij [LINK_NIVEAUCHECK] kun je https://aiontcijferd.be/niveaucheck invullen, of je eigen versie van het pakket Niveaucheck (AO-00). Bij [VOLGENDE_SESSIES] vul je je eigen vervolgaanbod in.
   - Toolnamen, prijzen en instellingen staan alleen in de toolbijlage. Werk die bij met de datum van vandaag.
+zo_geef_je_dit:
+  dossier: 01-draaiboek/AO-03-lesgeversdossier.md
+  vragen:
+  - traint-chatbot-op-wat-ik-intik
+  - werkgegevens-in-chatgpt
+  - afspraken-op-het-werk
+  - antwoord-van-ai-controleren
+  - ai-assistent-toegang-mail-bestanden
+  - neemt-ai-mijn-job-over
+  - wat-leer-ik-best-bij
+  - nut-van-ai-niet-zien
+  werkvorm:
+    titel: de eigen takenkaart
+    wat: 'Iedereen vertrekt van de eigen week: wat doe je, en wat zou een assistent kunnen overnemen? De takenkaart krijgt een derde van de tijd, omdat de vraag "waarvoor?" de moeilijkste is.'
 ---
 
 ## Waarvoor dit pakket dient

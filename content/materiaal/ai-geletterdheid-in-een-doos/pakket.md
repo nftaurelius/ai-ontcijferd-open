@@ -30,6 +30,36 @@ personaliseren: |
   - Pas de casussen in het draaiboek en op dia 9 aan aan het werk van de organisatie (bijvoorbeeld een school, een gemeente, een vereniging of een winkel), met dezelfde soorten risico's: persoonsgegevens, nakijken, deepfakes, beslissingen over mensen.
   - Vul de afsprakenkaart niet zelf in: laat de velden tussen vierkante haken staan, die vullen de deelnemers samen in.
   - Verander niets aan wat de AI Act vraagt zonder het na te kijken in de bronnen achteraan het draaiboek.
+zo_geef_je_dit:
+  vragen:
+  - artikel-4-werkgever
+  - afspraken-op-het-werk
+  - werkgegevens-in-chatgpt
+  - traint-chatbot-op-wat-ik-intik
+  - antwoord-van-ai-controleren
+  - sessie-geven-zonder-expert
+  - ai-beelden-vermelden
+  - neemt-ai-mijn-job-over
+  - werkgever-ai-beoordelen
+  - klagen-over-ai
+  werkvorm:
+    titel: een vraag die hij niet kan weten
+    wat: Vraag in de demo iets wat de chatbot niet kan weten, zoals "Wie is de voorzitter van onze vereniging?". Soms verzint hij een naam, soms zegt hij dat hij het niet weet. Beide tonen beter dan een uitleg waarom je nakijkt.
+  misloopt:
+  - als: Geen internet.
+    dan: Gebruik de schermafbeeldingen die je vooraf op dia 5 zette.
+  - als: De tool ziet er anders uit dan verwacht.
+    dan: AI-tools veranderen vaak. Het principe blijft hetzelfde; zeg dat gerust.
+  - als: Iemand is fel tegen AI.
+    dan: Neem het ernstig. "Wanneer liever niet" is een volwaardig deel van de afspraken. Niemand moet AI gebruiken.
+  - als: Iemand weet er veel meer van.
+    dan: Vraag een voorbeeld bij de oefening, maar houd de sessie op instapniveau.
+organisatie:
+  per_twee: 'Geef de sessie met twee: één legt uit en doet de demo, één vult tijdens de sessie het toolregister en de afsprakenkaart in.'
+  vooraf: Vraag de deelnemers een week vooraf te noteren welke AI-tools ze voor hun werk gebruiken, ook AI-functies in software die ze al hadden.
+  naar_huis_met: de afsprakenkaart van je organisatie, een ingevuld toolregister en een aanspreekpunt
+  terugkommoment: 'Een halfuur na vier weken: welke afspraak werkt, welke niet, en wat staat er nieuw in het toolregister? Werk de kaart bij.'
+  lokaal_onderwerp: hoe organisaties, verenigingen of lokale besturen AI gebruiken
 ---
 
 ## Waarvoor dient dit pakket?

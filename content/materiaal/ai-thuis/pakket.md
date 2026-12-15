@@ -29,6 +29,28 @@ personaliseren: |
   - Kijk de tabel "Wat de apps zelf doen" na (draaiboek, dia 11 en ouderfiche): leeftijden en ouderlijk toezicht veranderen snel. Zet de nieuwe datum erbij.
   - Kies voor de demo een vraag over iets uit je eigen school of gemeente, en probeer ze vooraf uit.
   - Zet geen namen of gegevens van kinderen in de bestanden of in een AI-tool.
+zo_geef_je_dit:
+  vragen:
+  - afspraken-thuis-met-kind
+  - leer-ik-nog-iets-met-ai
+  - nepnaaktbeeld-wat-nu
+  - nepvideo-herkennen
+  - traint-chatbot-op-wat-ik-intik
+  - antwoord-van-ai-controleren
+  - wanneer-geen-ai
+  - stem-van-familielid-vraagt-geld
+  werkvorm:
+    titel: een zeker antwoord dat fout kan zijn
+    wat: Stel een chatbot een vraag waarbij hij zeker klinkt en toch fout kan zijn. Laat de ouders raden of het klopt en kijk het samen na. In een minuut zien ze waarom nakijken nodig is.
+  misloopt:
+  - als: Geen wifi of de demo werkt niet.
+    dan: Toon de schermafdrukken die je vooraf maakte.
+  - als: De chatbot geeft toch het juiste antwoord.
+    dan: 'Zeg dat chatbots beter worden en het de volgende keer weer fout kunnen hebben. De les blijft: nakijken.'
+  - als: Een ouder vertelt iets persoonlijks of pijnlijks.
+    dan: Bedank, praat er na de avond even over, en wijs op de hulplijnen. Bespreek geen geval van een kind in de groep.
+  - als: Een ouder vindt alles gevaarlijk, of alles geweldig.
+    dan: 'Erken het, en breng het terug naar de vraag van de avond: wat doe je thuis?'
 ---
 
 ## Waarvoor dient dit pakket?

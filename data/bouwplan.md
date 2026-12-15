@@ -179,13 +179,18 @@ start (voorstellen, KlasCement, LinkedIn).
 - **Klaar als:** pakket op `/materiaal` met "getest door de redactie" en feedbackblok (B26); op KlasCement vanaf
   4 januari.
 
-### B09 · "Zo geef je dit" bij elk pakket
+### B09 · "Zo geef je dit" bij elk pakket ✓ (14/12: blok op dertien pakketpagina's)
 - **Voor wie:** lesgevers zonder AI-achtergrond. Dwarsvraag 4.
 - **Waarom:** lesgevers hebben geen expertise nodig maar houvast: een draaiboek, de vragen van het publiek met een
   nagekeken antwoord, en een datum waarop het materiaal nagekeken is (LIBRA.I., Amai!).
 - **Vorm:** per pakket een blok "Zo geef je dit": de tien vragen die je krijgt (uit de vragenbank), wat je doet als
   het misloopt, een werkvorm die toont in plaats van vertelt (zoals een deepfake van de lesgever, met toestemming).
 - **Wie:** agents. **Klaar als:** alle beschikbare pakketten hebben het blok.
+- **Stand 14/12:** blok "Zo geef je dit" (`ZoGeefJeDit.astro`, lib `zogeefjedit.ts`) op de dertien pakketten die je als
+  sessie geeft: een werkvorm die toont in plaats van vertelt, tot tien nagekeken vragen uit de vragenbank, en wat je
+  doet als het misloopt (uit het draaiboek, of geteld uit het lesgeversdossier bij de pakketten van Duncan). De cursus
+  en de niveaucheck krijgen het niet: dat zijn geen sessies. De vragenbank telt 32 vragen; meer vragen per pakket komen
+  er als de vragenbank groeit.
 
 ### B10 · Een uur AI voor je zaak
 - **Voor wie:** zelfstandigen en kleine zaken. Dwarsvraag 6.
@@ -511,10 +516,15 @@ de eerste bevraging (B11) loopt.
 - Een nieuwe soort op `/materiaal`: lunchversies van bestaande pakketten (eerst "Echt of nep?" en "Werken met een
   chatbot zonder risico"). Dwarsvraag 4 vraagt om korte vormen.
 
-### B42 · Vaste werkvormen in elk pakket
+### B42 · Vaste werkvormen in elk pakket ✓ (14/12: vijf pakketten voor organisaties)
 - Samen met B09. In elk pakket voor organisaties: deelname per twee met taakverdeling, "Je gaat naar huis met" in de
   bijsluiter, een optioneel terugkommoment na vier weken, een vaste plek "Lokaal voorbeeld" met een prompt om er een
   te vinden, en de casusronde (drie minuten vertellen, twee vragen, één tip).
+- **Stand 14/12:** in de vijf pakketten die organisaties geven (doos, chatbot zonder risico, afspraken op school,
+  briefing raadsleden, veilig digitaal werken): met twee, opdracht vooraf, "je gaat naar huis met" (ook in de
+  bijsluiter), terugkommoment na vier weken, casusronde en een prompt voor een voorbeeld van dichtbij. Op de
+  pakketpagina, niet in de Office-bestanden: bij een volgende versie van die bestanden mee opnemen. Nieuwe pakketten
+  voor organisaties (B32 tot B35) krijgen het van bij de start.
 
 ---
 
@@ -581,7 +591,7 @@ en geeft (voorlopig) zelf geen les.
 12. B31 · kennisbasis digitale transformatie en verandermanagement (voorrang; volgt de lijn van Duncans lezing)
 13. ~~B37 · cyberveiligheid: de basis~~ (klaar 14/12); nog open: geven, feedback
 14. ~~B30 · AI-barometer~~ (gebouwd 14/12); nog open: Duncan keurt de drempels goed
-15. B09, B10, B14 in januari, met B42
+15. ~~B09 en B42~~ (klaar 14/12); B10 en B14 in januari
 16. B32 · collega's meenemen (voorrang, na B31)
 17. B38 · incidentkaart (voorrang, na B37)
 18. B33 · organisatiescan
@@ -614,4 +624,5 @@ en geeft (voorlopig) zelf geen les.
 | 11/12/2026 | B31-B43 | Doorlichting van de DEN Academie verwerkt (Claude Docs: https://claude.ai/artifact/Kwq5T6Sg6LNZVaEnbAh56C): dertien nieuwe items, voorrang voor digitale transformatie, verandermanagement en cyberveiligheid (B31 tot B38 in fase 2); regel "aanvullend, niet concurrerend" | #64 |
 | 11/12/2026 | B30 | Keuzes van Duncan: naam AI-barometer, criteria voor gespannen (twee van drie signalen) en ontsporend (geweld of sabotage, of brede ontwrichting), wereld met kader "En bij ons?", meter 1 per indicator, alleen "ontsporend" langs Duncan, zichtbaar op homepage, weekeditie, nieuwsbrief, Volgen en portaal Werk; eerste stand zo snel mogelijk | #65 |
 | 14/12/2026 | B30 | AI-barometer op /barometer: twee meters met vooraf vastgelegde drempels, bronnen en archief; eerste stand (werkvloer stand 2 tot 3, wereld gespannen); blokken op startpagina, Volgen en portaal Werk; melding in weekeditie en mail; maandelijkse geplande taak. Alle bronnen geopend en nagekeken; drempels en uitsluiting van oorlogsdaden ter controle voor Duncan | #69 |
+| 14/12/2026 | B09, B42 | Blok "Zo geef je dit" op dertien pakketpagina's (werkvorm die toont, tot tien vragen uit de vragenbank, wat als het misloopt; bij de pakketten van Duncan geteld uit het lesgeversdossier); vaste werkvormen voor organisaties in vijf pakketten (met twee, vooraf, je gaat naar huis met, na vier weken, casusronde, voorbeeld van dichtbij). Bouw stopt bij een onbekende of ongecontroleerde vraag | #70 |
 | 14/12/2026 | B37 | Pakket "Veilig digitaal werken" v1.0 op /materiaal/veilig-digitaal-werken (workshop van 90 minuten: kroonjuwelen, tweestapsverificatie, wachtwoordmanager, updates en 3-2-1-back-ups, phishing met AI, prompt injection bij AI-assistenten, wat als het misgaat); draaiboek (Word, PDF, Markdown), 15 dia's, werkblad en oefenberichten van één A4, QR-codes nagekeken. Fiche "Cyberveilig in tien stappen" (één A4). Vijf vragen. Wegwijzer: sectie Cyberveiligheid met Safeonweb, Safeonweb@work, CyberFundamentals en de VLAIO-verbetertrajecten. Oplichtingsfiche (v1.0.1) en Echt of nep verwijzen ernaar. Feiten nagekeken: ENISA 2025 (60% phishing, 80% AI), CCB 2025 (bijna 10 miljoen meldingen), Windows 10 ESU tot oktober 2027, meldplichten (72 uur, VTC voor Vlaamse overheden, NIS2 24 uur). Getest door de redactie; nog niet gegeven | #68 |

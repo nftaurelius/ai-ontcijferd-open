@@ -23,6 +23,32 @@ personaliseren: |
   - Vervang [tool], [aanspreekpunt] en [naam van de organisatie].
   - Pas de casussen aan het werk van de organisatie aan, met dezelfde soorten gegevens.
   - Kijk de bijsluiters van de gebruikte tools na voor de sessie: wat aanbieders doen, verandert.
+zo_geef_je_dit:
+  vragen:
+  - werkgegevens-in-chatgpt
+  - traint-chatbot-op-wat-ik-intik
+  - afspraken-op-het-werk
+  - ai-assistent-toegang-mail-bestanden
+  - antwoord-van-ai-controleren
+  - leerlingengegevens-in-chatbot
+  - ai-in-mijn-kleine-zaak
+  - artikel-4-werkgever
+  werkvorm:
+    titel: met en zonder namen
+    wat: Plak live een verzonnen klachtenmail, één keer met naam, adres en bestelnummer, en één keer met [klant], [adres] en [nummer]. De deelnemers zien dat het antwoord even bruikbaar is. Gebruik alleen verzonnen gegevens.
+  misloopt:
+  - als: Geen internet.
+    dan: De Plakcheck werkt ook offline als de pagina al geladen is. Laad hem vooraf op elk toestel.
+  - als: Iemand gebruikt een tool die niet in de bijsluiters staat.
+    dan: 'Overloop samen de vragen: wie is de aanbieder, wat staat in de voorwaarden, welk account.'
+  - als: Een deelnemer plakt echte gegevens in een oefening.
+    dan: Stop rustig, wis het gesprek als dat kan, en gebruik het als voorbeeld zonder iemand in verlegenheid te brengen.
+organisatie:
+  per_twee: 'Laat deelnemers per twee uit dezelfde dienst werken: zo passen de casussen en de spelregels bij hun echte werk.'
+  vooraf: Vraag iedereen één taak mee te brengen waarvoor ze een chatbot gebruiken of willen gebruiken, zonder de gegevens zelf.
+  naar_huis_met: vijf spelregels voor jullie team, en een veilige kopie van een eigen taak
+  terugkommoment: 'Na vier weken: welke spelregel was moeilijk, welke tool gebruiken jullie nu, en past dat bij de bijsluiters?'
+  lokaal_onderwerp: datalekken of incidenten met persoonsgegevens in AI-tools bij organisaties
 ---
 
 ## Waarvoor dient dit pakket?

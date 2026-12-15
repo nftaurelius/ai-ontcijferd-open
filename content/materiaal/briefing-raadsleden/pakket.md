@@ -23,6 +23,31 @@ personaliseren: |
   - Vul dia 2 en dia 9 in met de AI-toepassingen en afspraken van de eigen gemeente.
   - Kijk na of België intussen een AI-toezichthouder heeft aangeduid.
   - Laat een concreet project toetsen door de DPO of een jurist: dit pakket is geen juridisch advies.
+zo_geef_je_dit:
+  vragen:
+  - artikel-4-werkgever
+  - klagen-over-ai
+  - werkgever-ai-beoordelen
+  - werkgegevens-in-chatgpt
+  - afspraken-op-het-werk
+  - antwoord-van-ai-controleren
+  - neemt-ai-mijn-job-over
+  werkvorm:
+    titel: vraag het over je eigen gemeente
+    wat: 'Stel vooraf een gratis chatbot een vraag over je eigen gemeente waarvan je het antwoord kent, zoals de openingsuren van het onthaal of een regel uit een reglement. Toon het antwoord bij het begin: klopt het? Bewaar een schermafbeelding voor als het internet wegvalt.'
+  misloopt:
+  - als: Het gesprek gaat over één omstreden project.
+    dan: Gebruik de tien vragen als neutraal kader, en verwijs het debat naar de bevoegde commissie.
+  - als: Een vraag waarop je het antwoord niet weet.
+    dan: Noteer ze en beloof een schriftelijk antwoord.
+  - als: Geen internet.
+    dan: Toon de schermafbeelding van je voorbereide vraag.
+organisatie:
+  per_twee: 'Geef de briefing met twee: iemand van de administratie die de AI-toepassingen van de gemeente kent, en iemand die de AI Act uitlegt.'
+  vooraf: Vraag elke fractie om één vraag of één voorstel over AI mee te brengen.
+  naar_huis_met: de tien vragen bij een AI-voorstel, en een lijst van wat de gemeente al gebruikt en wat nog ontbreekt
+  terugkommoment: 'Na vier weken in de bevoegde commissie: is er een overzicht van de AI-toepassingen van de gemeente, en wie houdt het bij?'
+  lokaal_onderwerp: AI bij Vlaamse of Belgische gemeenten en OCMW's
 ---
 
 ## Waarvoor dient dit pakket?

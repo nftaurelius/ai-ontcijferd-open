@@ -22,6 +22,23 @@ bestanden:
 personaliseren: |
   - Pas de stellingen en casussen aan je groep aan: een school, een vereniging, een team.
   - Laat het open: er is geen juist antwoord, en de deelnemers bepalen hun eigen grens.
+zo_geef_je_dit:
+  vragen:
+  - wanneer-geen-ai
+  - leer-ik-nog-iets-met-ai
+  - neemt-ai-mijn-job-over
+  - nut-van-ai-niet-zien
+  - antwoord-van-ai-controleren
+  - werkgever-ai-beoordelen
+  - klagen-over-ai
+  werkvorm:
+    titel: het stellingenspel
+    wat: Lees een stelling voor en laat iedereen aan de kant van de zaal gaan staan die past. Vraag iemand van elke kant waarom. Wie van kant wisselt omdat iemand hem overtuigt, toont waar het gesprek om draait.
+  misloopt:
+  - als: Twee deelnemers blijven tegen elkaar ingaan.
+    dan: Vat beide standpunten samen, bedank, en ga naar de volgende stelling.
+  - als: Iedereen staat telkens aan dezelfde kant.
+    dan: Kies scherpere stellingen, of speel zelf advocaat van de duivel.
 ---
 
 ## Waarvoor dient dit pakket?

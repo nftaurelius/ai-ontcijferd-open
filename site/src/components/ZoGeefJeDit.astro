@@ -1,0 +1,75 @@
+---
+// "Zo geef je dit" (bouwplan B09) en de vaste werkvormen voor organisaties (B42), op de pagina van een pakket.
+import type { Pakket } from "../lib/materiaal";
+import { zoGeefJeDit, lokaalVoorbeeldPrompt, CASUSRONDE } from "../lib/zogeefjedit";
+interface Props { p: Pakket }
+const { p } = Astro.props;
+const z = zoGeefJeDit(p);
+const o = p.organisatie;
+const promptId = `lokaal-${p.slug}`;
+---
+{z && (
+  <section class="rij sectie" id="zo-geef-je-dit">
+    <div class="kantlijn"><p class="kantlijn-kop">Zo geef je dit</p><p>Voor wie het pakket geeft, ook zonder AI-achtergrond</p></div>
+    <div class="proza">
+      <h2 style="margin-top:0">Zo geef je dit</h2>
+
+      {z.werkvorm && (
+        <>
+          <h3>Toon het, vertel het niet: {z.werkvorm.titel}</h3>
+          <p>{z.werkvorm.wat}</p>
+        </>
+      )}
+
+      {z.vragen.length > 0 && (
+        <>
+          <h3>Vragen die je krijgt</h3>
+          <p>Elk antwoord is nagekeken en heeft bronnen. Je kunt het voorlezen, of de link geven.</p>
+          <ul class="zgjd-vragen">
+            {z.vragen.map((v) => (
+              <li><a href={`/vragen/${v.slug}`}>{v.vraag}</a><br /><span class="meta">{v.kort}</span></li>
+            ))}
+          </ul>
+        </>
+      )}
+
+      <h3>Als het misloopt</h3>
+      {z.dossier ? (
+        <>
+          <p>
+            Het lesgeversdossier in dit pakket
+            {z.dossier.url ? <> (<a href={z.dossier.url}>{z.dossier.bestand.split("/").pop()}</a>)</> : null}{" "}
+            beantwoordt {z.dossier.vragen} vragen van deelnemers en zegt wat je doet in {z.dossier.misloopt.length} situaties:
+          </p>
+          <ul class="zgjd-kort">{z.dossier.misloopt.map((m) => <li>{m}</li>)}</ul>
+        </>
+      ) : (
+        <dl class="zgjd-misloopt">
+          {z.misloopt.map((m) => (<><dt>{m.als}</dt><dd>{m.dan}</dd></>))}
+        </dl>
+      )}
+      <p class="meta">Een vraag die je niet kunt beantwoorden? Zeg dat eerlijk, noteer ze en mail ze naar de redactie. Goede vragen krijgen een antwoord op <a href="/vragen">/vragen</a>.</p>
+
+      {o && (
+        <>
+          <h3>Voor organisaties: zo haal je er meer uit</h3>
+          <dl class="zgjd-misloopt">
+            {o.perTwee && (<><dt>Met twee</dt><dd>{o.perTwee}</dd></>)}
+            {o.vooraf && (<><dt>Vooraf</dt><dd>{o.vooraf}</dd></>)}
+            {o.naarHuisMet && (<><dt>Je gaat naar huis met</dt><dd>{o.naarHuisMet}</dd></>)}
+            {o.terugkommoment && (<><dt>Na vier weken</dt><dd>{o.terugkommoment}</dd></>)}
+            <dt>Casusronde</dt><dd>{CASUSRONDE}</dd>
+          </dl>
+          {o.lokaalOnderwerp && (
+            <>
+              <h4>Een voorbeeld van dichtbij</h4>
+              <p>Een voorbeeld uit je eigen gemeente of sector raakt meer dan een voorbeeld uit het buitenland. Zoek er een met deze prompt, en kijk de bron zelf na voor je het toont.</p>
+              <textarea id={promptId} class="prompt" readonly rows="5">{lokaalVoorbeeldPrompt(o.lokaalOnderwerp)}</textarea>
+              <p><button type="button" class="knop" data-kopieer={promptId}>Kopieer de prompt</button></p>
+            </>
+          )}
+        </>
+      )}
+    </div>
+  </section>
+)}

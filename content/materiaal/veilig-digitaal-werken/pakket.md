@@ -27,6 +27,36 @@ personaliseren: |
   - Kijk de cijfers op dia 3 en de tabel "Wat snel verandert" in het draaiboek na. Zet de nieuwe datum erbij.
   - Voeg op dia 10 of 13 een voorbeeld uit je eigen buurt of sector toe, als je er een hebt (zonder namen als dat niet publiek is).
   - Probeer de demo van dia 6 vooraf met je eigen account. Toon nooit je wachtwoord, herstelcodes of inbox.
+zo_geef_je_dit:
+  vragen:
+  - phishing-met-ai-herkennen
+  - tweestapsverificatie-waar-beginnen
+  - cyberveiligheid-kleine-organisatie-beginnen
+  - ai-assistent-toegang-mail-bestanden
+  - gehackt-wat-nu
+  - ceo-fraude-baas-vraagt-betaling
+  - nieuw-rekeningnummer-leverancier
+  - bank-belt-app-installeren
+  - stem-van-familielid-vraagt-geld
+  - werkgegevens-in-chatgpt
+  werkvorm:
+    titel: tweestapsverificatie aanzetten, live
+    wat: 'Toon op je eigen account waar je tweestapsverificatie aanzet. Deelnemers zien dat het geen werk van een specialist is. Toon nooit je wachtwoord, herstelcodes of inbox: zet een lege map open.'
+  misloopt:
+  - als: Geen wifi of de demo werkt niet.
+    dan: Toon de schermafdrukken die je vooraf maakte.
+  - als: Een deelnemer vertelt dat hij net werd opgelicht.
+    dan: Neem het ernstig, zonder oordeel. Help na de sessie met de volgorde van dia 13. Bespreek geen details van een persoon in de groep.
+  - als: Iemand wil zijn wachtwoord tonen of herstelcodes delen.
+    dan: Zeg meteen dat dat nooit hoeft, ook niet hier.
+  - als: Een deelnemer weet veel meer dan jij.
+    dan: Vraag hem een voorbeeld te geven, en houd het bij de basis.
+organisatie:
+  per_twee: 'Laat deelnemers per twee uit dezelfde zaak of organisatie komen: één kent de toestellen en accounts, één de werking en de leveranciers. Samen vullen ze het werkblad in.'
+  vooraf: Vraag iedereen op te schrijven welke drie accounts of bestanden de zaak absoluut niet mag verliezen.
+  naar_huis_met: 'het werkblad "Mijn kroonjuwelen en mijn plan": wat je niet mag verliezen, wat je deze week doet en wie je belt als het misgaat'
+  terugkommoment: 'Na vier weken: staat tweestapsverificatie aan op de kroonjuwelen, en lukte een terugzetting van de back-up?'
+  lokaal_onderwerp: phishing, oplichting of hacks bij kleine ondernemingen, verenigingen of lokale besturen
 ---
 
 ## Waarvoor dient dit pakket?

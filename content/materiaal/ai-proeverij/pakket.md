@@ -50,6 +50,21 @@ personaliseren: |
   - Laat de grenzen van het dessert staan: de agent verstuurt, koopt, publiceert en meldt zich nergens aan; de laatste klik blijft bij de lesgever.
   - Bij [LINK_NIVEAUCHECK] kun je https://aiontcijferd.be/niveaucheck invullen, of je eigen versie van het pakket Niveaucheck (AO-00). Bij [VOLGENDE_SESSIES] noem je je eigen vervolgaanbod, zoals een sessie met het pakket Instap N1 (AO-02).
   - Toolnamen en prijzen staan alleen in de toolbijlage. Werk die bij met de datum van vandaag en zet [NAKIJKEN] bij wat je niet kon nagaan.
+zo_geef_je_dit:
+  dossier: 01-draaiboek/AO-01-lesgeversdossier.md
+  vragen:
+  - nooit-ai-gebruikt-waar-beginnen
+  - traint-chatbot-op-wat-ik-intik
+  - antwoord-van-ai-controleren
+  - nepvideo-herkennen
+  - stem-van-familielid-vraagt-geld
+  - neemt-ai-mijn-job-over
+  - goede-prompt-schrijven
+  - wanneer-geen-ai
+  - nut-van-ai-niet-zien
+  werkvorm:
+    titel: eerst proeven, dan uitleggen
+    wat: 'Voor de pauze leg je weinig uit: de deelnemers proeven gang na gang, elk met een echt resultaat op de proefkaart. De uitleg komt na de pauze, als iedereen al gezien heeft wat het doet.'
 ---
 
 ## Waarvoor dit pakket dient

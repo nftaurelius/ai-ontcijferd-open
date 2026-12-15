@@ -2091,3 +2091,11 @@ main:focus {
   .bm-vak { font-size: 0.75rem; padding: 0 0.25rem; }
   .bm-drie { grid-template-columns: 1fr; }
 }
+
+/* Zo geef je dit (B09) */
+.zgjd-vragen { padding-left: 1.1rem; }
+.zgjd-vragen li { margin: 0.5rem 0; }
+.zgjd-kort { columns: 2; column-gap: 2rem; font-family: var(--ui); font-size: 0.95rem; }
+.zgjd-misloopt dt { font-family: var(--ui); font-weight: 700; margin-top: 0.7rem; }
+.zgjd-misloopt dd { margin: 0.15rem 0 0; }
+@media (max-width: 40rem) { .zgjd-kort { columns: 1; } }

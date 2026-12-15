@@ -31,6 +31,30 @@ personaliseren: |
   - Kies in het draaiboek één manier (aan het bord, in de schooltool of zonder schermen) en schrap de andere twee.
   - Vervang de vage prompts op werkblad 2 door onderwerpen die de klas nu in de les ziet.
   - Zet geen namen of gegevens van leerlingen in de bestanden of in de AI-assistent.
+zo_geef_je_dit:
+  vragen:
+  - leerlingengegevens-in-chatbot
+  - ai-afspraken-op-school-beginnen
+  - leer-ik-nog-iets-met-ai
+  - antwoord-van-ai-controleren
+  - goede-prompt-schrijven
+  - ai-beelden-vermelden
+  - nepvideo-herkennen
+  - afspraken-thuis-met-kind
+  werkvorm:
+    titel: zelf het volgende woord voorspellen
+    wat: Laat de klas zinnen aanvullen ("Na regen komt ...") voor je een tool toont. Zonder scherm speel je de zinnenketting. Daarna typ je twee keer dezelfde prompt en vraag je iets wat de tool niet kan weten. Zo zien de leerlingen wat een taalmodel doet voor je het uitlegt.
+  misloopt:
+  - als: Geen wifi of de tool werkt niet.
+    dan: Schakel over op manier C. Alles wat je nodig hebt, staat op papier.
+  - als: De tool geeft een raar of ongepast antwoord.
+    dan: 'Stop de demo rustig: "Het voorspelt woorden, het denkt niet na zoals wij." Meld het bij je ICT-coördinator.'
+  - als: Een leerling typt een naam of iets persoonlijks.
+    dan: 'Stop, wis het als dat kan, en leg uit waarom (dia 10). Geen drama: daar dient de les voor.'
+  - als: Een leerling weet veel meer dan jij.
+    dan: Maak hem je assistent bij de vier vragen. Jouw taak blijft de vraag "klopt het?".
+  - als: De klas wil alleen grappige plaatjes maken.
+    dan: Breng het terug naar de vier vragen en "klopt het?".
 ---
 
 ## Waarvoor dient dit pakket?
