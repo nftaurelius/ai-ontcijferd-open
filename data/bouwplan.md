@@ -406,7 +406,7 @@ van een uur na vier weken (zie ook B42).
 - **Wie:** agents; de indeling in fases langs Duncan. **Klaar als:** tool online, in `TOOLS` en op `/gratis`,
   testpaneel groen, Niveaucheck en scan verwijzen naar elkaar.
 
-### B34 · Pakket "Van afspraken naar AI-beleid"
+### B34 · Pakket "Van afspraken naar AI-beleid" ✓ (15/12: pakket v1.0, vijf bestanden)
 - **Voor wie:** organisaties die de afsprakenkaart of de doos al gebruikten. Niveau N1–N3.
 - **Waarom:** de doos geeft in een uur afspraken; beleid met thema's, eigenaars en een herziening ontbreekt.
 - **Vorm:** workshop van een halve dag, deelnemers per twee (een van hen met mandaat), opdracht van een uur vooraf
@@ -601,7 +601,7 @@ en geeft (voorlopig) zelf geen les.
 16. B32 · collega's meenemen (voorrang, na B31)
 17. ~~B38 · incidentkaart~~ (klaar 14/12); nog open: geven, feedback
 18. B33 · organisatiescan
-19. B34 · van afspraken naar AI-beleid
+19. ~~B34 · van afspraken naar AI-beleid~~ (klaar 15/12); nog open: geven, feedback
 20. B28 · zoeker per job, na B12
 21. B29 · nieuwe profielen, februari
 22. B36 en B35 · eerlijk evalueren, dan de trajectkit (maart)
@@ -633,3 +633,4 @@ en geeft (voorlopig) zelf geen les.
 | 14/12/2026 | B09, B42 | Blok "Zo geef je dit" op dertien pakketpagina's (werkvorm die toont, tot tien vragen uit de vragenbank, wat als het misloopt; bij de pakketten van Duncan geteld uit het lesgeversdossier); vaste werkvormen voor organisaties in vijf pakketten (met twee, vooraf, je gaat naar huis met, na vier weken, casusronde, voorbeeld van dichtbij). Bouw stopt bij een onbekende of ongecontroleerde vraag | #70 |
 | 14/12/2026 | B38 | Fiche "Wat als het misgaat? De incidentkaart" (één A4); pakket "Wat als het misgaat?" v1.0: oefening van een uur aan tafel met vijf scenario's (gegevens in een chatbot, gekaapt account, AI-fout gepubliceerd, nagemaakte stem, gijzelsoftware) in drie rondes, draaiboek met wat een goed antwoord bevat, sjabloon incident- en herstelplan; vraag "persoonsgegevens in een chatbot geplakt". Feiten nagekeken: 72 uur na vaststelling bij risico (EDPB, VTC), NIS2 24 uur, CCB raadt af losgeld te betalen, toestellen niet uitzetten (VLAIO), No More Ransom, AP: chatbot tegen afspraken in = datalek. Getest door de redactie; nog niet gegeven | #71 |
 | 14/12/2026 | B37 | Pakket "Veilig digitaal werken" v1.0 op /materiaal/veilig-digitaal-werken (workshop van 90 minuten: kroonjuwelen, tweestapsverificatie, wachtwoordmanager, updates en 3-2-1-back-ups, phishing met AI, prompt injection bij AI-assistenten, wat als het misgaat); draaiboek (Word, PDF, Markdown), 15 dia's, werkblad en oefenberichten van één A4, QR-codes nagekeken. Fiche "Cyberveilig in tien stappen" (één A4). Vijf vragen. Wegwijzer: sectie Cyberveiligheid met Safeonweb, Safeonweb@work, CyberFundamentals en de VLAIO-verbetertrajecten. Oplichtingsfiche (v1.0.1) en Echt of nep verwijzen ernaar. Feiten nagekeken: ENISA 2025 (60% phishing, 80% AI), CCB 2025 (bijna 10 miljoen meldingen), Windows 10 ESU tot oktober 2027, meldplichten (72 uur, VTC voor Vlaamse overheden, NIS2 24 uur). Getest door de redactie; nog niet gegeven | #68 |
+| 15/12/2026 | B34 | Pakket "Van afspraken naar AI-beleid" v1.0 op /materiaal/van-afspraken-naar-ai-beleid: werksessie van een halve dag, per organisatie een duo met een beslisser; acht thema's (AI-geletterdheid, privacy, auteursrecht, transparantie, betrouwbaarheid, impact op werk, duurzaamheid, afhankelijkheid) met per thema wat de wet vraagt en welke keuzes er zijn; draaiboek (Word, PDF, Markdown), 17 dia's, opdracht vooraf en terugkommoment op één A4, sjabloon AI-beleid van twee pagina's; blokken "Zo geef je dit" en organisatie. De doos en de Afsprakenkaart verwijzen ernaar als volgende stap. Feiten nagekeken: artikel 4 na de Omnibus, transparantie sinds augustus 2026, artikel 26 vanaf 2/12/2027, cao nr. 39 (vanaf 50 werknemers, drie maanden vooraf), AI-logo zonder auteursrecht (VLAIO), IEA (415 TWh in 2024, 945 TWh in 2030). Getest door de redactie; nog niet gegeven | #72 |
