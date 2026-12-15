@@ -76,4 +76,4 @@ Met dit pakket geef je daar een sessie van anderhalf uur over, ook zonder IT-spe
 
 Hun eigen ingevulde **werkblad** "Mijn kroonjuwelen en mijn plan", om op te hangen waar ze het vinden als de computer niet werkt, en de fiche [Cyberveilig in tien stappen](/fiches/cyberveilig-in-tien-stappen). Druk de fiche af vanaf de site, één per deelnemer.
 
-Wil je verder? Het pakket [Echt of nep?](/materiaal/echt-of-nep), de fiche [AI-oplichting gericht op je zaak](/fiches/ai-oplichting-gericht-op-je-zaak), de [Plakcheck](/plakcheck) en de vraag [Ik heb een kleine zaak of vereniging zonder IT-dienst. Waar begin ik?](/vragen/cyberveiligheid-kleine-organisatie-beginnen) passen er goed bij.
+Wil je verder? De oefening [Wat als het misgaat?](/materiaal/wat-als-het-misgaat) is het vervolg: een uur aan tafel over het eerste uur na een incident. Ook het pakket [Echt of nep?](/materiaal/echt-of-nep), de fiche [AI-oplichting gericht op je zaak](/fiches/ai-oplichting-gericht-op-je-zaak), de [Plakcheck](/plakcheck) en de vraag [Ik heb een kleine zaak of vereniging zonder IT-dienst. Waar begin ik?](/vragen/cyberveiligheid-kleine-organisatie-beginnen) passen er goed bij.

@@ -56,3 +56,5 @@ organisatie:
 Een chatbot bespaart tijd, maar wat je erin plakt, verlaat je computer. In deze workshop leren deelnemers met de Plakcheck wat ze waar mogen invoeren, hoe ze een tekst eerst veilig maken, en hoe ze met een prompt nakijken wat eruit komt. Aan het eind spreekt de groep vijf spelregels af.
 
 Je hoeft geen AI-expert te zijn. Het draaiboek zegt wat je doet en zegt, minuut per minuut.
+
+Plakte iemand toch gegevens in een chatbot? Zie de vraag [Ik plakte gegevens van klanten, leden of inwoners in een chatbot. Wat doe ik nu?](/vragen/persoonsgegevens-in-chatbot-geplakt) en de oefening [Wat als het misgaat?](/materiaal/wat-als-het-misgaat).

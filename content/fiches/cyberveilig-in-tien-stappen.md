@@ -4,7 +4,7 @@ samenvatting: "AI maakt phishing overtuigender. De verdediging blijft dezelfde: 
 voor: ["Zelfstandigen", "Werk", "Lokale overheden", "Bibliotheken", "Burgers"]
 niveau: "N0–N1 · Nieuwsgierig tot Starter"
 duur: "5 minuten lezen, een namiddag om alles te doen"
-versie: "1.0"
+versie: "1.0.1"
 bijgewerkt: 2026-12-14
 nagekeken: 2026-12-14
 getest: "Nagekeken door de redactie bij de bronnen; afgedrukt op één A4; nog geen feedback van gebruikers"
@@ -42,7 +42,7 @@ Phishing is de grootste toegangspoort voor aanvallers: zo begon ongeveer 60% van
 7. [ ] **Stuur verdachte berichten door** naar verdacht@safeonweb.be. Zo blokkeert het CCB de links voor iedereen.
 8. [ ] **Niet in een AI-tool:** wachtwoorden, rekeningnummers, gegevens van klanten of leden. Twijfel je, doe de [Plakcheck](/plakcheck). Leest een AI-assistent je mail of het web? Geef hem zo weinig rechten als kan: een tekst kan verborgen opdrachten bevatten.
 9. [ ] **Ieder een eigen account,** met alleen de toegang die nodig is. Wie vertrekt, verliest ze dezelfde dag.
-10. [ ] **Weet wat je doet als het misgaat.** Wie bel je, wie verwittig je? Leg het nu vast, op papier.
+10. [ ] **Weet wat je doet als het misgaat.** Wie bel je? Vul de [incidentkaart](/fiches/wat-als-het-misgaat) in.
 
 ## Toch mis?
 

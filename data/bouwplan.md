@@ -450,7 +450,7 @@ van een uur na vier weken (zie ook B42).
   (Safeonweb, Safeonweb@work, CyberFundamentals, VLAIO-verbetertrajecten). Getest door de redactie; nog niet gegeven.
   Wat snel verandert (cijfers, Windows 10, VLAIO-steun) staat met datum in het draaiboek: elk kwartaal nakijken.
 
-### B38 · "Wat als het misgaat?" Een incidentkaart voor AI en cyber
+### B38 · "Wat als het misgaat?" Een incidentkaart voor AI en cyber ✓ (14/12: fiche, oefening, plan, vraag)
 - **Voor wie:** dezelfde doelgroepen als B37. Niveau N0–N2.
 - **Waarom:** organisaties weten zelden wat ze in het eerste uur doen. DEN geeft er een workshop over; wij maken het
   open en voegen AI-incidenten toe.
@@ -459,6 +459,12 @@ van een uur na vier weken (zie ook B42).
   een deepfake of CEO-fraude, gijzelsoftware. Een sjabloon voor een incident- en herstelplan van één pagina.
   Belgische meldpunten bij de bouw nakijken.
 - **Wie:** agents, na B37. **Klaar als:** fiche en draaiboek online, de doos verwijst ernaar.
+- **Stand 14/12:** fiche "Wat als het misgaat? De incidentkaart" (één A4, vijf scenario's met meteen, verwittig,
+  herstel); pakket "Wat als het misgaat?" v1.0 (oefening van een uur aan tafel, zonder dia's: draaiboek met wat een
+  goed antwoord per scenario bevat, scenariokaarten in drie rondes, sjabloon incident- en herstelplan van één A4),
+  met "Zo geef je dit" en de vaste werkvormen (B42) van bij de start; nieuwe vraag over persoonsgegevens in een
+  chatbot. De doos, Veilig digitaal werken, Chatbot zonder risico, de fiche Cyberveilig in tien stappen (v1.0.1) en de
+  vraag "gehackt" (v1.1) verwijzen ernaar. Getest door de redactie; nog niet gegeven.
 
 **Poort fase 2:** iemand anders dan Duncan gaf de proeverij; elk portaal toont een pakket, een tool en werkwijzen;
 de eerste bevraging (B11) loopt.
@@ -593,7 +599,7 @@ en geeft (voorlopig) zelf geen les.
 14. ~~B30 · AI-barometer~~ (gebouwd 14/12); nog open: Duncan keurt de drempels goed
 15. ~~B09 en B42~~ (klaar 14/12); B10 en B14 in januari
 16. B32 · collega's meenemen (voorrang, na B31)
-17. B38 · incidentkaart (voorrang, na B37)
+17. ~~B38 · incidentkaart~~ (klaar 14/12); nog open: geven, feedback
 18. B33 · organisatiescan
 19. B34 · van afspraken naar AI-beleid
 20. B28 · zoeker per job, na B12
@@ -625,4 +631,5 @@ en geeft (voorlopig) zelf geen les.
 | 11/12/2026 | B30 | Keuzes van Duncan: naam AI-barometer, criteria voor gespannen (twee van drie signalen) en ontsporend (geweld of sabotage, of brede ontwrichting), wereld met kader "En bij ons?", meter 1 per indicator, alleen "ontsporend" langs Duncan, zichtbaar op homepage, weekeditie, nieuwsbrief, Volgen en portaal Werk; eerste stand zo snel mogelijk | #65 |
 | 14/12/2026 | B30 | AI-barometer op /barometer: twee meters met vooraf vastgelegde drempels, bronnen en archief; eerste stand (werkvloer stand 2 tot 3, wereld gespannen); blokken op startpagina, Volgen en portaal Werk; melding in weekeditie en mail; maandelijkse geplande taak. Alle bronnen geopend en nagekeken; drempels en uitsluiting van oorlogsdaden ter controle voor Duncan | #69 |
 | 14/12/2026 | B09, B42 | Blok "Zo geef je dit" op dertien pakketpagina's (werkvorm die toont, tot tien vragen uit de vragenbank, wat als het misloopt; bij de pakketten van Duncan geteld uit het lesgeversdossier); vaste werkvormen voor organisaties in vijf pakketten (met twee, vooraf, je gaat naar huis met, na vier weken, casusronde, voorbeeld van dichtbij). Bouw stopt bij een onbekende of ongecontroleerde vraag | #70 |
+| 14/12/2026 | B38 | Fiche "Wat als het misgaat? De incidentkaart" (één A4); pakket "Wat als het misgaat?" v1.0: oefening van een uur aan tafel met vijf scenario's (gegevens in een chatbot, gekaapt account, AI-fout gepubliceerd, nagemaakte stem, gijzelsoftware) in drie rondes, draaiboek met wat een goed antwoord bevat, sjabloon incident- en herstelplan; vraag "persoonsgegevens in een chatbot geplakt". Feiten nagekeken: 72 uur na vaststelling bij risico (EDPB, VTC), NIS2 24 uur, CCB raadt af losgeld te betalen, toestellen niet uitzetten (VLAIO), No More Ransom, AP: chatbot tegen afspraken in = datalek. Getest door de redactie; nog niet gegeven | #71 |
 | 14/12/2026 | B37 | Pakket "Veilig digitaal werken" v1.0 op /materiaal/veilig-digitaal-werken (workshop van 90 minuten: kroonjuwelen, tweestapsverificatie, wachtwoordmanager, updates en 3-2-1-back-ups, phishing met AI, prompt injection bij AI-assistenten, wat als het misgaat); draaiboek (Word, PDF, Markdown), 15 dia's, werkblad en oefenberichten van één A4, QR-codes nagekeken. Fiche "Cyberveilig in tien stappen" (één A4). Vijf vragen. Wegwijzer: sectie Cyberveiligheid met Safeonweb, Safeonweb@work, CyberFundamentals en de VLAIO-verbetertrajecten. Oplichtingsfiche (v1.0.1) en Echt of nep verwijzen ernaar. Feiten nagekeken: ENISA 2025 (60% phishing, 80% AI), CCB 2025 (bijna 10 miljoen meldingen), Windows 10 ESU tot oktober 2027, meldplichten (72 uur, VTC voor Vlaamse overheden, NIS2 24 uur). Getest door de redactie; nog niet gegeven | #68 |

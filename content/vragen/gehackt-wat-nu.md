@@ -16,6 +16,8 @@ verder:
   href: /fiches/ai-oplichting-gericht-op-je-zaak
 - tekst: 'Pakket: Veilig digitaal werken'
   href: /materiaal/veilig-digitaal-werken
+- tekst: 'Fiche: Wat als het misgaat? De incidentkaart'
+  href: /fiches/wat-als-het-misgaat
 bronnen:
 - naam: 'Europees Comité voor gegevensbescherming: Wat moet ik doen in geval van een datalek?'
   url: https://www.edpb.europa.eu/node/5383_nl
@@ -28,7 +30,7 @@ bronnen:
 - naam: 'Centrum voor Cybersecurity België: Incident melden (NIS2)'
   url: https://ccb.belgium.be/cert/report-incident/nis2-notifications-howto
 nagekeken: '2026-12-14'
-versie: '1.0'
+versie: '1.1'
 status: gecontroleerd
 getest: Antwoord nagekeken door de redactie; nog geen feedback van gebruikers.
 ---
