@@ -2099,3 +2099,17 @@ main:focus {
 .zgjd-misloopt dt { font-family: var(--ui); font-weight: 700; margin-top: 0.7rem; }
 .zgjd-misloopt dd { margin: 0.15rem 0 0; }
 @media (max-width: 40rem) { .zgjd-kort { columns: 1; } }
+
+/* Nieuwe profielen (B29) */
+.pf-legende { list-style: none; padding: 0; font-family: var(--ui); font-size: 0.85rem; }
+.pf-legende li { margin: 0 0 0.6rem; }
+.pf-inhoud { font-family: var(--ui); font-size: 0.95rem; padding-left: 1.4rem; margin-bottom: 2rem; }
+.pf-inhoud li { margin: 0.15rem 0; }
+.pf-profiel { border-top: 1px solid var(--inkt); padding: 1.1rem 0 1.4rem; scroll-margin-top: 1rem; }
+.pf-profiel h3 { margin: 0.4rem 0 0.5rem; }
+.pf-kop { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin: 0; }
+.pf-feiten { display: grid; grid-template-columns: 11rem 1fr; gap: 0.45rem 1rem; margin: 0.8rem 0; }
+.pf-feiten dt { font-family: var(--ui); font-size: 0.85rem; font-weight: 700; color: var(--grijs); }
+.pf-feiten dd { margin: 0; }
+.pf-bewijs { margin: 0; padding-left: 1.1rem; }
+@media (max-width: 40rem) { .pf-feiten { grid-template-columns: 1fr; } .pf-feiten dd { margin-bottom: 0.4rem; } }

@@ -1,0 +1,175 @@
+---
+// Nieuwe profielen (bouwplan B29): de eerste "stand per thema" (formaat B20), elk kwartaal bijgewerkt.
+// Gegevens: content/profielen/profielen.yaml; lib: src/lib/profielen.ts.
+import Basis from "../layouts/Basis.astro";
+import WerkteDit from "../components/WerkteDit.astro";
+import { datumLeesbaar } from "../lib/edities";
+import { SITE_URL, uitgever } from "../lib/seo";
+import { profielen, telPerLabel, VOOR_NAAM, type Label } from "../lib/profielen";
+
+const { stand, labels, profielen: lijst } = profielen();
+const tel = telPerLabel();
+const url = `${SITE_URL}/profielen`;
+const ww = (n: number, een: string, meer: string) => `${n} ${n === 1 ? een : meer}`;
+const standZin = `Dit is een stand: we werken deze pagina elk kwartaal bij in plaats van er nieuwe artikels over te schrijven. Van de ${lijst.length} rollen ${tel["bestaat-al"] === 1 ? "bestaat er" : "bestaan er"} ${tel["bestaat-al"]} al in België, ${ww(tel["komt-op"], "komt", "komen")} op en ${ww(tel.speculatief, "is", "zijn")} nog speculatief.`;
+const VOLGORDE: Label[] = ["bestaat-al", "komt-op", "speculatief"];
+const TITELS: Record<string, string> = {
+  "/materiaal/ai-geletterdheid-in-een-doos": "AI-geletterdheid in een doos",
+  "/materiaal/van-afspraken-naar-ai-beleid": "Van afspraken naar AI-beleid",
+  "/materiaal/veilig-digitaal-werken": "Veilig digitaal werken",
+  "/materiaal/ai-proeverij": "AI-proeverij",
+  "/materiaal/echt-of-nep": "Echt of nep?",
+  "/cursus": "De AI-cursus",
+  "/ai-act": "AI Act-kompas",
+  "/fiches/tien-vragen-bij-een-ai-voorstel-in-de-raad": "Tien vragen bij een AI-voorstel in de raad",
+  "/fiches/10-vragen-aan-je-ai-leverancier": "10 vragen aan je AI-leverancier",
+  "/vragen/antwoord-van-ai-controleren": "Hoe controleer ik of een antwoord van AI klopt?",
+  "/vragen/ai-assistent-toegang-mail-bestanden": "Een AI-assistent in je mail of bestanden: veilig?",
+  "/plakcheck": "Plakcheck",
+  "/bijsluiters": "Bijsluiters van AI-tools",
+  "/jobs": "AI per job",
+  "/zo-werken-we#afhankelijkheden": "Waar AI Ontcijferd zelf van afhangt",
+  "/wat-kan-ai": "Wat kan AI al?",
+};
+const titel = (h: string) => {
+  if (!TITELS[h]) throw new Error(`profielen: geen titel voor interne link ${h}`);
+  return TITELS[h];
+};
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": url,
+  url,
+  name: stand.titel,
+  description: stand.kort,
+  inLanguage: "nl-BE",
+  dateModified: stand.nagekeken,
+  publisher: { "@id": uitgever["@id"], "@type": "NewsMediaOrganization", name: uitgever.name },
+};
+---
+
+<Basis titel="Nieuwe profielen: welke rollen heb je nodig?" beschrijving={stand.kort} schema={schema} bron="content/profielen/profielen.yaml">
+  <section class="rij sectie">
+    <div class="kantlijn">
+      <p class="kantlijn-kop">Stand per thema</p>
+      <p>Versie {stand.versie}<br />Nagekeken op {datumLeesbaar(stand.nagekeken)}<br />Volgende stand: {datumLeesbaar(stand.volgende)}</p>
+    </div>
+    <div class="proza">
+      <h1 style="margin-top:0">Nieuwe profielen: welke rollen heb je nodig?</h1>
+      <p class="lead">
+        Werkgevers vragen welke profielen ze de komende jaren nodig hebben. Hier staan {lijst.length} rollen die AI in organisaties doet
+        ontstaan of groeien, met per rol waarom nu, voor wie, en of de rol in België al bestaat.
+      </p>
+      <p>
+        <strong>Doorgroeien vóór vervangen.</strong> Bij elke rol staat of je iemand uit je eigen organisatie kunt laten
+        doorgroeien, en met welke vorming. Meestal kan dat. We schrijven welke taken verschuiven, niet welke mensen
+        "niet meer nodig" zijn.
+      </p>
+      <p>
+        {standZin}
+      </p>
+    </div>
+  </section>
+
+  <section class="rij sectie" aria-labelledby="cijfers">
+    <div class="kantlijn"><p class="kantlijn-kop">Wat er verschuift</p></div>
+    <div class="proza">
+      <h2 id="cijfers" style="margin-top:0">Wat de cijfers zeggen, en wat niet</h2>
+      <p>
+        <strong>Minder starters, niet minder mensen.</strong> Bij Anthropic, de maker van Claude, daalde het aandeel starters
+        bij de technische aanwervingen van 27% begin 2025 naar 9%, volgens een rapport van het bedrijf zelf (16 oktober
+        2026). Het bedrijf bleef wel groeien en nam in totaal meer technische mensen aan. Het rapport toont niet dat AI de
+        oorzaak is, en het gaat over één bedrijf.
+      </p>
+      <p>
+        <strong>Nakijken wordt werk.</strong> In de enquête van Sonar (november 2026) zegt 76% van de ontwikkelaars dat ze
+        met AI sneller code maken dan ze kunnen nakijken; 53% besteedt nu meer tijd aan nakijken dan aan schrijven.
+      </p>
+      <p>
+        <strong>Nieuwe plichten.</strong> Sinds juli 2026 moeten organisaties die AI inzetten de AI-geletterdheid van hun
+        mensen ondersteunen (artikel 4 van de AI Act). Vanaf 2 december 2027 gelden de regels voor AI met een hoog risico,
+        met menselijk toezicht door mensen die daarvoor bekwaam zijn.
+      </p>
+      <p>
+        Hoe ver AI op de werkvloer staat, volg je elke maand in de <a href="/barometer">AI-barometer</a>. Welke taken in jouw
+        job veranderen, zie je in <a href="/jobs">AI per job</a>.
+      </p>
+      <p class="meta">
+        Bronnen: <a href="https://techcrunch.com/2026/10/17/anthropic-says-its-workforce-has-become-less-junior-and-is-spending-more-time-in-meetings/">TechCrunch over het rapport van Anthropic (17 oktober 2026)</a>
+        · <a href="https://www.sonarsource.com/blog/state-of-code-developer-survey-report-2027/">State of Code Developer Survey 2027, Sonar</a>
+        · <a href="/fiches/artikel-4-na-de-omnibus">Artikel 4 na de Omnibus</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="rij sectie" aria-labelledby="rollen">
+    <div class="kantlijn">
+      <p class="kantlijn-kop">De rollen</p>
+      <ul class="pf-legende">
+        {VOLGORDE.map((l) => <li><span class:list={["bm-label", { "bm-label-aan": l === "bestaat-al" }]}>{labels[l].naam}</span> {labels[l].uitleg}</li>)}
+      </ul>
+    </div>
+    <div>
+      <h2 id="rollen" style="margin-top:0">{lijst.length} rollen</h2>
+      <ol class="pf-inhoud">
+        {lijst.map((p) => <li><a href={`#${p.slug}`}>{p.naam}</a> <span class="meta">· {labels[p.label].naam}</span></li>)}
+      </ol>
+      {lijst.map((p) => (
+        <article class="pf-profiel" id={p.slug}>
+          <p class="pf-kop">
+            <span class:list={["bm-label", { "bm-label-aan": p.label === "bestaat-al" }]}>{labels[p.label].naam}</span>
+            <span class="meta">Voor: {p.voor.map((v) => VOOR_NAAM[v]).join(" · ")}</span>
+          </p>
+          <h3>{p.naam}</h3>
+          <p>{p.wat}</p>
+          <dl class="pf-feiten">
+            <dt>Waarom nu</dt><dd>{p.waarom}</dd>
+            <dt>Job of taak</dt><dd>{p.vorm}</dd>
+            <dt>Intern doorgroeien</dt><dd>{p.doorgroeien}</dd>
+            <dt>Delen met anderen</dt><dd>{p.delen}</dd>
+            {p.let_op && <><dt>Let op</dt><dd>{p.let_op}</dd></>}
+            <dt>Bestaat de rol in België?</dt>
+            <dd>
+              {p.bewijs.length > 0 ? (
+                <ul class="pf-bewijs">{p.bewijs.map((b) => <li><a href={b.url}>{b.naam}</a></li>)}</ul>
+              ) : (
+                <span>{p.bewijs_noot}</span>
+              )}
+              {p.bewijs.length > 0 && p.bewijs_noot && <p class="meta">{p.bewijs_noot}</p>}
+            </dd>
+          </dl>
+          {p.bronnen.length > 0 && (
+            <p class="meta">Bronnen: {p.bronnen.map((b, i) => <>{i > 0 && " · "}<a href={b.url}>{b.naam}</a></>)}</p>
+          )}
+          {p.bij_ons.length > 0 && (
+            <p class="meta">Bij ons: {p.bij_ons.map((h, i) => <>{i > 0 && " · "}<a href={h}>{titel(h)}</a></>)}</p>
+          )}
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="rij sectie" aria-labelledby="hoe">
+    <div class="kantlijn"><p class="kantlijn-kop">Hoe we werken</p></div>
+    <div class="proza">
+      <h2 id="hoe" style="margin-top:0">Hoe deze stand gemaakt is</h2>
+      <p>
+        <strong>Waarom nu</strong> steunt telkens op een bron met datum. <strong>Bestaat de rol in België?</strong> steunt op
+        vacatures die we vonden, met de datum waarop we ze zagen. Vacatures verdwijnen snel: een link die niet meer werkt,
+        wil niet zeggen dat de rol weg is. Vonden we geen vacature, dan zeggen we dat.
+      </p>
+      <p>
+        <strong>Wat we niet doen.</strong> We voorspellen geen aantallen jobs en geven geen loopbaanadvies op maat. Of een
+        rol bij jouw organisatie past, hangt af van wat jullie met AI doen. Begin met de afspraken: wie aanspreekpunt wordt,
+        volgt daar vaak vanzelf uit.
+      </p>
+      <p>
+        <strong>Elk kwartaal</strong> kijken we elke rol opnieuw na: zijn er nieuwe vacatures, klopt het label nog, komt er
+        een rol bij of valt er een weg. Wat veranderde, staat hieronder.
+      </p>
+      <h3>Wijzigingen</h3>
+      <ul>{stand.wijzigingen.map((w) => <li>{datumLeesbaar(w.datum)}: {w.wat}</li>)}</ul>
+      <WerkteDit titel="Nieuwe profielen" versie={stand.versie} pad="/profielen" />
+    </div>
+  </section>
+</Basis>

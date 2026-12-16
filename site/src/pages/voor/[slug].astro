@@ -59,6 +59,16 @@ const jobs = jobsVoor(d.slug);
     </section>
   )}
 
+  {d.slug === "werk" && (
+    <section class="rij sectie">
+      <div class="kantlijn"><p>Voor werkgevers<br />elk kwartaal</p></div>
+      <div class="proza">
+        <p style="margin-top:0"><a href="/profielen"><strong>Nieuwe profielen: welke rollen heb je nodig?</strong></a></p>
+        <p>Elf rollen die AI in organisaties doet ontstaan of groeien, van aanspreekpunt AI tot controleur van AI-werk. Per rol: waarom nu, voor wie, of je iemand intern kunt laten doorgroeien, en of de rol in België al bestaat.</p>
+      </div>
+    </section>
+  )}
+
   {jobs.length > 0 && (
     <section class="rij sectie">
       <div class="kantlijn"><p>AI in je job<br /><a href="/jobs">Alle jobs</a></p></div>

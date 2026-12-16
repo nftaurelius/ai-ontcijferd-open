@@ -4,8 +4,8 @@ samenvatting: "De plicht rond AI-geletterdheid is afgezwakt, niet geschrapt. Op 
 voor: ["Werk", "Lokale overheden", "Zelfstandigen", "Onderwijs", "Bibliotheken"]
 niveau: "N1 · Starter"
 duur: "5 minuten lezen"
-versie: "1.0"
-bijgewerkt: 2026-11-26
+versie: "1.0.1"
+bijgewerkt: 2026-12-15
 nagekeken: 2026-11-26
 getest: "Nagekeken door de redactie bij de bronnen; nog geen feedback van gebruikers"
 bronnen:
@@ -44,7 +44,7 @@ De plicht geldt voor **aanbieders** (wie AI maakt) en **gebruiksverantwoordelijk
 - [ ] **Noteer wat je deed:** wie, wanneer, welke vorming, welke afspraken. Eén lijst volstaat.
 - [ ] **Kijk het jaarlijks na**, of wanneer er een nieuwe tool bij komt.
 
-Een sessie van een uur vind je in [AI-geletterdheid in een doos](/materiaal/ai-geletterdheid-in-een-doos).
+Een sessie van een uur vind je in [AI-geletterdheid in een doos](/materiaal/ai-geletterdheid-in-een-doos). Wie dit opvolgt: zie de [nieuwe profielen](/profielen).
 
 ## Gebruik je AI met een hoog risico?
 

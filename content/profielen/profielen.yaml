@@ -1,0 +1,253 @@
+# Nieuwe profielen: welke rollen heb je nodig? (bouwplan B29)
+# De eerste "stand per thema" (formaat B20): een blijvende pagina die we bijwerken in plaats van nieuwe artikels.
+# Pagina: /profielen (site/src/pages/profielen.astro), lib: site/src/lib/profielen.ts.
+#
+# Elk kwartaal nakijken: bestaat elke rol nog, zijn er nieuwe vacatures, klopt het label?
+# Bij een wijziging: `versie` ophogen, `nagekeken` en `volgende` bijwerken, en een regel bij `wijzigingen`.
+# Verandert het aantal rollen, pas dan ook "Elf" aan in site/src/lib/site.ts, deelbeeld.ts, llms.txt.ts en voor/[slug].astro.
+#
+# Labels:
+#   bestaat-al   = er zijn in België vacatures voor (gevonden en met datum genoteerd)
+#   komt-op      = de taak groeit aantoonbaar, maar zit nog meestal in een andere job
+#   speculatief  = een verwachting; in Vlaanderen nauwelijks bewijs
+# Bewijs (vacatures) is een momentopname: vacatures verdwijnen. Noteer wanneer je ze vond.
+# Voor = kmo · gemeente · school · groot bedrijf · vereniging. Vorm = taak erbij · deeltijds · voltijdse job · freelance.
+
+stand:
+  titel: "Nieuwe profielen: welke rollen heb je nodig?"
+  versie: "1.0"
+  nagekeken: 2026-12-15
+  volgende: 2027-03-15
+  kort: "Elf rollen die AI in organisaties doet ontstaan of groeien, met per rol waarom nu, voor wie, of je iemand intern kunt laten doorgroeien en of de rol al bestaat in België."
+  wijzigingen:
+    - datum: 2026-12-15
+      wat: "Eerste stand: elf profielen."
+
+labels:
+  bestaat-al: { naam: "Bestaat al", uitleg: "Er zijn in België vacatures voor deze rol." }
+  komt-op: { naam: "Komt op", uitleg: "De taak groeit aantoonbaar, maar zit meestal nog in een andere job." }
+  speculatief: { naam: "Nog speculatief", uitleg: "Een verwachting. In Vlaanderen vonden we er nauwelijks bewijs voor." }
+
+profielen:
+  - slug: aanspreekpunt-ai
+    naam: "Aanspreekpunt AI of AI-coördinator"
+    label: bestaat-al
+    wat: "Weet welke AI-tools er gebruikt worden, houdt de afspraken bij, organiseert vorming en is het adres voor vragen van collega's of vrijwilligers."
+    waarom: "Sinds 27 juli 2026 vraagt artikel 4 van de AI Act dat organisaties die AI inzetten de AI-geletterdheid van hun mensen ondersteunen. Iemand moet dat opvolgen. Digitaal Vlaanderen werkte voor overheden al een competentiemodel en vijf AI-persona's uit."
+    voor: [kmo, gemeente, school, vereniging, groot bedrijf]
+    vorm: "In een kleine organisatie een taak erbij, enkele uren per maand. In een grote organisatie een voltijdse job."
+    doorgroeien: "Ja. Kies iemand die collega's nu al helpt met AI en die tijd krijgt. Vorming: AI-geletterdheid in een doos om zelf te geven, de AI-cursus voor de eigen vaardigheden, Van afspraken naar AI-beleid voor het beleid."
+    delen: "Ja. Kleine gemeenten, scholen in een scholengroep of verenigingen onder een koepel kunnen één aanspreekpunt delen."
+    bewijs:
+      - naam: "AI-coördinator, Antwerpen (VDAB, gevonden op 15/12/2026)"
+        url: "https://www.vdab.be/vindeenjob/vacatures/74356866/ai-coordinator"
+      - naam: "AI Coördinator, marketingbureau in Groot-Bijgaarden (VDAB, gevonden op 15/12/2026)"
+        url: "https://www.vdab.be/vindeenjob/vacatures/74494365/ai-coordinator-field-sales-marketing-agency"
+      - naam: "AI Lead, generatieve AI en governance: AI-geletterdheid en interne ambassadeurs (VDAB, gevonden op 15/12/2026)"
+        url: "https://www.vdab.be/vindeenjob/vacatures/75081523/ai-lead-generative-ai-governance"
+    bronnen:
+      - naam: "Fiche Artikel 4 na de Omnibus (AI Ontcijferd)"
+        url: "/fiches/artikel-4-na-de-omnibus"
+      - naam: "AI-geletterdheid voor overheden in Vlaanderen, Digitaal Vlaanderen"
+        url: "https://www.vlaanderen.be/digitaal-vlaanderen/onze-diensten-en-platformen/ai-expertisecentrum/ai-geletterdheid/ai-geletterdheid-voor-overheden-in-vlaanderen"
+    bij_ons: ["/materiaal/ai-geletterdheid-in-een-doos", "/materiaal/van-afspraken-naar-ai-beleid", "/cursus"]
+
+  - slug: ai-naleving
+    naam: "Verantwoordelijke AI-risico's en naleving"
+    label: bestaat-al
+    wat: "Schat in welke AI-toepassingen een risico vormen, vertaalt de AI Act en de privacyregels naar werkafspraken en houdt bij wat er beslist is."
+    waarom: "Beslist AI mee over sollicitanten, leerlingen, een uitkering of een krediet, dan gelden vanaf 2 december 2027 de regels voor AI met een hoog risico. Wie zulke AI inzet, moet het toezicht dan toevertrouwen aan mensen met de nodige bekwaamheid, opleiding en bevoegdheid (artikel 26). Overheden die zulke AI inzetten, moeten vooraf ook een effectbeoordeling op grondrechten maken (artikel 27)."
+    voor: [gemeente, school, groot bedrijf]
+    vorm: "In grote organisaties een voltijdse job. Elders een taak van de functionaris voor gegevensbescherming (DPO) of de kwaliteitsverantwoordelijke."
+    doorgroeien: "Ja, vooral vanuit privacy, informatieveiligheid, kwaliteit of interne audit. Die mensen kennen risicoanalyse al; de AI Act komt erbij."
+    delen: "Ja. Lokale besturen delen vaak al een DPO via een intergemeentelijke samenwerking; deze taak kan daar bij."
+    bewijs:
+      - naam: "Senior AI Governance & Compliance Consultant, Digitaal Vlaanderen: effectbeoordelingen op grondrechten en AI-compliancechecks (VDAB, gevonden op 15/12/2026)"
+        url: "https://www.vdab.be/vindeenjob/vacatures/74666842/senior-ai-governance-compliance-consultant-digitaal-vlaanderen-via-vlaanderen-connect"
+      - naam: "Data Protection & AI Compliance Advisor, KBC, Brussel (gevonden op 15/12/2026)"
+        url: "https://www.kbc.be/jobs/nl/vacatures/ID90684.html"
+      - naam: "Responsible AI Expert, Proximus Ada (VDAB, gevonden op 15/12/2026)"
+        url: "https://www.vdab.be/vindeenjob/vacatures/73914489/responsible-ai-expert-proximus-ada"
+    bronnen:
+      - naam: "AI Act-kompas (AI Ontcijferd)"
+        url: "/ai-act"
+      - naam: "Fiche Tien vragen bij een AI-voorstel in de raad (AI Ontcijferd)"
+        url: "/fiches/tien-vragen-bij-een-ai-voorstel-in-de-raad"
+    bij_ons: ["/ai-act", "/fiches/tien-vragen-bij-een-ai-voorstel-in-de-raad"]
+
+  - slug: controleur-ai-werk
+    naam: "Controleur van AI-werk in een vakgebied"
+    label: komt-op
+    wat: "Kijkt na wat AI maakt in een vak dat hij of zij kent: code, contracten, vertalingen, rapporten, lesmateriaal. Weet waar AI in dat vak typisch de mist in gaat."
+    waarom: "AI maakt sneller dan mensen kunnen nakijken. In de enquête van Sonar (november 2026, ruim duizend ontwikkelaars) zegt 76% dat ze AI-code sneller maken dan ze die kunnen controleren, en besteedt 53% nu meer tijd aan nakijken dan aan schrijven. Wat bij code gebeurt, komt in andere vakken ook."
+    voor: [kmo, gemeente, school, groot bedrijf]
+    vorm: "Meestal geen aparte job, wel een groeiend deel van bestaande jobs."
+    doorgroeien: "Ja, en het zijn vaak de ervaren mensen. Nakijken vraagt vakkennis. Starters hebben ruimte nodig om die kennis op te bouwen, anders zijn er straks geen controleurs."
+    delen: "Nee, de kennis zit in het vak."
+    bewijs: []
+    bewijs_noot: "We vonden geen Belgische vacatures met deze titel. De taak zit in vacatures voor ervaren ontwikkelaars, juristen, vertalers en redacteurs."
+    bronnen:
+      - naam: "State of Code Developer Survey 2027, Sonar (12 november 2026)"
+        url: "https://www.sonarsource.com/blog/state-of-code-developer-survey-report-2027/"
+    bij_ons: ["/vragen/antwoord-van-ai-controleren"]
+
+  - slug: beheerder-ai-agents
+    naam: "Beheerder van AI-agents"
+    label: komt-op
+    wat: "Zet AI-agents op die zelf taken uitvoeren, bewaakt wat ze doen, leest hun logboeken na en zet ze stil als het misloopt."
+    waarom: "Agents handelen namens gebruikers: ze versturen, boeken of passen gegevens aan. Vacatures vragen nu al iemand die de koppelingen van agents bewaakt, fouten opvolgt en hun actielogboeken nakijkt."
+    voor: [groot bedrijf, gemeente]
+    vorm: "Voorlopig vooral technische jobs. Voor kleinere organisaties eerder een taak van de applicatie- of functioneel beheerder."
+    doorgroeien: "Ja, vanuit functioneel beheer of applicatiebeheer. Die mensen kennen de systemen waar agents op inpluggen."
+    delen: "Gedeeltelijk, via een ICT-partner of intergemeentelijke dienst."
+    bewijs:
+      - naam: "AI Agent Engineer, AI & Security Operations, Leuven (VDAB, online sinds 27/8/2026)"
+        url: "https://www.vdab.be/vindeenjob/vacatures/74469931/ai-agent-engineer-ai-security-operations"
+      - naam: "AI Engineer, LLMOps en AI-agents: actielogboeken van agents nakijken (Engiflex, gevonden op 15/12/2026)"
+        url: "https://careers-page.com/engiflex/job/93VXX44Y"
+    bronnen:
+      - naam: "Vraag: Is het veilig om een AI-assistent toegang te geven tot mijn mail, agenda of bestanden? (AI Ontcijferd)"
+        url: "/vragen/ai-assistent-toegang-mail-bestanden"
+    bij_ons: ["/vragen/ai-assistent-toegang-mail-bestanden", "/materiaal/veilig-digitaal-werken"]
+
+  - slug: informatiebeheerder
+    naam: "Informatie- en databeheerder"
+    label: bestaat-al
+    wat: "Zorgt dat documenten en gegevens kloppen, vindbaar zijn, op de juiste plaats staan en alleen zichtbaar zijn voor wie ze mag zien."
+    waarom: "AI-assistenten werken met de documenten van de organisatie. Microsoft schrijft dat Copilot alle gegevens gebruikt waar een gebruiker toegang toe heeft, ook bestanden die te breed gedeeld werden. Rommelige rechten en verouderde documenten komen zo boven."
+    voor: [gemeente, school, groot bedrijf, kmo]
+    vorm: "Voltijdse job in grotere organisaties. In kleine een taak van wie het archief of de server beheert."
+    doorgroeien: "Ja, vanuit archief, administratie of secretariaat. Vorming bestaat al, bijvoorbeeld als traject voor data steward."
+    delen: "Ja. C-smart, de digitale partner van 269 Vlaamse steden en gemeenten, zocht in 2026 een informatiebeheerder voor lokale besturen."
+    bewijs:
+      - naam: "Informatiebeheerder, C-smart, voor lokale besturen (sluitdatum 16/8/2026)"
+        url: "https://c-smart.be/informatiebeheerder-2/"
+      - naam: "Data steward, Liantis, Brugge (VDAB, gevonden op 15/12/2026)"
+        url: "https://www.vdab.be/vindeenjob/vacatures/74867052/data-steward"
+    bronnen:
+      - naam: "Microsoft Copilot for Microsoft 365, best practices with SharePoint (Microsoft Learn)"
+        url: "https://learn.microsoft.com/en-us/sharepoint/sharepoint-copilot-best-practices"
+    bij_ons: ["/plakcheck"]
+
+  - slug: inkoper-ai
+    naam: "Inkoper en contractbeheerder voor AI-diensten"
+    label: komt-op
+    wat: "Vergelijkt AI-diensten, stelt de juiste vragen aan leveranciers, legt afspraken vast over gegevens en prijzen, en volgt contracten op."
+    waarom: "Wie AI inzet, blijft verantwoordelijk: voor persoonsgegevens is een verwerkersovereenkomst nodig (AVG, artikel 28), en wie AI met een hoog risico gebruikt, krijgt vanaf 2 december 2027 eigen plichten (artikel 26). Prijzen en voorwaarden van AI-diensten veranderen geregeld."
+    voor: [gemeente, school, groot bedrijf, kmo]
+    vorm: "Een taak van aankoop, ICT of de DPO. In grote organisaties een specialisatie."
+    doorgroeien: "Ja, vanuit aankoop of contractbeheer, samen met de DPO."
+    delen: "Ja. Gezamenlijke aankoop via een koepel of aankoopcentrale geeft meer gewicht tegenover grote leveranciers."
+    bewijs: []
+    bewijs_noot: "We vonden in december 2026 geen Belgische vacatures die deze taak apart vragen. Ze zit bij aankoop, ICT of de DPO."
+    bronnen:
+      - naam: "Fiche 10 vragen aan je AI-leverancier (AI Ontcijferd)"
+        url: "/fiches/10-vragen-aan-je-ai-leverancier"
+      - naam: "Bijsluiters: wat AI-tools met je invoer doen en wat ze kosten (AI Ontcijferd)"
+        url: "/bijsluiters"
+    bij_ons: ["/fiches/10-vragen-aan-je-ai-leverancier", "/bijsluiters"]
+
+  - slug: ontwerper-mens-en-ai
+    naam: "Ontwerper van werk met mens en AI"
+    label: bestaat-al
+    wat: "Kijkt per taak wat AI kan overnemen, waar het helpt en waar niet, tekent het werk opnieuw uit en begeleidt collega's bij de overstap."
+    waarom: "Organisaties gaan van losse proeven naar AI in het dagelijkse werk. Vacatures vragen daarvoor mensen die kansen zoeken, het werk herschikken, opleiden en de verandering begeleiden."
+    voor: [groot bedrijf, gemeente, kmo]
+    vorm: "Voltijdse job in grotere organisaties, vaak in Brussel. Elders een rol van een procesverantwoordelijke of een externe begeleider."
+    doorgroeien: "Ja, vanuit procesbeheer, kwaliteit, business-analyse of HR. Het vraagt meer kennis van het werk dan van de techniek."
+    delen: "Ja, via een externe begeleider of een gedeelde dienst."
+    bewijs:
+      - naam: "AI Capability and Integration Analyst, Brussel: opleiding, adoptie en verandermanagement (VDAB, gevonden op 15/12/2026)"
+        url: "https://www.vdab.be/vindeenjob/vacatures/74629239/ai-capability-and-integration-analyst"
+      - naam: "AI Deployment Specialist: van idee tot gebruik in de teams (VDAB, gevonden op 15/12/2026)"
+        url: "https://www.vdab.be/vindeenjob/vacatures/74586900/ai-deployment-specialist"
+      - naam: "Internal AI & Governance Expert: van losse proeven naar gebruik in de hele organisatie (VDAB, gevonden op 15/12/2026)"
+        url: "https://www.vdab.be/vindeenjob/vacatures/74653571/ai-expert"
+    bronnen:
+      - naam: "AI per job: taakkaarten (AI Ontcijferd)"
+        url: "/jobs"
+    bij_ons: ["/jobs", "/materiaal/van-afspraken-naar-ai-beleid"]
+
+  - slug: regisseur-soevereiniteit
+    naam: "Regisseur digitale soevereiniteit"
+    label: speculatief
+    wat: "Brengt in kaart van welke leveranciers de organisatie afhangt, weegt alternatieven af en houdt bij elke nieuwe dienst de uitweg in het oog."
+    waarom: "Gemeenten gebruiken vaak software, cloud en AI van grote leveranciers van buiten Europa. De Nederlandse gemeentekoepel VNG schreef in maart 2026 dat gemeenten daarmee nog aan het begin staan."
+    voor: [gemeente, school, groot bedrijf]
+    vorm: "Nog geen eigen job in Vlaanderen. Voorlopig een taak van de ICT-verantwoordelijke of de architect."
+    doorgroeien: "Ja, vanuit ICT-architectuur of informatiebeheer."
+    delen: "Bij uitstek: één gemeente of school krijgt dit alleen niet gedaan."
+    bewijs: []
+    bewijs_noot: "We vonden in december 2026 geen Vlaamse vacature met deze rol. In Nederland werken gemeenten er samen aan."
+    bronnen:
+      - naam: "Raadgever digitale autonomie en cloud, VNG (18 maart 2026)"
+        url: "https://vng.nl/artikelen/raadgever-digitale-autonomie-en-cloud"
+      - naam: "Waar AI Ontcijferd zelf van afhangt (AI Ontcijferd)"
+        url: "/zo-werken-we#afhankelijkheden"
+    bij_ons: ["/zo-werken-we#afhankelijkheden"]
+
+  - slug: digitale-coach
+    naam: "Digitale coach voor burgers, leerlingen of klanten"
+    label: bestaat-al
+    wat: "Helpt mensen die vastlopen met digitale diensten en AI, legt uit wat een chatbot wel en niet kan, en leert hen nepberichten herkennen."
+    waarom: "Volgens de Barometer Digitale Inclusie (oktober 2026) is 42% van de Belgen tussen 16 en 89 jaar digitaal kwetsbaar. Driekwart van de 16- tot 24-jarigen gebruikte generatieve AI in de drie maanden voor de bevraging, tegenover 8% van de 75- tot 89-jarigen."
+    voor: [gemeente, school, vereniging]
+    vorm: "Vaak een taak in een bibliotheek, OCMW, digibank of school, of vrijwilligerswerk. Soms een deeltijdse job."
+    doorgroeien: "Ja. Wie al aan een loket, in een bibliotheek of in de klas staat, heeft het belangrijkste al: geduld en vertrouwen van mensen."
+    delen: "Ja, via een digibank of een samenwerking tussen gemeente, OCMW, bibliotheek en middenveld."
+    bewijs:
+      - naam: "Digibanken: lokale samenwerkingen tegen digitale uitsluiting, Vlaamse overheid"
+        url: "https://digibanken.vlaanderen.be/uploads/images/Digibanken_Herkansing_Handleiding.pdf"
+      - naam: "Vorming tot digihelper op de werkvloer in zorg en welzijn, Opgroeien (juni 2026)"
+        url: "https://www.opgroeien.be/sites/default/files/documenten/2026-06-08_pdvizw_bandbreedtedigihelper.pdf"
+    bronnen:
+      - naam: "Bijna vier Belgen op tien blijven digitaal kwetsbaar, Belga via DH (2 oktober 2026)"
+        url: "https://www.dhnet.be/dernieres-depeches/2026/10/02/pres-de-quatre-belges-sur-dix-demeurent-en-situation-de-vulnerabilite-numerique-QB42MLOQABBP3E4E35UHF7RJ4A/"
+    bij_ons: ["/materiaal/ai-proeverij", "/materiaal/echt-of-nep"]
+
+  - slug: technicus-robots
+    naam: "Technicus voor robots en cobots"
+    label: bestaat-al
+    wat: "Installeert, programmeert, onderhoudt en herstelt robots en cobots (robots die naast mensen werken) in fabrieken, magazijnen en logistiek."
+    waarom: "Volgens de International Federation of Robotics werden in 2025 wereldwijd ruim 603.000 industriële robots geplaatst (11% meer dan het jaar ervoor), en werken er nu 5 miljoen. Cobots waren 11% van de nieuwe installaties. In de EU daalde het aantal nieuwe installaties, maar het aantal werkende robots bereikte een record."
+    voor: [groot bedrijf, kmo]
+    vorm: "Voltijdse technische job. VDAB noemt verschillende van deze vacatures een knelpuntberoep."
+    doorgroeien: "Ja, vanuit elektromechanica, onderhoud of automatisering. Leveranciers geven vaak zelf opleiding."
+    delen: "Nee, maar onderhoud kan via de leverancier of een servicebedrijf."
+    bewijs:
+      - naam: "Robotica technisch specialist, Roeselare (VDAB, knelpuntberoep, gevonden op 15/12/2026)"
+        url: "https://www.vdab.be/vindeenjob/vacatures/74441423/robotica-technisch-specialist"
+      - naam: "Robotic Engineer, Hoogstraten (VDAB, knelpuntberoep, gevonden op 15/12/2026)"
+        url: "https://www.vdab.be/vindeenjob/vacatures/74825533/robotic-engineer"
+      - naam: "Assemblagetechnieker mobiele robots (VDAB, gevonden op 15/12/2026)"
+        url: "https://www.vdab.be/vindeenjob/vacatures/75054422/assemblage-technieker"
+    bronnen:
+      - naam: "Five Million Robots now Operate in Factories Globally, IFR (24 september 2026)"
+        url: "https://ifr.org/ifr-press-releases/news/five-million-robots-now-operate-in-factories-globally/27154"
+      - naam: "President's Report, IFR (24 september 2026)"
+        url: "https://ifr.org/ifr-press-releases/news/presidents-report-by-jane-heffner-3-2026"
+      - naam: "China installs 59% of new factory robots as EU installations fall 11%, The Next Web (september 2026)"
+        url: "https://thenextweb.com/news/industrial-robots-world-robotics-2026-china-59-eu-falls"
+      - naam: "European Union's Industrial Robot Stock Hits Record 700,000 Units, IFR (24 september 2026)"
+        url: "https://secure.businesswire.com/news/home/20260924190079/en/European-Unions-Industrial-Robot-Stock-Hits-Record-700000-Units"
+    bij_ons: ["/wat-kan-ai"]
+
+  - slug: vakexpert-ai-testen
+    naam: "Vakexpert die AI test en beoordeelt"
+    label: bestaat-al
+    wat: "Beoordeelt antwoorden van AI-modellen in een vak of taal die hij of zij kent, schrijft betere voorbeelden en zegt waar het model de fout in gaat."
+    waarom: "Bedrijven die AI-modellen bouwen, zoeken mensen die het Nederlands en een vak goed kennen om hun modellen te beoordelen en te verbeteren."
+    voor: [freelance]
+    vorm: "Bijna altijd freelance en op afstand, via platformen, per project en per uur. Geen vast contract."
+    doorgroeien: "Niet binnen je organisatie: het is werk voor modelbouwers. Wel een bijverdienste voor vakmensen, vertalers en studenten."
+    delen: "Niet van toepassing."
+    let_op: "Lees de voorwaarden: geen zekerheid over werk, tarieven verschillen sterk, en je werkt als zelfstandige."
+    bewijs:
+      - naam: "AI Trainer for Dutch Writers/Speakers, Alignerr (gevonden op 15/12/2026)"
+        url: "https://job-boards.greenhouse.io/alignerr/jobs/4464878007"
+      - naam: "LLM-analist (Nederlands), OpenTrain AI (geplaatst op 17/7/2026)"
+        url: "https://www.opentrain.ai/nl/jobs/dutch-language-llm-analyst--cmroc4w27001h04l28gj8z5ch/"
+      - naam: "Dutch Data Trainer, Welo Data (gevonden op 15/12/2026)"
+        url: "https://jobs.lever.co/weloglobal/639e86cd-28df-47a4-b900-0df0474d79ec"
+    bronnen: []
+    bij_ons: []
