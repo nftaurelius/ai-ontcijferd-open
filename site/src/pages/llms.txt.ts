@@ -25,6 +25,7 @@ export function GET() {
     "- [Fiches](https://aiontcijferd.be/fiches): praktische checklists",
     "- [Voor jou](https://aiontcijferd.be/voor): onderwerpen per doelgroep",
     "- [Terugblik](https://aiontcijferd.be/terugblik): alle hype-meter-oordelen, met terugblik op wie gelijk had",
+    "- [Onderzoek](https://aiontcijferd.be/onderzoek): wat AI Ontcijferd zelf meet (AI-barometer, voorspellingsregister, bevragingen), met methode, grenzen, open data (CSV, YAML) en citeerregel per meting",
     "- [Voorspellingen](https://aiontcijferd.be/voorspellingen): voorspellingsregister over AI voor 2027, met kansen, vooraf vastgelegde criteria, Brier-score en kalibratie, plus een register van uitspraken van anderen",
     "- [Gratis](https://aiontcijferd.be/gratis): gratis tools en open lesmateriaal (Creative Commons) over AI",
     "- [Open lesmateriaal](https://aiontcijferd.be/materiaal): lespakketten, lezingen en een AI-cursus om te downloaden en met AI aan te passen; handleiding op /materiaal/gebruiken",

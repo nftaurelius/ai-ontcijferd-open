@@ -223,7 +223,7 @@ B45 staan in fase 1 omdat het venster de jaarwissel is; B46 en B48 staan in fase
   op 13/12/2027. **Nog open:** #73 en #74 samenvoegen vóór 31/12; daarna de pagina laten bewaren in het Internet
   Archive (Duncan) en de link in het slot zetten.
 
-### B45 · De onderzoekslat en `/onderzoek`
+### B45 · De onderzoekslat en `/onderzoek` ✓ (16/12: lat goedgekeurd, eigen ingang Onderzoek)
 - **Toegevoegd door Duncan op 15/12.**
 - **Voor wie:** journalisten, beleidsmakers en onderzoekers; en elke agent die iets meet.
 - **Waarom:** om geciteerd te worden moeten methode, data en citeerregel op één plek vindbaar zijn. En alles wat we
@@ -239,6 +239,18 @@ B45 staan in fase 1 omdat het venster de jaarwissel is; B46 en B48 staan in fase
   we echt?") of een deel van Volgen; een Zenodo-account als we DOI's willen.
 - **Klaar als:** lat in CLAUDE.md en `prompts/onderzoek.md`, pagina online met drie metingen, citeerregel per meting,
   perscontact, link in de voettekst en op `/over`.
+- **Stand 16/12 (PR #75, bouwt op #74):** gebouwd. Lat in `prompts/onderzoek.md` en CLAUDE.md; de drie metingen in
+  `content/onderzoek/metingen.yaml` met een veld per regel (vooraf, grenzen, aanvulling, toestemming, tegenspraak, geen
+  totaalcijfer, data, scripts); lib `site/src/lib/onderzoek.ts` stopt de bouw als een veld ontbreekt of een script niet
+  bestaat (getest). Pagina `/onderzoek` met de lat, per meting vraag, methode, grenzen, "zo haalt deze meting de lat",
+  data en scripts, en een citeerregel met kopieerknop; Dataset-gegevens voor zoekmachines. Open data op
+  `/onderzoek/data/`: barometer (YAML, twee CSV), voorspellingen (YAML, CSV, vingerafdrukken) en uitspraken (CSV); de
+  bevragingen tonen hun vragenlijsten, de antwoorden volgen in maart. Perscontact op de pagina (zonder beloofde
+  antwoordtijd). Correctieregister kent nu `editie: "onderzoek/<slug>"`. Voorlopig onder Volgen; links in de voettekst,
+  op /over en vanaf de drie metingen. Eerlijk vermeld: geen van de drie metingen is al nagekeken door de tegenspreker
+  of een externe lezer. **Beslist door Duncan op 16/12:** de zeven regels zijn goedgekeurd; `/onderzoek` wordt een
+  vijfde ingang met de naam "Onderzoek" (niet "Weten"), met het voorspellingsregister en de bevragingen eronder; de
+  pers krijgt binnen 72 uur antwoord. Nog open: een Zenodo-account als we DOI's willen (later).
 
 **Poort fase 1:** startlijst nagekeken op 28 december; B01 tot B06, B26 en B27 online of bewust verschoven; eerste
 lading van B44 vastgelegd vóór 1 januari.
@@ -774,7 +786,7 @@ de eerste bevraging (B11) loopt.
 - B33: de indeling in fases van de organisatiescan.
 - B39: wordt de bouwdag de vorm voor Instap 3?
 - B44 (vóór 31 december): #73 en #74 samenvoegen; daarna de pagina laten bewaren in het Internet Archive.
-- B45: de onderzoekslat goedkeuren; `/onderzoek` als vijfde ingang of onder Volgen; Zenodo-account voor DOI's.
+- B45: Zenodo-account voor DOI's (later).
 - B46: de vijftien taken van de modeltest.
 - B47: de nieuwsbrief versturen (april).
 - B48: het taakpanel als indicator in meter 1 van de barometer?
@@ -812,7 +824,7 @@ aparte voorspellingen, en hij geeft zelf een kans op alle voorspellingen.
 10. ~~B13 · AI thuis~~ (klaar 10/12); nog open: aanbieden aan de Gezinsbond vanaf 4/1 (Duncan verstuurt)
 11. ~~B12 · AI per job, eerste drie jobs~~ (gebouwd 11/12); nog open: test in twee gratis tools
 12. ~~B44 · voorspellingsregister~~ (vastgelegd 16/12); nog open: samenvoegen vóór 31/12, Internet Archive
-13. B45 · onderzoekslat en `/onderzoek` (samen met B44)
+13. ~~B45 · onderzoekslat en `/onderzoek`~~ (klaar 16/12, PR #75)
 14. B31 · kennisbasis digitale transformatie en verandermanagement (voorrang; volgt de lijn van Duncans lezing)
 15. ~~B37 · cyberveiligheid: de basis~~ (klaar 14/12); nog open: geven, feedback
 16. ~~B30 · AI-barometer~~ (gebouwd 14/12); nog open: Duncan keurt de drempels goed
@@ -861,3 +873,5 @@ aparte voorspellingen, en hij geeft zelf een kans op alle voorspellingen.
 | 15/12/2026 | B44-B50 | Tweede laag van de visie in het plan (B44 tot B49, later B50), eerst alleen in het projectdocument, nu ook in de repo | #74 |
 | 15/12/2026 | B44 | Voorspellingsregister op /voorspellingen: spelregels, open voorspellingen per thema met de kans van elke deelnemer, afrekening met Brier-score (vanaf vijf beoordeelde) en kalibratiegrafiek, uitsprakenregister, vingerafdrukken en zelftest (14 van 14). 22 voorspellingen van de redactie in concept (vier uit "De Butlerian Jihad", meetbaar gemaakt volgens Duncans keuzes), tien uitspraken van anderen met bron; elke stand en bron geopend en nagekeken. Bouw weigert een gewijzigd vast veld na vastlegging (getest in een kopie). Nog niet vastgelegd: wacht op Duncans kansen | #74 |
 | 16/12/2026 | B44 | Kansen van Duncan op alle voorspellingen, met toelichting bij zeven; nieuwe voorspelling 2027-23 (minstens één aanval); 23 voorspellingen vastgelegd op 16/12 (vingerafdrukken in `content/voorspellingen/2027.slot.json`). Geplande taken op 29/12/2026 en 13/12/2027 | #74 |
+| 16/12/2026 | B45 | Onderzoekslat in `prompts/onderzoek.md` en CLAUDE.md; `/onderzoek` met de zeven regels en drie metingen (barometer, voorspellingen, bevragingen), elk met vraag, methode, grenzen, hoe ze de lat haalt, open data (YAML, CSV, JSON op `/onderzoek/data/`), scripts en citeerregel; bouw stopt als een meting een regel niet invult. Perscontact, correcties voor metingen, links in voettekst, /over, Volgen en de drie metingen | #75 |
+| 16/12/2026 | B45 | Beslissingen Duncan: de zeven regels goedgekeurd, Onderzoek wordt een vijfde ingang in het hoofdmenu, antwoord voor de pers binnen 72 uur | #75 |

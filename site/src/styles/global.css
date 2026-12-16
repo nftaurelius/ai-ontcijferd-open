@@ -2140,3 +2140,11 @@ main:focus {
 @media (max-width: 40rem) { .vs-kans { grid-template-columns: 1fr; gap: 0.15rem; } }
 .vs-kalibratie svg text { font-family: var(--ui); }
 .vs-toelichting { font-size: 0.95rem; margin: 0.2rem 0 0.4rem; }
+
+/* ---------------------------------------------------------------- onderzoek (B45) */
+.on-inhoud { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; font-family: var(--ui); font-size: 0.9rem; margin-top: 1rem; }
+.on-lat dt { font-family: var(--ui); font-weight: 700; font-size: 0.9rem; margin-top: 0.7rem; }
+.on-lat dd { margin: 0.15rem 0 0; }
+.on-data { padding-left: 1.2rem; }
+.on-citeer { display: flex; gap: 0.8rem; align-items: flex-start; flex-wrap: wrap; }
+.on-citeer code { flex: 1 1 20rem; display: block; background: var(--vlak); padding: 0.6rem 0.8rem; font-size: 0.85rem; line-height: 1.5; white-space: normal; }

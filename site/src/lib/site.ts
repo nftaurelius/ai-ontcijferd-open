@@ -2,13 +2,15 @@
 export const CONTACT_EMAIL = "redactie@aiontcijferd.be"; // stel doorsturing in bij Combell
 export const LINKEDIN = ""; // url van de LinkedIn-pagina van AI Ontcijferd, als die er is
 
-// Hoofdmenu: de vier ingangen uit de visie (Volgen, Leren, Doen, Lesgeven) en de doelgroepen dwars erdoor.
+// Hoofdmenu: de vier ingangen uit de visie (Volgen, Leren, Doen, Lesgeven), sinds 16/12/2026 Onderzoek als vijfde
+// (beslist door Duncan), en de doelgroepen dwars erdoor.
 // `ook` = paden die onder dezelfde ingang vallen (voor de markering in het menu).
 export const MENU = [
-  { href: "/volgen", tekst: "Volgen", uitleg: "Wat gebeurt er? De Stand van AI, de dagbrief, dossiers en praktijkvoorbeelden.", ook: ["/edities", "/plus", "/wat-kan-ai", "/barometer", "/profielen", "/terugblik", "/voorspellingen"] },
+  { href: "/volgen", tekst: "Volgen", uitleg: "Wat gebeurt er? De Stand van AI, de dagbrief, dossiers en praktijkvoorbeelden.", ook: ["/edities", "/plus", "/wat-kan-ai", "/barometer", "/profielen", "/terugblik"] },
   { href: "/leren", tekst: "Leren", uitleg: "Hoe werkt het? Begin hier, het AI Act-kompas en de jargonfilter.", ook: ["/begin-hier", "/vragen", "/niveaucheck", "/ai-act", "/jargon", "/naslag", "/wegwijzer"] },
   { href: "/doen", tekst: "Doen", uitleg: "Wat kan ik ermee? De Plakcheck, de afsprakenkaart, bijsluiters van AI-tools, prompts en skills, en fiches.", ook: ["/plakcheck", "/afsprakenkaart", "/bijsluiters", "/werkwijzen", "/jobs", "/fiches", "/gratis"] },
   { href: "/lesgeven", tekst: "Lesgeven", uitleg: "Hoe geef ik het door? Open lespakketten om zelf te geven, en alles om over te nemen.", ook: ["/materiaal", "/overnemen"] },
+  { href: "/onderzoek", tekst: "Onderzoek", uitleg: "Wat meten we zelf? Het voorspellingsregister, de bevragingen en de AI-barometer, met methode, open data en citeerregel.", ook: ["/voorspellingen", "/bevraging"] },
   { href: "/voor", tekst: "Voor jou", uitleg: "Alleen wat jouw sector raakt: onderwijs, werk, gemeenten, zelfstandigen, bibliotheken, burgers.", ook: [] as string[] },
 ];
 

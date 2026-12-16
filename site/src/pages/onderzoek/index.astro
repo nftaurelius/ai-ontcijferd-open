@@ -1,0 +1,144 @@
+---
+// Onderzoek: wat AI Ontcijferd zelf meet, met de onderzoekslat, methode, grenzen, data en citeerregel (bouwplan B45).
+// Gegevens: content/onderzoek/metingen.yaml; lib: src/lib/onderzoek.ts; lat voor agents: prompts/onderzoek.md.
+import Basis from "../../layouts/Basis.astro";
+import WerkteDit from "../../components/WerkteDit.astro";
+import { datumLeesbaar } from "../../lib/edities";
+import { SITE_URL, uitgever } from "../../lib/seo";
+import { metingen, citeerregel, LAT, REPO } from "../../lib/onderzoek";
+
+const lijst = metingen();
+const STATUS = { lopend: "Loopt", "in-voorbereiding": "In voorbereiding" } as const;
+const url = `${SITE_URL}/onderzoek`;
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": url,
+  url,
+  name: "Onderzoek: wat AI Ontcijferd zelf meet",
+  description: "Methode, grenzen, open data en citeerregel van elke meting van AI Ontcijferd, met de zeven regels die ze moeten halen.",
+  inLanguage: "nl-BE",
+  publisher: { "@id": uitgever["@id"], "@type": "NewsMediaOrganization", name: uitgever.name },
+  hasPart: lijst.map((m) => ({
+    "@type": "Dataset",
+    name: m.titel,
+    description: m.vraag,
+    url: `${url}#${m.slug}`,
+    license: "https://creativecommons.org/licenses/by/4.0/",
+    creator: { "@id": uitgever["@id"] },
+    dateModified: m.bijgewerkt,
+    version: m.versie,
+    distribution: m.data.filter((d) => d.href.startsWith("/onderzoek/data/")).map((d) => ({ "@type": "DataDownload", encodingFormat: d.formaat, contentUrl: `${SITE_URL}${d.href}` })),
+  })),
+};
+---
+
+<Basis
+  titel="Onderzoek"
+  beschrijving="Wat AI Ontcijferd zelf meet: de AI-barometer, het voorspellingsregister en de bevragingen. Per meting de vraag, de methode, de grenzen, open data en een citeerregel."
+  schema={schema}
+  bron="content/onderzoek/metingen.yaml"
+>
+  <section class="rij sectie">
+    <div class="kantlijn">
+      <p>{lijst.length} metingen<br />Data onder CC BY 4.0<br />Scripts onder MIT</p>
+    </div>
+    <div class="proza">
+      <h1 style="margin-top:0">Onderzoek</h1>
+      <p class="lead">
+        <span class="markeer">Wat we zelf meten, leggen we open.</span> Per meting vind je hier de vraag, hoe we meten, wat de
+        meting niet zegt, de ruwe data en hoe je ons citeert.
+      </p>
+      <p>
+        Het meeste wat je op AI Ontcijferd leest, is duiding van wat anderen vonden. Op een paar plaatsen meten we zelf: waar
+        niemand meet, of waar we onszelf willen laten afrekenen. Die metingen halen allemaal dezelfde lat, met zeven regels.
+      </p>
+      <nav class="on-inhoud" aria-label="Op deze pagina">
+        <a href="#lat">De onderzoekslat</a>{lijst.map((m) => <a href={`#${m.slug}`}>{m.titel}</a>)}<a href="#pers">Voor journalisten</a>
+      </nav>
+    </div>
+  </section>
+
+  <section class="rij sectie" aria-labelledby="lat">
+    <div class="kantlijn"><p class="kantlijn-kop">De lat</p><p>Zeven regels</p></div>
+    <div class="proza">
+      <h2 id="lat" style="margin-top:0">De onderzoekslat</h2>
+      <ol class="vs-regels">
+        {LAT.map((r) => <li><strong>{r.naam}.</strong> {r.uitleg}</li>)}
+      </ol>
+      <p class="meta">
+        De site bouwt niet als een meting een van deze regels niet invult. De regels voor wie bij ons meet, staan in
+        <a href={`${REPO}prompts/onderzoek.md`}>prompts/onderzoek.md</a>.
+      </p>
+    </div>
+  </section>
+
+  {lijst.map((m) => (
+    <section class="rij sectie" aria-labelledby={m.slug}>
+      <div class="kantlijn">
+        <p class="kantlijn-kop">{STATUS[m.status]}</p>
+        <p>Versie {m.versie}<br />Sinds {datumLeesbaar(m.sinds)}<br />Bijgewerkt {datumLeesbaar(m.bijgewerkt)}</p>
+      </div>
+      <div class="proza">
+        <h2 id={m.slug} style="margin-top:0">{m.titel}</h2>
+        <p class="lead">{m.vraag}</p>
+        <p><a href={m.pagina}>Naar de meting</a></p>
+        <h3>Hoe we meten</h3>
+        <ul>{m.methode.map((x) => <li>{x}</li>)}</ul>
+        <h3>Wat de meting niet zegt</h3>
+        <ul>{m.grenzen.map((x) => <li>{x}</li>)}</ul>
+        <details class="vs-details">
+          <summary>Zo haalt deze meting de lat</summary>
+          <dl class="on-lat">
+            <dt>Vooraf vastgelegd</dt><dd>{m.vooraf}</dd>
+            <dt>Aanvullen, niet overdoen</dt><dd>{m.aanvulling}</dd>
+            <dt>Toestemming</dt><dd>{m.toestemming}</dd>
+            <dt>Tegenspraak</dt><dd>{m.tegenspraak}</dd>
+            <dt>Geen misleidend totaalcijfer</dt><dd>{m.geen_totaalcijfer}</dd>
+          </dl>
+        </details>
+        <h3>Data en scripts</h3>
+        <ul class="on-data">
+          {m.data.map((d) => <li><a href={d.href}>{d.naam}</a> <span class="meta">{d.formaat}, CC BY 4.0</span></li>)}
+          {m.scripts.map((s) => <li><a href={`${REPO}${s.pad}`}>{s.naam}</a> <span class="meta">code, MIT</span></li>)}
+        </ul>
+        {m.data_volgt && <p class="meta">{m.data_volgt}</p>}
+        <h3>Zo citeer je deze meting</h3>
+        <div class="on-citeer">
+          <code id={`citeer-${m.slug}`}>{citeerregel(m)}</code>
+          <button type="button" class="knop" data-kopieer={`citeer-${m.slug}`}>Kopieer</button>
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <section class="rij sectie" aria-labelledby="pers">
+    <div class="kantlijn"><p class="kantlijn-kop">Pers</p></div>
+    <div class="proza">
+      <h2 id="pers" style="margin-top:0">Voor journalisten en beleidsmakers</h2>
+      <ul>
+        <li><strong>Vragen over een meting:</strong> mail <a href="mailto:redactie@aiontcijferd.be?subject=Vraag%20over%20een%20meting">redactie@aiontcijferd.be</a>. Je krijgt binnen 72 uur een antwoord, met bron, en we zeggen erbij wat we niet weten.</li>
+        <li><strong>Overnemen:</strong> cijfers, grafieken en data mag je vrij gebruiken onder CC BY 4.0, met de citeerregel hierboven en een link. Meer op <a href="/overnemen">Overnemen</a>.</li>
+        <li><strong>Fouten:</strong> verandert er iets aan een meting of een uitkomst, dan staat dat in het <a href="/correcties">correctieregister</a>, met datum, wat er stond en wat er nu staat.</li>
+        <li><strong>Wat anderen meten:</strong> voor het gebruik van AI bij de bevolking en bij bedrijven verwijzen we naar de imec.digimeter, de AI-barometer van EWI en Statbel. Zelf meten we alleen waar een gat zit. Meer in de <a href="/wegwijzer">wegwijzer</a>.</li>
+      </ul>
+      <p class="meta">Later: datasets met een vaste DOI, zodat ze ook in wetenschappelijk werk te citeren zijn.</p>
+      <WerkteDit titel="Onderzoek" versie="1.0" pad="/onderzoek" />
+    </div>
+  </section>
+</Basis>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>("[data-kopieer]").forEach((knop) => {
+    knop.addEventListener("click", async () => {
+      const tekst = document.getElementById(knop.dataset.kopieer!)?.textContent ?? "";
+      try {
+        await navigator.clipboard.writeText(tekst);
+        knop.textContent = "Gekopieerd";
+      } catch {
+        knop.textContent = "Selecteer en kopieer";
+      }
+      setTimeout(() => (knop.textContent = "Kopieer"), 2000);
+    });
+  });
+</script>

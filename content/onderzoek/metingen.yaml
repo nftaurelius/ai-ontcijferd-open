@@ -1,0 +1,117 @@
+# Wat AI Ontcijferd zelf meet (bouwplan B45). Pagina: /onderzoek. Lib: site/src/lib/onderzoek.ts.
+# Elke meting haalt de onderzoekslat (prompts/onderzoek.md); de bouw stopt als een veld ontbreekt.
+#
+# Velden:
+#   slug, titel, bouwplan, pagina (eigen pagina op de site), status (lopend | in-voorbereiding)
+#   vraag: welke vraag de meting beantwoordt
+#   methode: lijst van korte zinnen
+#   vooraf (regel 1): wat vooraf vastligt, sinds wanneer en waar
+#   grenzen (regel 3): lijst, minstens twee
+#   aanvulling (regel 4): wat anderen al meten en waarom wij toch meten
+#   toestemming (regel 5): wie er meedoet en hoe
+#   tegenspraak (regel 6): wie wat nakeek; eerlijk, ook wat nog niet gebeurde
+#   geen_totaalcijfer (regel 7): hoe we de uitkomst tonen
+#   data: lijst {naam, href, formaat}; of data_volgt (tekst) als er nog geen uitkomsten zijn
+#   scripts: lijst {naam, pad} (pad in de publieke repo)
+#   versie, sinds (eerste publicatie), bijgewerkt (de lib berekent die voor barometer en voorspellingen zelf)
+
+metingen:
+
+  - slug: barometer
+    titel: "AI-barometer"
+    bouwplan: B30
+    pagina: /barometer
+    status: lopend
+    vraag: "Hoe ver staat AI op de werkvloer, en hoe staat de wereld ertegenover?"
+    methode:
+      - "Meter 1 volgt zes indicatoren van anderen: de taakduur die AI aankan (METR), het gebruik per taak (Anthropic Economic Index), het aandeel code met AI (Sonar), de werkgelegenheid van starters (Stanford Digital Economy Lab), ontslagen met AI als reden (Challenger, Gray & Christmas) en AI-gebruik bij Belgische bedrijven (Statbel)."
+      - "Elke indicator krijgt een stand op een schaal van vijf (hulpmiddel tot neemt beroepen over), volgens drempels die per indicator vastliggen."
+      - "Meter 2 kijkt naar drie signalen (peilingen, protesten en moratoria, stakingen en rechtszaken). Twee of meer spelen: gespannen; minder: rustig. Ontsporend vraagt herhaald geweld of brede ontwrichting, en het akkoord van de eindredacteur."
+      - "Elke maand een nieuwe stand, met bron en datum per meting. Oude standen blijven staan."
+    vooraf: "Drempels, signalen en criteria staan sinds 14 december 2026 op /barometer en in content/barometer/barometer.yaml, vóór de eerste maandstand. Een drempel wijzigen kan alleen met een nieuwe versie en een regel in het correctieregister."
+    grenzen:
+      - "Bijna alle indicatoren meten de VS of de wereld; voor Vlaanderen alleen Statbel (jaarlijks). Het kader 'En bij ons?' vult aan, maar telt niet mee in de stand."
+      - "METR meet vooral softwaretaken; de Anthropic Economic Index alleen het gebruik van Claude."
+      - "De cijfers zijn niet allemaal even recent: een maandstand kan cijfers van maanden terug bevatten. Elke meting toont haar eigen datum."
+      - "De drempels zijn keuzes van de redactie. Een andere keuze geeft een andere stand."
+      - "Of een signaal van meter 2 speelt, is een oordeel met bronnen, geen telling."
+    aanvulling: "We meten zelf niets nieuws: we bundelen cijfers van anderen in één stand per indicator, met vooraf vastgelegde drempels. Dat bundelen en die drempels zijn wat we toevoegen."
+    toestemming: "Er doen geen mensen mee; alleen gepubliceerde cijfers."
+    tegenspraak: "Gebouwd door agents (Claude Opus 5.5) op basis van de keuzes van Duncan van 11 december 2026 (naam, criteria voor gespannen en ontsporend). De drempels per indicator en de uitsluiting van aanvallen in een oorlog tussen staten zijn een voorstel van de redactie dat Duncan nog nakijkt. Nog geen externe lezer en nog geen nazicht van de methode door de tegenspreker."
+    geen_totaalcijfer: "Geen totaalscore over de zes indicatoren: elke indicator heeft een eigen stand. Meter 2 is een stand in woorden, geen cijfer."
+    data:
+      - {naam: "Alle standen, drempels en bronnen", href: /onderzoek/data/barometer.yaml, formaat: YAML}
+      - {naam: "Meter 1: stand per indicator per maand", href: /onderzoek/data/barometer-meter1.csv, formaat: CSV}
+      - {naam: "Meter 2: signalen en stand per maand", href: /onderzoek/data/barometer-meter2.csv, formaat: CSV}
+    scripts:
+      - {naam: "Berekening van de standen (lib)", pad: site/src/lib/barometer.ts}
+      - {naam: "De pagina", pad: site/src/pages/barometer.astro}
+    versie: "1.0"
+    sinds: 2026-12-14
+
+  - slug: voorspellingen
+    titel: "Voorspellingsregister 2027"
+    bouwplan: B44
+    pagina: /voorspellingen
+    status: lopend
+    vraag: "Kloppen de inschattingen van AI Ontcijferd over wat AI in 2027 doet? En wat zeggen anderen, en kwam het uit?"
+    methode:
+      - "Elke voorspelling is een uitspraak die op een beslisdatum waar of niet waar is, met een criterium en de bron die beslist."
+      - "Elke deelnemer geeft een kans tussen 5 en 95%. De redactie zette haar kansen met Claude Opus 5.5; Duncan Panis gaf er zelf een, met toelichting waar hij wou."
+      - "Na het vastleggen ligt alles vast: per voorspelling een vingerafdruk (SHA-256). De site bouwt niet als er iets verandert."
+      - "Na de beslisdatum: waar, niet waar of niet te beoordelen, met bron. Score: de Brier-score per deelnemer en een kalibratiegrafiek, vanaf vijf beoordeelde voorspellingen."
+      - "Apart, zonder score: een register van uitspraken van anderen, met wat we op de beslisdatum nakijken."
+    vooraf: "De 23 voorspellingen voor 2027 zijn vastgelegd op 16 december 2026, vóór het jaar begon, in een gedateerde commit, met de vingerafdruk van het bestand op de pagina."
+    grenzen:
+      - "Twee deelnemers en 23 voorspellingen: een score op zo weinig voorspellingen zegt weinig. Het toeval speelt mee."
+      - "De redactie koos zelf de vragen. Wie zijn vragen kiest, kan makkelijke kiezen; we streefden naar vragen waar de uitkomst echt open is."
+      - "Duncan is deelnemer en eindredacteur. De oordelen worden voorgesteld met bron en staan open voor nazicht; wie een fout ziet, meldt het en het komt in het correctieregister."
+      - "Een beslissende bron kan verdwijnen of haar maat wijzigen. Dan wordt de voorspelling niet te beoordelen en telt ze niet mee."
+      - "De kansen van de redactie komen van één model op één dag."
+    aanvulling: "Wie voorspelt over AI, legt zelden vooraf vast hoe hij beoordeeld wordt. Platformen als Metaculus doen dat wel, maar niet voor vragen over Vlaanderen en België. Dat gat vullen we."
+    toestemming: "Er doen geen mensen mee buiten de redactie. Uitspraken van anderen zijn publieke uitspraken met bron; we beoordelen de uitspraak, niet de persoon."
+    tegenspraak: "Gebouwd door agents (Claude Opus 5.5). De meetbare versie van de vier voorspellingen uit Duncans essay koos Duncan zelf (15 december 2026); de andere criteria stelde de redactie voor en Duncan gaf er een kans op. Elke stand en bron is geopend en nagekeken. Nog geen externe lezer en nog geen nazicht door de tegenspreker."
+    geen_totaalcijfer: "Eén score per deelnemer (Brier), altijd naast de kalibratiegrafiek en de lijst van alle oordelen. Geen score onder de vijf beoordeelde voorspellingen."
+    data:
+      - {naam: "Voorspellingen 2027 (alle velden)", href: /onderzoek/data/voorspellingen-2027.yaml, formaat: YAML}
+      - {naam: "Voorspellingen 2027 als tabel", href: /onderzoek/data/voorspellingen-2027.csv, formaat: CSV}
+      - {naam: "Vingerafdrukken van de vastlegging", href: /onderzoek/data/voorspellingen-2027.slot.json, formaat: JSON}
+      - {naam: "Uitsprakenregister", href: /onderzoek/data/uitspraken.csv, formaat: CSV}
+    scripts:
+      - {naam: "Vastleggen en controleren", pad: pipeline/voorspellingen.py}
+      - {naam: "Vingerafdruk, Brier-score, kalibratie en zelftest (lib)", pad: site/src/lib/voorspellingen.ts}
+    versie: "1.0"
+    sinds: 2026-12-16
+
+  - slug: bevragingen
+    titel: "Bevragingen waar niemand meet"
+    bouwplan: B11
+    pagina: /bevraging
+    status: in-voorbereiding
+    vraag: "Hoe gebruiken verenigingen, bibliotheekmedewerkers, raadsleden en eenmanszaken AI, en wat hebben ze nodig?"
+    methode:
+      - "Vier korte vragenlijsten van tien vragen, waarvan zeven gedeelde kernvragen, zodat de groepen te vergelijken zijn."
+      - "Open van 4 januari tot en met 28 februari 2027. Iedereen uit de groep mag invullen; koepels mogen de vragen in hun eigen tool zetten."
+      - "Geen enquêtedienst: de browser zet de antwoorden in een mail die de invuller zelf verstuurt. Een script leest ze in zonder naam, adres of datum."
+      - "Resultaten in maart 2027: tellingen per vraag, met de ruwe antwoorden als tabel."
+    vooraf: "De vragen, antwoordopties en codes staan online sinds 10 december 2026, vóór de opening. Na 4 januari veranderen ze niet meer."
+    grenzen:
+      - "Een open bevraging is niet representatief: wie invult, is vaak al geïnteresseerd in AI (zelfselectie)."
+      - "De aantallen kunnen klein zijn; per groep zeggen we hoeveel mensen antwoordden."
+      - "Eén tijdstip: begin 2027."
+      - "Wie de mail niet verstuurt, telt niet mee; dat kan wie minder digitaal is uitsluiten."
+    aanvulling: "Statbel meet AI bij bedrijven vanaf tien werknemers, de imec.digimeter bij de bevolking. Over deze vier groepen bestaat geen meting over AI; daarom meten we hier zelf."
+    toestemming: "Vrijwillig en anoniem, zonder opslag op de site. De mails worden uiterlijk een maand na het sluiten gewist; open antwoorden worden nagelezen op namen voor ze online gaan."
+    tegenspraak: "Vragenlijsten opgesteld door agents (Claude Opus 5.5) op basis van het doelgroepenonderzoek; Duncan keurde de opening op 4 januari goed (25 november 2026). Nog geen externe lezer en nog geen nazicht door de tegenspreker."
+    geen_totaalcijfer: "Tellingen per vraag en per groep, met het aantal antwoorden erbij. Geen index en geen samengevoegd cijfer over de groepen heen."
+    data:
+      - {naam: "Vragenlijst verenigingen, met codeboek", href: /bevraging/verenigingen.md, formaat: Markdown}
+      - {naam: "Vragenlijst bibliotheekmedewerkers, met codeboek", href: /bevraging/bibliotheekmedewerkers.md, formaat: Markdown}
+      - {naam: "Vragenlijst raadsleden, met codeboek", href: /bevraging/raadsleden.md, formaat: Markdown}
+      - {naam: "Vragenlijst eenmanszaken, met codeboek", href: /bevraging/eenmanszaken.md, formaat: Markdown}
+    data_volgt: "De antwoorden volgen in maart 2027, als tabel per groep onder CC BY 4.0."
+    scripts:
+      - {naam: "Inlezen en tellen", pad: pipeline/bevraging.py}
+      - {naam: "Vragenlijsten en codes (lib)", pad: site/src/lib/bevragingen.ts}
+    versie: "1.0"
+    sinds: 2026-12-10

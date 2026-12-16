@@ -31,7 +31,7 @@ correcties.sort((a, b) => b.datum.localeCompare(a.datum));
         <ul class="editielijst">
           {correcties.map((c) => (
             <li>
-              <p class="meta" style="margin:0">{c.datum}, <a href={c.editie.startsWith("plus/") ? `/${c.editie}` : `/edities/${c.editie}`}>{c.editie.startsWith("plus/dag/") ? `Plus-dagbrief ${c.editie.slice(9)}` : c.editie}</a></p>
+              <p class="meta" style="margin:0">{c.datum}, <a href={c.editie.startsWith("onderzoek/") ? `/onderzoek#${c.editie.slice(10)}` : c.editie.startsWith("plus/") ? `/${c.editie}` : `/edities/${c.editie}`}>{c.editie.startsWith("onderzoek/") ? `Meting: ${c.editie.slice(10)}` : c.editie.startsWith("plus/dag/") ? `Plus-dagbrief ${c.editie.slice(9)}` : c.editie}</a></p>
               <p style="margin:0.3rem 0 0">Er stond: {c.was}</p>
               <p style="margin:0.2rem 0 0">Nu: {c.is}</p>
             </li>
