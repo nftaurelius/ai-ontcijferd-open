@@ -1,0 +1,61 @@
+{
+  "jaar": 2027,
+  "uitleg": "Vingerafdrukken (SHA-256) van de vastgelegde voorspellingen. Gemaakt met pipeline/voorspellingen.py; niet met de hand aanpassen.",
+  "vastleggingen": [
+    {
+      "datum": "2026-12-16",
+      "ids": [
+        "2027-01",
+        "2027-02",
+        "2027-03",
+        "2027-04",
+        "2027-23",
+        "2027-05",
+        "2027-06",
+        "2027-07",
+        "2027-08",
+        "2027-09",
+        "2027-10",
+        "2027-11",
+        "2027-12",
+        "2027-13",
+        "2027-14",
+        "2027-15",
+        "2027-16",
+        "2027-17",
+        "2027-18",
+        "2027-19",
+        "2027-20",
+        "2027-21",
+        "2027-22"
+      ],
+      "sha256_bestand": "42bbec6b190f886696580b79e47a5baa1248e3cc8eec1226ecd188e28ce4d5c0",
+      "archief": null
+    }
+  ],
+  "voorspellingen": {
+    "2027-01": "cc3e78b727b654e4022adb714b1545be341cb132a96c1611a05f77bf0f263d93",
+    "2027-02": "d5a3d6465b815c15f2e4591d084e101ee107f71c685cbaf80fce8fae6791f857",
+    "2027-03": "8f83aa5266c6279d0ec694d482d178fb31842507493ca7ab2301c4dd18fef8ef",
+    "2027-04": "e6fd1fb60e472ffba9aa23e3a983ca94c681508cef8625fafb279a63167093ea",
+    "2027-23": "5d7af41510e8e1f46ed8c4eb9a65f450799ea9736597dc65b10a6671b8491349",
+    "2027-05": "4754e0771876cc14d49b9a09af2de0baf4533c92f74be92b2215c76a84e166e3",
+    "2027-06": "ea6abae47c5a7b0c385ab6c84cd067bfd1b75d58ea92bbe639eacdd2d7043af0",
+    "2027-07": "59bddf7d176da8814a15951f81cb31a631f6a27938cd2e31b9be11705e4b1509",
+    "2027-08": "48515cfd07b4b2affce2bacd1e28f6b2721f6085f20833c5a81ac1d2ded9e1ee",
+    "2027-09": "bff6a408786916ba89edeaf58506282887cb792da6882017fea7c4456b636188",
+    "2027-10": "5272a94428edea6f1070bfe13d81cef717de7d2d62edfb9c70d80984c44f369b",
+    "2027-11": "dfdeec9d0f7cc92a5148943cfad984c6d154e2da2ba7e39a8fc3fb92abf42094",
+    "2027-12": "333bc585ccc5de65f464a2462b4455baf7702e34dec5cc5071af7f7611bfdf68",
+    "2027-13": "461b0762a686a58e93f7f40ff15016c491b8ec474141e0fbaf5a93fc13198121",
+    "2027-14": "28006e593fa5e8df78de8dd3faa13d7ec084b62017211cae62484df8a0607ce1",
+    "2027-15": "e86a7d3fa462fe84b94c41a5f05d6e9995ac5826c47dd912d3a96d5c949651b2",
+    "2027-16": "815f0ace64d384c9638073023fdb8f51a99dafe7b30e17c61ccbcdc028fa5ca0",
+    "2027-17": "a751e506e7c103161d43e62d5016b2a0b459838affd10a828299717e6367ac3a",
+    "2027-18": "93f78d8c7a0af638fe6101f6dfb3b91b9b9a3e6b8c29d08b03be4d041edf7453",
+    "2027-19": "b7210aa39b1b29e8822698edbb78ee04890396200764cfbaea513f7b3f4f6cf1",
+    "2027-20": "fa75eea12886b53621acd3adb5ee3c2e76a345b6146811abc3b581a7877b1b65",
+    "2027-21": "d87ba027711412e7176bcaba0d8363d4d638680fad1068c1fe442bd07a81a3ad",
+    "2027-22": "bc22c59694d549f1f3b89ba50a4bb6d546a4dd464248ef05d76fe1b6ab13678a"
+  }
+}

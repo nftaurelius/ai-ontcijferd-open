@@ -2113,3 +2113,30 @@ main:focus {
 .pf-feiten dd { margin: 0; }
 .pf-bewijs { margin: 0; padding-left: 1.1rem; }
 @media (max-width: 40rem) { .pf-feiten { grid-template-columns: 1fr; } .pf-feiten dd { margin-bottom: 0.4rem; } }
+/* ---------------------------------------------------------------- voorspellingen (B44) */
+.vs-melding { border: 1px solid var(--inkt); padding: 0.7rem 1rem; font-family: var(--ui); font-size: 0.95rem; }
+.vs-regels { padding-left: 1.2rem; }
+.vs-regels li { margin: 0.45rem 0; }
+.vs-thema h3 { font-family: var(--ui); font-size: 1.1rem; border-bottom: 1px solid var(--inkt); padding-bottom: 0.3rem; margin: 2rem 0 0; }
+.vs-kaart { border-bottom: 1px solid var(--lijn); padding: 0.9rem 0 1rem; }
+.vs-uitspraak { font-size: 1.05rem; margin: 0 0 0.6rem; }
+.vs-kansen { display: grid; gap: 0.3rem; margin-bottom: 0.4rem; }
+.vs-kans { display: grid; grid-template-columns: 8rem minmax(0, 1fr); align-items: center; gap: 0.6rem; font-family: var(--ui); font-size: 0.85rem; }
+.vs-wie { color: var(--grijs); }
+.vs-balk { position: relative; display: block; height: 1.4rem; background: var(--vlak); }
+.vs-balk > span { position: absolute; left: 0; top: 0; bottom: 0; background: var(--inkt); }
+.vs-balk > strong { position: absolute; right: 0.4rem; top: 50%; transform: translateY(-50%); font-weight: 700; }
+.vs-details summary { font-family: var(--ui); font-size: 0.9rem; cursor: pointer; }
+.vs-details { font-size: 0.95rem; }
+.vs-beoordeeld, .vs-uitspraken { list-style: none; padding: 0; }
+.vs-beoordeeld li, .vs-uitspraken li { border-top: 1px solid var(--lijn); padding: 0.8rem 0; }
+.vs-beoordeeld p, .vs-uitspraken p { margin: 0.25rem 0; }
+.vs-label { font-family: var(--ui); font-size: 0.8rem; font-weight: 700; border: 1px solid var(--inkt); padding: 0.05rem 0.4rem; white-space: nowrap; }
+.vs-label-waar { background: var(--inkt); color: var(--papier); }
+.vs-tabel { width: 100%; border-collapse: collapse; font-family: var(--ui); font-size: 0.9rem; }
+.vs-tabel th, .vs-tabel td { text-align: left; border-bottom: 1px solid var(--lijn); padding: 0.4rem 0.6rem 0.4rem 0; vertical-align: top; }
+.vs-hash { font-size: 0.75rem; word-break: break-all; }
+.vs-kalibratie { margin: 1.2rem 0; color: var(--inkt); }
+@media (max-width: 40rem) { .vs-kans { grid-template-columns: 1fr; gap: 0.15rem; } }
+.vs-kalibratie svg text { font-family: var(--ui); }
+.vs-toelichting { font-size: 0.95rem; margin: 0.2rem 0 0.4rem; }

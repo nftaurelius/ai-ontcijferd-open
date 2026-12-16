@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import yaml from "js-yaml";
 
-export type Essay = { titel: string; url: string; datum: string; samenvatting: string };
+export type Essay = { titel: string; url: string; datum: string; samenvatting: string; bij_ons?: { tekst: string; href: string } };
 
 export function essays(): Essay[] {
   const pad = path.resolve(process.cwd(), "..", "content", "verder-denken.yaml");

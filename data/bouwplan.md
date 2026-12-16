@@ -1,8 +1,9 @@
 # Bouwplan AI Ontcijferd
 
-Stand: 11 december 2026. Dit is de prioriteitenlijst voor alles wat we nog bouwen. Ze vertrekt van drie dingen:
+Stand: 15 december 2026. Dit is de prioriteitenlijst voor alles wat we nog bouwen. Ze vertrekt van drie dingen:
 
-- **De visie** (`data/visie.md`): de open plek waar Vlaanderen AI leert begrijpen, gebruiken en doorgeven.
+- **De visie** (`data/visie.md`): de open plek waar Vlaanderen AI leert begrijpen, gebruiken en doorgeven. Aangevuld
+  op 15/12 met een tweede laag, "zelf meten en afrekenen" (projectdocument `claude/visie-en-koers.md`).
 - **Het doelgroepenonderzoek** (25/11, samenvatting in `data/doelgroepenonderzoek.md`, volledig rapport:
   https://claude.ai/artifact/Gt2kxBra22Xz3j2ViAAG5Q): acht vragen die bij elke doelgroep terugkomen.
 - **Het verspreidingsplan** (`data/verspreidingsplan.md`): start naar buiten op 4 januari 2027.
@@ -53,6 +54,10 @@ Leemtes waar niemand meet: verenigingen, bibliotheekmedewerkers, raadsleden en e
 
 Leemtes op het niveau van de organisatie en in cyberveiligheid (doorlichting van de DEN Academie, 11/12): B31 tot
 B43. Digitale transformatie, verandermanagement en cyberveiligheid krijgen voorrang (Duncan, 11/12).
+
+Zelf meten en afrekenen (tweede laag van de visie, Duncan, 15/12): B44 tot B50. Doel: een van de bronnen worden die
+VRT, De Tijd en beleidsmakers raadplegen als ze willen weten wat AI in Vlaanderen echt doet. B50 (het
+experimentenarchief) toont daarnaast met eigen proeven wat modellen konden, per model en per datum.
 
 ---
 
@@ -156,7 +161,87 @@ buiten gaat niets voor 4 januari.
 - **Wie:** agents. **Klaar als:** component `WerkteDit.astro` op vragen, fiches en tools; logboek en werkwijze in
   CLAUDE.md.
 
-**Poort fase 1:** startlijst nagekeken op 28 december; B01 tot B06, B26 en B27 online of bewust verschoven.
+### Zelf meten en afrekenen
+
+**Toegevoegd door Duncan op 15/12**, als tweede laag van de visie (`claude/visie-en-koers.md`, "Tweede laag: zelf
+meten en afrekenen"). Duiden alleen volstaat niet om geciteerd te worden: wie het onderzoek van anderen samenvat,
+wordt geciteerd als samenvatter, wie zelf meet als bron. Alles wat we zelf meten, volgt de onderzoekslat (B45). B44 en
+B45 staan in fase 1 omdat het venster de jaarwissel is; B46 en B48 staan in fase 2, B47 en B49 in fase 3.
+
+### B44 · Het voorspellingsregister (16/12: 23 voorspellingen vastgelegd; online na samenvoegen van #74)
+- **Toegevoegd door Duncan op 15/12.** Het vlaggenschip van de tweede laag.
+- **Voor wie:** iedereen, vooral journalisten, beleidsmakers en wie AI-voorspellingen leest. Bouwt verder op de
+  hype-meter en `/terugblik`, de afrekening van B27 en de vooraf vastgelegde drempels van B30.
+- **Waarom:** wie oordeelt over hype, moet zelf afgerekend kunnen worden. Over AI doet iedereen grote uitspraken;
+  bijna niemand legt vooraf vast hoe ze beoordeeld worden. Een register met kansen en een jaarlijkse score geeft een
+  geloofwaardigheid die duiding alleen niet geeft. In het essay "De Butlerian Jihad" (29/11) legde Duncan al vast
+  wanneer hij ongelijk zou hebben; dit maakt er een discipline van.
+- **Venster:** wat vóór 1 januari 2027 vastligt, telt volledig mee voor 2027.
+- **Vorm:**
+  - Gegevens in `content/voorspellingen/2027.yaml`: id, uitspraak, kans (tussen 5 en 95%), wie (redactie met het
+    model, Duncan, of een gastanalist met naam), vastgelegd op, beslisdatum, criterium, beslissende bron, thema,
+    status (open, waar, niet waar, niet te beoordelen), oordeel met datum en toelichting.
+  - Na vastlegging verandert niets. Bijstellen kan alleen als nieuwe voorspelling met een nieuwe datum. De bouw
+    weigert een gewijzigde uitspraak, kans of criterium bij een vastgelegde voorspelling (zoals de barometer
+    "ontsporend" weigert zonder akkoord). Elke lading komt in een gedateerde commit; de pagina toont de vingerafdruk
+    (SHA-256) van het bestand op de dag van vastlegging.
+  - Pagina `/voorspellingen`: de spelregels, open voorspellingen per thema, beoordeelde met hun oordeel, de
+    Brier-score per deelnemer (pas vanaf vijf beoordeelde voorspellingen; 0 is perfect, wie altijd 50% zegt haalt
+    0,25) en een kalibratiegrafiek.
+  - Apart, zonder score: het uitsprakenregister (`content/uitspraken.yaml`), met publieke beweringen van bedrijven,
+    politici en experts, met bron en datum. Wie geen kans gaf, krijgt geen Brier-score; we noteren alleen wat gezegd
+    werd en wat er gebeurde.
+  - De terugblik op de hype-meter verwijst ernaar; de afrekening van B27 gebeurt op dezelfde dag in december.
+- **Regel voor criteria:** twee mensen komen los van elkaar tot hetzelfde oordeel. Geen vage woorden ("centraal",
+  "doorbraak", "massaal") zonder meetbare invulling.
+- **Eerste lading:** (a) de drie voorwaarden uit "De Butlerian Jihad", meetbaar gemaakt, met een kans van Duncan;
+  (b) een twintigtal voorspellingen van de redactie voor 2027 over Vlaanderen en Europa (AI Act en Omnibus, gebruik in
+  Vlaanderen, werk, onderwijs, modellen, verzet), elk met criterium en bron; (c) tien publieke uitspraken over 2027 in
+  het uitsprakenregister.
+- **Wie:** agents bouwen pagina, formaat en score, en stellen de voorspellingen van de redactie en de meetbare versie
+  van Duncans voorwaarden voor. **Wacht op Duncan:** de meetbare versie van zijn drie voorwaarden, zijn kansen, akkoord
+  op de lijst van de redactie. Gastanalisten uitnodigen kan vanaf 4 januari (Duncan verstuurt).
+- **Klaar als:** `/voorspellingen` online met spelregels; eerste lading vastgelegd vóór 1 januari 2027 in een
+  gedateerde commit; score en kalibratie werken op testgegevens; testpaneel groen; links vanaf `/terugblik`,
+  `/barometer` en het essay in Verder denken; afrekening in december 2027 ingepland.
+- **Stand 15/12:** gebouwd. Gegevens in `content/voorspellingen/2027.yaml` (22 voorspellingen in zeven thema's, nog
+  concept), uitsprakenregister `content/uitspraken.yaml` (tien uitspraken met bron, één al beoordeeld: de
+  onderzoeksstagiair van OpenAI, "niet te beoordelen" omdat alleen de maker het bevestigt), lib
+  `site/src/lib/voorspellingen.ts` (vingerafdruk per voorspelling, Brier-score, kalibratie, zelftest van 14 gevallen
+  waarbij de bouw stopt als er één faalt), script `pipeline/voorspellingen.py` (nakijken, vastleggen, controleer).
+  Alleen vastgelegde voorspellingen komen online. Duncans voorwaarden, meetbaar gemaakt met zijn keuzes van 15/12:
+  2027-01 (betogingen van minstens 1.000 deelnemers in minstens twee Amerikaanse en twee Europese steden), 2027-02
+  (een vraag over AI in een algemeen presidentsdebat van 2028), 2027-03 (minstens drie gewelddadige aanvallen met
+  bevestigd anti-AI-motief, 2027 tot 2030) en 2027-04 (een regering antwoordt met surveillance met AI). Getest in een
+  kopie: vastleggen, beoordelen en score kloppen, een gewijzigde kans breekt de bouw. Links vanaf `/terugblik`,
+  `/barometer`, het essay in Verder denken, ingang Volgen, deelafbeelding en llms.txt. Duncan geeft een kans op alle
+  voorspellingen (beslist 15/12).
+- **Stand 16/12:** Duncan gaf zijn kansen, met een korte toelichting bij zeven ervan (nieuw veld `toelichtingen`, ligt
+  mee vast). Op zijn vraag een 23ste voorspelling: 2027-23, minstens één aanval (Duncan en redactie 85%), naast
+  2027-03 met drie aanvallen (Duncan 50%). Bij 2027-20 zijn twee voorwaardelijke kansen gewogen tot 64%. Alle 23
+  vastgelegd op 16/12 met het script, in een gedateerde commit. Geplande taken: herinnering 29/12, afrekening voorbereid
+  op 13/12/2027. **Nog open:** #73 en #74 samenvoegen vóór 31/12; daarna de pagina laten bewaren in het Internet
+  Archive (Duncan) en de link in het slot zetten.
+
+### B45 · De onderzoekslat en `/onderzoek`
+- **Toegevoegd door Duncan op 15/12.**
+- **Voor wie:** journalisten, beleidsmakers en onderzoekers; en elke agent die iets meet.
+- **Waarom:** om geciteerd te worden moeten methode, data en citeerregel op één plek vindbaar zijn. En alles wat we
+  zelf meten (B11, B30, B44, B46 tot B49) moet dezelfde lat halen.
+- **Vorm:** (a) de onderzoekslat (de zeven regels uit de visie: vooraf vastleggen, alles open, zeggen wat het niet is,
+  aanvullen in plaats van overdoen, geen proeven op mensen zonder toestemming, tegenspraak ingebouwd, geen
+  misleidend totaalcijfer) in `prompts/onderzoek.md` en in CLAUDE.md, zodat elke agent ze volgt; (b) pagina
+  `/onderzoek`: per meting de vraag, methode, grenzen, data (CSV of YAML onder CC BY), scripts (MIT), versie,
+  citeerregel en datum; (c) een perscontact (redactie@aiontcijferd.be, snel antwoord, altijd met bron); (d) het
+  correctieregister (`content/correcties.json`) ook voor metingen; (e) later datasets met een DOI via Zenodo.
+- **Eerst opnemen:** de AI-barometer (B30), de bevragingen (B11) en het voorspellingsregister (B44).
+- **Wie:** agents. **Wacht op Duncan:** goedkeuring van de lat; wordt `/onderzoek` een vijfde ingang ("Weten: wat weten
+  we echt?") of een deel van Volgen; een Zenodo-account als we DOI's willen.
+- **Klaar als:** lat in CLAUDE.md en `prompts/onderzoek.md`, pagina online met drie metingen, citeerregel per meting,
+  perscontact, link in de voettekst en op `/over`.
+
+**Poort fase 1:** startlijst nagekeken op 28 december; B01 tot B06, B26 en B27 online of bewust verschoven; eerste
+lading van B44 vastgelegd vóór 1 januari.
 
 ---
 
@@ -474,6 +559,82 @@ van een uur na vier weken (zie ook B42).
   chatbot. De doos, Veilig digitaal werken, Chatbot zonder risico, de fiche Cyberveilig in tien stappen (v1.0.1) en de
   vraag "gehackt" (v1.1) verwijzen ernaar. Getest door de redactie; nog niet gegeven.
 
+### B46 · De Vlaamse modeltest
+- **Toegevoegd door Duncan op 15/12** (tweede laag).
+- **Voor wie:** wie een AI-tool kiest, lesgevers, gemeenten, journalisten. Dwarsvraag 6; voedt B40 en de bijsluiters.
+- **Waarom:** EuroEval en DUMB meten Nederlands taalbegrip en kennis, voor technische lezers. Niemand test de gratis
+  tools die mensen echt gebruiken op echte Vlaamse taken, uitgelegd voor wie geen technicus is.
+- **Vorm:** een takenset van vijftien taken in vijf soorten: klare taal (een brief van de gemeente herschrijven),
+  Belgisch recht en de AI Act, samenvatten (raadsverslag, beleidsnota), Vlaamse feiten zonder verzinsels (gemeenten,
+  instellingen, procedures), werktaken uit de taakkaarten (B12). Per taak een beoordelingsschaal die vooraf vastligt
+  (B45). Modellen: de gratis versies die mensen gebruiken, met naam, versie en datum; hoe de antwoorden opgehaald
+  worden, staat bij de methode. Blind beoordeeld: een script haalt de modelnamen weg; de beoordelaar is nooit het
+  geteste model, en een tweede beoordelaar kijkt een steekproef na. Uitkomst per taak, geen algemene winnaar. De
+  takenset van een ronde komt na de ronde online en wordt dan vervangen. Pagina `/modeltest` met een archief per
+  ronde.
+- **Samen met:** de open test van B12 in twee gratis tools; de taakkaarten zijn een deel van de takenset.
+- **Wie:** agents. **Wacht op Duncan:** de keuze van de vijftien taken.
+- **Klaar als:** ronde 1 online met takenset, schalen, ruwe antwoorden en beoordelingen; opgenomen op `/onderzoek`
+  (B45); bijsluiters en B40 verwijzen ernaar; elk kwartaal een nieuwe ronde als geplande taak.
+
+### B48 · Het taakpanel: welke taken verschoven?
+- **Toegevoegd door Duncan op 15/12** (tweede laag).
+- **Voor wie:** werknemers, HR, werkgevers, journalisten. Dwarsvraag 8.
+- **Waarom:** de barometer meet met cijfers van anderen; het taakpanel meet zelf, op Vlaamse taken. Dezelfde taak,
+  elk kwartaal opnieuw, toont of AI ze na verloop van tijd beter overneemt.
+- **Vorm:** een vaste set van dertig taken uit de taakkaarten (B12) en later de zoeker (B28), elk kwartaal opnieuw
+  uitgevoerd in dezelfde gratis tools, met dezelfde verzonnen voorbeelden en dezelfde schaal (neemt over, helpt, nog
+  niet). Aangevuld met Vlaamse cijfers (VDAB, Steunpunt Werk, Statbel) met bron en datum. Elk kwartaal een stuk
+  "Welke taken verschoven?"; de taakkaarten en de zoeker tonen "laatst gemeten". Eén keer per jaar een rapport "AI en
+  werk in Vlaanderen". Voorstel: het taakpanel wordt een eigen indicator in meter 1 van de barometer.
+- **Wie:** agents; de uitvoering loopt samen met B46. **Wacht op Duncan:** opname als indicator in de barometer.
+- **Klaar als:** nulmeting (eerste kwartaal 2027) online op `/onderzoek`, geplande taak per kwartaal, taakkaarten
+  tonen "laatst gemeten".
+
+### B50 · Het experimentenarchief: wat konden modellen, en wanneer?
+- **Toegevoegd door Duncan op 15/12** (bij de tweede laag).
+- **Voor wie:** iedereen die wil zien in plaats van lezen: lezers, lesgevers (voorbeelden voor een sessie),
+  journalisten, beleidsmakers, en wie inspiratie zoekt voor eigen werk.
+- **Waarom:** Duncan experimenteert al lang met AI, en de site zelf is een experiment (gebouwd en grotendeels
+  gedraaid door agents). Die experimenten zijn bewijs uit eerste hand van wat modellen konden, en wanneer. Wie
+  dezelfde opdracht over de tijd naast elkaar ziet, begrijpt de vooruitgang beter dan met een benchmarkcijfer. Het
+  past bij twee bestaande regels: "het experiment hoort bij het verhaal" (verspreidingsplan) en "zelf afrekenbaar"
+  (visie). Een archief dat ook toont wat mislukte, is geloofwaardiger dan een galerij van successen.
+- **Twee soorten, altijd duidelijk gelabeld:**
+  - **Ijkproeven:** een vaste set van vijf tot tien opdrachten, letterlijk dezelfde prompt, opnieuw uitgevoerd bij
+    elk nieuw frontiermodel. Alleen die tonen vooruitgang, omdat alleen de opdracht gelijk blijft. Voorstel voor de
+    set: een brief van de gemeente in klare taal, een kleine tool in één HTML-bestand, een analyse van een
+    beleidstekst, een redeneerpuzzel, een beeld, en een taak voor een agent in meerdere stappen.
+  - **Losse experimenten:** wat Duncan of de redactie eenmalig probeerde (een app, een analyse, een lespakket, een
+    werkwijze). Die tonen wat mogelijk was en dienen als inspiratie, maar bewijzen geen vooruitgang.
+- **Per experiment vast:** model en versie, datum, tool (chat of API, gratis of betaald), de volledige prompt en
+  instellingen, het aantal pogingen (en of het getoonde resultaat "de eerste" of "de beste van vijf" is), hoeveel
+  tijd het kostte, wat een mens daarna aanpaste, wat werkte en wat niet, en de originele uitvoer zoals ze was. Wat
+  ontbreekt, staat er eerlijk bij: oude experimenten zonder exacte prompt of datum krijgen het label
+  "gereconstrueerd" of "datum bij benadering".
+- **Bewaren zoals het was:** modellen verdwijnen, dus de uitvoer wordt bewaard als bestand (tekst, schermafbeelding,
+  HTML, beeld) en verandert na publicatie niet meer, net zoals bij het voorspellingsregister (B44). Interactieve
+  uitvoer (een spel of tool die een model bouwde) draait afgeschermd in de pagina, zonder netwerkverkeer.
+- **Drie manieren om te kijken:** per model (een tijdlijn van alle experimenten), per ijkproef (dezelfde opdracht,
+  model na model, in chronologische volgorde), en per soort (tekst, code, beeld, agent).
+- **Inspiratie:** bij elk experiment een knop "Probeer het zelf" met de prompt, en een link naar de werkwijze of
+  taakkaart die erbij past (ingang Doen).
+- **Woordkeuze:** we tonen wat een model deed bij een opdracht, niet hoe "intelligent" het is. Geen ranglijst van
+  modellen, geen totaalscore; dat meet B46.
+- **Samen met:** de rondes van B46 en B48 komen automatisch als ijkmateriaal in het archief; het archief is de
+  leesbare galerij, B46 de meting. Een doorlopend experiment "Zo werd deze site gebouwd" (met cijfers uit
+  `data/kosten.csv`) hoort er ook in.
+- **Grenzen:** geen persoonsgegevens, geen beelden van echte personen, geen werk van anderen zonder toestemming.
+- **Vorm:** gegevens in `content/experimenten/<datum>-<slug>/` (`experiment.yaml` plus de uitvoerbestanden), pagina's
+  `/experimenten`, `/experimenten/model/<model>`, `/experimenten/proef/<proef>` en `/experimenten/<slug>`, en een
+  blok op `/onderzoek` (B45).
+- **Wie:** agents bouwen het formaat en de pagina's, voeren de ijkproeven uit en zetten Duncans experimenten om.
+  **Wacht op Duncan:** de publieke naam (bv. "Het lab" of "Proefboek"), waar zijn experimenten uit het verleden
+  staan, welke publiek mogen, en de definitieve set ijkproeven.
+- **Klaar als:** archief online met minstens tien experimenten van Duncan en een eerste ronde ijkproeven bij de
+  huidige frontiermodellen; drie manieren om te kijken werken; elk experiment met volledige gegevens of een eerlijk
+  label; geplande taak die bij een nieuw frontiermodel de ijkproeven opnieuw uitvoert (als PR).
+
 **Poort fase 2:** iemand anders dan Duncan gaf de proeverij; elk portaal toont een pakket, een tool en werkwijzen;
 de eerste bevraging (B11) loopt.
 
@@ -540,6 +701,36 @@ de eerste bevraging (B11) loopt.
   pakketpagina, niet in de Office-bestanden: bij een volgende versie van die bestanden mee opnemen. Nieuwe pakketten
   voor organisaties (B32 tot B35) krijgen het van bij de start.
 
+### B47 · Staat van AI in Vlaanderen 2027
+- **Toegevoegd door Duncan op 15/12** (tweede laag). Elk jaar in april.
+- **Voor wie:** pers, beleid, koepels, iedereen.
+- **Waarom:** de cijfers over AI in Vlaanderen staan verspreid. Een representatieve meting bij de bevolking bestaat al
+  (imec.digimeter, jaarlijks zo'n 3.000 Vlamingen; editie 2025: 43% gebruikt minstens maandelijks generatieve AI),
+  voor bedrijven is er de AI-barometer van EWI. Zelf een representatieve steekproef trekken kost geld dat we niet
+  aannemen. Wat ontbreekt, is één open overzicht met bron, en een lijst van wat niemand meet.
+- **Vorm:** jaarlijks rapport en pagina, per domein (bevolking, bedrijven, overheid, onderwijs, werk): de recentste
+  cijfers met bron, datum en grenzen; onze eigen metingen (B11, B44, B46, B48); "wat niemand meet". Geen samengesteld
+  cijfer, daarom geen "index". Alle cijfers als dataset op `/onderzoek` (B45). Ook als nieuwsbrief en deelafbeeldingen.
+- **Ritme:** elk voorjaar, na de imec.digimeter (meestal in maart) en de resultaten van B11 (maart).
+- **Later:** een representatieve meting met een partner (universiteit of koepel), als die geen inspraak krijgt in de
+  inhoud. Welkom, nooit een voorwaarde.
+- **Wie:** agents. **Wacht op Duncan:** het versturen van de nieuwsbrief.
+- **Klaar als:** rapport online, dataset op `/onderzoek`, elk cijfer met bron en datum, nieuwsbrief klaar.
+
+### B49 · Leren met AI: proef in een doos
+- **Toegevoegd door Duncan op 15/12** (tweede laag).
+- **Voor wie:** leraren, directies, lerarenopleidingen. Dwarsvraag 5; sluit aan bij B08 en B16.
+- **Waarom:** scholen willen weten of leren met AI werkt, en het bewijs is versnipperd. Zelf proeven met leerlingen
+  doen we niet: dat vraagt een school, toestemming van ouders, een ethische toets en iemand die lesgeeft.
+- **Vorm:** (a) een stand per thema "Wat weten we echt over leren met AI?" (formaat B20): wat Vlaams en internationaal
+  onderzoek zegt, met per vraag hoe sterk het bewijs is; (b) een proefopzet als pakket: een les met en zonder AI rond
+  hetzelfde leerdoel, een meetinstrument, een sjabloon voor toestemming van ouders en leerlingen, uitleg over privacy,
+  een verwerkingsscript en een anoniem antwoordformulier zoals bij B11; (c) gedeelde resultaten op `/onderzoek`, met
+  hun grenzen.
+- **Wie:** agents. Een lerarenopleiding of universiteit als partner is welkom, nooit een voorwaarde.
+- **Klaar als:** stand online, pakket op `/materiaal`, doorlopen door de redactie (niet met leerlingen), B08 en B16
+  verwijzen ernaar.
+
 ---
 
 ## Fase 4. Najaar 2027 en later
@@ -553,6 +744,8 @@ de eerste bevraging (B11) loopt.
   AI-barometer (B30). Toegevoegd op 11/12; lagere prioriteit.
 - **B27 (afrekening, december 2027):** de tien verwachtingen uit "Wat brengt 2027?" naast wat echt gebeurde, in
   `content/terugblik.json`, en een nieuwe vooruitblik voor 2028.
+- **B44 (afrekening, december 2027):** de eerste volledige score van het voorspellingsregister, op dezelfde dag als
+  B27, en de lading voor 2028 vastgelegd vóór 1 januari 2028.
 
 ---
 
@@ -563,9 +756,11 @@ de eerste bevraging (B11) loopt.
 | Dagelijks | Dagbrief, verkenner, X-radar, IndexNow |
 | Wekelijks | Stand van AI en nieuwsbrief (vrijdag), verpakker, meter en bronnencheck (maandag), wegwijzer-links |
 | Maandelijks | Prijzen in de Plakcheck, chatbot-test (vanaf januari), AI-barometer (B30, vanaf de eerste stand) |
-| Elk kwartaal | Terugblik op de hype-meter, wegwijzer nakijken, regels van de Plakcheck nalezen, zoeker per job (B28) en nieuwe profielen (B29) bijwerken |
+| Elk kwartaal | Terugblik op de hype-meter, wegwijzer nakijken, regels van de Plakcheck nalezen, zoeker per job (B28) en nieuwe profielen (B29) bijwerken, Vlaamse modeltest (B46), taakpanel (B48), uitsprakenregister (B44) aanvullen |
+| Elk voorjaar | Staat van AI in Vlaanderen (B47), na de imec.digimeter en de resultaten van B11 |
+| Bij elk nieuw frontiermodel | De ijkproeven van het experimentenarchief (B50) opnieuw uitvoeren, als PR |
 | Bij AI Act-nieuws | AI Act-kompas en fiche artikel 4 (B01) nakijken |
-| December 2027 | Afrekening van "Wat brengt 2027?" (B27) |
+| December 2027 | Afrekening van "Wat brengt 2027?" (B27) en van het voorspellingsregister (B44); lading 2028 vastleggen |
 
 ## Wacht op Duncan
 
@@ -578,6 +773,13 @@ de eerste bevraging (B11) loopt.
 - B31: de lijn van de lezing "AI op je werk"; de kennisbasis volgt die.
 - B33: de indeling in fases van de organisatiescan.
 - B39: wordt de bouwdag de vorm voor Instap 3?
+- B44 (vóór 31 december): #73 en #74 samenvoegen; daarna de pagina laten bewaren in het Internet Archive.
+- B45: de onderzoekslat goedkeuren; `/onderzoek` als vijfde ingang of onder Volgen; Zenodo-account voor DOI's.
+- B46: de vijftien taken van de modeltest.
+- B47: de nieuwsbrief versturen (april).
+- B48: het taakpanel als indicator in meter 1 van de barometer?
+- B50: de publieke naam van het archief; waar je experimenten uit het verleden staan en welke publiek mogen; de set
+  ijkproeven.
 
 Beslist op 25/11: akkoord op AI per job (B12); geen externe testers als voorwaarde, wel feedback van gebruikers
 (B26); een leraar via contacten van de bib kan later voor B08; bevragingen vanaf 4/1; ACV blijft in de wegwijzer.
@@ -588,6 +790,13 @@ per job (B28), de nieuwe profielen (B29) en de AI-barometer (B30).
 Beslist op 11/12: alle voorstellen uit de doorlichting van de DEN Academie in het plan (B31 tot B43), met voorrang
 voor digitale transformatie, verandermanagement en cyberveiligheid; AI Ontcijferd is aanvullend, niet concurrerend,
 en geeft (voorlopig) zelf geen les.
+
+Beslist op 15/12: de tweede laag van de visie, "zelf meten en afrekenen", in het plan als B44 tot B49, met het
+voorspellingsregister als vlaggenschip en de jaarwissel als venster. Uitwerking volgens `claude/visie-en-koers.md`:
+geen eigen proeven met leerlingen, geen eigen representatieve steekproef, wel bundelen en meten waar niemand meet.
+Later dezelfde dag toegevoegd: het experimentenarchief (B50), per model en per datum, als bewijs en inspiratie. Voor
+B44 koos Duncan: betogingen van minstens 1.000 deelnemers, een debatvraag over AI, aanvallen en surveillance als twee
+aparte voorspellingen, en hij geeft zelf een kans op alle voorspellingen.
 
 ## Volgorde voor de komende bouwsessies
 
@@ -602,18 +811,24 @@ en geeft (voorlopig) zelf geen les.
 9. ~~B11 · vragenlijsten klaarzetten~~ (klaar 10/12); nog open: verspreiden vanaf 4/1 (Duncan verstuurt), resultaten in maart
 10. ~~B13 · AI thuis~~ (klaar 10/12); nog open: aanbieden aan de Gezinsbond vanaf 4/1 (Duncan verstuurt)
 11. ~~B12 · AI per job, eerste drie jobs~~ (gebouwd 11/12); nog open: test in twee gratis tools
-12. B31 · kennisbasis digitale transformatie en verandermanagement (voorrang; volgt de lijn van Duncans lezing)
-13. ~~B37 · cyberveiligheid: de basis~~ (klaar 14/12); nog open: geven, feedback
-14. ~~B30 · AI-barometer~~ (gebouwd 14/12); nog open: Duncan keurt de drempels goed
-15. ~~B09 en B42~~ (klaar 14/12); B10 en B14 in januari
-16. B32 · collega's meenemen (voorrang, na B31)
-17. ~~B38 · incidentkaart~~ (klaar 14/12); nog open: geven, feedback
-18. B33 · organisatiescan
-19. ~~B34 · van afspraken naar AI-beleid~~ (klaar 15/12); nog open: geven, feedback
-20. B28 · zoeker per job, na B12
-21. ~~B29 · nieuwe profielen~~ (klaar 15/12); volgende stand 15/3/2027
-22. B36 en B35 · eerlijk evalueren, dan de trajectkit (maart)
-23. Fase 3: B39 tot B41 naast B16 tot B21
+12. ~~B44 · voorspellingsregister~~ (vastgelegd 16/12); nog open: samenvoegen vóór 31/12, Internet Archive
+13. B45 · onderzoekslat en `/onderzoek` (samen met B44)
+14. B31 · kennisbasis digitale transformatie en verandermanagement (voorrang; volgt de lijn van Duncans lezing)
+15. ~~B37 · cyberveiligheid: de basis~~ (klaar 14/12); nog open: geven, feedback
+16. ~~B30 · AI-barometer~~ (gebouwd 14/12); nog open: Duncan keurt de drempels goed
+17. ~~B09 en B42~~ (klaar 14/12); B10 en B14 in januari
+18. B32 · collega's meenemen (voorrang, na B31)
+19. ~~B38 · incidentkaart~~ (klaar 14/12); nog open: geven, feedback
+20. B33 · organisatiescan
+21. ~~B34 · van afspraken naar AI-beleid~~ (klaar 15/12); nog open: geven, feedback
+22. B28 · zoeker per job, na B12
+23. B46 en B48 · modeltest ronde 1 en nulmeting taakpanel (januari en februari, samen met de test van B12 in gratis
+    tools)
+23a. B50 · experimentenarchief (formaat en pagina's kunnen meteen; vullen zodra Duncan zijn experimenten aanwijst)
+24. ~~B29 · nieuwe profielen~~ (klaar 15/12, eerder dan gepland); volgende stand 15/3/2027
+25. B36 en B35 · eerlijk evalueren, dan de trajectkit (maart)
+26. B47 · Staat van AI in Vlaanderen (april)
+27. Fase 3: B39 tot B41 en B49 naast B16 tot B21
 
 ## Logboek
 
@@ -643,3 +858,6 @@ en geeft (voorlopig) zelf geen les.
 | 14/12/2026 | B37 | Pakket "Veilig digitaal werken" v1.0 op /materiaal/veilig-digitaal-werken (workshop van 90 minuten: kroonjuwelen, tweestapsverificatie, wachtwoordmanager, updates en 3-2-1-back-ups, phishing met AI, prompt injection bij AI-assistenten, wat als het misgaat); draaiboek (Word, PDF, Markdown), 15 dia's, werkblad en oefenberichten van één A4, QR-codes nagekeken. Fiche "Cyberveilig in tien stappen" (één A4). Vijf vragen. Wegwijzer: sectie Cyberveiligheid met Safeonweb, Safeonweb@work, CyberFundamentals en de VLAIO-verbetertrajecten. Oplichtingsfiche (v1.0.1) en Echt of nep verwijzen ernaar. Feiten nagekeken: ENISA 2025 (60% phishing, 80% AI), CCB 2025 (bijna 10 miljoen meldingen), Windows 10 ESU tot oktober 2027, meldplichten (72 uur, VTC voor Vlaamse overheden, NIS2 24 uur). Getest door de redactie; nog niet gegeven | #68 |
 | 15/12/2026 | B34 | Pakket "Van afspraken naar AI-beleid" v1.0 op /materiaal/van-afspraken-naar-ai-beleid: werksessie van een halve dag, per organisatie een duo met een beslisser; acht thema's (AI-geletterdheid, privacy, auteursrecht, transparantie, betrouwbaarheid, impact op werk, duurzaamheid, afhankelijkheid) met per thema wat de wet vraagt en welke keuzes er zijn; draaiboek (Word, PDF, Markdown), 17 dia's, opdracht vooraf en terugkommoment op één A4, sjabloon AI-beleid van twee pagina's; blokken "Zo geef je dit" en organisatie. De doos en de Afsprakenkaart verwijzen ernaar als volgende stap. Feiten nagekeken: artikel 4 na de Omnibus, transparantie sinds augustus 2026, artikel 26 vanaf 2/12/2027, cao nr. 39 (vanaf 50 werknemers, drie maanden vooraf), AI-logo zonder auteursrecht (VLAIO), IEA (415 TWh in 2024, 945 TWh in 2030). Getest door de redactie; nog niet gegeven | #72 |
 | 15/12/2026 | B29 | Stand "Nieuwe profielen: welke rollen heb je nodig?" op /profielen (eerste stand per thema, formaat B20): elf profielen met label (bestaat al, komt op, nog speculatief), waarom nu met bron, voor wie, job of taak, intern doorgroeien, delen en Belgische vacatures als bewijs (gevonden op 15/12). Feiten nagekeken: Anthropic 27% naar 9% starters bij technische aanwervingen (rapport 16/10, met kanttekening), Sonar 76% en 53%, Barometer Digitale Inclusie 2026 (42%), IFR World Robotics 2026, Microsoft over Copilot en te breed gedeelde bestanden, VNG over digitale autonomie. Gelinkt vanuit /volgen, portaal Werk en fiche artikel 4 (v1.0.1) | #73 |
+| 15/12/2026 | B44-B50 | Tweede laag van de visie in het plan (B44 tot B49, later B50), eerst alleen in het projectdocument, nu ook in de repo | #74 |
+| 15/12/2026 | B44 | Voorspellingsregister op /voorspellingen: spelregels, open voorspellingen per thema met de kans van elke deelnemer, afrekening met Brier-score (vanaf vijf beoordeelde) en kalibratiegrafiek, uitsprakenregister, vingerafdrukken en zelftest (14 van 14). 22 voorspellingen van de redactie in concept (vier uit "De Butlerian Jihad", meetbaar gemaakt volgens Duncans keuzes), tien uitspraken van anderen met bron; elke stand en bron geopend en nagekeken. Bouw weigert een gewijzigd vast veld na vastlegging (getest in een kopie). Nog niet vastgelegd: wacht op Duncans kansen | #74 |
+| 16/12/2026 | B44 | Kansen van Duncan op alle voorspellingen, met toelichting bij zeven; nieuwe voorspelling 2027-23 (minstens één aanval); 23 voorspellingen vastgelegd op 16/12 (vingerafdrukken in `content/voorspellingen/2027.slot.json`). Geplande taken op 29/12/2026 en 13/12/2027 | #74 |

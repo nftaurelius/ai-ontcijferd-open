@@ -22,6 +22,7 @@ const VAST: Deelbeeld[] = [
   { pad: "/vragen", soort: "Vragen over AI", titel: "Echte vragen, nagekeken antwoorden", onder: "Privacy · nepbeelden · afspraken · de wet · je job" },
   { pad: "/barometer", soort: "AI-barometer", titel: "Hoe ver staat AI op de werkvloer, en hoe staat de wereld ertegenover?", onder: `Stand van ${datumBarometer()} · wereld: ${METER2_LABEL[huidigeStand().meter2].toLowerCase()}` },
   { pad: "/profielen", soort: "Stand per thema", titel: "Nieuwe profielen: welke rollen heb je nodig?", onder: "Elf rollen · waarom nu · doorgroeien vóór vervangen" },
+  { pad: "/voorspellingen", soort: "Voorspellingen", titel: "Wat verwachten we van AI in 2027, en hadden we gelijk?", onder: "Met kansen, vooraf vastgelegde criteria en een eerlijke afrekening" },
   { pad: "/wegwijzer", soort: "Wegwijzer", titel: "Waar kun je elders terecht met vragen over AI?", onder: "Richtlijnen, lesmateriaal, opleidingen en hulp in Vlaanderen" },
   { pad: "/begin-hier", soort: "Begin hier", titel: "AI in tien minuten", onder: "Wat het is, waar je op let, waar je verder kunt" },
   { pad: "/ai-act", soort: "AI Act-kompas", titel: "Wat geldt wanneer, en wat betekent het voor jou?", onder: "Voor scholen, gemeenten, kmo's en burgers" },

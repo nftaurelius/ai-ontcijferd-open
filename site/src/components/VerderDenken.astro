@@ -13,7 +13,7 @@ const lijst = essays().slice(0, aantal);
       <p class="meta" style="margin-top:0">Essays over AI van Duncan Panis, op zijn eigen site. Geen nieuws, wel de vragen eronder.</p>
       <ul class="klein-lijst">
         {lijst.map((e) => (
-          <li><a href={e.url}>{e.titel}</a> <span class="meta">· {e.samenvatting}</span></li>
+          <li><a href={e.url}>{e.titel}</a> <span class="meta">· {e.samenvatting}</span>{e.bij_ons && <> <span class="meta">· <a href={e.bij_ons.href}>{e.bij_ons.tekst}</a></span></>}</li>
         ))}
       </ul>
       <p class="meta"><a href="https://duncanpanis.be/geschriften">Alle essays op duncanpanis.be</a></p>

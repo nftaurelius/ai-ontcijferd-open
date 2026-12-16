@@ -1,0 +1,357 @@
+# Voorspellingsregister 2027 (bouwplan B44). Pagina: /voorspellingen. Lib: site/src/lib/voorspellingen.ts.
+#
+# Spelregels in het kort (volledig op de pagina):
+# - Elke voorspelling is een uitspraak die op de beslisdatum waar of niet waar is, met een kans tussen 5 en 95.
+# - Het criterium is zo geschreven dat twee mensen los van elkaar tot hetzelfde oordeel komen.
+# - Vastleggen gebeurt alleen met het script: `python3 pipeline/voorspellingen.py vastleggen 2027`.
+#   Dat zet `vastgelegd` op de datum van vandaag en schrijft een vingerafdruk per voorspelling en voor het hele
+#   bestand in 2027.slot.json. Daarna weigert de bouw elke wijziging aan uitspraak, criterium, bron, beslisdatum
+#   of kansen. Bijstellen = een nieuwe voorspelling met een nieuwe id en datum.
+# - Wat wel nog mag na vastleggen: `status`, `oordeel` (bij de afrekening), `stand` en `stand_bronnen` (context).
+# - Alleen vastgelegde voorspellingen komen op de site. Concepten (vastgelegd: null) blijven onzichtbaar.
+#
+# Velden: id, thema, uitspraak, criterium, bron (wat beslist), beslisdatum, herkomst (optioneel),
+#   stand (hoe het er nu voor staat) met stand_bronnen, kansen (per deelnemer, 5-95 of null = geen kans gegeven),
+#   toelichtingen (optioneel, per deelnemer: waarom die kans; ligt ook vast),
+#   vastgelegd (datum of null), status (open | waar | niet-waar | niet-te-beoordelen), oordeel {datum, toelichting, bron}.
+
+jaar: 2027
+
+deelnemers:
+  - id: redactie
+    naam: "De redactie"
+    uitleg: "de agents van AI Ontcijferd: de kansen zijn gezet met Claude Opus 5.5 (Anthropic) op 15 december 2026."
+  - id: duncan
+    naam: "Duncan Panis"
+    uitleg: "eindredacteur van AI Ontcijferd."
+
+themas:
+  verzet: "Verzet en samenleving"
+  wet: "AI Act en beleid"
+  gebruik: "Gebruik in Vlaanderen en België"
+  werk: "Werk"
+  modellen: "Modellen"
+  bedrijven: "Bedrijven en infrastructuur"
+  onderwijs: "Onderwijs"
+
+voorspellingen:
+
+  # ---- De drie voorwaarden uit "De Butlerian Jihad", meetbaar gemaakt (keuzes van Duncan op 15/12/2026) ----
+
+  - id: "2027-01"
+    thema: verzet
+    herkomst: "De Butlerian Jihad, voorwaarde 1 (Duncan Panis, 29 november 2026)"
+    uitspraak: "In 2027 wordt in minstens twee steden in de VS én in minstens twee steden in de EU betoogd om AI te stoppen of te pauzeren, telkens met minstens 1.000 deelnemers."
+    criterium: "Tussen 1 januari en 31 december 2027 vindt in minstens twee verschillende steden in de VS en minstens twee verschillende steden in de EU een betoging plaats waarvan het hoofddoel is de ontwikkeling of het gebruik van AI te stoppen of te pauzeren. Elke betoging telt minstens 1.000 deelnemers volgens een gevestigd nieuwsmedium (persbureau, landelijke krant of openbare omroep). Betogingen die zich alleen tegen één datacenter, een vergunning, het energie- of waterverbruik of een bepaald bedrijf richten, tellen niet. Bij verschillende tellingen geldt de laagste."
+    bron: "Berichtgeving van persbureaus (AP, Reuters, AFP, Belga), landelijke kranten en openbare omroepen."
+    beslisdatum: 2027-12-31
+    stand: "In 2026 waren er al veel protesten tegen datacenters en kleinere betogingen om AI te pauzeren. Begin november 2026 drongen in Amsterdam meer dan honderd activisten een bouwplaats van een datacenter binnen."
+    stand_bronnen:
+      - {naam: "Anti-AI protesters breach Microsoft data centre construction site in Amsterdam, Khaleej Times (6 november 2026)", url: "https://www.khaleejtimes.com/anti-ai-protesters-breach-microsoft-data-centre-construction-site-in-amsterdam"}
+    kansen: {redactie: 20, duncan: 55}
+    toelichtingen: {duncan: "Hoger dan de redactie omdat AI zo snel gaat, terwijl de nadelen en risico's nu veel zichtbaarder zijn dan de voordelen. Dat blijft zo tot de oude systemen waarmee we samenleven zich aan de nieuwe realiteit hebben aangepast. Ik verwacht dat AI in 2027 een exponentiële sprong maakt."}
+    vastgelegd: 2026-12-16
+    status: open
+
+  - id: "2027-02"
+    thema: verzet
+    herkomst: "De Butlerian Jihad, voorwaarde 2 (Duncan Panis, 29 november 2026)"
+    uitspraak: "In de algemene presidentsdebatten van 2028 in de VS gaat minstens één vraag over AI."
+    criterium: "In minstens één algemeen presidentsdebat van 2028 tussen de kandidaten van de Democratische en de Republikeinse partij stelt een moderator of iemand uit het publiek een vraag die in de eerste plaats over artificiële intelligentie gaat. Beslist met de transcripten van de debatten. Wordt er in 2028 geen enkel algemeen debat tussen die twee kandidaten gehouden, dan is de voorspelling niet te beoordelen."
+    bron: "Transcripten van de algemene presidentsdebatten van 2028."
+    beslisdatum: 2028-11-07
+    stand: "Het verzet tegen datacenters speelde al mee in de campagne voor de Amerikaanse tussentijdse verkiezingen van 2026, bij politici van beide partijen."
+    stand_bronnen:
+      - {naam: "Data center backlash turns to threats and violence as anger spreads, Newsweek (19 juni 2026)", url: "https://www.newsweek.com/data-center-backlash-threats-violence-anger-spreads-12091889"}
+    kansen: {redactie: 55, duncan: 80}
+    vastgelegd: 2026-12-16
+    status: open
+
+  - id: "2027-03"
+    thema: verzet
+    herkomst: "De Butlerian Jihad, voorwaarde 3, eerste deel (Duncan Panis, 29 november 2026)"
+    uitspraak: "Tussen 2027 en 2030 zijn er in de VS of de EU minstens drie gewelddadige aanvallen op datacenters, AI-bedrijven of hun mensen, gepleegd uit verzet tegen AI."
+    criterium: "Tussen 1 januari 2027 en 31 december 2030 vinden in de VS of de EU minstens drie afzonderlijke aanvallen plaats met brandstichting, explosieven of wapens tegen een datacenter, een AI-bedrijf of mensen die er werken, met materiële schade of letsel. Voor elke aanval bevestigen politie, justitie of de daders zelf dat verzet tegen AI (of tegen datacenters om AI) een motief was. Vandalisme zonder brand, explosief of wapen telt niet."
+    bron: "Berichten van politie of justitie, en berichtgeving van persbureaus en landelijke media die daarnaar verwijzen."
+    beslisdatum: 2030-12-31
+    stand: "In april 2026 werd in de VS een man aangeklaagd voor een aanval met een molotovcocktail op de woning van de topman van een AI-bedrijf. Aanvallen vóór 2027 tellen niet mee."
+    stand_bronnen:
+      - {naam: "Anti-Tech Extremism and the Data Center Challenge, Counter Extremism Project (31 augustus 2026)", url: "https://www.counterextremism.com/blog/anti-tech-extremism-and-data-center-challenge"}
+    kansen: {redactie: 60, duncan: 50}
+    toelichtingen: {duncan: "Drie bevestigde aanvallen is een hoge lat; minstens één voorval acht ik veel waarschijnlijker (zie 2027-23)."}
+    vastgelegd: 2026-12-16
+    status: open
+
+  - id: "2027-04"
+    thema: verzet
+    herkomst: "De Butlerian Jihad, voorwaarde 3, tweede deel (Duncan Panis, 29 november 2026)"
+    uitspraak: "Tussen 2027 en 2030 antwoordt de Amerikaanse federale regering of de regering van een EU-lidstaat op aanvallen of dreiging tegen AI-infrastructuur met surveillance die AI gebruikt."
+    criterium: "Tussen 1 januari 2027 en 31 december 2030 kondigt de federale regering van de VS of de regering van een EU-lidstaat officieel maatregelen aan die (a) uitdrukkelijk verwijzen naar aanvallen, sabotage of dreiging tegen datacenters of AI-bedrijven en (b) AI inzetten voor surveillance of opsporing, bijvoorbeeld camerabewaking met beeldherkenning of automatische analyse van online berichten. Een officiële aankondiging (wettekst, besluit, persbericht van een minister of departement) volstaat."
+    bron: "Officiële publicaties van de regering in kwestie, en berichtgeving van persbureaus die ernaar verwijzen."
+    beslisdatum: 2030-12-31
+    stand: "In mei 2026 waarschuwden Amerikaanse diensten dat het verzet tegen datacenters kan uitgroeien tot gewelddadig 'anti-tech-extremisme'. Een aankondiging van surveillance met AI als antwoord vonden we nog niet."
+    stand_bronnen:
+      - {naam: "Saboter les data centers : l'administration Trump craint l'émergence d'un extrémisme anti-technologique, Le Grand Continent (27 mei 2026)", url: "https://legrandcontinent.eu/fr/2026/05/27/saboter-les-data-centers-ladministration-trump-craint-lemergence-dun-extremisme-anti-technologique/"}
+    kansen: {redactie: 35, duncan: 20}
+    toelichtingen: {duncan: "Hangt af van 2027-03: het is een reactie op aanvallen. Toch lager, omdat net dit een punt is waar veel mensen zich van nature tegen verzetten. In autoritaire regimes is de kans groter, maar die tellen hier niet mee."}
+    vastgelegd: 2026-12-16
+    status: open
+
+  # ---- Voorspellingen van de redactie ----
+
+  - id: "2027-23"
+    thema: verzet
+    herkomst: "De Butlerian Jihad, voorwaarde 3, eerste deel, lagere drempel (Duncan Panis, 16 december 2026)"
+    uitspraak: "Tussen 2027 en 2030 is er in de VS of de EU minstens één gewelddadige aanval op een datacenter, een AI-bedrijf of hun mensen, gepleegd uit verzet tegen AI."
+    criterium: "Tussen 1 januari 2027 en 31 december 2030 vindt in de VS of de EU minstens één aanval plaats met brandstichting, explosieven of wapens tegen een datacenter, een AI-bedrijf of mensen die er werken, met materiële schade of letsel. Politie, justitie of de daders zelf bevestigen dat verzet tegen AI (of tegen datacenters om AI) een motief was. Vandalisme zonder brand, explosief of wapen telt niet."
+    bron: "Berichten van politie of justitie, en berichtgeving van persbureaus en landelijke media die daarnaar verwijzen."
+    beslisdatum: 2030-12-31
+    stand: "In april 2026 werd in de VS een man aangeklaagd voor een aanval met een molotovcocktail op de woning van de topman van een AI-bedrijf. Aanvallen vóór 2027 tellen niet mee."
+    stand_bronnen:
+      - {naam: "Anti-Tech Extremism and the Data Center Challenge, Counter Extremism Project (31 augustus 2026)", url: "https://www.counterextremism.com/blog/anti-tech-extremism-and-data-center-challenge"}
+    kansen: {redactie: 85, duncan: 85}
+    toelichtingen: {duncan: "De periode is lang; ik verwacht zeker één voorval."}
+    vastgelegd: 2026-12-16
+    status: open
+
+  - id: "2027-05"
+    thema: wet
+    uitspraak: "België duidt in 2027 bij wet een markttoezichthouder voor de AI Act aan."
+    criterium: "Vóór 31 december 2027 verschijnt in het Belgisch Staatsblad een wet (of koninklijk besluit) die een of meer markttoezichthouders voor de AI Act aanwijst, zoals artikel 70 van de AI Act vraagt."
+    bron: "Belgisch Staatsblad."
+    beslisdatum: 2027-12-31
+    stand: "Op 15 december 2026 was nog geen toezichthouder officieel aangeduid. Het BIPT zou die rol krijgen voor de verboden toepassingen; de Vlaamse regering vroeg de federale regering in december 2026 om dat snel te regelen."
+    stand_bronnen:
+      - {naam: "Flanders urges Federal Government to enforce ban on nudify apps, The Brussels Times (10 december 2026)", url: "https://www.brusselstimes.com/2444827/flanders-urges-federal-government-to-enforce-ban-on-nudify-apps"}
+    kansen: {redactie: 70, duncan: 80}
+    toelichtingen: {duncan: "De druk zal alleen maar stijgen."}
+    vastgelegd: 2026-12-16
+    status: open
+
+  - id: "2027-06"
+    thema: wet
+    uitspraak: "De regels voor AI met een hoog risico (bijlage III) gelden op 2 december 2027, zonder nieuw uitstel."
+    criterium: "Vóór 2 december 2027 verschijnt in het Publicatieblad van de EU geen verordening die de datum van 2 december 2027 voor de regels over AI-systemen met een hoog risico uit bijlage III van de AI Act verschuift. Verschijnt zo'n verordening wel, dan is de voorspelling niet waar."
+    bron: "Publicatieblad van de Europese Unie (EUR-Lex)."
+    beslisdatum: 2027-12-02
+    stand: "De AI Omnibus (Verordening 2026/1744) verschoof deze regels al van 2 augustus 2026 naar 2 december 2027, met een vaste datum in plaats van een voorwaardelijke."
+    stand_bronnen:
+      - {naam: "EU AI Act High-Risk Deadline Pushed to December 2027, Cloud Security Alliance (8 juli 2026)", url: "https://labs.cloudsecurityalliance.org/research/csa-research-note-eu-ai-act-omnibus-vii-deadline-delay-20260/"}
+    kansen: {redactie: 80, duncan: 60}
+    vastgelegd: 2026-12-16
+    status: open
+
+  - id: "2027-07"
+    thema: wet
+    uitspraak: "In 2027 wordt de eerste boete onder de AI Act publiek gemaakt."
+    criterium: "Vóór 31 december 2027 maakt de Europese Commissie of een nationale autoriteit in een EU-lidstaat publiek bekend dat ze een boete heeft opgelegd op grond van de AI Act (artikelen 99 tot 101). Een aangekondigd onderzoek of een bevel zonder boete telt niet."
+    bron: "Publicaties van de Europese Commissie en van nationale toezichthouders, en berichtgeving die ernaar verwijst."
+    beslisdatum: 2027-12-31
+    stand: "Sinds 2 augustus 2026 kunnen de Commissie en nationale autoriteiten handhaven. Op 29 september 2026 was er volgens een opvolgingssite nog geen enkele boete gepubliceerd."
+    stand_bronnen:
+      - {naam: "EU AI Act Fines in 2026, DecodeTheFuture (nagekeken 29 september 2026)", url: "https://decodethefuture.org/en/eu-ai-act-fines-penalties/"}
+    kansen: {redactie: 40, duncan: 20}
+    toelichtingen: {duncan: "Weinig vertrouwen in de snelheid van de EU."}
+    vastgelegd: 2026-12-16
+    status: open
+
+  - id: "2027-08"
+    thema: wet
+    uitspraak: "De Europese Commissie opent in 2027 een formele procedure tegen OpenAI onder de Digital Services Act."
+    criterium: "Vóór 31 december 2027 kondigt de Europese Commissie de opening aan van formele procedures (artikel 66 DSA) tegen OpenAI over ChatGPT."
+    bron: "Persberichten van de Europese Commissie."
+    beslisdatum: 2027-12-31
+    stand: "Op 31 augustus 2026 duidde de Commissie ChatGPT aan als zeer grote onlinezoekmachine onder de DSA, als eerste AI-chatbot."
+    stand_bronnen:
+      - {naam: "EU places ChatGPT, Reddit and Roblox under strictest digital safety rules, Euronews (31 augustus 2026)", url: "https://www.euronews.com/2026/08/31/eu-places-chatgpt-reddit-and-roblox-under-strictest-digital-safety-rules"}
+    kansen: {redactie: 25, duncan: 15}
+    vastgelegd: 2026-12-16
+    status: open
+
+  - id: "2027-09"
+    thema: gebruik
+    uitspraak: "De volgende imec.digimeter meldt dat minstens de helft van de Vlamingen minstens maandelijks generatieve AI gebruikt."
+    criterium: "De eerste editie van de imec.digimeter die na 1 januari 2027 verschijnt, meldt een aandeel van minstens 50% Vlamingen dat minstens maandelijks generatieve AI gebruikt (dezelfde maat als de 43% in de editie 2025). Verschijnt er vóór 30 juni 2027 geen nieuwe editie, of verandert de maat, dan is de voorspelling niet te beoordelen."
+    bron: "imec.digimeter (imec en UGent)."
+    beslisdatum: 2027-06-30
+    stand: "In de imec.digimeter 2025 (maart 2026) gebruikte 43% van de Vlamingen generatieve AI minstens maandelijks, tegenover 28% een jaar eerder."
+    stand_bronnen:
+      - {naam: "imec.digimeter 2025: AI-gebruik maakt ongeziene sprong, UGent (10 maart 2026)", url: "https://www.ugent.be/mict/nl/actueel/nieuws/digimeter2025"}
+      - {naam: "Digimeter: ruim 4 op de 10 Vlamingen gebruiken AI-tools minstens maandelijks, VRT NWS (6 maart 2026)", url: "https://www.vrt.be/vrtnws/nl/2026/03/06/digimeter-2026-ai-in-vlaanderen-sterke-groei-vraagtekens/"}
+    kansen: {redactie: 75, duncan: 90}
+    vastgelegd: 2026-12-16
+    status: open
+
+  - id: "2027-10"
+    thema: gebruik
+    uitspraak: "De volgende imec.digimeter meldt dat minstens 55% van de Vlamingen minstens maandelijks generatieve AI gebruikt."
+    criterium: "De eerste editie van de imec.digimeter die na 1 januari 2027 verschijnt, meldt een aandeel van minstens 55% Vlamingen dat minstens maandelijks generatieve AI gebruikt (dezelfde maat als de 43% in de editie 2025). Verschijnt er vóór 30 juni 2027 geen nieuwe editie, of verandert de maat, dan is de voorspelling niet te beoordelen."
+    bron: "imec.digimeter (imec en UGent)."
+    beslisdatum: 2027-06-30
+    stand: "Zie 2027-09: 43% in de editie 2025, 28% in de editie 2024."
+    stand_bronnen:
+      - {naam: "imec.digimeter 2025: AI-gebruik maakt ongeziene sprong, UGent (10 maart 2026)", url: "https://www.ugent.be/mict/nl/actueel/nieuws/digimeter2025"}
+      - {naam: "Digimeter: ruim 4 op de 10 Vlamingen gebruiken AI-tools minstens maandelijks, VRT NWS (6 maart 2026)", url: "https://www.vrt.be/vrtnws/nl/2026/03/06/digimeter-2026-ai-in-vlaanderen-sterke-groei-vraagtekens/"}
+    kansen: {redactie: 45, duncan: 60}
+    vastgelegd: 2026-12-16
+    status: open
+
+  - id: "2027-11"
+    thema: gebruik
+    uitspraak: "Volgens Statbel gebruikt in 2027 minstens 60% van de Belgische ondernemingen met 10 of meer werknemers AI."
+    criterium: "De ICT-enquête van Statbel voor 2027 meldt dat minstens 60% van de ondernemingen met 10 of meer werkzame personen minstens één AI-technologie gebruikt. Publiceert Statbel dat cijfer niet vóór 31 december 2027, dan is de voorspelling niet te beoordelen."
+    bron: "Statbel, enquête naar het gebruik van ICT en e-commerce bij ondernemingen."
+    beslisdatum: 2027-12-31
+    stand: "In 2026 was het 50,3%, tegenover 34,5% in 2025 en 24,7% in 2024."
+    stand_bronnen:
+      - {naam: "Statbel: half of Belgian companies use AI, twice as many as in 2024, ITdaily (december 2026)", url: "https://itdaily.com/blogs/software/belgian-companies-ai-use-statbel/"}
+    kansen: {redactie: 55, duncan: 75}
+    vastgelegd: 2026-12-16
+    status: open
+
+  - id: "2027-12"
+    thema: werk
+    uitspraak: "In de VS worden in 2027 meer ontslagen aangekondigd met AI als reden dan in 2026."
+    criterium: "Het jaartotaal 2027 van aangekondigde ontslagen met artificiële intelligentie als reden is volgens Challenger, Gray & Christmas hoger dan hun jaartotaal 2026."
+    bron: "Maandrapporten van Challenger, Gray & Christmas (rapport over december 2027, verschijnt begin januari 2028)."
+    beslisdatum: 2028-01-31
+    stand: "Tot en met november 2026 telde Challenger 142.393 aangekondigde ontslagen met AI als reden, 160% meer dan in dezelfde periode van 2025."
+    stand_bronnen:
+      - {naam: "AI job cuts near 21,000, the highest monthly total since May, HCAMag (december 2026)", url: "https://www.hcamag.com/us/specialization/recruitment/ai-job-cuts-near-21000-the-highest-monthly-total-since-may/600171"}
+    kansen: {redactie: 65, duncan: 85}
+    vastgelegd: 2026-12-16
+    status: open
+
+  - id: "2027-13"
+    thema: werk
+    uitspraak: "In 2027 kondigt een onderneming in België een collectief ontslag van minstens 200 banen aan, met AI uitdrukkelijk als reden."
+    criterium: "Tussen 1 januari en 31 december 2027 kondigt een onderneming in België een voornemen tot collectief ontslag (procedure-Renault) aan voor minstens 200 banen in België, en noemt de onderneming in haar aankondiging AI of automatisering met AI uitdrukkelijk als reden, volgens Belga, VRT NWS, De Tijd of Le Soir."
+    bron: "Belga, VRT NWS, De Tijd, Le Soir; statistieken collectief ontslag van de FOD Werkgelegenheid."
+    beslisdatum: 2027-12-31
+    stand: "Proximus kondigde in 2026 aan tegen 2030 zo'n 1.200 banen te schrappen in een herstructurering waarin AI een rol speelt. In de eerste helft van 2026 kondigden 63 bedrijfseenheden in België een voornemen tot collectief ontslag aan."
+    stand_bronnen:
+      - {naam: "Proximus to cut 1,200 jobs by 2030 as AI efficiency drive, People Matters (2 maart 2026)", url: "https://www.peoplematters.in/news/strategic-hr/proximus-to-cut-1200-jobs-by-2030-as-ai-efficiency-drive-48609"}
+      - {naam: "Collectief ontslag januari tot juni 2026, FOD Werkgelegenheid", url: "https://werk.belgie.be/sites/default/files/content/statistics/Herstructureringen/Collectief%20ontslag%20januari%20-%20juni%202026.pdf"}
+    kansen: {redactie: 50, duncan: 70}
+    vastgelegd: 2026-12-16
+    status: open
+
+  - id: "2027-14"
+    thema: modellen
+    uitspraak: "METR meet in 2027 bij een AI-model een tijdshorizon van minstens 160 uur (een werkmaand)."
+    criterium: "Vóór 31 december 2027 publiceert METR voor minstens één model een 50%-tijdshorizon (de taakduur die het model in de helft van de gevallen zelf afwerkt) van minstens 160 uur, als centrale standaardschatting in zijn eigen hoofdoverzicht. Publiceert METR in 2027 geen tijdshorizons meer, dan is de voorspelling niet te beoordelen."
+    bron: "Publicaties van METR (metr.org)."
+    beslisdatum: 2027-12-31
+    stand: "Op 20 november 2026 schatte METR GPT-6 Astra op 40 uur en Claude Opus 5.5 op 39 uur, met een zeer brede foutenmarge (95%-interval van ongeveer 12 uur tot meer dan 1.000 uur). De duur verdubbelde ongeveer elke 3,6 maanden."
+    stand_bronnen:
+      - {naam: "AI R&D-relevant model capabilities are improving rapidly and are getting harder to measure, METR (20 november 2026)", url: "https://metr.org/blog/2026-11-20-q4-2026-capability-update/"}
+    kansen: {redactie: 70, duncan: 90}
+    vastgelegd: 2026-12-16
+    status: open
+
+  - id: "2027-15"
+    thema: modellen
+    uitspraak: "METR meet in 2027 bij een AI-model een tijdshorizon van minstens 1.000 uur."
+    criterium: "Vóór 31 december 2027 publiceert METR voor minstens één model een 50%-tijdshorizon van minstens 1.000 uur, als centrale standaardschatting in zijn eigen hoofdoverzicht. Publiceert METR in 2027 geen tijdshorizons meer, dan is de voorspelling niet te beoordelen."
+    bron: "Publicaties van METR (metr.org)."
+    beslisdatum: 2027-12-31
+    stand: "Zie 2027-14: 40 uur voor het beste model op 20 november 2026."
+    stand_bronnen:
+      - {naam: "AI R&D-relevant model capabilities are improving rapidly and are getting harder to measure, METR (20 november 2026)", url: "https://metr.org/blog/2026-11-20-q4-2026-capability-update/"}
+    kansen: {redactie: 25, duncan: 50}
+    vastgelegd: 2026-12-16
+    status: open
+
+  - id: "2027-16"
+    thema: modellen
+    uitspraak: "Op 31 december 2027 staat een open-gewichtsmodel in de top 10 van de Text Arena."
+    criterium: "Op 31 december 2027 (of de eerste stand daarna) staat in het algemene klassement van de Text Arena (arena.ai, vroeger LMArena) minstens één model met openbaar downloadbare gewichten op rang 10 of hoger."
+    bron: "Text Arena, algemeen klassement (arena.ai)."
+    beslisdatum: 2027-12-31
+    stand: "Met gegevens tot november 2026 stond het beste open-gewichtsmodel (Kimi K3) op rang 22 van het algemene klassement."
+    stand_bronnen:
+      - {naam: "LMArena Text Leaderboard, open models, llmrun.dev (gegevens tot november 2026)", url: "https://llmrun.dev/benchmark/lmarena-text"}
+    kansen: {redactie: 30, duncan: 40}
+    vastgelegd: 2026-12-16
+    status: open
+
+  - id: "2027-17"
+    thema: modellen
+    uitspraak: "Op 31 december 2027 staat een model van een Europees bedrijf in de top 20 van de Text Arena."
+    criterium: "Op 31 december 2027 (of de eerste stand daarna) staat in het algemene klassement van de Text Arena minstens één model van een bedrijf met hoofdzetel in de EU op rang 20 of hoger."
+    bron: "Text Arena, algemeen klassement (arena.ai)."
+    beslisdatum: 2027-12-31
+    stand: "Mistral Large 3 stond op 22 november 2026 op rang 147 van 427 in het Engelstalige klassement. Geen enkel Europees model staat in de buurt van de top 20."
+    stand_bronnen:
+      - {naam: "Mistral Large 3, Text Arena (stand 22 november 2026)", url: "https://arena.ai/leaderboard/chat/text/english/models/mistral-large-3-ioin"}
+    kansen: {redactie: 8, duncan: 5}
+    vastgelegd: 2026-12-16
+    status: open
+
+  - id: "2027-18"
+    thema: bedrijven
+    uitspraak: "OpenAI gaat in 2027 naar de beurs."
+    criterium: "Vóór 31 december 2027 worden aandelen van OpenAI (of van de holding waarin het zit) voor het eerst verhandeld op een publieke effectenbeurs."
+    bron: "Berichtgeving van persbureaus en financiële media; de beurs in kwestie."
+    beslisdatum: 2027-12-31
+    stand: "OpenAI diende in juni 2026 vertrouwelijk een ontwerpprospectus in. Topmensen noemden 2027 het waarschijnlijkste jaar voor de beursgang; volgens Business Insider mikt het bedrijf op de eerste helft van 2027."
+    stand_bronnen:
+      - {naam: "OpenAI will be ready for an IPO in 2027, says Greg Brockman, The Next Web (5 november 2026)", url: "https://thenextweb.com/news/openai-ipo-2027-brockman-enterprise-revenue"}
+    kansen: {redactie: 65, duncan: 80}
+    vastgelegd: 2026-12-16
+    status: open
+
+  - id: "2027-19"
+    thema: bedrijven
+    uitspraak: "De EU maakt vóór 1 juli 2027 bekend welke consortia de eerste AI-gigafabrieken bouwen."
+    criterium: "Vóór 30 juni 2027 maken de Europese Commissie of EuroHPC JU publiek bekend welke consortia geselecteerd zijn in de oproep voor AI-gigafabrieken van 30 juli 2026."
+    bron: "Persberichten van de Europese Commissie en EuroHPC JU."
+    beslisdatum: 2027-06-30
+    stand: "De oproep sloot op 12 november 2026. De Commissie verwacht de beslissingen begin 2027 en de start van de bouw in 2027. Het plan liep al eerder vertraging op."
+    stand_bronnen:
+      - {naam: "EuroHPC Joint Undertaking launches the AI Gigafactories call (30 juli 2026)", url: "https://www.eurohpc-ju.europa.eu/eurohpc-joint-undertaking-launches-ai-gigafactories-call-2026-07-30_en"}
+    kansen: {redactie: 60, duncan: 40}
+    toelichtingen: {duncan: "Weinig vertrouwen in de snelheid van de EU."}
+    vastgelegd: 2026-12-16
+    status: open
+
+  - id: "2027-20"
+    thema: verzet
+    uitspraak: "In België vindt in 2027 een betoging tegen AI of datacenters plaats met minstens 500 deelnemers."
+    criterium: "Tussen 1 januari en 31 december 2027 vindt in België een betoging plaats waarvan het hoofddoel verzet tegen AI of tegen (AI-)datacenters is, met minstens 500 deelnemers volgens Belga, VRT NWS, De Standaard, De Tijd, Le Soir of RTBF. Bij verschillende tellingen geldt de laagste."
+    bron: "Belga, VRT NWS, De Standaard, De Tijd, Le Soir, RTBF."
+    beslisdatum: 2027-12-31
+    stand: "Begin november 2026 waren er acties tegen datacenters in een tiental Europese steden, waaronder Amsterdam. Een grote betoging tegen AI in België vonden we in 2026 niet."
+    stand_bronnen:
+      - {naam: "Days of Action against data centers, netzpolitik.org (10 november 2026)", url: "https://netzpolitik.org/2026/days-of-action-against-data-centers-taking-on-ai-capitalism-and-ecological-harm/"}
+    kansen: {redactie: 20, duncan: 64}
+    toelichtingen: {duncan: "Als 2027-13 uitkomt 80%, anders 25%. Gewogen met mijn 70% voor 2027-13 wordt dat 64%."}
+    vastgelegd: 2026-12-16
+    status: open
+
+  - id: "2027-21"
+    thema: onderwijs
+    uitspraak: "De vijf Vlaamse universiteiten publiceren in 2027 hun gezamenlijke AI-aanpak voor het onderwijs."
+    criterium: "Vóór 31 december 2027 publiceren de vijf Vlaamse universiteiten of de Vlaamse regering het gezamenlijke kader of de gezamenlijke strategie voor AI in het onderwijs waartoe minister Demir in juni 2026 opdracht gaf, als publiek document."
+    bron: "Websites van de Vlaamse regering, het departement Onderwijs en de vijf universiteiten; berichtgeving van Belga en VRT NWS."
+    beslisdatum: 2027-12-31
+    stand: "In juni 2026 maakte de Vlaamse regering 10 miljoen euro vrij en vroeg ze de vijf universiteiten een gezamenlijke aanpak voor AI in het onderwijs uit te werken."
+    stand_bronnen:
+      - {naam: "Minister Demir maakt 10 miljoen euro vrij om onderwijs met AI te leren omgaan, VRT NWS (11 juni 2026)", url: "https://www.vrt.be/vrtnws/nl/2026/06/11/vlaamse-universiteiten-krijgen-10-miljoen-euro-om-ai-beleid-voor/"}
+    kansen: {redactie: 55, duncan: 40}
+    toelichtingen: {duncan: "Dit werkt traag."}
+    vastgelegd: 2026-12-16
+    status: open
+
+  - id: "2027-22"
+    thema: onderwijs
+    uitspraak: "Vlaanderen verbiedt of beperkt in 2027 bij besluit of decreet het gebruik van AI-chatbots door leerlingen op school."
+    criterium: "Vóór 31 december 2027 keurt de Vlaamse regering of het Vlaams Parlement een besluit of decreet goed dat het gebruik van AI-chatbots door leerlingen in het basis- of secundair onderwijs verbiedt of algemeen beperkt (zoals het smartphoneverbod). Richtlijnen of aanbevelingen zonder bindende regel tellen niet."
+    bron: "Belgisch Staatsblad, beslissingen van de Vlaamse regering, Vlaams Parlement."
+    beslisdatum: 2027-12-31
+    stand: "De minister zei in 2026 dat kinderen beschermen niet betekent dat AI buiten de schoolpoort moet blijven, en dat scholen autonomie houden."
+    stand_bronnen:
+      - {naam: "Minister Demir maakt 10 miljoen euro vrij om onderwijs met AI te leren omgaan, VRT NWS (11 juni 2026)", url: "https://www.vrt.be/vrtnws/nl/2026/06/11/vlaamse-universiteiten-krijgen-10-miljoen-euro-om-ai-beleid-voor/"}
+    kansen: {redactie: 10, duncan: 5}
+    vastgelegd: 2026-12-16
+    status: open

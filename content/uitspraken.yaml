@@ -1,0 +1,121 @@
+# Uitsprakenregister (bouwplan B44). Staat op /voorspellingen, onder het voorspellingsregister.
+# Wat bekende mensen en instellingen over de toekomst van AI zeggen, met datum en bron, en wat wij op de
+# beslisdatum nakijken. Geen score: zij gaven geen kans, dus een Brier-score zou niets zeggen.
+#
+# Regels:
+# - Alleen uitspraken met een datum, een herkenbare termijn en een bron die de uitspraak zelf weergeeft.
+# - `gezegd` is onze weergave in het Nederlands. `citaat` (optioneel) is een kort citaat in de oorspronkelijke
+#   taal, hoogstens twaalf woorden.
+# - `nakijken` zegt wat wij op de beslisdatum controleren. Is de uitspraak te vaag om na te kijken, dan zeggen we
+#   dat ook (status niet-te-beoordelen, met uitleg).
+# - Status: open | uitgekomen | niet-uitgekomen | niet-te-beoordelen. Bij een andere status dan open hoort een
+#   oordeel (datum, toelichting, bron).
+# - Wie of wat de uitspraak deed, staat erbij; we beoordelen de uitspraak, niet de persoon.
+
+uitspraken:
+
+  - id: U01
+    wie: "Sam Altman"
+    rol: "topman van OpenAI"
+    datum: 2025-06-10
+    gezegd: "In 2027 kunnen er robots komen die taken in de echte wereld uitvoeren."
+    citaat: "robots that can do tasks in the real world"
+    nakijken: "Is op 31 december 2027 een humanoïde of andere algemeen inzetbare robot te koop of in betaalde inzet bij klanten buiten de bedrijven van de maker, die zijn taken zelf uitvoert (niet op afstand bestuurd)?"
+    beslisdatum: 2027-12-31
+    bron: {naam: "Sam Altman, The Gentle Singularity (10 juni 2025)", url: "https://blog.samaltman.com/the-gentle-singularity"}
+    status: open
+
+  - id: U02
+    wie: "Dario Amodei"
+    rol: "topman van Anthropic"
+    datum: 2025-01-21
+    gezegd: "AI is mogelijk in 2027, of niet veel later, beter dan bijna alle mensen in bijna alles. Hij zei er zelf bij dat het ook langer kan duren."
+    citaat: "Better than almost all humans at almost everything."
+    nakijken: "Zeggen onafhankelijke meetinstanties (METR, Epoch AI, het International AI Safety Report) eind 2027 dat AI-systemen beter presteren dan de meeste mensen op de meeste taken die ze meten? Lukt het niet om dat vast te stellen, dan wordt het niet te beoordelen."
+    beslisdatum: 2027-12-31
+    bron: {naam: "Anthropic chief says AI could surpass almost all humans at almost everything shortly after 2027, Ars Technica (22 januari 2025)", url: "https://arstechnica.com/ai/2025/01/anthropic-chief-says-ai-could-surpass-almost-all-humans-at-almost-everything-shortly-after-2027/"}
+    status: open
+
+  - id: U03
+    wie: "Elon Musk"
+    rol: "topman van Tesla en xAI"
+    datum: 2026-01-22
+    gezegd: "Tesla verkoopt zijn humanoïde robot Optimus tegen eind 2027 aan het publiek."
+    nakijken: "Kan een particulier vóór 31 december 2027 een Optimus bestellen, met een prijs en een leverdatum?"
+    beslisdatum: 2027-12-31
+    bron: {naam: "Elon Musk says Tesla will likely sell humanoid robots by end of next year, Fox Business (22 januari 2026)", url: "https://www.foxbusiness.com/economy/elon-musk-says-tesla-likely-sell-humanoid-robots-end-next-year"}
+    status: open
+
+  - id: U04
+    wie: "Elon Musk"
+    rol: "topman van Tesla en xAI"
+    datum: 2026-01-22
+    gezegd: "Er is mogelijk eind 2026, en uiterlijk in 2027, AI die slimmer is dan elk mens."
+    nakijken: "Zoals U02: zeggen onafhankelijke meetinstanties eind 2027 dat een AI-systeem beter presteert dan de beste mensen op de taken die ze meten? Lukt het niet om dat vast te stellen, dan wordt het niet te beoordelen."
+    beslisdatum: 2027-12-31
+    bron: {naam: "Elon Musk Says Tesla Will Sell Humanoid Robots to Public by Late 2027, PYMNTS (22 januari 2026)", url: "https://www.pymnts.com/?p=3411966"}
+    status: open
+
+  - id: U05
+    wie: "Mustafa Suleyman"
+    rol: "topman van Microsoft AI"
+    datum: 2026-02-13
+    gezegd: "De meeste taken van wie achter een computer werkt (juristen, boekhouders, projectleiders, marketeers) zijn binnen 12 tot 18 maanden volledig door AI geautomatiseerd."
+    nakijken: "Meldt een onafhankelijke meting van het gebruik van AI op het werk (bijvoorbeeld van de OESO, Eurostat of een universiteit) in augustus 2027 dat de meeste taken in die beroepen volledig door AI worden uitgevoerd?"
+    beslisdatum: 2027-08-13
+    bron: {naam: "Microsoft AI chief gives it 18 months for all white-collar work to be automated by AI, Fortune (13 februari 2026)", url: "https://fortune.com/2026/02/13/when-will-ai-kill-white-collar-office-jobs-18-months-microsoft-mustafa-suleyman/"}
+    status: open
+
+  - id: U06
+    wie: "OpenAI (Sam Altman en Jakub Pachocki)"
+    rol: "AI-bedrijf"
+    datum: 2025-10-28
+    gezegd: "OpenAI heeft tegen september 2026 een geautomatiseerde 'onderzoeksstagiair' die onderzoekstaken van een paar dagen uitvoert onder menselijke leiding."
+    nakijken: "Zegt OpenAI het doel gehaald te hebben, en bevestigt een onafhankelijke partij dat?"
+    beslisdatum: 2026-09-30
+    bron: {naam: "Sam Altman says OpenAI will have a legitimate AI researcher by 2028, TechCrunch (28 oktober 2025)", url: "https://techcrunch.com/2025/10/28/sam-altman-says-openai-will-have-a-legitimate-ai-researcher-by-2028/"}
+    status: niet-te-beoordelen
+    oordeel:
+      datum: 2026-12-15
+      toelichting: "OpenAI meldde begin september 2026 dat het doel gehaald is, en Altman herhaalde dat op DevDay. Een onafhankelijke controle van dat systeem vonden we niet. Volgens de maker gehaald, niet na te gaan."
+      bron: {naam: "OpenAI says it reached its goal of creating an automated research intern, Engadget (september 2026)", url: "https://engadget.com/2251859/openai-says-it-reached-its-goal-of-creating-an-automated-research-intern/"}
+
+  - id: U07
+    wie: "OpenAI (Sam Altman en Jakub Pachocki)"
+    rol: "AI-bedrijf"
+    datum: 2025-10-28
+    gezegd: "OpenAI heeft tegen maart 2028 een volledig geautomatiseerde AI-onderzoeker die zelfstandig grotere onderzoeksprojecten uitvoert."
+    nakijken: "Zegt OpenAI vóór 31 maart 2028 het doel gehaald te hebben, en bevestigt een onafhankelijke partij (METR, het Amerikaanse of Britse AI-veiligheidsinstituut) dat het systeem zelfstandig onderzoeksprojecten afwerkt?"
+    beslisdatum: 2028-03-31
+    bron: {naam: "Sam Altman says OpenAI will have a legitimate AI researcher by 2028, TechCrunch (28 oktober 2025)", url: "https://techcrunch.com/2025/10/28/sam-altman-says-openai-will-have-a-legitimate-ai-researcher-by-2028/"}
+    status: open
+
+  - id: U08
+    wie: "Greg Brockman"
+    rol: "voorzitter van OpenAI"
+    datum: 2026-11-04
+    gezegd: "Op de vraag of OpenAI volgend jaar klaar is voor een beursgang, antwoordde hij dat hij dat denkt. Een datum is er niet."
+    nakijken: "Worden aandelen van OpenAI vóór 31 december 2027 op een publieke beurs verhandeld? (Zie ook voorspelling 2027-18.)"
+    beslisdatum: 2027-12-31
+    bron: {naam: "OpenAI will be ready for an IPO in 2027, says Greg Brockman, The Next Web (5 november 2026)", url: "https://thenextweb.com/news/openai-ipo-2027-brockman-enterprise-revenue"}
+    status: open
+
+  - id: U09
+    wie: "Europese Commissie"
+    rol: "EU-instelling"
+    datum: 2026-07-30
+    gezegd: "De bouw van de eerste AI-gigafabriek in de EU start in 2027."
+    nakijken: "Melden de Commissie, EuroHPC JU of het geselecteerde consortium vóór 31 december 2027 dat de bouw van een AI-gigafabriek uit de oproep van juli 2026 begonnen is?"
+    beslisdatum: 2027-12-31
+    bron: {naam: "AI Gigafactories, Europese Commissie (tijdlijn)", url: "https://commission.europa.eu/topics/competitiveness/competitiveness-coordination-tool-projects/ai-gigafactories_sl"}
+    status: open
+
+  - id: U10
+    wie: "AI Futures Project (de auteurs van AI 2027)"
+    rol: "onderzoeksgroep"
+    datum: 2026-11-10
+    gezegd: "Alle voorspellers van de groep verwachten in 2027 een 'Superhuman AI Researcher': AI die het werk van de beste AI-onderzoeker veel sneller doet, als niemand bewust vertraagt. Een jaar eerder schoven ze hun verwachtingen nog op naar later."
+    nakijken: "Zeggen de auteurs eind 2027 zelf dat die drempel bereikt is, en bevestigt een onafhankelijke partij dat AI-onderzoek bij een AI-bedrijf grotendeels door AI gebeurt? Zonder die bevestiging: niet te beoordelen."
+    beslisdatum: 2027-12-31
+    bron: {naam: "Q3.5 Timelines Update: Looks Like the Intelligence Explosion Will Happen in 2027 After All, AI Futures Project (10 november 2026)", url: "https://blog.aifutures.org/p/q35-timelines-update-looks-like-the"}
+    status: open

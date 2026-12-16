@@ -1,0 +1,245 @@
+---
+// Voorspellingsregister (bouwplan B44). Gegevens: content/voorspellingen/<jaar>.yaml (+ .slot.json) en
+// content/uitspraken.yaml; lib: src/lib/voorspellingen.ts; vastleggen: pipeline/voorspellingen.py.
+import Basis from "../layouts/Basis.astro";
+import WerkteDit from "../components/WerkteDit.astro";
+import { datumLeesbaar } from "../lib/edities";
+import { SITE_URL, uitgever } from "../lib/seo";
+import {
+  register, zichtbaar, uitkomsten, brier, kalibratie, toonScore, uitspraken, zelftest,
+  STATUS_LABEL, UITSPRAAK_LABEL, MIN_BEOORDEELD, KANS_MIN, KANS_MAX,
+} from "../lib/voorspellingen";
+
+const r = register(2027);
+const lijst = zichtbaar(r);
+const concepten = lijst.some((v) => !v.vastgelegd);
+const open = lijst.filter((v) => v.status === "open");
+const beoordeeld = lijst.filter((v) => v.status !== "open");
+const perThema = Object.entries(r.themas)
+  .map(([id, naam]) => ({ id, naam, items: open.filter((v) => v.thema === id) }))
+  .filter((t) => t.items.length > 0);
+const scores = r.deelnemers.map((d) => {
+  const rijen = uitkomsten(lijst, d.id);
+  return { d, n: rijen.length, brier: brier(rijen), bakken: kalibratie(rijen), toon: toonScore(rijen.length) };
+});
+const tests = zelftest();
+const us = uitspraken();
+const essay = "https://duncanpanis.be/geschriften/butlerian-jihad/";
+const komma = (x: number, d = 3) => x.toFixed(d).replace(".", ",");
+const naamVan = (id: string) => r.deelnemers.find((d) => d.id === id)!.naam;
+const url = `${SITE_URL}/voorspellingen`;
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": url,
+  url,
+  name: "Voorspellingen: wat verwachten we van AI in 2027, en hadden we gelijk?",
+  description: "Een openbaar register van voorspellingen over AI, met kansen, vooraf vastgelegde criteria en een eerlijke afrekening.",
+  inLanguage: "nl-BE",
+  publisher: { "@id": uitgever["@id"], "@type": "NewsMediaOrganization", name: uitgever.name },
+};
+// Kalibratiegrafiek: 0-100 op beide assen, 200 px.
+const G = 200;
+const X0 = 30, Y0 = 18;
+const xy = (kans: number, waar: number) => [X0 + kans * G, Y0 + G - waar * G];
+---
+
+<Basis
+  titel="Voorspellingen"
+  beschrijving="Wat verwacht AI Ontcijferd van AI in 2027? Elke voorspelling met een kans, een vooraf vastgelegd criterium en een bron die beslist. En aan het eind van het jaar een eerlijke afrekening."
+  schema={schema}
+  bron="content/voorspellingen/2027.yaml"
+>
+  <section class="rij sectie">
+    <div class="kantlijn">
+      <p>Register {r.jaar}<br />{lijst.length} voorspellingen<br />{us.length} uitspraken van anderen</p>
+    </div>
+    <div class="proza">
+      <h1 style="margin-top:0">Voorspellingen</h1>
+      <p class="lead">
+        <span class="markeer">Wie over de toekomst van AI schrijft, moet afgerekend kunnen worden.</span> Hier staat wat wij
+        verwachten, met een kans, en hoe we achteraf beslissen of het klopte.
+      </p>
+      <p>
+        Elke voorspelling ligt vast vóór het jaar begint: de uitspraak, de kans, het criterium en de bron die beslist.
+        Daarna veranderen we er niets meer aan. Eind {r.jaar} rekenen we af, ook als we ernaast zaten. Dat is het hele punt.
+      </p>
+      {concepten && (
+        <p class="vs-melding"><strong>Concept.</strong> Deze voorspellingen zijn nog niet vastgelegd. Alleen zichtbaar bij het nakijken.</p>
+      )}
+      {lijst.length === 0 && (
+        <p class="vs-melding"><strong>Nog niet vastgelegd.</strong> De eerste lading voorspellingen voor {r.jaar} wordt vóór 1 januari {r.jaar} vastgelegd en verschijnt dan hier.</p>
+      )}
+    </div>
+  </section>
+
+  <section class="rij sectie" aria-labelledby="spelregels">
+    <div class="kantlijn"><p class="kantlijn-kop">Spelregels</p></div>
+    <div class="proza">
+      <h2 id="spelregels" style="margin-top:0">Zo werkt het</h2>
+      <ol class="vs-regels">
+        <li><strong>Een uitspraak die waar of niet waar wordt.</strong> Geen "AI verandert alles", wel "België duidt in 2027 bij wet een toezichthouder aan".</li>
+        <li><strong>Een kans, geen zekerheid.</strong> Tussen {KANS_MIN}% en {KANS_MAX}%. Wie 70% zegt, verwacht dat zeven op de tien van zulke voorspellingen uitkomen, en drie niet.</li>
+        <li><strong>Vooraf beslist hoe we beslissen.</strong> Elk criterium is zo geschreven dat twee mensen los van elkaar tot hetzelfde oordeel komen, met een bron die beslist. Woorden als "veel" of "waarschijnlijk" weigert de site.</li>
+        <li><strong>Vastgelegd is vastgelegd.</strong> Na het vastleggen weigert de site elke wijziging aan uitspraak, kans of criterium. Bijstellen kan alleen met een nieuwe voorspelling, met een nieuwe datum. De vingerafdruk onderaan toont dat er niets geschoven is.</li>
+        <li><strong>Drie uitkomsten.</strong> Waar, niet waar, of niet te beoordelen (als de bron er niet komt of de maat verandert). Niet te beoordelen telt niet mee in de score.</li>
+        <li><strong>Een eerlijke score.</strong> We tonen de Brier-score: het gemiddelde van het kwadraat van het verschil tussen kans en uitkomst. 0 is perfect, wie altijd 50% zegt haalt 0,25. Pas vanaf {MIN_BEOORDEELD} beoordeelde voorspellingen, want minder zegt niets.</li>
+        <li><strong>Wat dit niet is.</strong> Geen wedstrijd en geen wetenschap: een paar dozijn voorspellingen van één redactie. Het toont of onze inschattingen ergens op slaan, niet hoe de toekomst wordt.</li>
+      </ol>
+      <p>
+        <strong>Wie voorspelt.</strong> {r.deelnemers.map((d, i) => <>{i > 0 && " "}<em>{d.naam}</em>, {d.uitleg}</>)}
+      </p>
+      <p>
+        <strong>Waar het begon.</strong> Vijf voorspellingen (2027-01 tot 2027-04 en 2027-23) komen uit het essay <a href={essay}>De Butlerian Jihad</a> van
+        Duncan Panis, dat drie voorwaarden noemde waaronder het verzet tegen AI tussen 2027 en 2030 escaleert. Hier zijn ze meetbaar gemaakt.
+      </p>
+    </div>
+  </section>
+
+  {perThema.length > 0 && (
+    <section class="rij sectie" aria-labelledby="open">
+      <div class="kantlijn"><p class="kantlijn-kop">Open</p><p>{open.length} voorspellingen</p></div>
+      <div>
+        <h2 id="open" style="margin-top:0">Wat we verwachten</h2>
+        {perThema.map((t) => (
+          <div class="vs-thema">
+            <h3 id={`thema-${t.id}`}>{t.naam}</h3>
+            {t.items.map((v) => (
+              <article class="vs-kaart" id={v.id}>
+                <p class="vs-uitspraak"><span class="meta">{v.id}</span> {v.uitspraak}</p>
+                <div class="vs-kansen">
+                  {r.deelnemers.map((d) => {
+                    const k = v.kansen[d.id];
+                    return (
+                      <div class="vs-kans">
+                        <span class="vs-wie">{d.naam}</span>
+                        {typeof k === "number" ? (
+                          <span class="vs-balk" aria-label={`${d.naam}: ${k}%`}><span style={`width:${k}%`}></span><strong>{k}%</strong></span>
+                        ) : (
+                          <span class="meta">geen kans gegeven</span>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+                {v.toelichtingen && Object.entries(v.toelichtingen).map(([d, t]) => (
+                  <p class="vs-toelichting"><strong>{naamVan(d)}:</strong> {t}</p>
+                ))}
+                <p class="meta">Beslist op {datumLeesbaar(v.beslisdatum)}{v.vastgelegd && <> · vastgelegd op {datumLeesbaar(v.vastgelegd)}</>}{v.herkomst && <> · {v.herkomst}</>}</p>
+                <details class="vs-details">
+                  <summary>Hoe we beslissen, en hoe het er nu voor staat</summary>
+                  <p><strong>Criterium.</strong> {v.criterium}</p>
+                  <p><strong>Wat beslist.</strong> {v.bron}</p>
+                  {v.stand && <p><strong>Stand bij vastlegging.</strong> {v.stand}</p>}
+                  <p class="meta">{v.stand_bronnen.map((b, i) => <>{i > 0 && " · "}<a href={b.url}>{b.naam}</a></>)}</p>
+                </details>
+              </article>
+            ))}
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <section class="rij sectie" aria-labelledby="afrekening">
+    <div class="kantlijn"><p class="kantlijn-kop">Afrekening</p><p>{beoordeeld.length} beoordeeld</p></div>
+    <div>
+      <h2 id="afrekening" style="margin-top:0">Hadden we gelijk?</h2>
+      {beoordeeld.length === 0 ? (
+        <p>Nog niets beoordeeld. De meeste voorspellingen worden beslist op 31 december {r.jaar}; wat eerder beslist wordt, verschijnt hier zodra de bron er is.</p>
+      ) : (
+        <ul class="vs-beoordeeld">
+          {beoordeeld.map((v) => (
+            <li id={v.id}>
+              <p><span class:list={["vs-label", { "vs-label-waar": v.status === "waar" }]}>{STATUS_LABEL[v.status]}</span> <span class="meta">{v.id}</span> {v.uitspraak}</p>
+              <p class="meta">{r.deelnemers.map((d, i) => <>{i > 0 && " · "}{d.naam}: {typeof v.kansen[d.id] === "number" ? `${v.kansen[d.id]}%` : "geen kans"}</>)}</p>
+              {v.oordeel && <p>{v.oordeel.toelichting} <span class="meta">({datumLeesbaar(v.oordeel.datum)}{v.oordeel.bron && <> · <a href={v.oordeel.bron.url}>{v.oordeel.bron.naam}</a></>})</span></p>}
+            </li>
+          ))}
+        </ul>
+      )}
+      <h3>Score per deelnemer</h3>
+      <table class="vs-tabel">
+        <thead><tr><th>Wie</th><th>Beoordeeld</th><th>Brier-score</th></tr></thead>
+        <tbody>
+          {scores.map((s) => (
+            <tr><td>{s.d.naam}</td><td>{s.n}</td><td>{s.toon && s.brier !== null ? komma(s.brier) : `vanaf ${MIN_BEOORDEELD} beoordeelde`}</td></tr>
+          ))}
+        </tbody>
+      </table>
+      <p class="meta">Ter vergelijking: wie op alles 50% zegt, haalt 0,250. Lager is beter.</p>
+      {scores.filter((s) => s.toon).map((s) => (
+        <figure class="vs-kalibratie">
+          <svg viewBox={`0 0 ${G + X0 + 18} ${G + Y0 + 34}`} width={G + X0 + 18} height={G + Y0 + 34} role="img" aria-label={`Kalibratie van ${s.d.naam}`}>
+            <rect x={X0} y={Y0} width={G} height={G} fill="none" stroke="currentColor" stroke-width="1" />
+            <line x1={X0} y1={Y0 + G} x2={X0 + G} y2={Y0} stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" />
+            <text x={X0 + G / 2} y={Y0 + G + 28} font-size="10" fill="currentColor" text-anchor="middle">gegeven kans</text>
+            <text x="12" y={Y0 + G / 2} font-size="10" fill="currentColor" text-anchor="middle" transform={`rotate(-90 12 ${Y0 + G / 2})`}>uitgekomen</text>
+            {s.bakken.filter((b) => b.n > 0).map((b) => {
+              const [cx, cy] = xy(b.gemiddeldeKans!, b.aandeelWaar!);
+              return <rect x={cx - 3 - b.n} y={cy - 3 - b.n} width={6 + 2 * b.n} height={6 + 2 * b.n} fill="currentColor"><title>{`${b.van}–${b.tot}%: ${b.n} voorspellingen, ${Math.round(b.aandeelWaar! * 100)}% waar`}</title></rect>;
+            })}
+            <text x={X0} y={Y0 + G + 13} font-size="10" fill="currentColor">0%</text>
+            <text x={X0 + G} y={Y0 + G + 13} font-size="10" fill="currentColor" text-anchor="end">100%</text>
+          </svg>
+          <figcaption class="meta">{s.d.naam}: horizontaal de gegeven kans, verticaal hoe vaak het uitkwam. Op de stippellijn = goed gekalibreerd. Hoe groter het blokje, hoe meer voorspellingen.</figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+
+  <section class="rij sectie" aria-labelledby="uitspraken">
+    <div class="kantlijn"><p class="kantlijn-kop">Uitspraken</p><p>Wat anderen zeggen</p></div>
+    <div>
+      <h2 id="uitspraken" style="margin-top:0">Wat anderen voorspellen</h2>
+      <p>
+        Topmensen en instellingen doen ook uitspraken over de toekomst van AI. Ze geven er geen kans bij, dus een score
+        zou niets zeggen. Wel kijken we op de afgesproken datum na of het uitkwam, en we zeggen vooraf wat we nakijken.
+        We beoordelen de uitspraak, niet de persoon.
+      </p>
+      <ul class="vs-uitspraken">
+        {us.map((u) => (
+          <li id={u.id}>
+            <p><span class:list={["vs-label", { "vs-label-waar": u.status === "uitgekomen" }]}>{UITSPRAAK_LABEL[u.status]}</span> <strong>{u.wie}</strong> <span class="meta">({u.rol}, {datumLeesbaar(u.datum)})</span></p>
+            <p>{u.gezegd}{u.citaat && <> <span class="meta">Letterlijk: "{u.citaat}"</span></>}</p>
+            <p class="meta"><strong>We kijken na op {datumLeesbaar(u.beslisdatum)}:</strong> {u.nakijken}</p>
+            {u.oordeel && <p><strong>Oordeel.</strong> {u.oordeel.toelichting} <span class="meta">({datumLeesbaar(u.oordeel.datum)}{u.oordeel.bron && <> · <a href={u.oordeel.bron.url}>{u.oordeel.bron.naam}</a></>})</span></p>}
+            <p class="meta">Bron: <a href={u.bron.url}>{u.bron.naam}</a></p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="rij sectie" aria-labelledby="bewijs">
+    <div class="kantlijn"><p class="kantlijn-kop">Bewijs</p></div>
+    <div class="proza">
+      <h2 id="bewijs" style="margin-top:0">Hoe je weet dat we niets schoven</h2>
+      <p>
+        Bij het vastleggen berekent de redactie van elk vast veld een vingerafdruk (SHA-256). Verandert achteraf één letter
+        aan een uitspraak, kans of criterium, dan klopt die vingerafdruk niet meer en weigert de site te bouwen. De
+        bestanden staan open in onze <a href="https://github.com/nftaurelius/ai-ontcijferd-open/tree/main/content/voorspellingen">publieke repository</a>,
+        zodat je het zelf kunt nakijken.
+      </p>
+      {r.vastleggingen.length > 0 ? (
+        <table class="vs-tabel">
+          <thead><tr><th>Vastgelegd op</th><th>Aantal</th><th>Vingerafdruk van het bestand</th></tr></thead>
+          <tbody>
+            {r.vastleggingen.map((x) => (
+              <tr><td>{datumLeesbaar(x.datum)}</td><td>{x.ids.length}</td><td><code class="vs-hash">{x.sha256_bestand}</code>{x.archief && <> · <a href={x.archief}>kopie in het Internet Archive</a></>}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      ) : <p class="meta">Nog niets vastgelegd.</p>}
+      <details class="vs-details">
+        <summary>Zelftest van de rekenregels: {tests.filter((t) => t.ok).length} van {tests.length} geslaagd</summary>
+        <ul>{tests.map((t) => <li>{t.ok ? "Geslaagd" : "Mislukt"}: {t.naam}</li>)}</ul>
+        <p class="meta">De site rekent bij elke bouw deze vaste gevallen na en bouwt niet als er één faalt.</p>
+      </details>
+      <p>
+        Meer afrekening: de <a href="/terugblik">terugblik op de hype-meter</a> en de <a href="/barometer">AI-barometer</a>, die elke maand meet in plaats van te voorspellen.
+      </p>
+      <WerkteDit titel="Voorspellingen" versie={`${r.jaar}`} pad="/voorspellingen" />
+    </div>
+  </section>
+</Basis>
