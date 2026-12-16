@@ -10,7 +10,7 @@ samenvatting: "AI neemt zelden een hele job over, wel een deel van je taken, en 
 
 AI neemt zelden een hele job over, wel een deel van de taken. Metingen uit de VS en Denemarken wijzen erop dat vooral beginners dat voelen: bedrijven ontslaan niet meer mensen, ze werven er minder aan. Bij ervaren werknemers is het effect veel kleiner of niet te zien.
 
-In België werkt 43 procent van de werknemers in een beroep dat sterk blootstaat aan AI. Dat klinkt dreigender dan het is, want voor ongeveer de helft van hen is AI eerder een hulp dan een concurrent. In dit dossier lees je hoe je dat verschil ziet, wat er al gemeten is en wat je nu kunt doen. Eén datum kan niet wachten: de loopbaancheque verdwijnt na 15 december.
+In België werkt 43 procent van de werknemers in een beroep dat sterk blootstaat aan AI. Dat klinkt dreigender dan het is, want voor ongeveer de helft van hen is AI eerder een hulp dan een concurrent. In dit dossier lees je hoe je dat verschil ziet, wat er al gemeten is en wat je nu kunt doen.
 
 **Hype-meter:** Terecht — de druk is meetbaar, maar zit bij taken en bij starters, niet bij hele beroepen.
 
@@ -115,12 +115,11 @@ De vier vragen zijn een vuistregel van de redactie, geen meting. We geven bewust
 
 ## Waar je nu recht op hebt
 
-Vlaanderen hervormt net nu de steun voor wie van richting wil veranderen. Stand op 7 december 2026:
+Vlaanderen hervormt net nu de steun voor wie van richting wil veranderen. Stand op 16 december 2026:
 
 | Wat | Wat je krijgt | Let op |
 | --- | --- | --- |
-| [Loopbaancheque](https://www.vlaanderen.be/vdab-loopbaanbegeleiding) | Goedkopere loopbaanbegeleiding | Bestellen kan nog **tot en met 15 december 2026**, met een eerste gesprek vóór 31 december. Voor [wie werkt, minstens zeven jaar ervaring heeft en nooit eerder een cheque gebruikte](https://www.vdab.be/loopbaanbegeleiding/verschil) |
-| [Loopbaankrediet](https://www.vlaanderen.be/werken/veranderen-van-werk/loopbaankrediet/loopbaankrediet-voor-burgers) | Tot zes uur begeleiding aan 25 euro per uur; [15 euro voor sommige diploma's](https://www.vlaanderen.be/werken/veranderen-van-werk/loopbaankrediet/loopbaankrediet-voor-loopbaanbegeleiders) | Vanaf januari 2027, als opvolger van de cheque |
+| [Loopbaankrediet](https://www.vlaanderen.be/werken/veranderen-van-werk/loopbaankrediet/loopbaankrediet-voor-burgers) | Tot zes uur begeleiding aan 25 euro per uur; [15 euro voor sommige diploma's](https://www.vlaanderen.be/werken/veranderen-van-werk/loopbaankrediet/loopbaankrediet-voor-loopbaanbegeleiders) | Vanaf januari 2027, in blokken van twee uur, op Mijn Burgerprofiel. Voor [wie minstens zeven jaar werkervaring heeft](https://www.securex.be/nl/lex4you/werkgever/nieuws/loopbaankrediet-in-vlaanderen-vanaf-2027-wat-verandert-er-voor-u). De loopbaancheque kun je sinds 16 december niet meer bestellen |
 | [Opleidingscheque](https://www.vlaanderen.be/opleidingscheques-voor-werknemers) | De helft van je opleiding terug, tot 125 euro per schooljaar | Wordt op termijn vervangen door het Vlaams leerkrediet |
 | [Vlaams opleidingsverlof](https://legalnews.be/arbeid-sociale-zekerheid/wat-verandert-er-in-2027-voor-werkgevers-partena/) | Betaald afwezig zijn om te leren | Dooft uit: alleen nog voor opleidingen die uiterlijk 31 maart 2027 starten, volgens Partena |
 
@@ -169,6 +168,7 @@ Hoe beter je met mensen en met uitzonderingen omgaat, hoe sterker je staat. En w
 - Claude Opus 5.5 zocht op 7 december 2026 de bronnen op en schreef dit dossier. Claude is van Anthropic, een AI-bedrijf met belang bij dit onderwerp. Cijfers van AI-bedrijven gebruiken we hier daarom niet.
 - De vier vragen en de voorbeeldtabel zijn een inschatting van de redactie. Ze zijn nog niet getest met lezers.
 - "Mijn inschatting" is van Duncan Panis. Claude werkte zijn gedachtenstroom uit tot tekst en keek de feiten na. Duncan stuurde bij en gaf het dossier vrij.
+- Bijgewerkt op 16 december 2026: de loopbaancheque is geschrapt, want die kun je niet meer bestellen.
 - Meer over onze werkwijze: [Zo werken we](/zo-werken-we).
 
 ## Bronnen
@@ -178,11 +178,10 @@ Hoe beter je met mensen en met uitzonderingen omgaat, hoe sterker je staat. En w
 4. [Knelpuntberoepen in Vlaanderen 2026](https://www.vdab.be/sites/default/files/media/files/Knelpuntberoepen2026.pdf), VDAB
 5. [Schoolverlatersrapport 2026](https://www.vdab.be/sites/default/files/media/files/schoolverlatersrapport2026.pdf) en [persbericht van 2 juli 2026](https://www.vdab.be/nieuws-voor-de-pers/algemeen/slechts-7-een-jaar-na-het-schoolverlaten-werkzoekend), VDAB
 6. [Labor share at its lowest level](https://www.bls.gov/opub/ted/2026/labor-share-at-its-lowest-level-52-8-percent-in-second-quarter-2026.htm), U.S. Bureau of Labor Statistics, 2026
-7. [Loopbaanbegeleiding](https://www.vlaanderen.be/vdab-loopbaanbegeleiding), Vlaamse overheid
+7. [Loopbaanbegeleiding](https://www.vlaanderen.be/vdab-loopbaanbegeleiding), Vlaamse overheid, en [Loopbaankrediet in Vlaanderen vanaf 2027](https://www.securex.be/nl/lex4you/werkgever/nieuws/loopbaankrediet-in-vlaanderen-vanaf-2027-wat-verandert-er-voor-u), Securex
 8. [Loopbaankrediet voor burgers](https://www.vlaanderen.be/werken/veranderen-van-werk/loopbaankrediet/loopbaankrediet-voor-burgers) en [voor loopbaanbegeleiders](https://www.vlaanderen.be/werken/veranderen-van-werk/loopbaankrediet/loopbaankrediet-voor-loopbaanbegeleiders), Vlaamse overheid
-9. [Veelgestelde vragen over loopbaancheques](https://www.vdab.be/loopbaanbegeleiding/verschil), VDAB
-10. [Opleidingscheques voor werknemers](https://www.vlaanderen.be/opleidingscheques-voor-werknemers), Vlaamse overheid
-11. [Wat verandert er in 2027 voor werkgevers?](https://legalnews.be/arbeid-sociale-zekerheid/wat-verandert-er-in-2027-voor-werkgevers-partena/), Partena via Legal News (opleidingsverlof, leerkrediet en AI-regels vanaf 2 december 2027)
-12. [AI en nieuwe technologie op de werkvloer](https://www.hetacv.be/militant/themas/nieuwe-technologieen), ACV, en [de tekst van cao 39](https://www.accg.be/sites/default/files/sectors/accg-tool-cao-39-voorlichting-en-overleg-inzake-de-sociale-gevolgen-van-de-invoering-van-nieuwe-technologieen-in-de-ondernemingen-met-minstens-50.pdf)
-13. [Everything Alex Hormozi Said About Learning AI for 2027](https://www.youtube.com/watch?v=dlkZr61G6vA), Nate Herk (vertrekpunt, geen bron)
-14. [The Highest-Paying Careers for The Next 2+ Years](https://www.youtube.com/watch?v=Pyl5yyT7h-g), Nick Saraev (vertrekpunt, geen bron)
+9. [Opleidingscheques voor werknemers](https://www.vlaanderen.be/opleidingscheques-voor-werknemers), Vlaamse overheid
+10. [Wat verandert er in 2027 voor werkgevers?](https://legalnews.be/arbeid-sociale-zekerheid/wat-verandert-er-in-2027-voor-werkgevers-partena/), Partena via Legal News (opleidingsverlof, leerkrediet en AI-regels vanaf 2 december 2027)
+11. [AI en nieuwe technologie op de werkvloer](https://www.hetacv.be/militant/themas/nieuwe-technologieen), ACV, en [de tekst van cao 39](https://www.accg.be/sites/default/files/sectors/accg-tool-cao-39-voorlichting-en-overleg-inzake-de-sociale-gevolgen-van-de-invoering-van-nieuwe-technologieen-in-de-ondernemingen-met-minstens-50.pdf)
+12. [Everything Alex Hormozi Said About Learning AI for 2027](https://www.youtube.com/watch?v=dlkZr61G6vA), Nate Herk (vertrekpunt, geen bron)
+13. [The Highest-Paying Careers for The Next 2+ Years](https://www.youtube.com/watch?v=Pyl5yyT7h-g), Nick Saraev (vertrekpunt, geen bron)
