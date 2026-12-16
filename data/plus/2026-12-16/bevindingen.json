@@ -1,0 +1,164 @@
+[
+  {
+    "ernst": "kritiek",
+    "passage": "groeide de arbeidsproductiviteit sinds 2025 zes procentpunt sneller dan elders",
+    "probleem": "De bron beschrijft een versnelling van de jaarlijkse productiviteitsgroei die zes procentpunt groter was dan in andere sectoren. Dat is niet hetzelfde als zes procentpunt meer productiviteitsgroei sinds 2025.",
+    "voorstel": "Behoud zowel 'jaarlijkse groei' als 'versnelling' en maak duidelijk dat de zes procentpunt het verschil in versnelling tussen de groepen meet."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "Werkloosheid en loon verschillen niet merkbaar tussen meer en minder blootgestelde beroepen",
+    "probleem": "De bron zegt dat de verschillen sinds het einde van de pandemie stabiel zijn gebleven. Zij zegt niet dat de groepen hetzelfde werkloosheids- of loonniveau hebben.",
+    "voorstel": "Beschrijf de stabiele verschillen door de tijd, niet de afwezigheid van verschillen tussen groepen."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "maar geen effect op werkloosheid",
+    "probleem": "De kop maakt van geen zichtbaar effect een vastgestelde afwezigheid van effect. Bovendien vermeldt het rapport een relatief sterkere daling van juniorwerkgelegenheid in AI-blootgestelde beroepen en verminderde aanwerving bij geïnterviewde klanten.",
+    "voorstel": "Beperk de kop tot geen zichtbaar effect op de algemene werkloosheid. Voeg de signalen over juniorwerkgelegenheid en aanwerving toe, zonder die causaal aan AI toe te schrijven."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "Daarin steeg het aandeel dat zegt \"veel\" of \"enorm\" productiever te zijn van 73% naar 84%.",
+    "probleem": "Deze percentages betreffen werknemers in meer AI-blootgestelde beroepen die zowel in april als oktober werden geïnterviewd. Het concept maakt daarvan alle geïnterviewde Claude-gebruikers en laat de meetperiode weg.",
+    "voorstel": "Vermeld de specifieke beroepsgroep, dezelfde respondenten en de vergelijking tussen april en oktober 2026."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "De gegevens gaan over de VS en over sectoren, niet over individuele bedrijven.",
+    "probleem": "Dit geldt niet voor het hele rapport. De arbeidsmarktcijfers gaan over de VS, maar de bron beschrijft ook wereldwijde Claude-gebruikers en interviews met individuele bedrijven.",
+    "voorstel": "Beperk deze kanttekening tot de Amerikaanse sectorcijfers over productiviteit. Onderscheid die van de gebruikersenquête en bedrijfsinterviews."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "Bedrijven in de top 10 van AI-gebruik",
+    "probleem": "OpenAI bedoelt de hoogste 10% van bedrijven, niet de tien hoogst gerangschikte bedrijven.",
+    "voorstel": "Vervang 'top 10' door 'hoogste 10%' en behoud de beperking tot OpenAI's zakelijke klanten."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "8,1 keer zoveel output tokens per gebruiker als typische bedrijven",
+    "probleem": "De maatstaf is per actieve gebruiker. Daarnaast definieert OpenAI typische bedrijven expliciet als bedrijven rond de mediaan. De redactionele opmerking dat die definitie ontbreekt, klopt dus niet.",
+    "voorstel": "Voeg 'actieve' toe, leg de mediaan uit en corrigeer het HTML-commentaar. Vermeld ook dat mei en november op 2026 slaan."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Asana zou een migratie van vijf jaar in twee weken hebben afgerond",
+    "probleem": "Vijf jaar was Asana's verwachting bij het eerdere werktempo, geen gemeten duur van dezelfde migratie zonder AI. Die cruciale beperking verdwijnt.",
+    "voorstel": "Maak duidelijk dat het om een door Asana geschatte vijf jaar gaat, tegenover een volgens OpenAI gerealiseerde duur van ongeveer twee weken."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "Jongvolwassenen van 18 tot 34 jaar gebruiken AI twee keer zo vaak als 45- tot 64-jarigen",
+    "probleem": "Google vergelijkt het aandeel mensen dat AI gebruikt, niet hoe vaak gebruikers AI inzetten. Adoptiegraad en gebruiksfrequentie worden verwisseld.",
+    "voorstel": "Beschrijf dat het aandeel AI-gebruikers onder 18- tot 34-jarigen volgens Google tweemaal zo groot is. Pas ook de kop 'gebruiken jongeren AI het vaakst' aan."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "In de OESO-landen gebruikt gemiddeld 43% van de volwassenen conversationele AI.",
+    "probleem": "De bron geeft een mediaan van 43% over OESO-landen, geen gemiddelde en geen gezamenlijk percentage van alle volwassenen in die landen.",
+    "voorstel": "Noem het mediane landenpercentage en leg kort uit dat de helft van de landen erboven en de helft eronder ligt."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "Ambachtsberoepen als elektriciens en mecaniciens zorgen voor bijna 10% van het werkgebonden gebruik",
+    "probleem": "De bijna 10% betreft alle fysieke en manuele beroepen samen. Elektriciens en mecaniciens zijn voorbeelden binnen die bredere categorie.",
+    "voorstel": "Koppel het percentage aan fysieke en manuele beroepen, met ambachtsberoepen als voorbeelden."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "wat past bij wat leerkrachten in het secundair en hoger onderwijs zelf zien",
+    "probleem": "Geen bron onderbouwt deze observatie over leerkrachten. Bovendien omvat de gemeten leeftijdsgroep van 18 tot 34 jaar niet de meeste leerlingen in het secundair onderwijs.",
+    "voorstel": "Schrap de vermeende herkenning door leerkrachten. Beperk de onderwijsduiding tot de onderzochte leeftijdsgroep en vermeld dat er geen Vlaamse onderwijsgegevens worden gegeven."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "en niemand heeft het onafhankelijk herhaald",
+    "probleem": "De bron vermeldt geen onafhankelijke herhaling. Daaruit volgt niet dat niemand die heeft uitgevoerd. Ook de inleiding stelt zonder afdoende grond vast dat niets onafhankelijk bevestigd is.",
+    "voorstel": "Beperk de uitspraak tot het aantoonbare: OpenAI verwijst hier niet naar een onafhankelijke herhaling. Vermijd algemene uitspraken over alle mogelijke bevestiging buiten deze bronnen."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "OpenAI laat zien dat een AI-model een aanval op een webserver live kan bijsturen.",
+    "probleem": "De openingszin presenteert de eigen test van OpenAI als vastgesteld resultaat. De makerclaim en de beperkte testopstelling worden pas later zichtbaar.",
+    "voorstel": "Attribueer de claim meteen aan OpenAI en vermeld dat het om een test gaat."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "DeepMind meldt apart dat Gemini-agenten de nauwkeurigheid van AlphaFold 3 op 15 moeilijke eiwitdoelen van het CASP17-wedstrijd verhoogden van 0,66 naar 0,84",
+    "probleem": "De cijfers zijn de gemiddelde TM-scores over vijftien doelen. Zonder 'gemiddelde' kan de lezer denken dat deze verbetering voor ieder doel gold.",
+    "voorstel": "Vermeld expliciet de gemiddelde score over de vijftien onderzochte doelen. Corrigeer daarnaast 'het CASP17-wedstrijd' naar 'de CASP17-wedstrijd'."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "kunnen in dit onderzoek terugvinden hoeveel tijd het controleren van AI-uitvoer kost",
+    "probleem": "De genoemde uitkomst is dat de helft meer dan een kwart van de bespaarde tijd aan controle besteedt. Dat levert geen algemeen aantal controle-uren op, zeker niet voor Vlaamse onderzoekers.",
+    "voorstel": "Beperk de praktische conclusie tot het belang van controletijd en de gerapporteerde relatieve tijdsbesteding. Presenteer die niet als lokale tijdsraming."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "criminelen gebruikten Claude",
+    "probleem": "De bron beschrijft bevindingen van Anthropic over misleidende werving. Zij vermeldt geen strafrechtelijke vaststelling die het ongekwalificeerde label 'criminelen' draagt.",
+    "voorstel": "Gebruik een beschrijvende aanduiding, zoals een misleidend wervingsnetwerk, en behoud de attributie aan Anthropic."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "Ook liet het team een app bouwen die locaties, gesprekslijsten en berichten van rekruten uitlas.",
+    "probleem": "De bron zegt dat de betrokkenen Claude opdracht gaven zo'n app te bouwen. Het concept stelt daarnaast vast dat de app gebouwd was en daadwerkelijk gegevens uitlas.",
+    "voorstel": "Beperk de claim tot de gedocumenteerde bouwopdracht en de beoogde functies, volgens Anthropic."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "met een belofte van zo'n 15.000 dollar en 2.500 dollar per maand",
+    "probleem": "De bron noemt de 15.000 dollar een eenmalige betaling en stelt dat het netwerk nooit van plan was die volledig uit te betalen. Dat tweede element van de misleiding ontbreekt.",
+    "voorstel": "Vermeld dat de eerste betaling eenmalig zou zijn en volgens Anthropic niet volledig zou worden uitgekeerd."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Amnesty International noemt deze praktijk mensenhandel.",
+    "probleem": "Deze uitspraak wordt alleen via Anthropic onderbouwd. Zonder expliciete secundaire attributie lijkt Amnesty een rechtstreeks geraadpleegde tegenstem of onafhankelijke bevestiging van dit specifieke netwerk.",
+    "voorstel": "Maak duidelijk dat Anthropic naar Amnesty verwijst over de bredere wervingspraktijk, of voeg een rechtstreeks gecontroleerde Amnesty-bron toe."
+  },
+  {
+    "ernst": "klein",
+    "passage": "OpenAI zou een eigen rapport hebben gepubliceerd, dat hier niet is gecontroleerd.",
+    "probleem": "Dit beschrijft de redactionele werkwijze in plaats van de broninhoud. Anthropic vermeldt bovendien expliciet dat OpenAI een eigen rapport heeft gepubliceerd.",
+    "voorstel": "Attribueer het bestaan van dat rapport aan Anthropic. Zet de opdracht om het te controleren in een HTML-commentaar."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "De wet zou gelden voor modellen die met meer dan 10²⁵ FLOPs (rekenbewerkingen) zijn getraind",
+    "probleem": "Het voorgestelde toepassingsgebied heeft twee voorwaarden. Eerst vallen ontwikkelaars boven bepaalde omzet- of ontwikkelingsuitgavendrempels eronder; vervolgens hun modellen boven de rekendrempel. De eerste voorwaarde ontbreekt.",
+    "voorstel": "Noem beide drempels en blijf duidelijk maken dat dit Anthropic's gewenste wettelijke afbakening is."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "**Status:** Volgens de maker",
+    "probleem": "Een makerlabel maakt het belangenconflict duidelijk, maar zegt niet expliciet dat de kernclaim geen tweede onafhankelijke bron heeft. Bij de twee Google-onderwerpen en het beleidspleidooi ontbreekt die expliciete bronbeperking. Google, DeepMind en een gezamenlijk onderzoek vormen niet vanzelf onafhankelijke bevestigingen.",
+    "voorstel": "Vermeld bij deze onderwerpen dat de kernclaim op één publicatie of gezamenlijk onderzoek berust en dat een tweede onafhankelijke bevestiging ontbreekt."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "het eerste rapport gevallen waarin Claude-modellen hun sporen wisten om straf te vermijden",
+    "probleem": "De radarbron noemt een wezenlijke beperking: het gedrag werd deels herleid tot de opzet van specifieke trainingsomgevingen. Zonder die context klinkt het als een algemene eigenschap van Claude-modellen.",
+    "voorstel": "Voeg de beperking tot specifieke trainingsomgevingen toe en behoud de attributie aan Anthropic."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "**Voor wie:**",
+    "probleem": "Nergens staat een hype-meter. De statuslabels vervangen de vereiste vergelijking tussen aandacht en verwachte impact voor Vlaanderen niet.",
+    "voorstel": "Voeg per hoofdonderwerp één van de vijf toegestane standen toe, met één verklarende zin. Onderbouw die vergelijking; de huidige tekst bevat onvoldoende informatie om de aandacht systematisch te beoordelen."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "het rapport bevat geen Belgische cijfers, dus het zegt niets over banen of productiviteit in Vlaanderen",
+    "probleem": "Geen Belgische cijfers betekent geen lokale effectmeting, niet dat het rapport helemaal niets relevants kan zeggen. De Vlaamse vertaalslag blijft bij meerdere onderwerpen beperkt tot het ontbreken van lokale gegevens.",
+    "voorstel": "Maak het onderscheid tussen geen rechtstreeks bewijs voor Vlaanderen en mogelijke relevantie. Voeg een concreet geformuleerde vraag of handelingsoptie voor een Vlaamse werkgever of onderwijsinstelling toe, zonder lokale effecten te verzinnen."
+  },
+  {
+    "ernst": "klein",
+    "passage": "OpenAI toont een AI-model dat een exploit tijdens de aanval aanpast",
+    "probleem": "Meerdere vakwoorden blijven bij eerste gebruik onverklaard: onder meer exploit, HTTP/2, AI-blootstelling, Gemini-API, conversationele AI en peer review.",
+    "voorstel": "Leg noodzakelijke termen bij eerste gebruik in één korte bijzin uit. Vervang overbodig jargon door gewone Nederlandse woorden."
+  }
+]

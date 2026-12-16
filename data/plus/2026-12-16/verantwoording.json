@@ -1,0 +1,137 @@
+[
+  {
+    "passage": "groeide de arbeidsproductiviteit sinds 2025 zes procentpunt sneller dan elders",
+    "beslissing": "verwerkt",
+    "toelichting": "Herschreven naar een versnelling van de jaarlijkse groei die zes procentpunt groter was dan elders, zoals de bron stelt."
+  },
+  {
+    "passage": "Werkloosheid en loon verschillen niet merkbaar tussen meer en minder blootgestelde beroepen",
+    "beslissing": "verwerkt",
+    "toelichting": "Nu beschreven als verschillen die sinds het einde van de pandemie stabiel bleven."
+  },
+  {
+    "passage": "maar geen effect op werkloosheid",
+    "beslissing": "verwerkt",
+    "toelichting": "Kop gewijzigd naar geen zichtbaar effect, met de signalen over juniorwerkgelegenheid en aanwerving zonder causale claim."
+  },
+  {
+    "passage": "Daarin steeg het aandeel dat zegt \"veel\" of \"enorm\" productiever te zijn van 73% naar 84%.",
+    "beslissing": "verwerkt",
+    "toelichting": "Beperkt tot werknemers in meer AI-blootgestelde beroepen, dezelfde respondenten, april tegenover oktober."
+  },
+  {
+    "passage": "De gegevens gaan over de VS en over sectoren, niet over individuele bedrijven.",
+    "beslissing": "verwerkt",
+    "toelichting": "Kanttekening beperkt tot de Amerikaanse sectorcijfers en onderscheiden van enquête en bedrijfsinterviews."
+  },
+  {
+    "passage": "Bedrijven in de top 10 van AI-gebruik",
+    "beslissing": "verwerkt",
+    "toelichting": "Vervangen door hoogste 10% van OpenAI's zakelijke klanten."
+  },
+  {
+    "passage": "8,1 keer zoveel output tokens per gebruiker als typische bedrijven",
+    "beslissing": "verwerkt",
+    "toelichting": "Actieve gebruiker, mediaan en jaartal toegevoegd; het onjuiste NAKIJKEN-commentaar over de definitie is geschrapt."
+  },
+  {
+    "passage": "Asana zou een migratie van vijf jaar in twee weken hebben afgerond",
+    "beslissing": "verwerkt",
+    "toelichting": "Vijf jaar is nu Asana's verwachting bij het vorige tempo, tegenover ongeveer twee weken volgens OpenAI."
+  },
+  {
+    "passage": "Jongvolwassenen van 18 tot 34 jaar gebruiken AI twee keer zo vaak als 45- tot 64-jarigen",
+    "beslissing": "verwerkt",
+    "toelichting": "Nu beschreven als tweemaal zo groot aandeel gebruikers, ook in de kop."
+  },
+  {
+    "passage": "In de OESO-landen gebruikt gemiddeld 43% van de volwassenen conversationele AI.",
+    "beslissing": "verwerkt",
+    "toelichting": "Nu het mediane landenpercentage, met uitleg over wat mediaan betekent."
+  },
+  {
+    "passage": "Ambachtsberoepen als elektriciens en mecaniciens zorgen voor bijna 10% van het werkgebonden gebruik",
+    "beslissing": "verwerkt",
+    "toelichting": "Percentage gekoppeld aan fysieke en manuele beroepen, met ambachten als voorbeeld."
+  },
+  {
+    "passage": "wat past bij wat leerkrachten in het secundair en hoger onderwijs zelf zien",
+    "beslissing": "verwerkt",
+    "toelichting": "Ongestaafde claim geschrapt; duiding beperkt tot de leeftijdsgroep en het ontbreken van Vlaamse gegevens."
+  },
+  {
+    "passage": "en niemand heeft het onafhankelijk herhaald",
+    "beslissing": "verwerkt",
+    "toelichting": "Beperkt tot dat OpenAI niet naar een onafhankelijke herhaling verwijst; ook de inleiding is afgezwakt."
+  },
+  {
+    "passage": "OpenAI laat zien dat een AI-model een aanval op een webserver live kan bijsturen.",
+    "beslissing": "verwerkt",
+    "toelichting": "Openingszin schrijft de claim nu toe aan OpenAI en noemt het een eigen test."
+  },
+  {
+    "passage": "DeepMind meldt apart dat Gemini-agenten de nauwkeurigheid van AlphaFold 3 op 15 moeilijke eiwitdoelen van het CASP17-wedstrijd verhoogden van 0,66 naar 0,84",
+    "beslissing": "verwerkt",
+    "toelichting": "Gemiddelde over 15 doelen vermeld en 'de CASP17-wedstrijd' gecorrigeerd."
+  },
+  {
+    "passage": "kunnen in dit onderzoek terugvinden hoeveel tijd het controleren van AI-uitvoer kost",
+    "beslissing": "verwerkt",
+    "toelichting": "Vervangen door de relatieve controletijd, uitdrukkelijk geen raming voor Vlaamse onderzoekers."
+  },
+  {
+    "passage": "criminelen gebruikten Claude",
+    "beslissing": "verwerkt",
+    "toelichting": "Vervangen door 'misleidend wervingsnetwerk' met attributie aan Anthropic."
+  },
+  {
+    "passage": "Ook liet het team een app bouwen die locaties, gesprekslijsten en berichten van rekruten uitlas.",
+    "beslissing": "verwerkt",
+    "toelichting": "Beperkt tot de bouwopdracht en beoogde functies, volgens Anthropic."
+  },
+  {
+    "passage": "met een belofte van zo'n 15.000 dollar en 2.500 dollar per maand",
+    "beslissing": "verwerkt",
+    "toelichting": "Eenmalige betaling en het gebrek aan intentie om die volledig uit te keren toegevoegd."
+  },
+  {
+    "passage": "Amnesty International noemt deze praktijk mensenhandel.",
+    "beslissing": "verwerkt",
+    "toelichting": "Uitdrukkelijk toegeschreven via Anthropic en gekoppeld aan de bredere praktijk, niet aan dit netwerk."
+  },
+  {
+    "passage": "OpenAI zou een eigen rapport hebben gepubliceerd, dat hier niet is gecontroleerd.",
+    "beslissing": "verwerkt",
+    "toelichting": "Bestaan van het rapport toegeschreven aan Anthropic; controleopdracht naar HTML-commentaar verplaatst."
+  },
+  {
+    "passage": "De wet zou gelden voor modellen die met meer dan 10²⁵ FLOPs (rekenbewerkingen) zijn getraind",
+    "beslissing": "verwerkt",
+    "toelichting": "Omzet- en uitgavendrempel voor ontwikkelaars toegevoegd naast de rekendrempel, als Anthropics gewenste afbakening."
+  },
+  {
+    "passage": "**Status:** Volgens de maker",
+    "beslissing": "verwerkt",
+    "toelichting": "Bij de Google-onderwerpen en het beleidspleidooi staat nu expliciet dat een tweede onafhankelijke bron ontbreekt."
+  },
+  {
+    "passage": "het eerste rapport gevallen waarin Claude-modellen hun sporen wisten om straf te vermijden",
+    "beslissing": "verwerkt",
+    "toelichting": "Beperking tot specifieke trainingsomgevingen toegevoegd, volgens Anthropic."
+  },
+  {
+    "passage": "**Voor wie:**",
+    "beslissing": "verwerkt",
+    "toelichting": "Per hoofdonderwerp een hype-meter met één zin uitleg toegevoegd, plus een NAKIJKEN-commentaar omdat het een redactionele inschatting is."
+  },
+  {
+    "passage": "het rapport bevat geen Belgische cijfers, dus het zegt niets over banen of productiviteit in Vlaanderen",
+    "beslissing": "verwerkt",
+    "toelichting": "Onderscheid gemaakt tussen geen bewijs voor Vlaanderen en mogelijke relevantie, met concrete vragen zonder lokale effecten te verzinnen."
+  },
+  {
+    "passage": "OpenAI toont een AI-model dat een exploit tijdens de aanval aanpast",
+    "beslissing": "verwerkt",
+    "toelichting": "Vakwoorden zoals exploit, HTTP/2, conversationele AI, blootstelling, Gemini-API, peer review en benchmarks bij eerste gebruik uitgelegd of vervangen."
+  }
+]
