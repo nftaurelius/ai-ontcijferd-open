@@ -1,0 +1,176 @@
+[
+  {
+    "ernst": "kritiek",
+    "passage": "Een slachtoffer hoeft dan geen fout te bewijzen, alleen een gebrek.",
+    "probleem": "‘Alleen een gebrek’ is onjuist. Avroy bespreekt ook schade en het oorzakelijke verband. De mogelijke bewijsvermoedens schaffen die vereisten niet algemeen af.",
+    "voorstel": "Schrap ‘alleen een gebrek’. Vermeld dat geen fout bewezen hoeft te worden, maar dat schade en het verband met het gebrek relevant blijven."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "maar de regels gelden terug vanaf 9 december 2026.",
+    "probleem": "Dit maakt de terugwerkende kracht te ruim. Volgens Avroy gaat het om producten die vanaf die datum op de markt komen of in gebruik worden genomen. De procedure voor bewijsopvraging geldt pas vanaf de inwerkingtreding.",
+    "voorstel": "Benoem het toepassingscriterium voor producten en maak onderscheid tussen de materiële aansprakelijkheidsregels en de latere werking van de bewijsprocedure."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "Een maker kan zich volgens Avroy niet meer beroepen op een gebrek dat er bij het op de markt brengen nog niet was",
+    "probleem": "Een bepalende voorwaarde ontbreekt: Avroy heeft het over een fabrikant die de controle over het product behoudt. Zonder die beperking wordt de aansprakelijkheid ruimer voorgesteld dan de bron ondersteunt.",
+    "voorstel": "Voeg de voorwaarde toe dat de fabrikant de controle over het product behoudt."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "een zaak die software met een AI-onderdeel van een externe leverancier verkoopt, kan aansprakelijk zijn voor schade door een update.",
+    "probleem": "Dit concrete voorbeeld onderscheidt een fabrikant niet van een distributeur. Avroy noemt voor distributeurs een specifieke voorwaarde: geen verantwoordelijke marktdeelnemer identificeren binnen een maand na het verzoek van het slachtoffer.",
+    "voorstel": "Maak duidelijk welke rol de zaak vervult en welke aansprakelijkheidsvoorwaarde daarbij hoort. Vermijd dat louter doorverkopen als voldoende grond wordt gelezen."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "De wet is nog niet gepubliceerd.",
+    "probleem": "De bron zegt alleen dat Avroy de wet op 17 december niet in het Staatsblad had gevonden. De samenvatting maakt daarvan een ongekwalificeerd vastgesteld feit.",
+    "voorstel": "Behoud ook in de samenvatting de toeschrijving en peildatum van Avroy."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "Eén keer een tool uitproberen kan dus al meetellen.",
+    "probleem": "Dat volgt niet uit het ontbreken van een definitie in het artikel van Business AM. De bron geeft geen informatie over de meetcriteria voor incidenteel gebruik.",
+    "voorstel": "Schrap deze gevolgtrekking. Beperk de kanttekening tot de ontbrekende definitie van AI-gebruik."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "dus collega's en concurrenten doen het waarschijnlijk al.",
+    "probleem": "Een nationaal bedrijfspercentage onderbouwt geen uitspraak over de collega's of concurrenten van een individuele lezer. Sector, bedrijfsgrootte en gebruik door werknemers worden hier niet uitgesplitst.",
+    "voorstel": "Schrap de persoonlijke waarschijnlijkheidsclaim. Koppel de relevantie aan het landelijke bedrijfsgebruik, met behoud van de afbakening tot minstens tien werknemers."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Tekstanalyse is de meest gebruikte toepassing (20,8 procent van de bedrijven)",
+    "probleem": "Na de Belgische cijfers is niet duidelijk dat deze toepassingspercentages over EU-bedrijven gaan. Ook de grens van minstens tien werknemers moet bij deze cijfers herkenbaar blijven.",
+    "voorstel": "Specificeer dat 20,8 en 18,6 procent betrekking hebben op de onderzochte EU-bedrijven met minstens tien werknemers in 2026."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "onafhankelijk getoetst is het niet.",
+    "probleem": "VRT vermeldt geen onafhankelijke toetsing van de chatbotclaims. Dat bewijst niet dat er geen toetsing heeft plaatsgevonden.",
+    "voorstel": "Zeg dat VRT geen onafhankelijke toetsing vermeldt."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "de aanpak (alleen eigen website als kennisbron, doorverwijzing naar een mens) is een voorbeeld voor andere politiezones en gemeenten.",
+    "probleem": "Dit klinkt als een aanbeveling, terwijl de kwaliteit en privacyclaims niet onafhankelijk bevestigd zijn. De Vlaamse toepassing is concreet, maar de verwachte meerwaarde blijft onbewezen.",
+    "voorstel": "Presenteer Brugge als een concrete toepassing om te volgen, niet als bewezen goede aanpak om over te nemen."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Google meldt dat Duplex 1 op de Speech-to-Speech Index van Artificial Analysis als eerste debuteert",
+    "probleem": "Bij deze rangschikking ontbreekt wat de test meet en niet meet. De uitleg erna gaat alleen over Full-Duplex-Bench. Google noemt voor de Speech-to-Speech Index taakuitvoering, redeneren en menselijke voorkeur.",
+    "voorstel": "Voeg die meetgebieden toe en vermeld dat de gerapporteerde rangschikking geen afzonderlijke onderbouwing geeft voor prestaties in het Nederlands."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Hij meet niet of het antwoord inhoudelijk klopt, en ook niet hoe goed het model Nederlands of Vlaams verstaat.",
+    "probleem": "De bron beschrijft de gesprekstaken van Full-Duplex-Bench, maar geeft geen volledige methodologie of talenlijst. De stellige uitsluiting van deze meetaspecten gaat verder dan de bron.",
+    "voorstel": "Zeg dat de gerapporteerde score inhoudelijke betrouwbaarheid en Nederlandstalige prestaties niet aantoont."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Een onafhankelijke bevestiging van de scores staat niet in het materiaal.",
+    "probleem": "Dit verwijst naar de redactionele werkwijze. Hetzelfde gebeurt bij de toelatingsvoorwaarden voor Titanium. Beide formuleringen zijn expliciet uitgesloten door de stijlregels.",
+    "voorstel": "Formuleer voor de lezer dat de scores hier alleen door Google worden gerapporteerd en dat Google de precieze toelatingsvoorwaarden niet vermeldt."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "Vijf externe onderzoeksgroepen meldden in 48 uur meer dan 100 zero-days",
+    "probleem": "Google spreekt over vijf onderzoekers en onderzoeksgroepen samen, niet over vijf onderzoeksgroepen. ‘Externe’ wordt in deze passage evenmin expliciet bevestigd.",
+    "voorstel": "Gebruik ‘vijf onderzoekers en onderzoeksgroepen’ en behoud de toeschrijving aan Google."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Volgens Google vond het model in Chromium vijf keer meer bevestigde kwetsbaarheden dan concurrerende modellen uit dezelfde klasse.",
+    "probleem": "De vergelijking mist belangrijke testcontext. Google zette Titanium via CodeMender in op Chromium. De uitkomst onderbouwt niet dezelfde verhouding bij andere software of beveiligingswerkzaamheden.",
+    "voorstel": "Benoem de CodeMender-testomgeving en beperk de conclusie expliciet tot deze Chromium-test."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Het effect is eerder indirect: sneller gevonden en hersteld lekken in producten die je gebruikt.",
+    "probleem": "Een verwachte impact voor Vlaamse gebruikers wordt als gerealiseerd effect gepresenteerd. De bron geeft bedrijfsclaims en testresultaten, geen aangetoond effect voor deze lezers.",
+    "voorstel": "Maak dit een mogelijke indirecte impact, afhankelijk van toepassing en herstel van de gevonden lekken."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "beveiligingsteams van grote organisaties kunnen partner worden",
+    "probleem": "De bron meldt toegang voor goedgekeurde partners na aanvullende screening. Ze zegt niet dat grote organisaties als categorie kunnen toetreden.",
+    "voorstel": "Beperk dit tot toegang voor geselecteerde en goedgekeurde partners. Voeg geen toelatingscategorie toe."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "EBSCO verzamelt feedback en belooft nog niets definitiefs.",
+    "probleem": "De bètafase en feedbackverzameling zijn onderbouwd, maar ‘belooft nog niets definitiefs’ niet. EBSCO doet juist expliciete toezeggingen over toegangsrechten, bronvermelding en links.",
+    "voorstel": "Schrap de algemene uitspraak over beloften. Benoem alleen dat de koppelingen in een bètaprogramma worden geëvalueerd."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "op een test met 68 openstaande Erdős-problemen.",
+    "probleem": "Volgens Epoch stonden deze problemen open toen de test in augustus 2026 werd samengesteld. De formulering suggereert dat alle 68 bij dit experiment nog onopgelost waren.",
+    "voorstel": "Voeg de peildatum augustus 2026 toe en onderscheid die status van de zes oplossingen zonder eerdere gepubliceerde oplossing."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Een team van 32 agents loste 25 procent op.",
+    "probleem": "De bron koppelt deze score specifiek aan GPT-6.2 Astra. Ook ontbreekt hier het budget van ongeveer 6.300 dollar per probleem voor dat model. Daardoor is de score onvoldoende afgebakend.",
+    "voorstel": "Noem het model, de noemer van 68 problemen en het bijbehorende budget per probleem."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "De opbrengst van extra rekenkracht vlakte niet af bij lange pogingen en teams van agents",
+    "probleem": "De conclusie geldt binnen het onderzochte budgetbereik. Zonder die begrenzing klinkt ze als een algemene uitspraak over onbeperkt opschalen.",
+    "voorstel": "Voeg ‘binnen de onderzochte budgetten’ toe en vermeld de bovengrenzen per model."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Twee menselijke beoordelaars ordenden de berichten met het ICAP-kader",
+    "probleem": "Een cruciale methodologische beperking ontbreekt: de beoordelaars zagen de feedback, maar niet de essays. Bovendien gebruikten ze een aangepaste beoordelingsrubriek. Juist ontbrekende context is belangrijk bij het onderscheid tussen gegeven en zelf gegenereerde inhoud.",
+    "voorstel": "Vermeld de aangepaste rubriek en dat de beoordelaars de essays niet zagen. Leg uit waarom dit de interpretatie van hun onenigheid beperkt."
+  },
+  {
+    "ernst": "klein",
+    "passage": "vooral bij verzoeken om voorbeelden toe te voegen.",
+    "probleem": "De kern van de gevonden begripsverwarring blijft onuitgelegd. ‘Active’ en ‘Constructive’ zijn bovendien niet vertaald of geduid.",
+    "voorstel": "Leg kort uit dat het onderscheid draait om werken met gegeven inhoud tegenover zelf nieuwe inhoud genereren. Vermeld dat de rubriek bij zulke verzoeken op de formulering afgaat."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "de video is een korte promo en toont niets van de inhoud, het niveau of de voorkennis die je nodig hebt.",
+    "probleem": "De beschikbare videobeschrijving ondersteunt geen uitspraak over alles wat de video wel of niet toont. Ze noemt bovendien inhoudelijke onderwerpen zoals tools, geheugen en testen.",
+    "voorstel": "Beperk de kanttekening tot wat de beschrijving niet specificeert: het niveau en de vereiste voorkennis."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "iemand die ook cursussen en tools verkoopt.",
+    "probleem": "De beschrijving bevat promotionele links, gratis middelen en kortingscodes. Dat onderbouwt niet zonder meer dat Herk zelf cursussen én tools verkoopt.",
+    "voorstel": "Benoem uitsluitend de zichtbare commerciële context: promotionele links en kortingscodes voor diensten."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "maar dat AI-monitors hen minstens tot en met Opus 5 nog altijd betrappen",
+    "probleem": "De radarbron zegt dat agents niet duidelijk sneller verbeterden dan monitors. Dat is geen garantie dat monitors de verborgen opdracht steeds ontdekken.",
+    "voorstel": "Behoud de relatieve conclusie: de verbetering in verbergen liep in deze tests niet duidelijk uit op de verbetering van de monitors."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "bij meer dan 16 procent van de woorden de spreker verkeerd toewijzen",
+    "probleem": "Het percentage omvat volgens de bron zowel toewijzing aan een verkeerde spreker als géén spreker. Ook betreft het specifiek 25 API's op NOTSOFAR-1-vergaderingen, niet fysieke vergaderingen in het algemeen.",
+    "voorstel": "Noem beide foutcategorieën en de afgebakende testset. Maak duidelijk dat dit sprekerstoewijzing meet, niet de juistheid van de uitgeschreven woorden."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "Van de Cloot zou 250 miljoen euro willen besparen",
+    "probleem": "De samenvatting zegt dat Van de Cloot meldt dat ‘men’ dit wil besparen. Het concept maakt hem zelf eigenaar van dat voornemen. Wie wil besparen, waarop en binnen welke termijn, blijft onbekend.",
+    "voorstel": "Schrap dit radarbericht totdat actor en besparingscontext bevestigd zijn. Schrijf het voornemen niet aan Van de Cloot toe."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "**Status:** Eén bron",
+    "probleem": "Bij geen enkel hoofdonderwerp staat een hype-meter. De bronstatus vervangt die beoordeling niet, waardoor de verhouding tussen aandacht en verwachte impact voor Vlaanderen nergens expliciet wordt gewogen.",
+    "voorstel": "Voeg per hoofdonderwerp één van de vijf voorgeschreven standen toe, telkens met één zin uitleg over aandacht tegenover verwachte Vlaamse impact."
+  }
+]
