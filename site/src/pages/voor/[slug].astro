@@ -17,6 +17,7 @@ import { alleTools } from "../../lib/tools";
 import { beschikbarePakketten, niveauKort } from "../../lib/materiaal";
 import BarometerBlok from "../../components/BarometerBlok.astro";
 import WieKanHetGeven from "../../components/WieKanHetGeven.astro";
+import Leerpad from "../../components/Leerpad.astro";
 import { START_PER_DOELGROEP } from "../../lib/site";
 
 export function getStaticPaths() {
@@ -62,6 +63,13 @@ const naam = d.titel.toLowerCase();
       </ul>
     </section>
   ))}
+
+  {d.slug === "werk" && (
+    <section class="rij sectie">
+      <div class="kantlijn"><p class="kantlijn-kop">Leerpad</p><p><a href="/leerpad">AI voor je werk in vier weken</a></p></div>
+      <div><Leerpad kort /></div>
+    </section>
+  )}
 
   {vragen.length > 0 && (
     <section class="rij sectie">

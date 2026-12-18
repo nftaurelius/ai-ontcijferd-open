@@ -21,14 +21,18 @@ bronnen:
   url: https://www.vrt.be/vrtnws/nl/2026/06/19/fraudstop-phishing-telefoonnummer-bank
 - naam: 'Centrum voor Cybersecurity België: bijna 10 miljoen verdachte berichten in 2025'
   url: https://ccb.belgium.be/news/phishing-messages-surge-safeonweb-receives-nearly-10-million-suspicious-alerts-2025
-nagekeken: '2026-11-26'
-versie: '1.1'
+nagekeken: '2026-12-18'
+versie: '1.2'
 status: gecontroleerd
 getest: Antwoord nagekeken door de redactie; nog geen feedback van gebruikers.
 ---
 Oplichters kunnen met AI een stem nabootsen, soms op basis van een kort filmpje op sociale media. De Europese
 toezichthouders waarschuwen ervoor in hun folder over fraude in een wereld met AI. Het scenario is bijna altijd
 hetzelfde: een ongeluk, een probleem in het buitenland, een nieuw nummer, en vooral: haast.
+
+**Waaraan je het kunt merken.** Aan de stem zelf hoor je het vaak niet. Let op de rest: een nummer dat je niet
+kent, een verhaal dat dringend is, een vraag om geld of codes, en iemand die niet wil dat je terugbelt of iemand
+anders inlicht. Stel een vraag die alleen de echte persoon kan beantwoorden.
 
 ## Wat je doet
 
@@ -38,3 +42,4 @@ hetzelfde: een ongeluk, een probleem in het buitenland, een nieuw nummer, en voo
 - Heb je toch betaald of codes gegeven? Bel meteen 078 170 170. Sinds juni 2026 blokkeert dat nummer (Card Stop en
   Fraudstop) niet alleen je kaarten maar ook de toegang tot je bankapp. Doe daarna aangifte bij de politie.
 - Let op: Card Stop en Fraudstop bellen jou nooit zelf op.
+- Staat er iemand aan je deur of voel je je bedreigd? Bel de politie op 101, of 112 in nood.

@@ -353,6 +353,37 @@ volgende fase") en gebouwd op 18/12 (B14 uitgebreid, B55 tot B59, hieronder).
 - Onder elke weekeditie, elk dossier en elke dagbrief: citeerregel (`Citeer.astro`, `site/src/lib/citeren.ts`) en de
   datum van de laatste wijziging, uit het correctieregister.
 
+### Fase 3 van het plan van aanpak (gebouwd vanaf 18/12, in drie PR's)
+
+### B60 · Tien nieuwe vragen (acht ✓ op 18/12)
+- ✓ Kan ik zien of een leerling AI gebruikte? · Is Copilot met mijn werkaccount veiliger dan de gratis versie? · Ik heb
+  beroepsgeheim, mag ik AI gebruiken? (met een voorbeeld vóór en na) · Mag ik AI gebruiken voor mijn eindwerk? (met
+  een voorbeeldvermelding) · Vanaf welke leeftijd mag mijn kind een chatbot gebruiken? (tabel uit "AI thuis") · Is
+  pratend AI-speelgoed veilig? (met een checklist bij aankoop) · Sollicitaties geschreven met AI, wat doe ik ermee? ·
+  Mag de ledenlijst van onze vereniging in een chatbot?
+- Aangevuld: de stemvraag (herkenningstekens, politie 101 en 112), de nepvideovraag (blok sociale media) en de vraag
+  over werkgegevens (werkaccount in Copilot, de DPO als aanspreekpunt).
+- Nog open: "Waar kan ik les volgen?" (met B65) en "Moet ik vermelden dat ik AI gebruikte?" voor auteurs (met B66).
+
+### B61 · Leesversie van de raadsbriefing ✓ (18/12)
+- `content/materiaal/briefing-raadsleden/bestanden/00-leesversie.md` en `.pdf` (één A4, Georgia/Arial-stijl met Gelasio
+  en Liberation Sans), bovenaan het pakket gelinkt; pakket naar versie 1.1. De toezichthouder: "eind 2026 nog niet
+  officieel, het BIPT moet die rol krijgen".
+
+### B64 · Echt of nep, ook voor beelden zonder geldvraag ✓ (18/12)
+- Fiche "Is deze foto of video echt? Een fiche voor de balie" (vijf stappen: bewering, wie eerst, omgekeerd zoeken,
+  factcheckers, herkomstlabel "CR"), past op één A4. De nepvideovraag kreeg een blok over sociale media.
+
+### B67 · Leerpad voor werknemers ✓ (18/12)
+- `/leerpad` "AI voor je werk in vier weken" (`LEERPAD_WERK` in `site/src/lib/site.ts`, component `Leerpad.astro`):
+  Begin hier, niveaucheck, jobdossier, Plakcheck, cursus deel 1, een taakkaart, cursus deel 2, met tijd per stap. Ook
+  op /voor/werk, /gratis ("Waar begin je?") en onder Leren.
+
+### B68 · Fiche AI in werving en selectie ✓ (18/12)
+- Wat nu al geldt (geen emotieherkenning, geen beslissing door de machine alleen, kandidaten informeren,
+  discriminatie), wat vanaf 2 december 2027 bijkomt (hoog risico, artikel 26 en 86), tien vragen voor de leverancier.
+  Eén A4. Ook de vraag over sollicitaties met AI verwijst ernaar; tegel bij /voor/werk.
+
 **Poort fase 1:** startlijst nagekeken op 28 december; B01 tot B06, B26 en B27 online of bewust verschoven; eerste
 lading van B44 vastgelegd vóór 1 januari.
 
@@ -980,3 +1011,4 @@ aparte voorspellingen, en hij geeft zelf een kans op alle voorspellingen.
 | 16/12/2026 | B45 | Beslissingen Duncan: de zeven regels goedgekeurd, Onderzoek wordt een vijfde ingang in het hoofdmenu, antwoord voor de pers binnen 72 uur | #75 |
 | 17/12/2026 | B51-B54 | Fase 1 van het plan van aanpak vindbaarheid (gebruikerstest met 22 persona's): menu met ondertitels en "Vragen" als ingang, "Voor wie?", zes vraagknoppen en "Ik ben ..." bovenaan de startpagina, "Waar kom je voor?" op elke doelgroeppagina, kruislinks, artikel 4 in de tijdlijn van het kompas, geen redactienotities meer in HTML en RSS, correctie jobdossier, bladeren in de cursus per groep. Linkcheck 0 fouten; filters nagekeken in een browser | #77 |
 | 18/12/2026 | B14, B55-B59 | Fase 2 van het plan van aanpak vindbaarheid: vaste volgorde op elke doelgroeppagina, portalen voor ouders, jongeren en verenigingen, zoeken met Pagefind, Plakcheck en Afsprakenkaart leesbaar zonder in te vullen, leerlijnen en filter op duur, tabel "Mag ik...?", /pers met kerncijfers, feeds, citeerregel onder elk artikel. Linkcheck 0 fouten, zoektest 21 van 22 | #78 |
+| 18/12/2026 | B60 (8 van 10), B61, B64, B67, B68 | Fase 3, deel 1: acht nieuwe vragen, drie vragen aangevuld, leesversie raadsbriefing, balie-fiche voor beelden, fiche werving en selectie, leerpad voor werknemers. Linkcheck 0 fouten, beide nieuwe fiches op één A4 | #80 |

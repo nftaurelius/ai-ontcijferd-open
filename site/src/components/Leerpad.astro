@@ -1,0 +1,19 @@
+---
+// Leerpad voor werknemers (bouwplan B67), op /leerpad, /voor/werk en /gratis.
+import { LEERPAD_WERK } from "../lib/site";
+interface Props { kort?: boolean }
+const { kort = false } = Astro.props;
+---
+
+<ol class="leerpad">
+  {LEERPAD_WERK.map((w) => (
+    <li>
+      <p class="kantlijn-kop" style="margin:0 0 0.2rem">{w.week}</p>
+      <ul>
+        {w.stappen.map((s) => (
+          <li><a href={s.href}>{s.tekst}</a> <span class="meta">· {s.duur}</span>{!kort && <><br /><span class="meta">{s.wat}</span></>}</li>
+        ))}
+      </ul>
+    </li>
+  ))}
+</ol>

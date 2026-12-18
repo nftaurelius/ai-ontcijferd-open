@@ -14,13 +14,15 @@ verder:
   href: /bijsluiters
 - tekst: 'Pakket: Werken met een chatbot zonder risico'
   href: /materiaal/chatbot-zonder-risico
+- tekst: Is Copilot met mijn werkaccount veiliger dan de gratis versie?
+  href: /vragen/copilot-werkaccount
 bronnen:
 - naam: AVG (Verordening (EU) 2016/679), EUR-Lex
   url: https://eur-lex.europa.eu/legal-content/NL/TXT/HTML/?uri=CELEX:32016R0679
 - naam: 'OpenAI Help Center: How your data is used to improve model performance'
   url: https://help.openai.com/en/articles/5722486-how-openai-uses-data-to-improve-model-performance
-nagekeken: '2026-11-25'
-versie: '1.0'
+nagekeken: '2026-12-18'
+versie: '1.1'
 status: gecontroleerd
 getest: Antwoord nagekeken door de redactie; nog geen feedback van gebruikers.
 ---
@@ -35,9 +37,15 @@ Enterprise of Edu, Copilot voor organisaties of Gemini in Google Workspace), nie
 abonnementen. In de persoonlijke versies van ChatGPT kan je invoer ook gebruikt worden om modellen te trainen, tenzij
 je dat uitzet.
 
+**Werkt je organisatie met Microsoft 365?** Meld je dan in Copilot Chat aan met je werkaccount, niet met je
+persoonlijke account. Met je werkaccount valt wat je intikt onder de afspraken van je organisatie en wordt het niet
+gebruikt om modellen te trainen. Meer daarover in [Is Copilot met mijn werkaccount veiliger dan de gratis
+versie?](/vragen/copilot-werkaccount)
+
 ## Wat je doet
 
-- Vraag eerst of je werk afspraken heeft over AI en welke tool je mag gebruiken.
+- Vraag eerst of je werk afspraken heeft over AI en welke tool je mag gebruiken. Bij een gemeente, OCMW of school is
+  de DPO (de functionaris voor gegevensbescherming) daarvoor het aanspreekpunt.
 - Haal namen en andere herkenbare gegevens weg voor je iets plakt, of verzin een voorbeeld.
 - Plak nooit gevoelige gegevens (gezondheid, financiën, rijksregisternummers, gegevens van kinderen) in een persoonlijk
   account.

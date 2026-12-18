@@ -1,0 +1,127 @@
+[
+  {
+    "passage": "Ook zouden toppresteerders binnen 2 tot 6 maanden na release hun prijsvoordeel verliezen.",
+    "beslissing": "verwerkt",
+    "toelichting": "Herschreven naar de bronformulering: concurrentie holt de prijszettingsmacht van labs uit doordat topprestaties gemeengoed worden."
+  },
+  {
+    "passage": "De brede marge van 0,5% tot 15% laat zien dat het cijfer sterk afhangt van de taak en de agent.",
+    "beslissing": "verwerkt",
+    "toelichting": "Verklaring geschrapt; vermeld dat de samenvatting de spreiding niet uitsplitst."
+  },
+  {
+    "passage": "in 0,5% tot 15% van de gevallen",
+    "beslissing": "verwerkt",
+    "toelichting": "Noemer is nu geregistreerde werktrajecten bij kenniswerktaken, met vermelding dat taakvoltooiing en tevredenheid werden gevolgd en dat het geen foutkans per actie is."
+  },
+  {
+    "passage": "De index zegt niets over Nederlandstalige prestaties",
+    "beslissing": "verwerkt",
+    "toelichting": "Beperkt tot het ontbreken van afzonderlijke Nederlandstalige resultaten in Mistrals aankondiging."
+  },
+  {
+    "passage": "De licentie is gratis tenzij je er veel geld mee verdient, wat voor kleine bedrijven meestal geen belemmering is.",
+    "beslissing": "verwerkt",
+    "toelichting": "Omschrijving toegeschreven aan Mistral, conclusie over kleine bedrijven geschrapt en nakijkpunt als commentaar toegevoegd."
+  },
+  {
+    "passage": "Ook de 77% op een interne codeertest is eigen werk van Mistral.",
+    "beslissing": "verwerkt",
+    "toelichting": "Nu met Flash, de 200 interne taken, wat de test meet en dat het niet onafhankelijk of algemeen is."
+  },
+  {
+    "passage": "kunnen Nano zelf hosten op één GPU.",
+    "beslissing": "verwerkt",
+    "toelichting": "Toeschrijving 'volgens Mistral' en 'één NVIDIA Hopper-GPU' behouden."
+  },
+  {
+    "passage": "Via de API zijn de prijzen laag",
+    "beslissing": "verwerkt",
+    "toelichting": "Waardeoordeel geschrapt; concrete previewtarieven genoemd en vermeld dat Mistral geen vergelijking geeft."
+  },
+  {
+    "passage": "de video zegt niet wat het kost of hoe je klantgegevens conform de AVG verwerkt.",
+    "beslissing": "verwerkt",
+    "toelichting": "Beperkt tot de videobeschrijving; controle van de volledige video als commentaar."
+  },
+  {
+    "passage": "Always-on agents bouwen volgens Anthropic's playbook.",
+    "beslissing": "verwerkt",
+    "toelichting": "Kop en tekst schrijven de Anthropic-verwijzing nu expliciet toe aan Nate Herk."
+  },
+  {
+    "passage": "Duidelijke, vindbare informatie op de eigen website helpt omdat burgers eerst een chatbot raadplegen.",
+    "beslissing": "verwerkt",
+    "toelichting": "Omgezet naar praktisch advies zonder onbewezen volgorde of lokale gedragsclaim."
+  },
+  {
+    "passage": "meer dan 20 miljoen vragen over stemregistratie",
+    "beslissing": "verwerkt",
+    "toelichting": "Registratie én stemproces vermeld; Democracy Works gekoppeld aan de VS en AP-uitslagen aan de VS en Brazilië. De meetperiode noemt de bron enkel als 'de maanden rond de verkiezingen' resp. 'rond verkiezingsdag'."
+  },
+  {
+    "passage": "Het artikel is afgebroken voor de details van Fairwind Beacon, dus de toegangsvoorwaarden zijn hier niet na te lezen.",
+    "beslissing": "verwerkt",
+    "toelichting": "Procesuitleg geschrapt, voorwaarden die Google noemt toegevoegd, controlepunt naar HTML-commentaar."
+  },
+  {
+    "passage": "De brontekst is bovendien afgekapt, dus de delen over misbruik en verdedigers zijn niet gelezen.",
+    "beslissing": "verwerkt",
+    "toelichting": "Procesuitleg uit de publieke tekst gehaald en als NAKIJKEN-commentaar behouden, inclusief De Standaard-opmerking; publiek staat alleen dat de claim niet onafhankelijk bevestigd is."
+  },
+  {
+    "passage": "Vijf externe onderzoekers meldden in 48 uur meer dan 100 zero-days",
+    "beslissing": "verwerkt",
+    "toelichting": "Nu 'vijf onderzoekers en onderzoeksgroepen' volgens Google, met vermelding dat de vondsten nog verantwoorde melding doorlopen."
+  },
+  {
+    "passage": "vijf keer meer geverifieerde kwetsbaarheden dan vergelijkbare modellen",
+    "beslissing": "verwerkt",
+    "toelichting": "Vermeld dat Google de vergelijkingsmodellen niet noemt en dat het geen algemene maat voor cyberverdediging is."
+  },
+  {
+    "passage": "**Status:** Volgens de maker",
+    "beslissing": "verwerkt",
+    "toelichting": "Bij Mistral en OpenAI staat nu expliciet dat onafhankelijke bevestiging van de kernclaims ontbreekt."
+  },
+  {
+    "passage": "## Vandaag in het kort",
+    "beslissing": "verwerkt",
+    "toelichting": "Hype-meter met één stand en één zin toegevoegd bij elk uitgewerkt onderwerp, vanuit verwachte Vlaamse impact."
+  },
+  {
+    "passage": "Beveiligingsteams bij bedrijven zien welke richting het gaat",
+    "beslissing": "verwerkt",
+    "toelichting": "Vervangen door duidelijk als hypothetisch aangeduide Vlaamse voorbeelden, gekoppeld aan toegangsbeperking of bevoegdheden; bij de agentartikelen ook toegevoegd."
+  },
+  {
+    "passage": "een referentiemodel, Boundary, waarin elke toestemming wordt vastgelegd",
+    "beslissing": "verwerkt",
+    "toelichting": "Controle van elke actie tegen toestemmingen en de beperking van componenttests toegevoegd."
+  },
+  {
+    "passage": "Dit is een preprint (nog niet door vakgenoten beoordeeld)",
+    "beslissing": "verwerkt",
+    "toelichting": "Vervangen door 'op 16 december 2026 op arXiv gepubliceerd'; beoordelingsstatus als NAKIJKEN-commentaar bij beide artikelen."
+  },
+  {
+    "passage": "Belgische tech-investeringen verdubbelden tot 1,13 miljard euro",
+    "beslissing": "verwerkt",
+    "toelichting": "'Tegenover een jaar eerder' toegevoegd, toeschrijving behouden en verslagperiode als commentaar."
+  },
+  {
+    "passage": "herstelde volgens Wiz meer dan 50% die binnen een week",
+    "beslissing": "verwerkt",
+    "toelichting": "Formulering nauwer aan de bron gekoppeld ('zodra teams duidelijk bewijs zagen'); de exacte noemer staat als NAKIJKEN-commentaar omdat de samenvatting die niet geeft."
+  },
+  {
+    "passage": "een nieuwe arXiv-studie meet hoe vaak AI-agents",
+    "beslissing": "verwerkt",
+    "toelichting": "AI-agents, open-weight, parameters, actieve parameters, GPU, tokens, API, benchmarks, zero-days en vetting kort uitgelegd bij eerste gebruik."
+  },
+  {
+    "passage": "Daarmee zou het model zijn gelijkwaardig aan recente Chinese open modellen.",
+    "beslissing": "verwerkt",
+    "toelichting": "Woordvolgorde hersteld en vergelijking expliciet aan Mistral toegeschreven; modellen bij naam genoemd zoals de bron doet."
+  }
+]

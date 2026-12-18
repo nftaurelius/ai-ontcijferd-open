@@ -9,11 +9,15 @@ publiek: [bestuur]
 deelnemers: "Gemeenteraadsleden, schepenen en raadsleden van het OCMW, zonder technische voorkennis"
 niveau: "N0–N2 · Nieuwsgierig tot Gebruiker"
 duur: "45 minuten (plus een uur voorbereiding)"
-versie: "1.0.2"
-bijgewerkt: 2026-11-26
+versie: "1.1"
+bijgewerkt: 2026-12-18
 licentie: "CC BY 4.0"
 maker: "AI Ontcijferd"
 bestanden:
+  - bestand: 00-leesversie.pdf
+    omschrijving: "Leesversie van één pagina voor raadsleden die de briefing niet bijwonen of vooraf willen lezen. Tien minuten."
+  - bestand: 00-leesversie.md
+    omschrijving: "Dezelfde leesversie als tekst, om aan te passen of in een mail te zetten."
   - bestand: 01-draaiboek.docx
     omschrijving: "Waarom, de AI Act in vier lagen, wat nu al geldt, wat in december 2027 komt, wie controleert, de tien vragen, bronnen."
   - bestand: 02-presentatie.pptx
@@ -50,6 +54,8 @@ organisatie:
   terugkommoment: 'Na vier weken in de bevoegde commissie: is er een overzicht van de AI-toepassingen van de gemeente, en wie houdt het bij?'
   lokaal_onderwerp: AI bij Vlaamse of Belgische gemeenten en OCMW's
 ---
+
+**Geen tijd voor de briefing?** Lees de [leesversie van één pagina](/materiaal/briefing-raadsleden/bestanden/00-leesversie.pdf): wat de AI Act van een gemeente vraagt en de tien vragen, in tien minuten.
 
 ## Waarvoor dient dit pakket?
 

@@ -1,6 +1,7 @@
 ---
 import Basis from "../layouts/Basis.astro";
 import Inschrijven from "../components/Inschrijven.astro";
+import Leerpad from "../components/Leerpad.astro";
 import { alleTools } from "../lib/tools";
 import { allePakketten, SOORTEN } from "../lib/materiaal";
 import { alleFiches } from "../lib/fiches";
@@ -39,6 +40,14 @@ const schema = {
         Bibliotheken, scholen, gemeenten, bedrijven en verenigingen mogen alles gebruiken, aanpassen en verder delen onder een
         Creative Commons-licentie. De enige voorwaarde: vermeld AI Ontcijferd.
       </p>
+    </div>
+  </section>
+
+  <section class="rij sectie" aria-labelledby="h-leerpad">
+    <div class="kantlijn"><p class="kantlijn-kop" id="h-leerpad">Waar begin je?</p><p>Aanbevolen volgorde voor werknemers</p></div>
+    <div>
+      <Leerpad kort />
+      <p class="meta"><a href="/leerpad">Het hele leerpad, met wat elke stap je oplevert</a></p>
     </div>
   </section>
 

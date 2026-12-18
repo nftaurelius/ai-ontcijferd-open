@@ -2377,3 +2377,7 @@ main:focus {
 .kerncijfers { list-style: none; padding: 0; }
 .kerncijfers li { border-top: 1px solid var(--lijn); padding: 0.6rem 0; }
 .kerncijfer { font-family: var(--ui); font-size: 1.3rem; }
+/* Leerpad (bouwplan B67) */
+.leerpad { list-style: none; padding: 0; margin: 1rem 0; }
+.leerpad > li { border-left: 2px solid var(--inkt); padding: 0.1rem 0 0.8rem 0.9rem; }
+.leerpad ul { margin: 0; padding-left: 1.1rem; }

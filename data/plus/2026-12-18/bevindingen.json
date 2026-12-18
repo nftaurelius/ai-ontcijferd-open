@@ -1,0 +1,152 @@
+[
+  {
+    "ernst": "kritiek",
+    "passage": "Ook zouden toppresteerders binnen 2 tot 6 maanden na release hun prijsvoordeel verliezen.",
+    "probleem": "Agent Arena beschrijft verlies van prijszettingsmacht bij AI-labs doordat topprestaties gemeengoed worden. Dat is niet hetzelfde als modellen die hun prijsvoordeel verliezen.",
+    "voorstel": "Beschrijf dat labs volgens de onderzoekers binnen twee tot zes maanden minder ruimte krijgen om een hogere prijs voor topprestaties te vragen."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "De brede marge van 0,5% tot 15% laat zien dat het cijfer sterk afhangt van de taak en de agent.",
+    "probleem": "De samenvatting verklaart niet waardoor de spreiding ontstaat. Verschillen tussen taken en agents worden hier als aangetoonde verklaring toegevoegd.",
+    "voorstel": "Schrap de verklaring en vermeld dat de samenvatting de spreiding niet uitsplitst."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "in 0,5% tot 15% van de gevallen",
+    "probleem": "De meeteenheid verdwijnt: de bron spreekt over geregistreerde werktrajecten bij kenniswerktaken, niet over afzonderlijke acties of willekeurige praktijksituaties. Ook ontbreekt dat taakvoltooiing en gebruikerstevredenheid werden gevolgd.",
+    "voorstel": "Benoem de geregistreerde werktrajecten als noemer. Leg uit wat het onderzoek volgt en dat dit percentage geen algemene foutkans per agentactie is."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "De index zegt niets over Nederlandstalige prestaties",
+    "probleem": "Mistral geeft geen uitsplitsing voor het Nederlands. Daaruit volgt niet dat de index zelf niets over Nederlandstalige prestaties meet.",
+    "voorstel": "Beperk de conclusie tot het ontbreken van afzonderlijke Nederlandstalige resultaten in Mistrals aankondiging."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "De licentie is gratis tenzij je er veel geld mee verdient, wat voor kleine bedrijven meestal geen belemmering is.",
+    "probleem": "Het eerste deel neemt Mistrals informele samenvatting over als vaststaande licentievoorwaarde. Het tweede deel is een ongefundeerde geruststelling: concrete drempels en voorwaarden ontbreken.",
+    "voorstel": "Schrijf de omschrijving expliciet aan Mistral toe. Schrap de conclusie voor kleine bedrijven en laat de exacte voorwaarden van de Mistral Ecosystem Open-Weight 5-licentie nakijken."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Ook de 77% op een interne codeertest is eigen werk van Mistral.",
+    "probleem": "De score mist de vereiste testcontext. Het gaat volgens Mistral om het oplossen van 200 programmeertaken uit eerder samengevoegde codewijzigingen in de eigen codeverzameling, buiten de training gehouden.",
+    "voorstel": "Benoem Mistral 5 Flash, de 200 interne taken en wat de 77% meet. Maak duidelijk dat dit geen onafhankelijke of algemene maat voor programmeerkwaliteit is."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "kunnen Nano zelf hosten op één GPU.",
+    "probleem": "De praktische conclusie verliest zowel de toeschrijving aan Mistral als de hardwarebeperking. De bron noemt specifiek één NVIDIA Hopper-GPU, niet eender welke grafische processor.",
+    "voorstel": "Behoud 'volgens Mistral' en de specifieke hardware in deze conclusie."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Via de API zijn de prijzen laag",
+    "probleem": "Laag ten opzichte van wat? Er is geen prijsvergelijking opgenomen. De genoemde tarieven zijn bovendien previewtarieven en zeggen niets over de totale kosten van een taak.",
+    "voorstel": "Gebruik de concrete previewtarieven zonder waardeoordeel, of voeg een onderbouwde vergelijking toe."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "de video zegt niet wat het kost of hoe je klantgegevens conform de AVG verwerkt.",
+    "probleem": "De beschrijving en hoofdstukindeling bewijzen niet wat de volledige video wel of niet behandelt.",
+    "voorstel": "Beperk de vaststelling tot de videobeschrijving. Laat uitspraken over de volledige video eerst controleren."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Always-on agents bouwen volgens Anthropic's playbook.",
+    "probleem": "De koppeling aan een officieel Anthropic-draaiboek steunt uitsluitend op Nate Herks beschrijving. Een primaire Anthropic-bron ontbreekt; de kop presenteert de herkomst toch als vaststaand.",
+    "voorstel": "Schrijf de verwijzing naar Anthropic expliciet toe aan Nate Herk, of voeg het oorspronkelijke draaiboek als bron toe."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "Duidelijke, vindbare informatie op de eigen website helpt omdat burgers eerst een chatbot raadplegen.",
+    "probleem": "OpenAI toont niet aan dat burgers eerst een chatbot raadplegen, noch dat dit voor Vlaamse burgers geldt. Het rapport onderbouwt evenmin het hier gestelde effect van gemeentelijke websites.",
+    "voorstel": "Formuleer dit als praktisch advies, zonder de onbewezen volgorde en lokale gedragsclaim."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "meer dan 20 miljoen vragen over stemregistratie",
+    "probleem": "OpenAI telt vragen over registratie én het stemproces. De daaropvolgende geografische samenvatting maakt bovendien onvoldoende onderscheid: Democracy Works betreft de Verenigde Staten; de live uitslagen betreffen de Verenigde Staten en Brazilië.",
+    "voorstel": "Behoud beide vraagcategorieën en koppel elk cijfer afzonderlijk aan zijn geografische bereik en meetperiode."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Het artikel is afgebroken voor de details van Fairwind Beacon, dus de toegangsvoorwaarden zijn hier niet na te lezen.",
+    "probleem": "Dit bespreekt de redactionele werkwijze. Bovendien noemt Google al voorwaarden: goedgekeurde partners, extra screening en strengere beveiligingscontroles.",
+    "voorstel": "Noem de voorwaarden die Google wel vermeldt. Zet de controle van verdere toegangsdetails uitsluitend in een HTML-commentaar."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "De brontekst is bovendien afgekapt, dus de delen over misbruik en verdedigers zijn niet gelezen.",
+    "probleem": "Deze zin gaat over de interne werkwijze, niet over de inhoud voor de lezer. Ook 'die studie zelf is hier niet beschikbaar' en de uitleg over de beschikbare kop van De Standaard horen niet in deze vorm in de publicatie.",
+    "voorstel": "Verwijder deze procesuitleg. Behoud controlepunten in HTML-commentaar en vermeld publiek alleen dat de prestatieclaim niet onafhankelijk is bevestigd."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "Vijf externe onderzoekers meldden in 48 uur meer dan 100 zero-days",
+    "probleem": "Google spreekt over vijf onderzoekers en onderzoeksgroepen samen, niet over vijf individuele externe onderzoekers. De bron zegt ook dat alle vondsten nog het proces van verantwoorde melding doorlopen.",
+    "voorstel": "Behoud de categorie 'onderzoekers en onderzoeksgroepen', schrijf de claim expliciet aan Google toe en vermeld de meldingsstatus."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "vijf keer meer geverifieerde kwetsbaarheden dan vergelijkbare modellen",
+    "probleem": "Het testbereik is Chromium, maar welke vergelijkingsmodellen en testvoorwaarden Google gebruikte blijft onduidelijk. De latere kanttekening over live verdediging begrenst dit cijfer slechts gedeeltelijk.",
+    "voorstel": "Maak duidelijk dat Google de vergelijkingsmodellen in deze beschrijving niet noemt en dat de uitkomst geen algemene maat voor cyberverdediging is."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "**Status:** Volgens de maker",
+    "probleem": "Bij Mistral en OpenAI is niet expliciet vermeld dat onafhankelijke bevestiging van de kernclaim ontbreekt. Een herkomstlabel alleen maakt dat onderscheid onvoldoende duidelijk; bij Google gebeurt dit wel.",
+    "voorstel": "Vermeld ook bij Mistral en OpenAI expliciet dat de kernclaims nog niet onafhankelijk bevestigd zijn."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "## Vandaag in het kort",
+    "probleem": "In het hele concept ontbreekt de voorgeschreven hype-meter. Daardoor ontbreekt ook de afweging tussen aandacht en verwachte impact voor Vlaanderen.",
+    "voorstel": "Voeg per uitgewerkt onderwerp één toegestane stand toe, met één zin onderbouwing. Onderbouw de keuze vanuit Vlaamse impact, niet alleen vanuit technische prestaties."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Beveiligingsteams bij bedrijven zien welke richting het gaat",
+    "probleem": "Dit is een algemene formulering zonder concrete Vlaamse betekenis. Ook bij de agentartikelen blijven de toepassingen generiek.",
+    "voorstel": "Maak de relevantie concreet met een duidelijk als hypothetisch aangeduide Vlaamse werksituatie. Verbind die aan de beschreven toegangsbeperking of bevoegdheden, zonder lokale toepassing als feit te suggereren."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "een referentiemodel, Boundary, waarin elke toestemming wordt vastgelegd",
+    "probleem": "De samenvatting laat een wezenlijke waarborg weg: Boundary controleert ook elke actie tegen de toepasselijke toestemmingen. Daarnaast ontbreekt de expliciete waarschuwing dat losse componenttests het samengestelde systeem niet valideren.",
+    "voorstel": "Neem de controle per actie en de beperking van componenttests op; die maken het kader praktisch betekenisvoller."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Dit is een preprint (nog niet door vakgenoten beoordeeld)",
+    "probleem": "De arXiv-vermelding bevestigt een indiening, maar stelt de actuele beoordelingsstatus niet vast. Ook bij het andere arXiv-artikel wordt die status zonder verdere onderbouwing aangenomen.",
+    "voorstel": "Gebruik de aantoonbare omschrijving 'op arXiv gepubliceerd' en laat de beoordelingsstatus nakijken voordat je daar een stellige uitspraak over doet."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Belgische tech-investeringen verdubbelden tot 1,13 miljard euro",
+    "probleem": "De vergelijkingstermijn ontbreekt, terwijl de post expliciet vergelijkt met een jaar eerder. Ook blijft onduidelijk op welke verslagperiode het bedrag slaat.",
+    "voorstel": "Voeg 'tegenover een jaar eerder' toe en laat de precieze verslagperiode controleren. Behoud de toeschrijving aan de post."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "herstelde volgens Wiz meer dan 50% die binnen een week",
+    "probleem": "De noemer ontbreekt. De radarsamenvatting spreekt over teams die duidelijk bewijs zagen; de conceptzin kan ook worden gelezen alsof meer dan 50% van de fouten werd hersteld.",
+    "voorstel": "Benoem expliciet welke groep wordt geteld en controleer die noemer in het rapport voordat het percentage wordt gepubliceerd."
+  },
+  {
+    "ernst": "klein",
+    "passage": "een nieuwe arXiv-studie meet hoe vaak AI-agents",
+    "probleem": "AI-agents wordt bij het eerste gebruik niet uitgelegd. Verder blijven onder meer parameters, actieve parameters, GPU, tokens, API, benchmarks en vetting onverklaard. De uitleg van open-weight verwijst naar 'gewichten' zonder dat woord te verduidelijken.",
+    "voorstel": "Leg vakwoorden bij het eerste gebruik kort uit of vervang ze door gewone Nederlandse woorden."
+  },
+  {
+    "ernst": "klein",
+    "passage": "Daarmee zou het model zijn gelijkwaardig aan recente Chinese open modellen.",
+    "probleem": "De woordvolgorde is fout. Bovendien blijft de toeschrijving aan Mistral hier onnodig impliciet.",
+    "voorstel": "Herstel de woordvolgorde en maak expliciet dat de vergelijking van Mistral komt."
+  }
+]

@@ -10,7 +10,7 @@ export const LINKEDIN = ""; // url van de LinkedIn-pagina van AI Ontcijferd, als
 export const MENU = [
   { href: "/vragen", tekst: "Vragen", kort: "met een antwoord", uitleg: "Mag ik dit in een chatbot plakken? Is die video echt? Echte vragen met een kort, nagekeken antwoord en wat je doet.", ook: [] as string[] },
   { href: "/volgen", tekst: "Volgen", kort: "nieuws en dagbrief", uitleg: "Wat gebeurt er? De Stand van AI, de dagbrief, dossiers en praktijkvoorbeelden.", ook: ["/edities", "/plus", "/wat-kan-ai", "/barometer", "/profielen", "/terugblik"] },
-  { href: "/leren", tekst: "Leren", kort: "uitleg, AI Act, cursus", uitleg: "Hoe werkt het? Begin hier, het AI Act-kompas, de cursus en de jargonfilter.", ook: ["/begin-hier", "/niveaucheck", "/ai-act", "/jargon", "/naslag", "/wegwijzer", "/cursus"] },
+  { href: "/leren", tekst: "Leren", kort: "uitleg, AI Act, cursus", uitleg: "Hoe werkt het? Begin hier, het AI Act-kompas, de cursus en de jargonfilter.", ook: ["/begin-hier", "/niveaucheck", "/leerpad", "/ai-act", "/jargon", "/naslag", "/wegwijzer", "/cursus"] },
   { href: "/doen", tekst: "Doen", kort: "tools en fiches", uitleg: "Wat kan ik ermee? De Plakcheck, de afsprakenkaart, bijsluiters van AI-tools, AI per job, prompts en fiches.", ook: ["/plakcheck", "/afsprakenkaart", "/bijsluiters", "/werkwijzen", "/jobs", "/fiches", "/gratis"] },
   { href: "/lesgeven", tekst: "Lesgeven", kort: "zelf een sessie geven", uitleg: "Hoe geef ik het door? Open lespakketten om zelf een sessie te geven, en alles om over te nemen.", ook: ["/materiaal", "/overnemen"] },
   { href: "/onderzoek", tekst: "Onderzoek", kort: "cijfers en metingen", uitleg: "Wat meten we zelf? Het voorspellingsregister, de bevragingen en de AI-barometer, met methode, open data en citeerregel.", ook: ["/voorspellingen", "/bevraging"] },
@@ -43,6 +43,7 @@ export const INGANGEN: Record<string, { titel: string; vraag: string; lead: stri
       { href: "/begin-hier", tekst: "Begin hier", uitleg: "Nieuw in AI? In tien minuten wat je moet weten, en waar je verder kunt." },
       { href: "/vragen", tekst: "Vragen en antwoorden", uitleg: "Mag ik dit in een chatbot plakken? Is die video echt? Echte vragen met een nagekeken antwoord." },
       { href: "/niveaucheck", tekst: "Niveaucheck", uitleg: "Vijf vragen met ja of nee: op welk niveau sta je met AI, en wat leer je hierna?" },
+      { href: "/leerpad", tekst: "AI voor je werk in vier weken", uitleg: "Een leerpad voor werknemers: een half uur in de eerste week, daarna in je eigen tempo." },
       { href: "/ai-act", tekst: "AI Act-kompas", uitleg: "Wat de Europese AI-wet betekent voor jou, en wat wanneer geldt." },
       { href: "/jargon", tekst: "Jargonfilter", uitleg: "AI-termen in gewoon Nederlands." },
       { href: "/cursus", tekst: "AI-cursus", uitleg: "Leren werken met AI door het te doen: vier delen, zeven modules, online, als PDF of als Word." },
@@ -140,7 +141,7 @@ export const START_PER_DOELGROEP: Record<string, Tegelblok[]> = {
         { href: "/fiches/artikel-4-na-de-omnibus", tekst: "Wat moet je nog doen?", uitleg: "Artikel 4 van de AI Act na de Omnibus, met een checklist in vijf stappen." },
         { href: "/materiaal/ai-geletterdheid-in-een-doos", tekst: "Eén uur AI-geletterdheid voor je team", uitleg: "Draaiboek, slides, afsprakenkaart en aanwezigheidslijst, kant-en-klaar." },
         { href: "/profielen", tekst: "Welke rollen heb je nodig?", uitleg: "Elf rollen die AI doet ontstaan of groeien, met Belgische vacatures." },
-        { href: "/vragen/werkgever-ai-beoordelen", tekst: "AI bij beoordelen en selecteren", uitleg: "Wat de regels zeggen als AI meebeslist over werknemers of sollicitanten." },
+        { href: "/fiches/ai-in-werving-en-selectie", tekst: "AI in werving en selectie", uitleg: "Wat nu al geldt, wat vanaf december 2027, en tien vragen voor je leverancier." },
       ],
     },
   ],
@@ -150,7 +151,7 @@ export const START_PER_DOELGROEP: Record<string, Tegelblok[]> = {
       tegels: [
         { href: "/ai-act", tekst: "AI Act: wat moet je gemeente wanneer doen?", uitleg: "Het kompas met een eigen stuk voor gemeenten en OCMW's." },
         { href: "/fiches/tien-vragen-bij-een-ai-voorstel-in-de-raad", tekst: "Tien vragen voor de raad", uitleg: "Voor raadsleden en schepenen, bij een voorstel of bij AI die al in gebruik is." },
-        { href: "/materiaal/briefing-raadsleden", tekst: "Briefing voor raad en college", uitleg: "Een sessie van 45 minuten om zelf te geven, met draaiboek en werkblad." },
+        { href: "/materiaal/briefing-raadsleden", tekst: "Briefing voor raad en college", uitleg: "Een sessie van 45 minuten om zelf te geven, of een leesversie van één pagina." },
         { href: "/materiaal/van-afspraken-naar-ai-beleid", tekst: "Van afspraken naar AI-beleid", uitleg: "Een werksessie van een halve dag: je gaat naar huis met een beleidstekst." },
       ],
     },
@@ -181,7 +182,7 @@ export const START_PER_DOELGROEP: Record<string, Tegelblok[]> = {
         { href: "/materiaal/ai-proeverij", tekst: "Een eerste sessie voor bezoekers", uitleg: "De AI-proeverij: twee uur, voor wie nog nooit een chatbot gebruikte, zonder eigen toestel." },
         { href: "/fiches/is-dit-echt", tekst: "Aan de balie: is dit echt?", uitleg: "Wat je doet bij twijfel, op één A4 om mee te geven." },
         { href: "/vragen?voor=bibliotheken", tekst: "Vragen van bezoekers", uitleg: "Korte, nagekeken antwoorden op wat mensen aan de balie vragen." },
-        { href: "/vragen/moeilijke-brief-begrijpen", tekst: "Een moeilijke brief begrijpen", uitleg: "Hoe AI helpt bij een brief van de overheid, en wat je beter niet doet." },
+        { href: "/fiches/is-deze-foto-of-video-echt", tekst: "Aan de balie: een viraal beeld", uitleg: "Vijf stappen om samen na te gaan of een foto of video klopt." },
       ],
     },
     {
@@ -200,7 +201,7 @@ export const START_PER_DOELGROEP: Record<string, Tegelblok[]> = {
         { href: "/vragen/afspraken-thuis-met-kind", tekst: "Afspraken thuis met je kind", uitleg: "Welke afspraken je maakt over chatbots en AI, met een kaart om op te hangen." },
         { href: "/materiaal/ai-thuis", tekst: "Een ouderavond over AI", uitleg: "Een uur met gesprekskaart en gezinsafsprakenkaart, om te geven op school of in de bib." },
         { href: "/vragen/nepnaaktbeeld-wat-nu", tekst: "Een nepnaaktbeeld van je kind", uitleg: "Wat je meteen doet, en waar je hulp vindt." },
-        { href: "/vragen/stem-van-familielid-vraagt-geld", tekst: "Een bekende stem vraagt geld", uitleg: "Iemand belt met de stem van je kind of kleinkind. Wat doe je?" },
+        { href: "/vragen/leeftijd-chatbot-kind", tekst: "Vanaf welke leeftijd?", uitleg: "Wat ChatGPT, Gemini, Snapchat en co. vragen, en wat je als ouder kunt instellen." },
       ],
     },
   ],
@@ -209,15 +210,15 @@ export const START_PER_DOELGROEP: Record<string, Tegelblok[]> = {
       tegels: [
         { href: "/vragen/leer-ik-nog-iets-met-ai", tekst: "Leer ik nog iets met AI?", uitleg: "Wanneer AI je helpt leren, en wanneer het denken voor je doet." },
         { href: "/vragen/neemt-ai-mijn-job-over", tekst: "Neemt AI mijn job over?", uitleg: "Wat de cijfers zeggen, en waarom je naar taken kijkt in plaats van naar beroepen." },
-        { href: "/vragen/nepvideo-herkennen", tekst: "Is die video echt?", uitleg: "Hoe je een nepvideo of een nagemaakte bekende Belg herkent." },
-        { href: "/niveaucheck", tekst: "Hoe goed ken je AI al?", uitleg: "Tien vragen, en een niveau van N0 tot N4 met wat je daarna kunt leren." },
+        { href: "/vragen/ai-voor-eindwerk", tekst: "Mag ik AI gebruiken voor mijn eindwerk?", uitleg: "Wat meestal wel en niet mag, en hoe je vermeldt dat je AI gebruikte." },
+        { href: "/niveaucheck", tekst: "Hoe goed ken je AI al?", uitleg: "Vijf vragen met ja of nee, en een niveau van N0 tot N4 met wat je daarna kunt leren." },
       ],
     },
   ],
   verenigingen: [
     {
       tegels: [
-        { href: "/plakcheck", tekst: "Mag de ledenlijst in een chatbot?", uitleg: "De Plakcheck: vier vragen over gegevens van leden en de tool die je gebruikt." },
+        { href: "/vragen/ledenlijst-in-chatbot", tekst: "Mag de ledenlijst in een chatbot?", uitleg: "Waarom niet in een gratis account, en hoe het wel kan zonder namen." },
         { href: "/afsprakenkaart", tekst: "Afspraken over AI in je vereniging", uitleg: "Kies \"vereniging\", beantwoord acht vragen en druk één A4 af." },
         { href: "/vragen/ceo-fraude-baas-vraagt-betaling", tekst: "De voorzitter vraagt een dringende betaling", uitleg: "Een bericht of telefoontje dat van het bestuur lijkt te komen. Wat doe je?" },
         { href: "/fiches/cyberveilig-in-tien-stappen", tekst: "Cyberveilig in tien stappen", uitleg: "Voor een kleine organisatie zonder ICT-dienst, op één A4." },
@@ -257,5 +258,37 @@ export const LEERLIJNEN: { titel: string; voor: string; uitleg: string; stappen:
     voor: "Bedrijf, bestuur, school als organisatie, vzw",
     uitleg: "Eerst afspraken, dan een beleid van twee pagina's, dan veilig werken en weten wat je doet als het misloopt.",
     stappen: ["ai-geletterdheid-in-een-doos", "van-afspraken-naar-ai-beleid", "veilig-digitaal-werken", "wat-als-het-misgaat"],
+  },
+];
+
+// Leerpad voor werknemers (bouwplan B67): van niets weten tot AI inzetten voor je eigen taken. De duur komt uit
+// de pagina's zelf (Begin hier, niveaucheck, cursus) of is geschat aan 220 woorden per minuut (het jobdossier).
+export const LEERPAD_WERK: { week: string; stappen: { href: string; tekst: string; duur: string; wat: string }[] }[] = [
+  {
+    week: "Week 1 · ongeveer een half uur",
+    stappen: [
+      { href: "/begin-hier", tekst: "Begin hier", duur: "10 minuten", wat: "Wat AI is en wat niet, in gewone woorden." },
+      { href: "/niveaucheck", tekst: "De niveaucheck", duur: "2 minuten", wat: "Weet waar je staat, van N0 tot N4." },
+      { href: "/plus/dossiers/2026-12-07-wat-doet-ai-met-je-job", tekst: "Wat doet AI met je job?", duur: "15 minuten lezen", wat: "Kijk naar je taken, niet naar je functietitel." },
+      { href: "/plakcheck#vuistregels", tekst: "De Plakcheck in vijf regels", duur: "5 minuten", wat: "Wat je wel en niet in een chatbot zet." },
+    ],
+  },
+  {
+    week: "Week 2 · een namiddag",
+    stappen: [
+      { href: "/cursus/deel1", tekst: "Cursus, deel 1: Vertellen", duur: "een namiddag", wat: "Je eerste goede gesprekken met een chatbot, met een gratis account." },
+    ],
+  },
+  {
+    week: "Week 3 · twintig minuten",
+    stappen: [
+      { href: "/jobs", tekst: "AI per job: één taakkaart", duur: "15 tot 20 minuten", wat: "Probeer het op een echte taak uit je werk, met een prompt om te kopiëren." },
+    ],
+  },
+  {
+    week: "Week 4 en verder · in eigen tempo",
+    stappen: [
+      { href: "/cursus/deel2", tekst: "Cursus, deel 2: Uitbesteden", duur: "een proef van dertig dagen", wat: "Zoek uit welke taken je echt aan AI geeft, en hou bij wat het oplevert." },
+    ],
   },
 ];
