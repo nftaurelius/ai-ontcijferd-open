@@ -7,6 +7,7 @@ doelgroepen:
 - Zelfstandigen
 - Werk
 - Verenigingen
+- Makers
 dwarsvraag: 7
 niveau: N1
 verder:

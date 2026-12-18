@@ -108,6 +108,7 @@ export const IK_BEN = [
   { href: "/voor/ouders", tekst: "ouder of grootouder" },
   { href: "/voor/jongeren", tekst: "jongere of student" },
   { href: "/voor/verenigingen", tekst: "vereniging of vrijwilliger" },
+  { href: "/voor/makers", tekst: "auteur of maker" },
   { href: "/voor/burgers", tekst: "senior of burger" },
 ];
 
@@ -231,6 +232,16 @@ export const START_PER_DOELGROEP: Record<string, Tegelblok[]> = {
         { href: "/afsprakenkaart", tekst: "Afspraken over AI in je vereniging", uitleg: "Kies \"vereniging\", beantwoord acht vragen en druk één A4 af." },
         { href: "/vragen/ceo-fraude-baas-vraagt-betaling", tekst: "De voorzitter vraagt een dringende betaling", uitleg: "Een bericht of telefoontje dat van het bestuur lijkt te komen. Wat doe je?" },
         { href: "/fiches/cyberveilig-in-tien-stappen", tekst: "Cyberveilig in tien stappen", uitleg: "Voor een kleine organisatie zonder ICT-dienst, op één A4." },
+      ],
+    },
+  ],
+  makers: [
+    {
+      tegels: [
+        { href: "/vragen/ai-training-op-mijn-werk", tekst: "Mag AI van mijn werk leren?", uitleg: "Wat de wet toelaat, en hoe je nee zegt tegen training op je boek, foto's of muziek." },
+        { href: "/vragen/ai-gebruik-vermelden-als-auteur", tekst: "Moet ik AI-gebruik vermelden?", uitleg: "Wat de AI Act vraagt, wat platformen vragen, en een voorbeeldvermelding." },
+        { href: "/vragen/ai-beelden-vermelden", tekst: "Een beeld gemaakt met AI", uitleg: "Wanneer een vermelding moet, en waarom we ze altijd aanraden." },
+        { href: "/vragen/traint-chatbot-op-wat-ik-intik", tekst: "Leest de chatbot mee met mijn manuscript?", uitleg: "Wat aanbieders doen met wat je intikt, en hoe je training uitzet." },
       ],
     },
   ],

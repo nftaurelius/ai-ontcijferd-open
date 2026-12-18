@@ -11,6 +11,7 @@ export const DOELGROEPEN = [
   { label: "Ouders", titel: "Ouders en gezin", slug: "ouders", wie: "ouders, grootouders en gezinnen", vraag: "Wat doen je kinderen met AI, en welke afspraken maak je thuis?" },
   { label: "Jongeren", titel: "Jongeren en studenten", slug: "jongeren", wie: "jongeren en studenten", vraag: "Mag het voor school, leer je er nog iets mee, en wat betekent het voor je toekomst?" },
   { label: "Verenigingen", titel: "Verenigingen en vrijwilligers", slug: "verenigingen", wie: "verenigingen, vzw's en vrijwilligers", vraag: "Wat mag je met AI in je vereniging, en hoe bescherm je je leden?" },
+  { label: "Makers", titel: "Makers en auteurs", slug: "makers", wie: "schrijvers, illustratoren, fotografen, muzikanten en andere makers", vraag: "Mag AI leren van je werk, wat blijft van jou als je AI gebruikt, en moet je het vermelden?" },
   { label: "Burgers", titel: "Burgers", slug: "burgers", wie: "iedereen", vraag: "Wat merk jij ervan in je dagelijks leven, en wat zijn je rechten?" },
 ] as const;
 

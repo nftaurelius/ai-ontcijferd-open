@@ -17,7 +17,7 @@ Hoogstens drie zinnen: wat je moet weten als je maar twintig seconden hebt.
 Daarna per onderwerp:
 
 ## <Feitelijke titel>
-**Labels:** <doelgroepen uit [Onderwijs, Werk, Lokale overheden, Zelfstandigen, Bibliotheken, Ouders, Jongeren, Verenigingen, Burgers], gescheiden door komma>
+**Labels:** <doelgroepen uit [Onderwijs, Werk, Lokale overheden, Zelfstandigen, Bibliotheken, Ouders, Jongeren, Verenigingen, Makers, Burgers], gescheiden door komma>
 **Status:** <exact één van: Bevestigd · Volgens de maker · Eén bron>
 
 Wat er gebeurde, in twee tot vier zinnen, met link naar de bron. Daarna één alinea context: wat dit verandert of niet, wat de bron niet zegt, welk cijfer je met een korrel zout neemt.

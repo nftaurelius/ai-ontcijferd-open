@@ -12,7 +12,7 @@ import sys
 
 from pipeline.common import DATA, Noodrem, config, rapporteer_fouten, haal_json, lees_json, log, nu, schrijf_json, systeemprompt, vraag
 
-LABELS = {"Onderwijs", "Werk", "Lokale overheden", "Zelfstandigen", "Bibliotheken", "Ouders", "Jongeren", "Verenigingen", "Burgers"}
+LABELS = {"Onderwijs", "Werk", "Lokale overheden", "Zelfstandigen", "Bibliotheken", "Ouders", "Jongeren", "Verenigingen", "Makers", "Burgers"}
 
 
 def _schoon(score: dict) -> dict:

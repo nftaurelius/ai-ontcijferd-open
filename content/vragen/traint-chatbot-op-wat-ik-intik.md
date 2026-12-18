@@ -5,6 +5,7 @@ doelgroepen:
 - Burgers
 - Werk
 - Jongeren
+- Makers
 dwarsvraag: 1
 niveau: N0
 verder:

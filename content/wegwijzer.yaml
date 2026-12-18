@@ -8,7 +8,7 @@
 #   naam, aanbieder, url
 #   soort:        lesmateriaal | opleiding | richtlijn | kader | tool | overzicht | netwerk | onderzoek | evenement | hulp | steun
 #   wat:          wat je er vindt, in een of twee zinnen
-#   doelgroepen:  Onderwijs, Werk, Lokale overheden, Zelfstandigen, Bibliotheken, Ouders, Jongeren, Verenigingen, Burgers
+#   doelgroepen:  Onderwijs, Werk, Lokale overheden, Zelfstandigen, Bibliotheken, Ouders, Jongeren, Verenigingen, Makers, Burgers
 #   ingang:       volgen | leren | doen | lesgeven (de vier ingangen uit de visie)
 #   niveau:       N0 tot N4 (schatting van de redactie, zoals bij de pakketten)
 #   prijs:        gratis | betalend | gemengd | onbekend; prijs_tekst (optioneel) zegt het precies
@@ -697,6 +697,28 @@ wegwijzer:
     laatstGecontroleerd: 2026-12-18
     status: gecontroleerd
     bron: "ligo.be (startpagina)"
+
+  # ------------------------------------------------------------------ Makers en auteurs (bouwplan B66, 18/12/2026)
+  - slug: vlaio-ai-en-auteursrecht
+    naam: "AI en auteursrecht: hoe zit dat vandaag?"
+    aanbieder: VLAIO
+    url: https://www.vlaio.be/nl/nieuws/ai-en-auteursrecht-hoe-zit-dat-vandaag
+    soort: richtlijn
+    wat: >-
+      Een heldere uitleg van een IP-expert van VLAIO: wanneer AI je werk mag gebruiken om te trainen en hoe een opt-out
+      werkt, wanneer je auteursrecht hebt op wat je met AI maakt, en wanneer je AI-gebruik moet vermelden.
+    doelgroepen: [Makers, Zelfstandigen]
+    ingang: leren
+    niveau: "N1–N2"
+    prijs: gratis
+    licentie: niet vermeld
+    taal: nl
+    verwijs_als: "je als maker of ondernemer de basis van AI en auteursrecht in Belgische context wilt"
+    bij_ons: {tekst: "Mag AI van mijn werk leren?", href: "/vragen/ai-training-op-mijn-werk"}
+    verhouding: overlap
+    laatstGecontroleerd: 2026-12-18
+    status: gecontroleerd
+    bron: "vlaio.be, nieuwsbericht van 13 april 2026"
 
   # ------------------------------------------------------------------ Bibliotheken
   - slug: librai

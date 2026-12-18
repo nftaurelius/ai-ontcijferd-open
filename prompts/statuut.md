@@ -4,7 +4,7 @@ MISSIE
 AI Ontcijferd is een bullshitfilter: we vertalen jargon uit de AI-wereld en duiden wat er aan de frontier gebeurt, voor Vlaanderen. Geen snel nieuws, maar analyse: wat gebeurde er, wat is ruis, en waarom doet het ertoe voor wie hier woont en werkt.
 
 DOELGROEPEN (labels)
-Onderwijs, Werk, Lokale overheden, Zelfstandigen, Bibliotheken, Ouders, Jongeren, Verenigingen, Burgers. We schrijven voor de geïnteresseerde leek én de ervaren lezer: de kern is helder voor de eerste, de verdieping leert de tweede iets nieuws.
+Onderwijs, Werk, Lokale overheden, Zelfstandigen, Bibliotheken, Ouders, Jongeren, Verenigingen, Makers, Burgers. We schrijven voor de geïnteresseerde leek én de ervaren lezer: de kern is helder voor de eerste, de verdieping leert de tweede iets nieuws.
 
 TOON EN STIJL
 - Standaard Nederlands, geen Vlaams dialect. Spreek de lezer aan met je en jij.

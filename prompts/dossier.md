@@ -22,7 +22,7 @@ Minstens één sectie gaat over wat Vlaanderen of België ervan merkte, als het 
 Daarna:
 
 ## Wat betekent dit voor jou?
-Een opsomming met per betrokken doelgroep (Onderwijs, Werk, Lokale overheden, Zelfstandigen, Bibliotheken, Ouders, Jongeren, Verenigingen, Burgers) één of twee concrete zinnen: wat je nu kunt doen of moet weten.
+Een opsomming met per betrokken doelgroep (Onderwijs, Werk, Lokale overheden, Zelfstandigen, Bibliotheken, Ouders, Jongeren, Verenigingen, Makers, Burgers) één of twee concrete zinnen: wat je nu kunt doen of moet weten.
 
 ## Bronnen
 Genummerde lijst van alle gebruikte bronnen: [titel](url), met de naam van de uitgever.
