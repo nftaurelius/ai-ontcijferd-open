@@ -1,0 +1,18 @@
+---
+// Citeerregel en datum van laatste wijziging onderaan een artikel (bouwplan B59).
+import { citeerArtikel } from "../lib/citeren";
+import { datumLeesbaar } from "../lib/edities";
+interface Props { titel: string; soort: string; datum: string; pad: string; sleutels: string[] }
+const p = Astro.props;
+const { regel, gewijzigd } = citeerArtikel(p);
+---
+
+<section class="rij sectie klein" id="citeren">
+  <div class="kantlijn"><p>Citeren</p></div>
+  <div class="proza">
+    <p class="meta" style="margin-top:0">
+      Gepubliceerd op {datumLeesbaar(p.datum)}{gewijzigd !== p.datum ? <>, laatst gewijzigd op {datumLeesbaar(gewijzigd)} (zie <a href="/correcties">correcties</a>)</> : ", sindsdien niet gewijzigd"}.
+    </p>
+    <div class="on-citeer"><code>{regel}</code></div>
+  </div>
+</section>

@@ -1,6 +1,6 @@
 {
   "framework": "astro",
-  "buildCommand": "astro build",
+  "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "ignoreCommand": "git diff --quiet HEAD^ HEAD -- . ../content",
   "redirects": [

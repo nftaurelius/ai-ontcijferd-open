@@ -5,6 +5,7 @@ soort: workshop
 status: beschikbaar
 volgorde: 25
 voor: ["Onderwijs", "Bibliotheken"]
+publiek: [leerlingen]
 deelnemers: "Leerlingen van het zesde leerjaar (11 tot 12 jaar), ook het vijfde; de klasleraar geeft het"
 niveau: "N0–N2 · Nieuwsgierig tot Gebruiker"
 duur: "2 lessen van 50 minuten (plus een halfuur voorbereiding)"

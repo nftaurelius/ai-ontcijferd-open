@@ -1,16 +1,22 @@
 ---
+// Doelgroeppagina (bouwplan B14, volgorde uit de gebruikerstest van 17/12/2026, plan van aanpak fase 2).
+// Vaste volgorde, van boven naar onder: 1. Waar kom je voor? 2. Wat mensen hier vragen 3. Tools, fiches en
+// taakkaarten 4. Lespakketten 5. Wegwijzer 6. Nieuws (ingeklapt). Eerst wat blijft, daarna het nieuws.
 import Basis from "../../layouts/Basis.astro";
 import HypeMeter from "../../components/HypeMeter.astro";
 import { DOELGROEPEN, onderwerpenVoor, type Doelgroep } from "../../lib/doelgroepen";
-import { aantal } from "../../lib/tekst";
+import { aantal, inkorten } from "../../lib/tekst";
 import { alleFiches } from "../../lib/fiches";
 import { toepassingenVoor } from "../../lib/toepassingen";
 import { datumLeesbaar } from "../../lib/edities";
-import { plusVoor } from "../../lib/plus";
+import { plusVoor, alleDossiers } from "../../lib/plus";
 import { wegwijzersVoor, prijsLeesbaar } from "../../lib/wegwijzer";
 import { vragenVoor } from "../../lib/vragen";
 import { jobsVoor } from "../../lib/jobs";
+import { alleTools } from "../../lib/tools";
+import { beschikbarePakketten, niveauKort } from "../../lib/materiaal";
 import BarometerBlok from "../../components/BarometerBlok.astro";
+import WieKanHetGeven from "../../components/WieKanHetGeven.astro";
 import { START_PER_DOELGROEP } from "../../lib/site";
 
 export function getStaticPaths() {
@@ -18,39 +24,48 @@ export function getStaticPaths() {
 }
 
 const { d } = Astro.props as { d: Doelgroep };
-const items = onderwerpenVoor(d.label);
-const fiches = alleFiches().filter((f) => f.voor.includes(d.label));
-const voorbeelden = toepassingenVoor(d.label);
-const plus = plusVoor(d.label).slice(0, 8);
-const elders = wegwijzersVoor(d.slug);
+const zelfde = (l: string) => l.toLowerCase() === d.label.toLowerCase();
+const eersteZin = (html: string) => inkorten(html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim(), 180);
+
+const blokken = START_PER_DOELGROEP[d.slug] ?? [];
 const vragen = vragenVoor(d.slug);
+const tools = alleTools().filter((t) => t.voor.some(zelfde));
+const fiches = alleFiches().filter((f) => f.voor.some(zelfde));
 const jobs = jobsVoor(d.slug);
-const start = START_PER_DOELGROEP[d.slug] ?? [];
+const pakketten = beschikbarePakketten().filter((p) => p.voor.some(zelfde) && p.soort !== "fundament");
+const elders = wegwijzersVoor(d.slug);
+
+const onderwerpen = onderwerpenVoor(d.label);
+const dossiers = alleDossiers().filter((x) => x.labels.some(zelfde));
+const plus = plusVoor(d.label).slice(0, 8);
+const voorbeelden = toepassingenVoor(d.label);
+const nieuwsAantal = onderwerpen.length + dossiers.length + plus.length;
+const naam = d.titel.toLowerCase();
 ---
 
-<Basis titel={`AI voor ${d.label.toLowerCase()}`} beschrijving={`Wat betekent AI voor ${d.wie} in Vlaanderen? Alle onderwerpen uit de Stand van AI voor ${d.label.toLowerCase()}, zonder hype.`}>
+<Basis titel={`AI voor ${naam}`} beschrijving={`Wat betekent AI voor ${d.wie} in Vlaanderen? Vragen met een nagekeken antwoord, tools, fiches, lespakketten en het nieuws dat jou raakt, zonder hype.`}>
   <section class="rij sectie">
     <div class="kantlijn"><p><a href="/voor">Voor wie?</a><br /><a href={`/voor/${d.slug}/rss.xml`}>RSS voor deze lijn</a></p></div>
     <div class="proza">
-      <h1 style="margin-top:0">AI voor {d.label.toLowerCase()}</h1>
-      <p class="lead">{d.vraag} Hier vind je eerst wat je meteen kunt gebruiken, en daarna elk onderwerp uit de Stand van AI dat {d.wie} raakt.</p>
+      <h1 style="margin-top:0">AI voor {naam}</h1>
+      <p class="lead">{d.vraag} Hier vind je eerst wat je meteen kunt gebruiken, en onderaan het nieuws dat {d.wie} raakt.</p>
     </div>
   </section>
 
-  {start.length > 0 && (
-    <section class="rij sectie" aria-labelledby="waar-kom-je-voor">
-      <div class="kantlijn"><p class="kantlijn-kop" id="waar-kom-je-voor">Waar kom je voor?</p></div>
+  {blokken.map((b, i) => (
+    <section class="rij sectie" aria-labelledby={`blok-${i}`}>
+      <div class="kantlijn"><p class="kantlijn-kop" id={`blok-${i}`}>{i === 0 ? "Waar kom je voor?" : ""}{b.kop && <>{i === 0 && <br />}<span>{b.kop}</span></>}</p></div>
       <ul class="tegels">
-        {start.map((t) => (
+        {b.tegels.map((t) => (
           <li><a href={t.href}>{t.tekst}</a><p>{t.uitleg}</p></li>
         ))}
       </ul>
     </section>
-  )}
+  ))}
 
   {vragen.length > 0 && (
     <section class="rij sectie">
-      <div class="kantlijn"><p>Wat mensen hier vragen<br /><a href={`/vragen?voor=${d.slug}`}>Alle vragen</a></p></div>
+      <div class="kantlijn"><p class="kantlijn-kop">Wat mensen hier vragen</p><p><a href={`/vragen?voor=${d.slug}`}>Alle vragen</a></p></div>
       <div>
         <ul class="editielijst">
           {vragen.slice(0, 6).map((v) => (
@@ -65,99 +80,64 @@ const start = START_PER_DOELGROEP[d.slug] ?? [];
     </section>
   )}
 
-  {d.slug === "werk" && (
+  {(tools.length > 0 || fiches.length > 0 || jobs.length > 0) && (
     <section class="rij sectie">
-      <div class="kantlijn"><p>De werkvloer<br />elke maand</p></div>
-      <div><BarometerBlok /></div>
-    </section>
-  )}
-
-  {d.slug === "werk" && (
-    <section class="rij sectie">
-      <div class="kantlijn"><p>Voor werkgevers<br />elk kwartaal</p></div>
-      <div class="proza">
-        <p style="margin-top:0"><a href="/profielen"><strong>Nieuwe profielen: welke rollen heb je nodig?</strong></a></p>
-        <p>Elf rollen die AI in organisaties doet ontstaan of groeien, van aanspreekpunt AI tot controleur van AI-werk. Per rol: waarom nu, voor wie, of je iemand intern kunt laten doorgroeien, en of de rol in België al bestaat.</p>
-      </div>
-    </section>
-  )}
-
-  {jobs.length > 0 && (
-    <section class="rij sectie">
-      <div class="kantlijn"><p>AI in je job<br /><a href="/jobs">Alle jobs</a></p></div>
+      <div class="kantlijn"><p class="kantlijn-kop">Tools, fiches en taakkaarten</p><p>Om meteen te gebruiken</p></div>
       <div>
+        {tools.length > 0 && (
+          <ul class="editielijst">
+            {tools.map((t) => (
+              <li><a href={`/${t.slug}`}>{t.vraag}</a><p class="meta" style="margin:0.2rem 0 0">{t.naam} · gratis, draait in je browser</p></li>
+            ))}
+          </ul>
+        )}
+        {fiches.length > 0 && (
+          <>
+            <p class="meta" style="margin:1rem 0 0.3rem">Fiches op één A4</p>
+            <ul class="editielijst">
+              {fiches.map((f) => (
+                <li><a href={`/fiches/${f.slug}`}>{f.titel}</a><p class="meta" style="margin:0.2rem 0 0">{inkorten(f.samenvatting, 160)}</p></li>
+              ))}
+            </ul>
+          </>
+        )}
         {jobs.map((j) => (
-          <div style="margin-bottom:1rem">
-            <a href={`/jobs/${j.slug}`}><strong>{j.titel}</strong></a>
-            <p class="meta" style="margin:0.2rem 0 0.4rem">{j.taken.length} taakkaarten, elk uitgeprobeerd door de redactie</p>
+          <div style="margin-top:1rem">
+            <p class="meta" style="margin:0 0 0.3rem">Taakkaarten: <a href={`/jobs/${j.slug}`}>{j.titel}</a> ({j.taken.length})</p>
             <ul class="editielijst">
               {j.taken.map((t) => <li><a href={`/jobs/${j.slug}/${t.slug}`}>{t.taak}</a></li>)}
             </ul>
           </div>
         ))}
+        {jobs.length > 0 && <p class="meta"><a href="/jobs">Alle jobs</a></p>}
       </div>
     </section>
   )}
 
-  <section class="rij sectie">
-    <div class="kantlijn"><p>{aantal(items.length, "onderwerp", "onderwerpen")}</p></div>
-    <div>
-      {items.length === 0 ? (
-        <p>Nog geen onderwerpen voor deze doelgroep. Ze verschijnen hier vanzelf zodra een editie jou raakt.</p>
-      ) : (
-        <ul class="onderwerpenlijst">
-          {items.map(({ editie, onderwerp }) => (
+  {pakketten.length > 0 && (
+    <section class="rij sectie">
+      <div class="kantlijn"><p class="kantlijn-kop">Om door te geven</p><p><a href={`/materiaal?voor=${d.slug}`}>Alle lespakketten</a></p></div>
+      <div>
+        <p style="margin-top:0">Lespakketten om zelf een sessie te geven, gratis en aan te passen.</p>
+        <ul class="editielijst">
+          {pakketten.slice(0, 6).map((p) => (
             <li>
-              <div>{onderwerp.hype ? <HypeMeter hype={onderwerp.hype} compact /> : null}<span class="meta">{onderwerp.hype?.stand}</span></div>
-              <div>
-                <a href={`/edities/${editie.week}#${onderwerp.slug}`}>{onderwerp.titel}</a>
-                <p class="meta" style="margin:0.2rem 0 0">{datumLeesbaar(editie.datum)}</p>
-              </div>
+              <a href={`/materiaal/${p.slug}`}>{p.titel}</a>
+              <p class="meta" style="margin:0.2rem 0 0">{[p.duur, niveauKort(p)].filter(Boolean).join(" · ")}</p>
             </li>
           ))}
         </ul>
-      )}
-    </div>
-  </section>
-
-  {plus.length > 0 && (
-    <section class="rij sectie">
-      <div class="kantlijn"><p>Recent in <a href="/plus">Plus</a><br />de dagbrief</p></div>
-      <ul class="editielijst">
-        {plus.map(({ dag, item }) => (
-          <li>
-            <a href={`/plus/dag/${dag.datum}#${item.slug}`}>{item.titel}</a>
-            <p class="meta" style="margin:0.2rem 0 0">{datumLeesbaar(dag.datum)}{item.status && ` · ${item.status}`}</p>
-          </li>
-        ))}
-      </ul>
+        {pakketten.length > 6 && <p class="meta"><a href={`/materiaal?voor=${d.slug}`}>Nog {pakketten.length - 6} pakketten</a></p>}
+      </div>
     </section>
   )}
 
-  {voorbeelden.length > 0 && (
-    <section class="rij sectie">
-      <div class="kantlijn"><p>Wat kan AI al?<br /><a href={`/wat-kan-ai?voor=${d.slug}`}>Alle voorbeelden</a></p></div>
-      <ul class="editielijst">
-        {voorbeelden.slice(0, 6).map((t) => (
-          <li><a href={`/wat-kan-ai#${t.slug}`}>{t.titel}</a><p class="meta" style="margin:0.2rem 0 0">{t.soort === "demo" ? "Demo" : "In de praktijk"} · {t.wie}</p></li>
-        ))}
-      </ul>
-    </section>
-  )}
+  {d.slug === "onderwijs" && <WieKanHetGeven voor="onderwijs" />}
+  {d.slug === "lokale-overheden" && <WieKanHetGeven voor="lokaal" />}
 
-  {fiches.length > 0 && (
-    <section class="rij sectie">
-      <div class="kantlijn"><p>Praktisch</p></div>
-      <ul class="editielijst">
-        {fiches.map((f) => (
-          <li><a href={`/fiches/${f.slug}`}>{f.titel}</a><p style="margin:0.25rem 0 0">{f.samenvatting}</p></li>
-        ))}
-      </ul>
-    </section>
-  )}
   {elders.length > 0 && (
     <section class="rij sectie">
-      <div class="kantlijn"><p>Elders goed<br /><a href={`/wegwijzer?voor=${d.slug}`}>Hele wegwijzer</a></p></div>
+      <div class="kantlijn"><p class="kantlijn-kop">Wie helpt verder</p><p><a href={`/wegwijzer?voor=${d.slug}`}>Hele wegwijzer</a></p></div>
       <div>
         <p style="margin-top:0">Wat andere organisaties in Vlaanderen al aanbieden voor {d.wie}, nagekeken door de redactie.</p>
         <ul class="editielijst">
@@ -172,4 +152,76 @@ const start = START_PER_DOELGROEP[d.slug] ?? [];
       </div>
     </section>
   )}
+
+  {d.slug === "werk" && (
+    <section class="rij sectie">
+      <div class="kantlijn"><p class="kantlijn-kop">De werkvloer</p><p>elke maand</p></div>
+      <div><BarometerBlok /></div>
+    </section>
+  )}
+
+  <section class="rij sectie" id="nieuws">
+    <div class="kantlijn"><p class="kantlijn-kop">Nieuws</p><p>{aantal(nieuwsAantal, "stuk", "stukken")}<br /><a href={`/voor/${d.slug}/rss.xml`}>RSS</a></p></div>
+    <div>
+      {nieuwsAantal === 0 ? (
+        <p style="margin-top:0">Nog geen nieuws voor {naam}. Het verschijnt hier vanzelf zodra een weekeditie, dagbrief of dossier jou raakt.</p>
+      ) : (
+        <>
+          {dossiers.length > 0 && (
+            <details open>
+              <summary>Dossiers ({dossiers.length})</summary>
+              <ul class="editielijst">
+                {dossiers.map((x) => (
+                  <li>
+                    <a href={`/plus/dossiers/${x.slug}`}>{x.titel}</a>
+                    <p class="meta" style="margin:0.2rem 0 0">{datumLeesbaar(x.datum)} · {inkorten(x.samenvatting, 180)}</p>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          )}
+          {onderwerpen.length > 0 && (
+            <details>
+              <summary>Uit de Stand van AI ({onderwerpen.length})</summary>
+              <ul class="onderwerpenlijst">
+                {onderwerpen.map(({ editie, onderwerp }) => (
+                  <li>
+                    <div>{onderwerp.hype ? <HypeMeter hype={onderwerp.hype} compact /> : null}<span class="meta">{onderwerp.hype?.stand}</span></div>
+                    <div>
+                      <a href={`/edities/${editie.week}#${onderwerp.slug}`}>{onderwerp.titel}</a>
+                      <p class="meta" style="margin:0.2rem 0 0">{datumLeesbaar(editie.datum)} · {eersteZin(onderwerp.html)}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          )}
+          {plus.length > 0 && (
+            <details>
+              <summary>Recent in de dagbrief ({plus.length})</summary>
+              <ul class="editielijst">
+                {plus.map(({ dag, item }) => (
+                  <li>
+                    <a href={`/plus/dag/${dag.datum}#${item.slug}`}>{item.titel}</a>
+                    <p class="meta" style="margin:0.2rem 0 0">{datumLeesbaar(dag.datum)}{item.status && ` · ${item.status}`} · {eersteZin(item.html)}</p>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          )}
+        </>
+      )}
+      {voorbeelden.length > 0 && (
+        <details>
+          <summary>Wat kan AI al? ({voorbeelden.length})</summary>
+          <ul class="editielijst">
+            {voorbeelden.slice(0, 6).map((t) => (
+              <li><a href={`/wat-kan-ai#${t.slug}`}>{t.titel}</a><p class="meta" style="margin:0.2rem 0 0">{t.soort === "demo" ? "Demo" : "In de praktijk"} · {t.wie}</p></li>
+            ))}
+          </ul>
+          <p class="meta"><a href={`/wat-kan-ai?voor=${d.slug}`}>Alle voorbeelden</a></p>
+        </details>
+      )}
+    </div>
+  </section>
 </Basis>

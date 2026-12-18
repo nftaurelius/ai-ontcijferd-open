@@ -29,8 +29,9 @@ const schema = {
       <p class="lead">{i.lead}</p>
     </div>
   </section>
+  <slot name="boven" />
   <section class="rij sectie">
-    <div class="kantlijn"></div>
+    <div class="kantlijn">{Astro.slots.has("boven") && <p class="kantlijn-kop">Verder</p>}</div>
     <ul class="tegels">
       {i.items.map((n) => (
         <li>
@@ -47,6 +48,7 @@ const schema = {
       <div><BarometerBlok /></div>
     </section>
   )}
+  <slot />
   {(sleutel === "leren" || sleutel === "volgen") && <VerderDenken />}
   <section class="rij sectie klein">
     <div class="kantlijn"><p>Ook</p></div>

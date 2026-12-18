@@ -4,6 +4,7 @@ kort: Praat eerst, verbied niet meteen. Vraag waarvoor je kind AI gebruikt, spre
 doelgroepen:
 - Burgers
 - Onderwijs
+- Ouders
 dwarsvraag: 3
 niveau: N0
 verder:

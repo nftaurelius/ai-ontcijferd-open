@@ -4,7 +4,8 @@ samenvatting: "Een oefening van een uur aan tafel. Vijf verzonnen incidenten met
 soort: workshop
 status: beschikbaar
 volgorde: 28
-voor: ["Zelfstandigen", "Werk", "Lokale overheden", "Bibliotheken", "Onderwijs"]
+voor: ["Zelfstandigen", "Werk", "Lokale overheden", "Bibliotheken", "Onderwijs", "Verenigingen"]
+publiek: [bestuur]
 deelnemers: "Wie in een organisatie beslist als er iets misloopt: zaakvoerders, bestuursleden, diensthoofden, wie de computers beheert. In groepjes van 3 tot 5 uit dezelfde organisatie."
 niveau: "N0–N2 · Nieuwsgierig tot Gebruiker"
 duur: "60 minuten (plus een halfuur voorbereiding)"

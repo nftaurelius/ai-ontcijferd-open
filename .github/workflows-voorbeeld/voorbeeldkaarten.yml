@@ -1,0 +1,69 @@
+name: Voorbeeldkaarten — pdf's van de Afsprakenkaart bijwerken
+
+# Bouwplan B57. De ingevulde voorbeelden op /afsprakenkaart komen als tekst rechtstreeks uit de tool. De pdf's
+# (site/public/afsprakenkaart/voorbeelden/) worden hier opnieuw gemaakt zodra de tool verandert, en teruggezet in main.
+# De pagina toont ze alleen als voorbeelden/stand.json dezelfde versie heeft als de tool: zo staat er nooit een
+# verouderde kaart online, en verschijnen de pdf's weer vanzelf na deze run.
+# Commit met de identiteit van Duncan, anders bouwt Vercel niet (zoals plus-dagelijks).
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "site/public/afsprakenkaart/app/index.html"
+      - "site/src/lib/afsprakenvoorbeelden.ts"
+      - "site/scripts/voorbeeldkaarten.py"
+      - ".github/workflows/voorbeeldkaarten.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: voorbeeldkaarten
+  cancel-in-progress: true
+
+jobs:
+  pdfs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: site
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - run: npm ci
+      - name: Site bouwen
+        run: npm run build
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install playwright pypdf
+      - name: Pdf's maken
+        env:
+          CHROME: /usr/bin/google-chrome
+        run: |
+          npx astro preview --port 4321 > /tmp/preview.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf http://localhost:4321/afsprakenkaart > /dev/null && break; sleep 1; done
+          python3 scripts/voorbeeldkaarten.py
+      - name: Controleren
+        run: |
+          for f in public/afsprakenkaart/voorbeelden/*.pdf; do
+            n=$(python3 -c "import sys; from pypdf import PdfReader; print(len(PdfReader(sys.argv[1]).pages))" "$f")
+            echo "$f: $n pagina('s)"
+            [ "$n" = "1" ] || { echo "::warning file=$f::De voorbeeldkaart past niet meer op één A4"; }
+          done
+      - name: Terugzetten
+        run: |
+          git config user.name "nftaurelius"
+          git config user.email "129065880+nftaurelius@users.noreply.github.com"
+          git add public/afsprakenkaart/voorbeelden
+          git diff --cached --quiet && exit 0
+          git commit -m "Voorbeeldkaarten Afsprakenkaart bijgewerkt ($(date +%F))"
+          git pull --rebase --autostash origin main
+          git push

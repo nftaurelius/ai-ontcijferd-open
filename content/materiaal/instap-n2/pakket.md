@@ -5,6 +5,7 @@ soort: workshop
 status: beschikbaar
 volgorde: 32
 voor: ["Bibliotheken", "Burgers", "Werk"]
+publiek: [volwassenen]
 deelnemers: "Wie AI elke week gebruikt en het recept uit Instap N1 vlot kan toepassen. N1 is een aanrader, geen voorwaarde. Maximaal 20, elk op de eigen laptop met een eigen account, dat vooraf gemaakt is."
 niveau: "N1–N2 · Starter tot Gebruiker"
 duur: "3 uur, met een pauze; er is een variant van 2 uur 30 (de eerste keer ongeveer vijf uur voorbereiding, daarna een uur)"

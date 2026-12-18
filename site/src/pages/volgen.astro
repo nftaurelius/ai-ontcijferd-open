@@ -1,5 +1,24 @@
 ---
+// Volgen, met onderaan een overzicht van alle feeds en wat erin zit (bouwplan B59).
 import Ingang from "../components/Ingang.astro";
+import { DOELGROEPEN } from "../lib/doelgroepen";
 ---
 
-<Ingang sleutel="volgen" />
+<Ingang sleutel="volgen">
+  <section class="rij sectie" id="feeds">
+    <div class="kantlijn"><p class="kantlijn-kop">Volgen met RSS</p><p>Of met de nieuwsbrief</p></div>
+    <div class="proza">
+      <h2 style="margin-top:0">Alle feeds</h2>
+      <p>Met een RSS-lezer (zoals Feedly, Inoreader of de lezer in je mailprogramma) zie je nieuwe stukken zonder de site te openen. Elke feed bevat de volledige tekst.</p>
+      <table class="feeds">
+        <thead><tr><th>Feed</th><th>Wat erin zit</th><th>Hoe vaak</th></tr></thead>
+        <tbody>
+          <tr><td><a href="/rss.xml">Stand van AI</a></td><td>De weekeditie: de week in AI met een hype-meter per onderwerp en de inschatting van de eindredacteur.</td><td>Elke vrijdag</td></tr>
+          <tr><td><a href="/plus/rss.xml">Plus</a></td><td>De dagbrief met een status per onderwerp, en de dossiers.</td><td>Elke dag</td></tr>
+          <tr><td>Per doelgroep</td><td>De onderwerpen uit de Stand van AI, de dossiers en de dagbriefstukken die die groep raken: {DOELGROEPEN.map((d, i) => <>{i > 0 && ", "}<a href={`/voor/${d.slug}/rss.xml`}>{d.titel.toLowerCase()}</a></>)}.</td><td>Als er iets is</td></tr>
+        </tbody>
+      </table>
+      <p class="meta">Liever in je mailbox? <a href="/nieuwsbrief">Schrijf je in op de nieuwsbrief</a>: elke vrijdag de Stand van AI, gratis.</p>
+    </div>
+  </section>
+</Ingang>

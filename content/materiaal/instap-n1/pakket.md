@@ -5,6 +5,7 @@ soort: workshop
 status: beschikbaar
 volgorde: 31
 voor: ["Bibliotheken", "Burgers", "Werk"]
+publiek: [volwassenen]
 deelnemers: "Beginners die nog nooit of maar af en toe een vraag aan een chatbot stelden. Maximaal 20, per twee aan een laptop. Elke deelnemer heeft een eigen account nodig, dat vooraf gemaakt is."
 niveau: "N0–N1 · Nieuwsgierig tot Starter"
 duur: "3 uur, met een pauze; er is een variant van 2 uur 30 (de eerste keer ongeveer vier uur voorbereiding plus een proefrit, daarna een uur)"

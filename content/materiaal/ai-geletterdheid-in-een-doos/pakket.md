@@ -5,6 +5,7 @@ soort: workshop
 status: beschikbaar
 volgorde: 10
 voor: ["Werk", "Zelfstandigen", "Lokale overheden", "Onderwijs", "Bibliotheken"]
+publiek: [werk]
 deelnemers: "Medewerkers en vrijwilligers die AI gebruiken of gaan gebruiken voor hun werk, zonder voorkennis"
 niveau: "N0–N2 · Nieuwsgierig tot Gebruiker"
 duur: "1 uur (plus een halfuur voorbereiding)"

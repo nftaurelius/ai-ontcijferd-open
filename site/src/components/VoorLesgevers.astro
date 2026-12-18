@@ -1,0 +1,24 @@
+---
+// "Voor lesgevers en organisaties" (bouwplan B58): ervaring delen, een aangepaste versie terugsturen, testlesgever
+// worden. Een gewoon mailadres is het eerste kanaal, GitHub het tweede.
+import { beschikbarePakketten } from "../lib/materiaal";
+const testversies = beschikbarePakketten().filter((p) => p.versie.startsWith("0."));
+const mail = (onderwerp: string) => `mailto:redactie@aiontcijferd.be?subject=${encodeURIComponent(onderwerp)}`;
+---
+
+<section class="rij sectie" id="voor-lesgevers">
+  <div class="kantlijn"><p class="kantlijn-kop">Voor lesgevers en organisaties</p></div>
+  <div class="proza">
+    <ul style="margin-top:0">
+      <li><strong>Gaf je een pakket?</strong> Vertel hoe het liep. Elke presentatie heeft op de laatste dia een QR-code naar zes korte vragen. Je kunt ook gewoon <a href={mail("Ik gaf een pakket")}>mailen</a>.</li>
+      <li><strong>Pasten jullie een pakket aan?</strong> <a href={mail("Mijn aangepaste versie")}>Stuur je versie terug</a>. Wat anderen ook kunnen gebruiken, nemen we op in een volgende versie, met je naam erbij als je dat wilt.</li>
+      {testversies.length > 0 && (
+        <li>
+          <strong>Testlesgever worden?</strong> Deze pakketten staan nog op versie 0.9 en zijn nog niet in een echte sessie gegeven:{" "}
+          {testversies.map((p, i) => <>{i > 0 && ", "}<a href={`/materiaal/${p.slug}`}>{p.titel}</a></>)}. <a href={mail("Testlesgever")}>Mail ons</a> als je er een wilt geven en ons wilt laten weten wat beter kan.
+        </li>
+      )}
+    </ul>
+    <p class="meta">Liever via GitHub? Alles staat ook in een <a href="/meedoen">publieke repository</a>, waar je fouten kunt melden en verbeteringen kunt voorstellen.</p>
+  </div>
+</section>

@@ -7,6 +7,7 @@ doelgroepen:
 - Zelfstandigen
 - Lokale overheden
 - Bibliotheken
+- Verenigingen
 dwarsvraag: 2
 niveau: N0
 verder:

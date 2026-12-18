@@ -6,5 +6,6 @@ status: in-voorbereiding
 niveau: "N3 · Power user"
 volgorde: 33
 voor: ["Bibliotheken"]
+publiek: [volwassenen]
 licentie: "CC BY 4.0"
 ---

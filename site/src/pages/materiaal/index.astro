@@ -1,7 +1,8 @@
 ---
 import Basis from "../../layouts/Basis.astro";
 import Inschrijven from "../../components/Inschrijven.astro";
-import { allePakketten, SOORTEN, grootte, totaleGrootte, niveauKort } from "../../lib/materiaal";
+import VoorLesgevers from "../../components/VoorLesgevers.astro";
+import { allePakketten, SOORTEN, grootte, totaleGrootte, niveauKort, DUURKLASSEN, duurKlasse, PUBLIEK, formaten, voorbeeldDia } from "../../lib/materiaal";
 import { datumLeesbaar } from "../../lib/edities";
 import { LICENTIE_URL, SITE_URL, uitgever } from "../../lib/seo";
 
@@ -74,7 +75,15 @@ const schema = {
             <div class="filter" role="group" aria-label="Filter op niveau">
               <button type="button" data-niveau="" aria-pressed="true">Elk niveau</button>
               {NIVEAUS.map(([c, naam]) => <button type="button" data-niveau={c} aria-pressed="false" title={naam}>{c} · {naam}</button>)}
-              <a href="/niveaucheck" class="filter-uitleg" style="font-size:0.9rem;align-self:center">Welk niveau ben ik?</a>
+            </div>
+            <p class="meta" style="margin:0 0 0.6rem">De niveaus gaan van N0 (nog nooit een chatbot gebruikt) tot N4 (zelf tools en agents bouwen), voor de deelnemers, niet voor wie lesgeeft. <a href="/niveaucheck">Welk niveau heeft je groep?</a></p>
+            <div class="filter" role="group" aria-label="Filter op wie er in de zaal zit">
+              <button type="button" data-publiek="" aria-pressed="true">Elke groep</button>
+              {PUBLIEK.map(([k, naam]) => <button type="button" data-publiek={k} aria-pressed="false">{naam}</button>)}
+            </div>
+            <div class="filter" role="group" aria-label="Filter op duur">
+              <button type="button" data-duur="" aria-pressed="true">Elke duur</button>
+              {DUURKLASSEN.map(([k, naam]) => <button type="button" data-duur={k} aria-pressed="false">{naam}</button>)}
             </div>
             {soorten.length > 1 && (
               <div class="filter" role="group" aria-label="Filter op soort">
@@ -89,12 +98,13 @@ const schema = {
         <div class="kantlijn"><p>{beschikbaar.length} {beschikbaar.length === 1 ? "pakket" : "pakketten"}</p></div>
         <ul class="aanbod">
           {beschikbaar.map((p) => (
-            <li data-pakket data-soort={p.soort} data-voor={p.voor.join("|")} data-niveaus={p.niveaus.join("|")}>
+            <li data-pakket data-soort={p.soort} data-voor={p.voor.join("|")} data-niveaus={p.niveaus.join("|")} data-duur={duurKlasse(p.duur)} data-publiek-lijst={p.publiek.join("|")}>
+              {voorbeeldDia(p.slug) && <img class="aanbod-dia" src={voorbeeldDia(p.slug)} alt={`Een dia uit de presentatie van ${p.titel}`} width="480" height="270" loading="lazy" />}
               <p class="aanbod-soort"><span class="soort">{SOORTEN[p.soort]}</span> Versie {p.versie}{p.bijgewerkt && `, bijgewerkt ${datumLeesbaar(p.bijgewerkt)}`}</p>
               <h2><a href={`/materiaal/${p.slug}`}>{p.titel}</a></h2>
               <p>{p.samenvatting}</p>
               <p class="meta">
-                {[p.deelnemers && `Voor ${p.deelnemers.charAt(0).toLowerCase()}${p.deelnemers.slice(1)}`, p.duur, p.niveau, p.voor.length && `Om te geven in: ${p.voor.join(", ").toLowerCase()}`]
+                {[p.deelnemers && `Voor ${p.deelnemers.charAt(0).toLowerCase()}${p.deelnemers.slice(1)}`, p.duur, p.niveau, p.voor.length && `Om te geven in: ${p.voor.join(", ").toLowerCase()}`, formaten(p).length && `Bestanden: ${formaten(p).join(", ")}`]
                   .filter(Boolean)
                   .join(" · ")}
               </p>
@@ -140,25 +150,17 @@ const schema = {
     <div><Inschrijven variant="kort" lijst="materiaal" /></div>
   </section>
 
-  <section class="rij sectie klein">
-    <div class="kantlijn"><p>Iets gemaakt?</p></div>
-    <div class="proza">
-      <p>
-        Gaf je een sessie met een van deze pakketten, of maakte je een versie die anderen kan helpen? Mail het naar{" "}
-        <a href="mailto:redactie@aiontcijferd.be">redactie@aiontcijferd.be</a>. Fouten melden mag ook: we verbeteren het pakket en verhogen het versienummer.
-      </p>
-    </div>
-  </section>
+  <VoorLesgevers />
 </Basis>
 
 <script>
   const kaarten = Array.from(document.querySelectorAll<HTMLElement>("[data-pakket]"));
   const leeg = document.getElementById("filter-leeg");
-  const staat = { voor: "", soort: "", niveau: "" };
+  const staat = { voor: "", soort: "", niveau: "", duur: "", publiek: "" };
   function pasToe() {
     let zichtbaar = 0;
     for (const k of kaarten) {
-      const ok = (!staat.voor || (k.dataset.voor ?? "").split("|").includes(staat.voor)) && (!staat.soort || k.dataset.soort === staat.soort) && (!staat.niveau || (k.dataset.niveaus ?? "").split("|").includes(staat.niveau));
+      const ok = (!staat.voor || (k.dataset.voor ?? "").split("|").includes(staat.voor)) && (!staat.soort || k.dataset.soort === staat.soort) && (!staat.niveau || (k.dataset.niveaus ?? "").split("|").includes(staat.niveau)) && (!staat.duur || k.dataset.duur === staat.duur) && (!staat.publiek || (k.dataset.publiekLijst ?? "").split("|").includes(staat.publiek));
       k.hidden = !ok;
       if (ok) zichtbaar++;
     }
@@ -166,8 +168,15 @@ const schema = {
     document.querySelectorAll<HTMLButtonElement>("[data-voor]").forEach((b) => b.tagName === "BUTTON" && b.setAttribute("aria-pressed", String(b.dataset.voor === staat.voor)));
     document.querySelectorAll<HTMLButtonElement>("button[data-soort]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.soort === staat.soort)));
     document.querySelectorAll<HTMLButtonElement>("button[data-niveau]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.niveau === staat.niveau)));
+    document.querySelectorAll<HTMLButtonElement>("button[data-duur]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.duur === staat.duur)));
+    document.querySelectorAll<HTMLButtonElement>("button[data-publiek]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.publiek === staat.publiek)));
   }
+  document.querySelectorAll<HTMLButtonElement>("button[data-publiek]").forEach((b) => b.addEventListener("click", () => { staat.publiek = b.dataset.publiek ?? ""; pasToe(); }));
+  // Deellink met de groep in de zaal, bv. /materiaal?publiek=volwassenen
+  const publiekGevraagd = new URLSearchParams(location.search).get("publiek") ?? "";
+  if (document.querySelector(`button[data-publiek="${CSS.escape(publiekGevraagd)}"]`) && publiekGevraagd) { staat.publiek = publiekGevraagd; pasToe(); }
   document.querySelectorAll<HTMLButtonElement>("button[data-niveau]").forEach((b) => b.addEventListener("click", () => { staat.niveau = b.dataset.niveau ?? ""; pasToe(); }));
+  document.querySelectorAll<HTMLButtonElement>("button[data-duur]").forEach((b) => b.addEventListener("click", () => { staat.duur = b.dataset.duur ?? ""; pasToe(); }));
   // Komt iemand van de niveaucheck (/materiaal?niveau=N1), dan staat de filter al goed.
   const gevraagd = new URLSearchParams(location.search).get("niveau");
   if (gevraagd && /^N[0-4]$/.test(gevraagd)) { staat.niveau = gevraagd; pasToe(); }

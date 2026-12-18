@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && pagefind --site dist",
     "preview": "astro preview"
   },
   "dependencies": {
@@ -20,5 +20,8 @@
     "marked": "^18.1.1",
     "satori": "^0.63.2",
     "sharp": "^0.35.5"
+  },
+  "devDependencies": {
+    "pagefind": "^1.6.0"
   }
 }

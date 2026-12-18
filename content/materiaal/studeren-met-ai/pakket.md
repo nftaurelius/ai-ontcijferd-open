@@ -5,5 +5,6 @@ soort: workshop
 status: in-voorbereiding
 volgorde: 40
 voor: ["Bibliotheken"]
+publiek: [leerlingen]
 licentie: "CC BY 4.0"
 ---

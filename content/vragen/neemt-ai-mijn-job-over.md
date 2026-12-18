@@ -4,6 +4,7 @@ kort: 'Voor de meeste mensen verandert AI het werk eerder dan dat het een job sc
 doelgroepen:
 - Werk
 - Burgers
+- Jongeren
 dwarsvraag: 8
 niveau: N0
 verder:

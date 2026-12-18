@@ -1171,10 +1171,50 @@ ul.klein-lijst {
 .kop-knop:hover {
   background: var(--vlak);
 }
-.kop-mail {
+.kop-mail,
+.kop-zoek-gsm {
   display: none;
 }
+/* Zoekveld in de kop (bouwplan B56) */
+.kop-zoek input {
+  font-family: var(--ui);
+  font-size: 0.85rem;
+  width: 8.5rem;
+  padding: 0.3rem 0.5rem;
+  border: 1px solid var(--inkt);
+  border-radius: 0;
+  background: transparent;
+  color: var(--inkt);
+}
+.kop-zoek input:focus {
+  width: 12rem;
+  outline: 2px solid var(--inkt);
+  outline-offset: 1px;
+}
 @media (max-width: 60rem) {
+  .kop-zoek-gsm {
+    display: inline-grid;
+    place-items: center;
+    width: 2.3rem;
+    height: 2.3rem;
+    margin-left: auto;
+    color: var(--inkt);
+    border: 1px solid var(--inkt);
+  }
+  .kop-zoek-gsm + .kop-mail {
+    margin-left: 0;
+  }
+  .kop .rij:has(.kop-zoek-gsm) {
+    justify-content: flex-start;
+    gap: 0.5rem;
+  }
+  .kop-zoek-gsm,
+  .kop-zoek-gsm + .kop-mail {
+    flex: none;
+  }
+  .kop-zoek-gsm + .kop-mail + .gsm-menu {
+    flex: none;
+  }
   .kop-mail {
     display: inline-grid;
     place-items: center;
@@ -2227,3 +2267,113 @@ main:focus {
     display: none;
   }
 }
+
+/* Zoeken (bouwplan B56) */
+.zoekveld div {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.3rem;
+}
+.zoekveld input {
+  flex: 1;
+  font-family: var(--ui);
+  font-size: 1.05rem;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--inkt);
+  border-radius: 0;
+  background: transparent;
+  color: var(--inkt);
+}
+.zoekresultaten {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+}
+.zoekresultaten li {
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--lijn);
+}
+.zoekresultaten a {
+  font-weight: 650;
+}
+.zoekresultaten p {
+  margin: 0.2rem 0 0;
+}
+/* Geen geel markeerstift: geel staat maar op vier vaste plekken (huisstijl 1.0) */
+.zoekresultaten mark {
+  background: none;
+  color: inherit;
+  font-weight: 700;
+}
+
+/* Ingevulde voorbeelden van de Afsprakenkaart (bouwplan B57) */
+.voorbeeldkaart .kaarttekst {
+  border: 1px solid var(--lijn);
+  padding: 0.8rem 1rem;
+  margin: 0.6rem 0;
+  font-size: 0.95rem;
+}
+.voorbeeldkaart .kaarttekst ul {
+  margin-top: 0;
+}
+
+/* Leerlijnen op /lesgeven (bouwplan B58) */
+.leerlijn {
+  border-top: 1px solid var(--lijn);
+  padding: 0.8rem 0 0.4rem;
+}
+.leerlijn:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+.leerlijn h2 {
+  font-size: 1.15rem;
+  margin: 0 0 0.2rem;
+}
+.leerlijn ol {
+  margin: 0 0 0.4rem;
+}
+/* Voorbeelddia bij een pakket op /materiaal (bouwplan B58) */
+.aanbod-dia {
+  float: right;
+  width: 12rem;
+  height: auto;
+  margin: 0.3rem 0 0.6rem 1rem;
+  border: 1px solid var(--lijn);
+}
+@media (max-width: 40rem) {
+  .aanbod-dia {
+    float: none;
+    display: block;
+    width: 100%;
+    margin: 0.5rem 0;
+  }
+}
+.aanbod > li::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+/* Zes balkjes per indicator in het barometerblok (bouwplan B59) */
+.bm-balkjes { list-style: none; padding: 0; margin: 0.3rem 0; font-family: var(--ui); font-size: 0.8rem; }
+.bm-balkjes li { display: flex; align-items: center; gap: 0.5rem; margin: 0.15rem 0; }
+.bm-balk { display: inline-flex; gap: 2px; flex: none; width: calc(5 * 0.7rem + 4 * 2px); }
+.bm-balk i { display: block; width: 0.7rem; height: 0.55rem; border: 1px solid var(--inkt); }
+.bm-balk i.aan { background: var(--inkt); }
+.bm-balk-naam { color: var(--grijs); line-height: 1.2; }
+
+/* Mag ik...? (bouwplan B59) */
+.mag-ik table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.mag-ik th, .mag-ik td { text-align: left; vertical-align: top; padding: 0.45rem 0.6rem 0.45rem 0; border-top: 1px solid var(--lijn); }
+.mag-ik th { width: 42%; font-weight: 600; }
+@media (max-width: 40rem) {
+  .mag-ik th, .mag-ik td { display: block; width: auto; padding: 0.3rem 0; }
+  .mag-ik td { border-top: 0; }
+}
+/* Feeds op /volgen en kerncijfers op /pers (bouwplan B59) */
+.feeds { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+.feeds th, .feeds td { text-align: left; vertical-align: top; padding: 0.4rem 0.6rem 0.4rem 0; border-top: 1px solid var(--lijn); }
+.feeds th { font-family: var(--ui); font-weight: 600; color: var(--grijs); font-size: 0.8rem; }
+.kerncijfers { list-style: none; padding: 0; }
+.kerncijfers li { border-top: 1px solid var(--lijn); padding: 0.6rem 0; }
+.kerncijfer { font-family: var(--ui); font-size: 1.3rem; }

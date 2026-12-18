@@ -31,6 +31,8 @@ soort: workshop            # cursus | workshop | lezing | gesprek | fiches
 status: beschikbaar        # in-voorbereiding | beschikbaar
 volgorde: 20               # lager staat hoger in de lijst
 voor: ["Bibliotheken", "Onderwijs", "Werk"]   # waar je het kunt geven (labels zoals op /voor)
+publiek: [volwassenen]     # wie er in de zaal zit: volwassenen (ook 50-plussers), werk (medewerkers en vrijwilligers),
+                           # bestuur, leraren, leerlingen, ouders; filter "Voor wie" op /materiaal
 deelnemers: "Volwassenen zonder voorkennis"
 niveau: "Instap"
 duur: "2 uur"

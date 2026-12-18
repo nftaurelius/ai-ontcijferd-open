@@ -6,6 +6,7 @@ doelgroepen:
 - Werk
 - Bibliotheken
 - Lokale overheden
+- Verenigingen
 dwarsvraag: 3
 niveau: N1
 verder:

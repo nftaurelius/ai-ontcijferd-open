@@ -6,6 +6,7 @@ doelgroepen:
 - Bibliotheken
 - Zelfstandigen
 - Werk
+- Verenigingen
 dwarsvraag: 7
 niveau: N1
 verder:

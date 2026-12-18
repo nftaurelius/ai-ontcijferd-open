@@ -26,6 +26,8 @@ const schema = {
   dateModified: s.datum,
   publisher: { "@id": uitgever["@id"], "@type": "NewsMediaOrganization", name: uitgever.name },
 };
+import { metingVan, citeerregel } from "../lib/onderzoek";
+const meting = metingVan("barometer");
 ---
 
 <Basis
@@ -169,6 +171,21 @@ const schema = {
         <strong>Meten, niet voorspellen.</strong> De barometer zegt hoe het nu staat. Wat we verwachten, met een kans en een
         vooraf vastgelegd criterium, staat in het <a href="/voorspellingen">voorspellingsregister</a>, onder meer over het verzet tegen AI. Methode,
         grenzen, open data en citeerregel van de barometer staan op <a href="/onderzoek#barometer">Onderzoek</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="rij sectie" id="citeren" aria-labelledby="h-citeren">
+    <div class="kantlijn"><p class="kantlijn-kop">Citeren en data</p></div>
+    <div class="proza">
+      <h2 id="h-citeren" style="margin-top:0">Zo citeer je de barometer</h2>
+      {meting && <div class="on-citeer"><code>{citeerregel(meting)}</code></div>}
+      <p>
+        De data, onder CC BY 4.0:{" "}
+        <a href="/onderzoek/data/barometer-meter1.csv" download>meter 1 (csv)</a> ·{" "}
+        <a href="/onderzoek/data/barometer-meter2.csv" download>meter 2 (csv)</a> ·{" "}
+        <a href="/onderzoek/data/barometer.yaml" download>alles, met drempels en bronnen (yaml)</a>.
+        Methode en grenzen staan op <a href="/onderzoek#barometer">Onderzoek</a>.
       </p>
     </div>
   </section>

@@ -1,5 +1,65 @@
 ---
+// Lesgeven (bouwplan B58): eerst de pakketten voor de klas en de leerlijnen, dan de vaste tegels van de ingang,
+// dan wie het kan komen geven en wat lesgevers terug kunnen sturen.
 import Ingang from "../components/Ingang.astro";
+import WieKanHetGeven from "../components/WieKanHetGeven.astro";
+import VoorLesgevers from "../components/VoorLesgevers.astro";
+import { VOOR_DE_KLAS, LEERLIJNEN } from "../lib/site";
+import { beschikbarePakketten, sessieMinuten, minutenLeesbaar, vooraf, niveauKort } from "../lib/materiaal";
+
+const pakketten = beschikbarePakketten();
+const pakket = (slug: string) => {
+  const p = pakketten.find((x) => x.slug === slug);
+  if (!p) throw new Error(`lesgeven: pakket ${slug} bestaat niet of is niet beschikbaar`);
+  return p;
+};
+const klas = VOOR_DE_KLAS.map(pakket);
+const lijnen = LEERLIJNEN.map((l) => {
+  const stappen = l.stappen.map(pakket);
+  const minuten = stappen.map((p) => sessieMinuten(p.duur));
+  const totaal = minuten.every((m) => m !== null) ? minuten.reduce((a, b) => a + (b ?? 0), 0) : null;
+  const nodig = stappen.map(vooraf);
+  return { ...l, stappen, minuten, totaal, nodig };
+});
 ---
 
-<Ingang sleutel="lesgeven" />
+<Ingang sleutel="lesgeven">
+  <Fragment slot="boven">
+    <section class="rij sectie" aria-labelledby="h-klas">
+      <div class="kantlijn"><p class="kantlijn-kop" id="h-klas">Voor de klas</p><p>Leerlingen, leraren, ouders</p></div>
+      <ul class="tegels">
+        {klas.map((p) => (
+          <li>
+            <p class="meta" style="margin:0 0 0.2rem">{p.duur.split(" (")[0]}</p>
+            <a href={`/materiaal/${p.slug}`}>{p.titel}</a>
+            <p>{p.deelnemers}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="rij sectie" aria-labelledby="h-leerlijnen">
+      <div class="kantlijn"><p class="kantlijn-kop" id="h-leerlijnen">Leerlijnen</p><p>Een reeks van een paar sessies</p></div>
+      <div>
+        {lijnen.map((l) => (
+          <div class="leerlijn">
+            <h2>{l.titel}</h2>
+            <p class="meta" style="margin:0 0 0.4rem">Voor: {l.voor}{l.totaal && ` · samen ${minutenLeesbaar(l.totaal)}, verspreid over ${l.stappen.length} sessies`}</p>
+            <p style="margin:0 0 0.5rem">{l.uitleg}</p>
+            <ol>
+              {l.stappen.map((p, i) => (
+                <li>
+                  <a href={`/materiaal/${p.slug}`}>{p.titel}</a> <span class="meta">· {l.minuten[i] !== null ? minutenLeesbaar(l.minuten[i] as number) : p.duur} · {niveauKort(p)}</span>
+                  {l.nodig[i] && <br />}{l.nodig[i] && <span class="meta">{l.nodig[i]}</span>}
+                </li>
+              ))}
+            </ol>
+          </div>
+        ))}
+        <p class="meta">De duur is die van de sessie zelf, zonder voorbereiding. Alle <a href="/materiaal">lespakketten</a> staan op één pagina, met filters op doelgroep, niveau en duur, ook <a href="/materiaal?publiek=volwassenen">alles voor volwassenen en 50-plussers</a>.</p>
+      </div>
+    </section>
+  </Fragment>
+  <WieKanHetGeven voor="algemeen" />
+  <VoorLesgevers />
+</Ingang>

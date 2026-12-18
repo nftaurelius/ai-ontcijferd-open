@@ -5,6 +5,7 @@ soort: workshop
 status: beschikbaar
 volgorde: 30
 voor: ["Onderwijs"]
+publiek: [leraren]
 deelnemers: "Het lerarenteam en de directie"
 niveau: "N0–N2 · Nieuwsgierig tot Gebruiker"
 duur: "1 uur (plus een halfuur voorbereiding)"

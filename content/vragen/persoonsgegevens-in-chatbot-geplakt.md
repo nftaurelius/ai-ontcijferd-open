@@ -7,6 +7,7 @@ doelgroepen:
 - Lokale overheden
 - Bibliotheken
 - Onderwijs
+- Verenigingen
 dwarsvraag: 1
 niveau: N1
 verder:

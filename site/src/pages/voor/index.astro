@@ -4,7 +4,7 @@ import { DOELGROEPEN, onderwerpenVoor } from "../../lib/doelgroepen";
 import { aantal } from "../../lib/tekst";
 ---
 
-<Basis titel="Voor wie? AI per doelgroep" beschrijving="Volg alleen wat AI betekent voor jouw sector: onderwijs, werk, lokale overheden, zelfstandigen, bibliotheken of burgers. Elk met een eigen RSS-feed.">
+<Basis titel="Voor wie? AI per doelgroep" beschrijving="Volg alleen wat AI betekent voor jouw sector: onderwijs, werk, lokale besturen, zelfstandigen, bibliotheken, ouders, jongeren, verenigingen of burgers. Elk met een eigen RSS-feed.">
   <section class="rij sectie">
     <div class="kantlijn"><p>Kies wie je bent</p></div>
     <div class="proza">
@@ -17,7 +17,7 @@ import { aantal } from "../../lib/tekst";
     <ul class="editielijst">
       {DOELGROEPEN.map((d) => (
         <li>
-          <a href={`/voor/${d.slug}`}>{d.label}</a>
+          <a href={`/voor/${d.slug}`}>{d.titel}</a>
           <p style="margin:0.25rem 0 0">{d.vraag}</p>
           <p class="meta" style="margin:0.2rem 0 0">{aantal(onderwerpenVoor(d.label).length, "onderwerp", "onderwerpen")} · <a href={`/voor/${d.slug}/rss.xml`}>RSS</a></p>
         </li>

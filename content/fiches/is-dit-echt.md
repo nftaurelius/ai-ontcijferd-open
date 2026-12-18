@@ -1,7 +1,7 @@
 ---
 titel: "Is dit echt? Wat je doet bij twijfel"
 samenvatting: "Met AI lijkt een valse stem, video of brief heel echt. Zien kun je het niet altijd. Deze drie stappen werken wel."
-voor: ["Burgers", "Bibliotheken"]
+voor: ["Burgers", "Bibliotheken", "Ouders", "Verenigingen"]
 niveau: "N0 · Nieuwsgierig"
 duur: "3 minuten lezen"
 versie: "1.0.1"

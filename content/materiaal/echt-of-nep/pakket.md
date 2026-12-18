@@ -4,7 +4,8 @@ samenvatting: "Een uur over nepbeelden, gekloonde stemmen en oplichting met AI. 
 soort: workshop
 status: beschikbaar
 volgorde: 20
-voor: ["Burgers","Bibliotheken","Onderwijs"]
+voor: ["Burgers", "Bibliotheken", "Onderwijs", "Ouders"]
+publiek: [volwassenen, ouders]
 deelnemers: "Burgers, ook zonder ervaring met AI. Senioren en ouders zijn een belangrijke doelgroep."
 niveau: "N0–N2 · Nieuwsgierig tot Gebruiker"
 duur: "1 uur (plus een uur voorbereiding)"

@@ -5,6 +5,7 @@ soort: lezing
 status: beschikbaar
 volgorde: 40
 voor: ["Lokale overheden"]
+publiek: [bestuur]
 deelnemers: "Gemeenteraadsleden, schepenen en raadsleden van het OCMW, zonder technische voorkennis"
 niveau: "N0–N2 · Nieuwsgierig tot Gebruiker"
 duur: "45 minuten (plus een uur voorbereiding)"

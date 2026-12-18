@@ -1,0 +1,104 @@
+---
+// Pers (bouwplan B59): aanspreekpunt, bio, de rol van AI, citeren, kerncijfers met primaire bron.
+// Antwoord binnen 72 uur: beslist door Duncan op 16/12/2026. Kerncijfers nagekeken op 18/12/2026;
+// bij een nieuwe editie van een bron het cijfer, de datum en NAGEKEKEN bijwerken.
+import Basis from "../layouts/Basis.astro";
+import { CONTACT_EMAIL, LINKEDIN } from "../lib/site";
+
+const NAGEKEKEN = "18 december 2026";
+const KERNCIJFERS = [
+  {
+    cijfer: "50,3%",
+    wat: "van de Belgische ondernemingen met minstens tien werkzame personen gebruikte in 2026 minstens één AI-technologie, tegenover 34,5% in 2025 en 24,7% in 2024.",
+    bron: "Statbel, enquête ICT en e-commerce bij ondernemingen (december 2026)",
+    url: "https://statbel.fgov.be/en/themes/enterprises/ict-and-e-commerce-enterprises",
+    grens: "Telt alleen bedrijven met minstens tien werkzame personen; de financiële sector, zorg, onderwijs en overheid vallen buiten de enquête.",
+  },
+  {
+    cijfer: "43%",
+    wat: "van de Vlamingen gebruikte generatieve AI minstens maandelijks, tegenover 28% een jaar eerder.",
+    bron: "imec.digimeter 2025, imec en UGent (maart 2026)",
+    url: "https://www.ugent.be/mict/nl/actueel/nieuws/digimeter2025",
+    grens: "Een jaarlijkse bevraging van ongeveer 3.000 Vlamingen. Zegt hoe vaak mensen AI gebruiken, niet waarvoor of hoe goed.",
+  },
+  {
+    cijfer: "58,8%",
+    wat: "van de Vlaamse bedrijven gebruikte in 2025 minstens één AI-technologie, bijna dubbel zoveel als in 2023.",
+    bron: "AI-Barometer, Departement Werk, Economie, Wetenschap, Innovatie en Sociale Economie (februari 2026)",
+    url: "https://publicaties.vlaanderen.be/view-file/82914",
+    grens: "Een andere steekproef en afbakening dan Statbel. Leg de twee cijfers dus niet naast elkaar als trend.",
+  },
+];
+---
+
+<Basis titel="Pers" beschrijving="Voor journalisten: aanspreekpunt, korte bio, hoe AI Ontcijferd met AI werkt, hoe je citeert, en kerncijfers over AI in België en Vlaanderen met de primaire bron.">
+  <section class="rij sectie">
+    <div class="kantlijn"><p class="kantlijn-kop">Pers</p><p>Voor journalisten en redacties</p></div>
+    <div class="proza">
+      <h1 style="margin-top:0">Pers</h1>
+      <p class="lead">Een vraag over AI in Vlaanderen, een citaat of een cijfer nodig? Hier vind je wie we zijn, hoe we werken en hoe je ons citeert.</p>
+    </div>
+  </section>
+
+  <section class="rij sectie">
+    <div class="kantlijn"><p class="kantlijn-kop">Aanspreekpunt</p></div>
+    <div class="proza">
+      <p style="margin-top:0"><strong>Duncan Panis</strong>, eindredacteur<br /><a href={`mailto:${CONTACT_EMAIL}?subject=Persvraag`}>{CONTACT_EMAIL}</a>{LINKEDIN && <> · <a href={LINKEDIN}>LinkedIn</a></>}</p>
+      <p>We antwoorden binnen 72 uur. Zet "Persvraag" in het onderwerp en vermeld je deadline.</p>
+      <h2>Korte bio</h2>
+      <p>
+        Duncan Panis is AI frontier analyst en eindredacteur van AI Ontcijferd. Hij volgt wat de grote AI-labs, onderzoekers en
+        beleidsmakers doen en vertaalt het naar wat het betekent voor Vlaanderen: in de klas, op het werk, bij de gemeente, in de
+        bibliotheek en thuis.
+      </p>
+      <p class="meta">Wie betaalt AI Ontcijferd en welke belangen er zijn, staat op <a href="/over#geld">Over</a>.</p>
+    </div>
+  </section>
+
+  <section class="rij sectie">
+    <div class="kantlijn"><p class="kantlijn-kop">Zo werken we</p></div>
+    <div class="proza">
+      <h2 style="margin-top:0">De rol van AI</h2>
+      <p>
+        AI Ontcijferd draait grotendeels op AI-agents. Een keten van modellen haalt elke dag het nieuws op, selecteert en schrijft
+        een eerste versie, en een ander model controleert die. De weekeditie, de Stand van AI, verschijnt pas als de eindredacteur ze
+        nalas en zijn ondertekende inschatting schreef. De dagbrief van Plus verschijnt automatisch zodra de controle geen open
+        problemen meer ziet. Fouten verbeteren we openlijk op <a href="/correcties">Correcties</a>. Welke modellen we gebruiken en wat
+        de keten verbruikt, staat op <a href="/zo-werken-we">Zo werken we</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="rij sectie">
+    <div class="kantlijn"><p class="kantlijn-kop">Citeren en overnemen</p></div>
+    <div class="proza">
+      <p style="margin-top:0">Elk artikel heeft onderaan een citeerregel en de datum van de laatste wijziging. De vorm is altijd dezelfde:</p>
+      <div class="on-citeer"><code>AI Ontcijferd (jaar). Titel. Soort stuk, datum. Link. CC BY 4.0.</code></div>
+      <p>
+        Overnemen mag, ook in een krant of op een commerciële site, met vermelding en link: zie <a href="/overnemen">Neem het over</a>.
+        Onze eigen metingen (de AI-barometer, het voorspellingsregister en de bevragingen) hebben een eigen citeerregel en open data op <a href="/onderzoek">Onderzoek</a>.
+        Het woordmerk staat op <a href="/merk">Logo en huisstijl</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="rij sectie" id="kerncijfers">
+    <div class="kantlijn"><p class="kantlijn-kop">Kerncijfers</p><p>Nagekeken op {NAGEKEKEN}</p></div>
+    <div class="proza">
+      <h2 style="margin-top:0">AI in België en Vlaanderen, in drie cijfers</h2>
+      <p>Cijfers van anderen, met een link naar de oorspronkelijke bron. Ze meten niet hetzelfde: lees de grens bij elk cijfer.</p>
+      <ul class="kerncijfers">
+        {KERNCIJFERS.map((k) => (
+          <li>
+            <p style="margin:0"><strong class="kerncijfer">{k.cijfer}</strong> {k.wat}</p>
+            <p class="meta" style="margin:0.2rem 0 0">Bron: <a href={k.url}>{k.bron}</a>. {k.grens}</p>
+          </li>
+        ))}
+      </ul>
+      <p>
+        Wat er over AI in Vlaanderen gemeten wordt, staat nu verspreid. Vanaf april 2027 bundelen we het in een jaarlijkse
+        Staat van AI in Vlaanderen, met per domein de recentste cijfers, hun grenzen, en wat niemand meet.
+      </p>
+    </div>
+  </section>
+</Basis>

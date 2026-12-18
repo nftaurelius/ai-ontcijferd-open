@@ -2,6 +2,7 @@
 import Basis from "../../../layouts/Basis.astro";
 import Inhoud from "../../../components/Inhoud.astro";
 import Inschrijven from "../../../components/Inschrijven.astro";
+import Citeer from "../../../components/Citeer.astro";
 import { kaderVlaanderen, markeerEerste } from "../../../lib/opmaak";
 import { alleDagbrieven, type Dagbrief } from "../../../lib/plus";
 import { datumLeesbaar } from "../../../lib/edities";
@@ -102,6 +103,7 @@ const schema = {
       <div class="kantlijn"><p>Fout gezien? <a href="/correcties">Meld het</a></p></div>
       <div class="proza"><h2>Bronnen</h2><Fragment set:html={dag.bronnen} /></div>
     </section>
+    <Citeer titel={dag.titel} soort="Dagbrief AI Ontcijferd Plus" datum={dag.datum} pad={`/plus/dag/${dag.datum}`} sleutels={[`plus/dag/${dag.datum}`]} />
   </article>
 
   <section class="rij sectie">

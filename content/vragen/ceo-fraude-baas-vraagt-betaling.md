@@ -5,6 +5,7 @@ doelgroepen:
 - Werk
 - Zelfstandigen
 - Lokale overheden
+- Verenigingen
 dwarsvraag: 2
 niveau: N1
 verder:

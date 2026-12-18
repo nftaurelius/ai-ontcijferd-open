@@ -30,7 +30,7 @@ const TOOLS: Basis[] = [
     vraag: "Mag dit in een chatbot? En loont het dan nog?",
     uitleg:
       "Vier vragen zeggen of je gegevens in een AI-tool horen. Daarna reken je na of het je nog tijd en geld oplevert als je het veilig doet. Alles draait in je browser.",
-    voor: ["Werk", "Lokale overheden", "Zelfstandigen", "Onderwijs", "Bibliotheken", "Burgers"],
+    voor: ["Werk", "Lokale overheden", "Zelfstandigen", "Onderwijs", "Bibliotheken", "Verenigingen", "Burgers"],
   },
   {
     slug: "afsprakenkaart",
@@ -40,7 +40,7 @@ const TOOLS: Basis[] = [
     vraag: "Welke afspraken over AI maken we?",
     uitleg:
       "Kies klas, werk, gemeente, vereniging of thuis, loop acht vragen door en druk één pagina met jullie afspraken af. Alles draait in je browser.",
-    voor: ["Onderwijs", "Werk", "Lokale overheden", "Zelfstandigen", "Bibliotheken", "Burgers"],
+    voor: ["Onderwijs", "Werk", "Lokale overheden", "Zelfstandigen", "Bibliotheken", "Ouders", "Verenigingen", "Burgers"],
   },
 ];
 

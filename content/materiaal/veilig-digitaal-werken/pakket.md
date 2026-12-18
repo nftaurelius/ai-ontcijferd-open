@@ -4,7 +4,8 @@ samenvatting: "Anderhalf uur cyberveiligheid in tijden van AI, voor wie geen IT-
 soort: workshop
 status: beschikbaar
 volgorde: 27
-voor: ["Zelfstandigen", "Werk", "Lokale overheden", "Bibliotheken", "Burgers"]
+voor: ["Zelfstandigen", "Werk", "Lokale overheden", "Bibliotheken", "Burgers", "Verenigingen"]
+publiek: [werk, volwassenen]
 deelnemers: "Zelfstandigen, medewerkers, vrijwilligers en bestuursleden zonder IT-achtergrond, het liefst per twee uit dezelfde organisatie; ook burgers voor hun eigen accounts"
 niveau: "N0–N2 · Nieuwsgierig tot Gebruiker"
 duur: "90 minuten (plus een uur voorbereiding)"

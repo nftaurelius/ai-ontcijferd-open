@@ -8,8 +8,10 @@ import WerkteDit from "../components/WerkteDit.astro";
 import { tool, leesConfig } from "../lib/tools";
 import { datumLeesbaar } from "../lib/edities";
 import { LICENTIE_URL, SITE_URL, uitgever } from "../lib/seo";
+import { afsprakenVoorbeelden } from "../lib/afsprakenvoorbeelden";
 
 const t = tool("afsprakenkaart");
+const voorbeelden = afsprakenVoorbeelden();
 const cfg = leesConfig("afsprakenkaart");
 const regelsNagekeken: string | null = cfg?.regels?.nagekekenDoorEindredacteurOp ?? null;
 const gebouwdMet: string = cfg?.redactie?.gebouwdMet ?? "een AI-model";
@@ -74,6 +76,7 @@ const schema = {
         hoe je nakijkt, wanneer je zegt dat AI meedeed, wat je doet bij een fout en wanneer je alles opnieuw bekijkt.
         We vulden al in wat we aanraden; jij past aan. De tool draait volledig in je browser en verstuurt niets.
       </p>
+      <p>Eerst zien hoe zo'n kaart eruitziet? <a href="#voorbeelden">Bekijk een ingevuld voorbeeld</a> voor de klas, het werk, de gemeente, de vereniging of thuis.</p>
     </div>
   </section>
 
@@ -88,6 +91,30 @@ const schema = {
     </script>
     <noscript><p class="meta">Deze tool heeft JavaScript nodig. <a href={app}>Open de tool apart</a>.</p></noscript>
     <p class="meta tool-apart">Werkt het kader niet goed? <a href={app}>Open de tool op een aparte pagina</a>.</p>
+  </section>
+
+  <section class="rij sectie" id="voorbeelden" aria-labelledby="h-voorbeelden">
+    <div class="kantlijn"><p class="kantlijn-kop">Ingevulde voorbeelden</p><p>Om te lezen, af te drukken of aan te passen</p></div>
+    <div class="proza">
+      <h2 id="h-voorbeelden" style="margin-top:0">Zo ziet een afsprakenkaart eruit</h2>
+      <p>Per context een kaart met de keuzes die de tool standaard aanvinkt. De namen zijn verzonnen. Open een voorbeeld in de tool om het aan te passen aan jullie situatie.</p>
+      {voorbeelden.map((v) => (
+        <details class="voorbeeldkaart" id={`voorbeeld-${v.context}`}>
+          <summary>{v.naam}<span class="meta"> · {v.uitleg}</span></summary>
+          <div class="kaarttekst">
+            <p><strong>{v.kaart.titel}</strong>{v.kaart.sub && <><br /><span class="meta">{v.kaart.sub}</span></>}</p>
+            {v.kaart.wie && <p class="meta">{v.kaart.wie}</p>}
+            {v.kaart.blokken.map((b, i) => (
+              <>
+                <p style="margin-bottom:0.2rem"><strong>{i + 1}. {b.kop}</strong></p>
+                <ul>{b.regels.map((r) => <li>{r}</li>)}</ul>
+              </>
+            ))}
+          </div>
+          <p class="meta"><a href={v.deellink}>Open dit voorbeeld in de tool en pas het aan</a>{v.pdf && <> · <a href={v.pdf} download>Download als pdf (één A4)</a></>}</p>
+        </details>
+      ))}
+    </div>
   </section>
 
   <section class="rij sectie">

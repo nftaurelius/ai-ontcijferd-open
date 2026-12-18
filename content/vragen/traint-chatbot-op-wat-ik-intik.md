@@ -4,6 +4,7 @@ kort: Bij de gratis en persoonlijke versies van ChatGPT, Gemini en Copilot kan d
 doelgroepen:
 - Burgers
 - Werk
+- Jongeren
 dwarsvraag: 1
 niveau: N0
 verder:

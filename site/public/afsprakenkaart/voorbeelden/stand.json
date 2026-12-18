@@ -1,0 +1,10 @@
+{
+  "versie": "1.0.1",
+  "contexten": [
+    "klas",
+    "werk",
+    "gemeente",
+    "vereniging",
+    "gezin"
+  ]
+}

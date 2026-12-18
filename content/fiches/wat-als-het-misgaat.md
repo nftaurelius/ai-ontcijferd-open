@@ -1,7 +1,7 @@
 ---
 titel: "Wat als het misgaat? De incidentkaart"
 samenvatting: "Vijf dingen die met AI en computers misgaan, en wat je in het eerste uur doet: meteen, wie je verwittigt, hoe je herstelt. Hang ze op voor het nodig is."
-voor: ["Zelfstandigen", "Werk", "Lokale overheden", "Bibliotheken", "Onderwijs"]
+voor: ["Zelfstandigen", "Werk", "Lokale overheden", "Bibliotheken", "Onderwijs", "Verenigingen"]
 niveau: "N0–N2 · Nieuwsgierig tot Gebruiker"
 duur: "5 minuten lezen, een kwartier om je eigen nummers in te vullen"
 versie: "1.0"

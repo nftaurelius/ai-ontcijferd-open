@@ -4,7 +4,8 @@ samenvatting: "Een ouderavond van een uur over wat kinderen met AI doen: waar ze
 soort: gesprek
 status: beschikbaar
 volgorde: 26
-voor: ["Burgers", "Onderwijs", "Bibliotheken"]
+voor: ["Burgers", "Onderwijs", "Bibliotheken", "Ouders"]
+publiek: [ouders]
 deelnemers: "Ouders en opvoeders van kinderen van 8 tot 16 jaar; een leraar, bibliothecaris, ouderraad of gezinsvereniging geeft het"
 niveau: "N0–N1 · Nieuwsgierig tot Starter"
 duur: "60 minuten (plus een uur voorbereiding)"

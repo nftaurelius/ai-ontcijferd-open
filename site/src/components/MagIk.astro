@@ -1,0 +1,35 @@
+---
+// "Mag ik...?" (bouwplan B59): één tabel, identiek op /overnemen, /materiaal/gebruiken, /merk en elke pakketpagina.
+// Wie iets wil overnemen, kreeg in de gebruikerstest van 17/12/2026 op verschillende pagina's verschillende antwoorden
+// over het logo. Verandert een regel, dan verandert hij hier, en dus overal.
+import { LICENTIE_URL } from "../lib/seo";
+interface Props { ingeklapt?: boolean }
+const { ingeklapt = false } = Astro.props;
+const RIJEN: [string, string][] = [
+  ["Mag ik het overnemen in een krant, blad, nieuwsbrief of op een intranet?", "Ja, zonder te vragen. Vermeld AI Ontcijferd, zet een link of \"aiontcijferd.be\" erbij en zeg het als je iets veranderde."],
+  ["Mag ik er geld voor vragen, als opleider, bedrijf of uitgever?", "Ja. De licentie laat commercieel gebruik toe. De naamsvermelding blijft staan."],
+  ["Mag ik het aanpassen?", "Ja, met of zonder AI. De Word- en PowerPoint-bestanden open je gewoon en pas je zelf aan. Zeg dat je het aanpaste. Staat er bij een pakket CC BY-SA, dan deel je je versie onder dezelfde licentie."],
+  ["Mag ik mijn eigen naam en logo erop zetten?", "Ja, en dat raden we aan: je versie is van jou. De naamsvermelding blijft staan, bijvoorbeeld op de laatste dia of onderaan een werkblad."],
+  ["Mag ik het woordmerk van AI Ontcijferd gebruiken?", "Alleen bij de naamsvermelding, onveranderd en uit de bestanden op /merk. Niet als afzender of hoofdlogo, en niet zo dat het lijkt alsof wij jouw versie maakten of goedkeurden."],
+  ["Mag ik grafieken en schermafbeeldingen van de site gebruiken?", "Ja, met de bron en de datum erbij. Cijfers van anderen in een grafiek blijven van hun bron: vermeld ook die."],
+  ["Mag ik citaten en cijfers uit onze bronnen overnemen?", "Die zijn niet van ons. Neem de oorspronkelijke bron mee in je vermelding."],
+  ["Moet ik het laten weten?", "Nee. Mag wel: dan kunnen we je verwittigen als we een fout verbeteren in iets wat jij gebruikt."],
+];
+---
+
+{ingeklapt ? (
+  <details class="mag-ik">
+    <summary>Mag ik het overnemen, aanpassen of er mijn logo op zetten?</summary>
+    <table>
+      <tbody>{RIJEN.map(([v, a]) => <tr><th scope="row">{v}</th><td>{a}</td></tr>)}</tbody>
+    </table>
+    <p class="meta">Licentie: <a rel="license" href={LICENTIE_URL}>CC BY 4.0</a>, tenzij anders vermeld. <a href="/overnemen">Meer over overnemen</a>.</p>
+  </details>
+) : (
+  <div class="mag-ik">
+    <table>
+      <tbody>{RIJEN.map(([v, a]) => <tr><th scope="row">{v}</th><td>{a}</td></tr>)}</tbody>
+    </table>
+    <p class="meta">Licentie: <a rel="license" href={LICENTIE_URL}>CC BY 4.0</a>, tenzij anders vermeld bij een pakket. De code van de site staat onder MIT.</p>
+  </div>
+)}

@@ -4,7 +4,8 @@ samenvatting: "Een werksessie van een halve dag voor organisaties die al afsprak
 soort: workshop
 status: beschikbaar
 volgorde: 29
-voor: ["Werk", "Zelfstandigen", "Lokale overheden", "Bibliotheken", "Onderwijs"]
+voor: ["Werk", "Zelfstandigen", "Lokale overheden", "Bibliotheken", "Onderwijs", "Verenigingen"]
+publiek: [bestuur]
 deelnemers: "Organisaties die al afspraken over AI hebben, bijvoorbeeld met de Afsprakenkaart of AI-geletterdheid in een doos. Per organisatie twee deelnemers: iemand die mag beslissen en iemand die weet hoe er met AI gewerkt wordt. Twee tot acht organisaties per sessie."
 niveau: "N1–N3 · Starter tot Power user"
 duur: "3,5 uur (plus een uur voorbereiding en een opdracht vooraf van een uur)"

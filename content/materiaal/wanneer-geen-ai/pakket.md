@@ -5,6 +5,7 @@ soort: gesprek
 status: beschikbaar
 volgorde: 50
 voor: ["Burgers","Bibliotheken","Onderwijs","Werk"]
+publiek: [volwassenen, werk]
 deelnemers: "Iedereen, met of zonder ervaring met AI"
 niveau: "N1–N3 · Starter tot Power user"
 duur: "1 uur (plus een halfuur voorbereiding)"

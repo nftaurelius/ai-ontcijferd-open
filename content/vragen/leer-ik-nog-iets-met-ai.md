@@ -3,6 +3,8 @@ vraag: Leer ik nog iets als ik AI gebruik voor mijn schoolwerk?
 kort: 'Dat hangt af van hoe je het gebruikt. Wie AI laat uitleggen of zijn kennis laat testen, leert vaak meer. Wie een taak volledig laat maken, leert niets en loopt vast op het examen. De vuistregel: AI mag helpen denken, niet in je plaats denken.'
 doelgroepen:
 - Onderwijs
+- Ouders
+- Jongeren
 dwarsvraag: 5
 niveau: N1
 verder:

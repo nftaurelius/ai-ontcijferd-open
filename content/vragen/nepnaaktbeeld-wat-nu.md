@@ -4,6 +4,8 @@ kort: Je staat er niet alleen voor en je hebt niets fout gedaan. Minderjarigen k
 doelgroepen:
 - Burgers
 - Onderwijs
+- Ouders
+- Jongeren
 dwarsvraag: 2
 niveau: N0
 verder:

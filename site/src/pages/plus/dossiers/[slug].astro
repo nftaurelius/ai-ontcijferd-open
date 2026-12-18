@@ -1,6 +1,7 @@
 ---
 import Basis from "../../../layouts/Basis.astro";
 import NeemDitOver from "../../../components/NeemDitOver.astro";
+import Citeer from "../../../components/Citeer.astro";
 import { overneemDossier } from "../../../lib/overnemen";
 import Inhoud from "../../../components/Inhoud.astro";
 import HypeMeter from "../../../components/HypeMeter.astro";
@@ -66,6 +67,7 @@ const schema = {
     </section>
 
     <NeemDitOver blok={overneemDossier(d)} id={`overneem-${d.slug}`} />
+    <Citeer titel={d.titel} soort="Dossier, AI Ontcijferd Plus" datum={d.datum} pad={`/plus/dossiers/${d.slug}`} sleutels={[`plus/dossiers/${d.slug}`]} />
 
     <section class="rij sectie klein">
       <div class="kantlijn"><p>Transparantie</p></div>

@@ -1,7 +1,7 @@
 ---
 titel: "Cyberveilig in tien stappen"
 samenvatting: "AI maakt phishing overtuigender. De verdediging blijft dezelfde: tien gewoontes, voor je zaak, je vereniging, je dienst of thuis."
-voor: ["Zelfstandigen", "Werk", "Lokale overheden", "Bibliotheken", "Burgers"]
+voor: ["Zelfstandigen", "Werk", "Lokale overheden", "Bibliotheken", "Burgers", "Verenigingen"]
 niveau: "N0–N1 · Nieuwsgierig tot Starter"
 duur: "5 minuten lezen, een namiddag om alles te doen"
 versie: "1.0.1"

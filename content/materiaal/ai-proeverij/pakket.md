@@ -5,6 +5,7 @@ soort: workshop
 status: beschikbaar
 volgorde: 20
 voor: ["Bibliotheken", "Burgers", "Werk", "Onderwijs"]
+publiek: [volwassenen]
 deelnemers: "Nieuwsgierigen die nog nooit bewust een chatbot gebruikten. Maximaal 20, aan tafels van vier. Geen toestel nodig."
 niveau: "N0 · Nieuwsgierig"
 duur: "2 uur, met een pauze (de eerste keer ongeveer zes uur voorbereiding, daarna twee)"

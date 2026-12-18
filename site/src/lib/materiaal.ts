@@ -53,6 +53,24 @@ export type Organisatie = {
   lokaalOnderwerp: string;
 };
 
+// Wie er in de zaal zit: veld `publiek` in pakket.md (bouwplan B58, gekozen door de redactie op 18/12/2026 op vraag
+// van Duncan). Vaste lijst, zodat de filter op /materiaal klopt; een onbekende waarde stopt de bouw.
+export const PUBLIEK: [string, string][] = [
+  ["volwassenen", "Volwassenen en 50-plussers"],
+  ["werk", "Medewerkers en vrijwilligers"],
+  ["bestuur", "Bestuur en leiding"],
+  ["leraren", "Leraren en schoolteams"],
+  ["leerlingen", "Leerlingen en jongeren"],
+  ["ouders", "Ouders en opvoeders"],
+];
+function publiekUit(slug: string, v: unknown): string[] {
+  const lijst = Array.isArray(v) ? v.map(String) : [];
+  for (const x of lijst) {
+    if (!PUBLIEK.some(([k]) => k === x)) throw new Error(`materiaal: onbekend publiek "${x}" in ${slug}/pakket.md (kies uit ${PUBLIEK.map(([k]) => k).join(", ")})`);
+  }
+  return lijst;
+}
+
 export type Pakket = {
   slug: string;
   titel: string;
@@ -60,6 +78,8 @@ export type Pakket = {
   soort: Soort;
   status: "beschikbaar" | "in-voorbereiding";
   voor: string[];
+  /** Wie er in de zaal zit (bouwplan B58), uit de vaste lijst PUBLIEK; het veld `voor` zegt waar je het geeft. */
+  publiek: string[];
   deelnemers: string;
   niveau: string;
   /** De niveaus uit de niveaucheck waarbij het pakket past, bv. ["N0", "N1", "N2"]; leeg als onbekend. */
@@ -211,6 +231,7 @@ export function allePakketten(): Pakket[] {
         soort,
         status,
         voor: Array.isArray(data.voor) ? data.voor.map(String) : [],
+        publiek: publiekUit(slug, data.publiek),
         deelnemers: String(data.deelnemers ?? ""),
         niveau: String(data.niveau ?? ""),
         niveaus: niveausUit(String(data.niveau ?? "")),
@@ -324,4 +345,57 @@ export function leesmij(p: Pakket): string {
     "Fout gezien? Mail het naar redactie@aiontcijferd.be, met de naam van het pakket en het versienummer.",
     "",
   ].join("\r\n");
+}
+
+// ---- Duur, formaten en voorbeelddia (bouwplan B58) ----
+
+/** Hoe lang de sessie zelf duurt, in minuten, uit het begin van het veld duur. Null als het niet te lezen is. */
+export function sessieMinuten(duur: string): number | null {
+  const d = duur.toLowerCase();
+  let m = /^(\d+)\s+lessen van (\d+) minuten/.exec(d);
+  if (m) return Number(m[1]) * Number(m[2]);
+  m = /^(\d+)(?:,(\d+))?\s*uur(?:\s+(\d+))?/.exec(d);
+  if (m) return Number(m[1]) * 60 + (m[2] ? Math.round(Number(`0.${m[2]}`) * 60) : 0) + (m[3] ? Number(m[3]) : 0);
+  m = /^(\d+)\s*minuten/.exec(d);
+  if (m) return Number(m[1]);
+  return null;
+}
+
+export const DUURKLASSEN: [string, string][] = [
+  ["kort", "Tot een uur"],
+  ["middel", "Tot twee uur"],
+  ["lang", "Langer dan twee uur"],
+];
+export function duurKlasse(duur: string): string {
+  const m = sessieMinuten(duur);
+  if (m === null) return "";
+  return m <= 60 ? "kort" : m <= 120 ? "middel" : "lang";
+}
+
+/** "3 uur 30" voor 210 minuten. */
+export function minutenLeesbaar(m: number): string {
+  const u = Math.floor(m / 60);
+  const r = m % 60;
+  if (u === 0) return `${r} minuten`;
+  return r === 0 ? `${u} uur` : `${u} uur ${r}`;
+}
+
+const FORMAAT_NAAM: Record<string, string> = { pdf: "pdf", pptx: "PowerPoint", docx: "Word", xlsx: "Excel", md: "Markdown", odt: "OpenDocument", odp: "OpenDocument" };
+/** De formaten in een pakket, bv. ["pdf", "PowerPoint", "Word", "Markdown"]. */
+export function formaten(p: Pakket): string[] {
+  const exts = new Set(p.bestanden.map((b) => b.naam.split(".").pop()?.toLowerCase() ?? ""));
+  return FORMAAT_VOLGORDE.filter((e) => exts.has(e)).map((e) => FORMAAT_NAAM[e] ?? e);
+}
+
+/** Een voorbeelddia (public/materiaal-voorbeeld/<slug>.png, gemaakt met scripts/voorbeelddias.sh), of null. */
+export function voorbeeldDia(slug: string): string | null {
+  return fs.existsSync(path.resolve(process.cwd(), `public/materiaal-voorbeeld/${slug}.png`)) ? `/materiaal-voorbeeld/${slug}.png` : null;
+}
+
+/** Wat deelnemers vooraf nodig hebben, uit het veld deelnemers: de zinnen over een toestel, laptop of eigen account. */
+export function vooraf(p: Pakket): string {
+  return p.deelnemers
+    .split(/(?<=\.)\s+/)
+    .filter((z) => /toestel|laptop|account nodig|smartphone/i.test(z))
+    .join(" ");
 }

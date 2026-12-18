@@ -2,7 +2,7 @@
 titel: "Wat doet AI met je job? Kijk naar je taken, niet naar je functietitel"
 datum: 2026-12-07
 status: klaar
-labels: ["Werk", "Onderwijs", "Zelfstandigen", "Lokale overheden", "Burgers"]
+labels: ["Werk", "Onderwijs", "Zelfstandigen", "Lokale overheden", "Burgers", "Jongeren"]
 samenvatting: "AI neemt zelden een hele job over, wel een deel van je taken, en vooral starters voelen dat het eerst. Wat er al gemeten is, hoe je met vier vragen je eigen job bekijkt en waar je nu recht op hebt."
 ---
 

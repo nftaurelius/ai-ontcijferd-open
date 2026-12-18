@@ -5,6 +5,7 @@ soort: gesprek
 status: beschikbaar
 volgorde: 40
 voor: ["Bibliotheken", "Burgers", "Werk", "Zelfstandigen"]
+publiek: [volwassenen]
 deelnemers: "Wie AI al geregeld gebruikt en nieuwsgierig is naar wat je ermee kunt bouwen. Maximaal 40, in een zaal zonder tafels. Niets meebrengen, geen toestel nodig."
 niveau: "N2–N4 · Gebruiker tot Bouwer"
 duur: "2 uur 30, met een pauze; er is een variant van 2 uur (moderator: de eerste keer ongeveer vijf uur voorbereiding, gespreid over zes weken; gast: ongeveer drie uur plus een voorgesprek en een generale repetitie)"

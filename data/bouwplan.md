@@ -260,6 +260,8 @@ vinden: 25 van 56 zoekopdrachten volledig gevonden, gemiddelde vindbaarheid 2,9 
 https://claude.ai/artifact/37wm42sj5NqRKf6HFBRu4E. Plan van aanpak met drie fasen (B51 tot B68):
 https://claude.ai/artifact/7LpovQZZofP9MTH8a6iMm1. Fase 1 (B51 tot B54) moet klaar zijn voor 4 januari; fase 2 en 3
 krijgen pas een plaats in dit plan als Duncan ze goedkeurt. Hertest met dezelfde 22 profielen op 28 december.
+Fase 1 online op 18/12 (#77); fase 2 goedgekeurd door Duncan op 18/12 ("zet maar online en ga dan verder met de
+volgende fase") en gebouwd op 18/12 (B14 uitgebreid, B55 tot B59, hieronder).
 
 ### B51 · Labels die zeggen wat erachter zit ✓ (17/12)
 - Menu met een korte ondertitel per ingang, "Vragen" (de vragenbank) als eigen ingang, "Voor jou" wordt "Voor wie?".
@@ -291,6 +293,65 @@ krijgen pas een plaats in dit plan als Duncan ze goedkeurt. Hertest met dezelfde
   /wat-kan-ai en /materiaal werken in een gewone browser (de testagents voerden geen JavaScript uit); de
   loopbaancheque in het jobdossier was al bijgewerkt op 16/12; de fiches hebben al een afdrukknop; /cursus (online
   lezen) en /materiaal/ai-cursus (downloads) zijn bewust twee pagina's.
+### B14 (uitgebreid) · Eén vaste volgorde op elke doelgroeppagina ✓ (18/12)
+- Elke `/voor/<doelgroep>`: "Waar kom je voor?" (tegels, bij werk, lokale besturen en bibliotheken in twee blokken:
+  werknemer / werkgever en HR, bestuur en raad / medewerkers en loket, bezoekers / team), wat mensen hier vragen,
+  tools, fiches en taakkaarten, lespakketten om door te geven, wie helpt verder (wegwijzer), en pas dan het nieuws,
+  ingeklapt per soort (dossiers, Stand van AI, dagbrief, wat kan AI al), met een zin samenvatting en een link naar het
+  stuk zelf. Doelgroepen hebben nu een `titel` naast het `label`: "Lokale besturen en OCMW", "Zelfstandigen en kmo's"
+  (het label in de inhoud blijft gelijk). De RSS per doelgroep bevat nu ook dossiers.
+
+### B55 · Nieuwe doelgroepen: ouders, jongeren, verenigingen ✓ (18/12)
+- Drie portalen met eigen RSS (`/voor/ouders`, `/voor/jongeren`, `/voor/verenigingen`) en filters op /vragen,
+  /wegwijzer, /wat-kan-ai en /materiaal. Bestaande vragen, fiches, pakketten, wegwijzer-items en tools zijn eraan
+  gekoppeld (alleen waar ze echt over die groep gaan). De labels staan ook in de pijplijn (`pipeline/triage.py`) en
+  in de prompts (triage, dagbrief, dossier, statuut), zodat nieuws voortaan ook naar die portalen gaat. Makers volgen
+  in fase 3. Jongeren heeft nog geen eigen lespakket ("Studeren met AI" is in voorbereiding).
+
+### B56 · Zoeken ✓ (18/12)
+- Pagefind (statisch, zonder externe dienst): `npm run build` maakt na Astro de index in `dist/pagefind`; Vercel bouwt
+  nu met `npm run build`. Zoekveld in de kop (op de gsm een vergrootglas), pagina `/zoeken` met filter per soort.
+  Synoniemen (eindtermen, GDPR, ledenlijst, deepfake ...) in `SYNONIEMEN` in `site/src/pages/zoeken.astro`. De
+  zoekterm staat na een # in het adres, zodat hij nooit naar een server of de bezoekcijfers gaat; we tellen niets
+  (regel op /privacy). Een pagina uit de index houden: `zoekbaar={false}` op `Basis`.
+- Getest met 22 zoekwoorden van de redactie (niet de testagents): 21 keer staat de juiste pagina in de eerste drie.
+  "Les volgen" vindt nog niets goeds; dat lost B65 op.
+
+### B57 · De tools ook leesbaar zonder ze in te vullen ✓ (18/12)
+- /plakcheck: de vijf regels als gewone tekst boven de tool, met voorbeelden (ledenlijst, klantfactuur, brief aan een
+  inwoner, cliëntdossier) en de verwerkersovereenkomst in één alinea; de Urenrekening in woorden met een rekenvoorbeeld
+  (tien klantmails per week, met de startwaarden van de tool). Versie en datum staan nu onderaan.
+- /afsprakenkaart: vijf ingevulde voorbeelden (klas, werk, gemeente, vereniging, thuis) als tekst, rechtstreeks uit de
+  logica van de tool (`site/src/lib/afsprakenvoorbeelden.ts`), met een deellink om aan te passen en een pdf van één A4.
+  De pdf's maakt de workflow "Voorbeeldkaarten" (`.github/workflows/voorbeeldkaarten.yml`) vanzelf opnieuw bij elke
+  wijziging aan de tool op main, met een waarschuwing als een kaart niet meer op één A4 past (Duncan, 18/12: "fix de
+  afsprakenkaart maar"). Ze verschijnen alleen als `voorbeelden/stand.json` dezelfde versie als de tool heeft.
+  "School als organisatie" valt onder "Op het werk".
+
+### B58 · Lesgeven en lespakketten ✓ (18/12)
+- /lesgeven toont eerst "Voor de klas" (zesde leerjaar, teamvergadering op school, AI thuis) en drie leerlijnen
+  (`LEERLIJNEN` in `site/src/lib/site.ts`) met totale duur en per sessie wat deelnemers nodig hebben, uit `pakket.md`.
+  Blok "Wie kan het komen geven?" (`WieKanHetGeven.astro`) op /lesgeven, /voor/onderwijs en /voor/lokale-overheden,
+  alleen met adressen uit de wegwijzer. Blok "Voor lesgevers en organisaties" (`VoorLesgevers.astro`) met de
+  pakketten op versie 0.9 voor testlesgevers.
+- /materiaal: filter op duur, de niveaus in één zin, per pakket de bestandsformaten en een voorbeelddia (dia 3,
+  `public/materiaal-voorbeeld/`, opnieuw maken met `sh scripts/voorbeelddias.sh`).
+- Nieuw veld `publiek` in `pakket.md` (wie er in de zaal zit, vaste lijst `PUBLIEK` in `site/src/lib/materiaal.ts`:
+  volwassenen, werk, bestuur, leraren, leerlingen, ouders), gekozen door de redactie op vraag van Duncan (18/12). Filter
+  "Volwassenen en 50-plussers" en de andere groepen op /materiaal, ook via `?publiek=volwassenen`.
+
+### B59 · Hergebruik, pers en volgen ✓ (18/12)
+- Eén tabel "Mag ik...?" (`MagIk.astro`) op /overnemen, /materiaal/gebruiken, /merk en ingeklapt op elke pakketpagina.
+  Logo: je eigen naam en logo op je versie; ons woordmerk alleen bij de naamsvermelding, niet als afzender (/merk en
+  /materiaal/gebruiken zeiden eerder elk iets anders). Bevestigd door Duncan op 18/12.
+- /pers: aanspreekpunt (antwoord binnen 72 uur), bio, de rol van AI, citeren, drie kerncijfers met link naar de
+  primaire bron (Statbel 2026, imec.digimeter 2025, AI-Barometer van het departement WEWIS), nagekeken op 18/12. Het
+  Statbel-cijfer komt via Belga en ITdaily (de Statbel-pagina vroeg een captcha); Duncan vond dat goed (18/12). In de
+  voet en llms.txt.
+- /volgen: tabel met alle feeds en wat erin zit. /barometer: citeerregel en downloads (csv, yaml). Het barometerblok
+  toont zes balkjes, één per indicator, in plaats van "stand 2 tot 3".
+- Onder elke weekeditie, elk dossier en elke dagbrief: citeerregel (`Citeer.astro`, `site/src/lib/citeren.ts`) en de
+  datum van de laatste wijziging, uit het correctieregister.
 
 **Poort fase 1:** startlijst nagekeken op 28 december; B01 tot B06, B26 en B27 online of bewust verschoven; eerste
 lading van B44 vastgelegd vóór 1 januari.
@@ -379,6 +440,8 @@ start (voorstellen, KlasCement, LinkedIn).
 - **Vorm:** elke `/voor/<doelgroep>` toont bovenaan "Wat mensen hier vragen" (uit B02), daarna het pakket, de tool en
   de werkwijzen die passen, dan het nieuws en de wegwijzer. Een zevende portaal voor verenigingen overwegen na B11.
 - **Klaar als:** poort van fase "Naar buiten" uit de visie: elk portaal toont een pakket, een tool en werkwijzen.
+- **18/12:** vaste volgorde gebouwd en verenigingen (en ouders en jongeren) toegevoegd, zie "B14 (uitgebreid)" en B55
+  bij Vindbaarheid. Werkwijzen staan nog niet per doelgroep.
 
 ### B15 · Verspreiding, stap 2 (uit het verspreidingsplan)
 - De Speurder, de Voorsteller, de maandelijkse samenvatting per doelgroep, de chatbot-test bij de chatbots zelf.
@@ -916,3 +979,4 @@ aparte voorspellingen, en hij geeft zelf een kans op alle voorspellingen.
 | 16/12/2026 | B45 | Onderzoekslat in `prompts/onderzoek.md` en CLAUDE.md; `/onderzoek` met de zeven regels en drie metingen (barometer, voorspellingen, bevragingen), elk met vraag, methode, grenzen, hoe ze de lat haalt, open data (YAML, CSV, JSON op `/onderzoek/data/`), scripts en citeerregel; bouw stopt als een meting een regel niet invult. Perscontact, correcties voor metingen, links in voettekst, /over, Volgen en de drie metingen | #75 |
 | 16/12/2026 | B45 | Beslissingen Duncan: de zeven regels goedgekeurd, Onderzoek wordt een vijfde ingang in het hoofdmenu, antwoord voor de pers binnen 72 uur | #75 |
 | 17/12/2026 | B51-B54 | Fase 1 van het plan van aanpak vindbaarheid (gebruikerstest met 22 persona's): menu met ondertitels en "Vragen" als ingang, "Voor wie?", zes vraagknoppen en "Ik ben ..." bovenaan de startpagina, "Waar kom je voor?" op elke doelgroeppagina, kruislinks, artikel 4 in de tijdlijn van het kompas, geen redactienotities meer in HTML en RSS, correctie jobdossier, bladeren in de cursus per groep. Linkcheck 0 fouten; filters nagekeken in een browser | #77 |
+| 18/12/2026 | B14, B55-B59 | Fase 2 van het plan van aanpak vindbaarheid: vaste volgorde op elke doelgroeppagina, portalen voor ouders, jongeren en verenigingen, zoeken met Pagefind, Plakcheck en Afsprakenkaart leesbaar zonder in te vullen, leerlijnen en filter op duur, tabel "Mag ik...?", /pers met kerncijfers, feeds, citeerregel onder elk artikel. Linkcheck 0 fouten, zoektest 21 van 22 | #78 |

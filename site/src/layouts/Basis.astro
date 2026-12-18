@@ -13,6 +13,7 @@ interface Props {
   schema?: Record<string, unknown> | Record<string, unknown>[];
   gepubliceerd?: string;
   bron?: string; // pad van het bronbestand in de repo; zonder: de .astro-pagina zelf, als die bestaat
+  zoekbaar?: boolean; // false: niet in de zoekfunctie (bouwplan B56), bv. /zoeken zelf of een bevestigingspagina
 }
 
 const {
@@ -22,6 +23,7 @@ const {
   schema,
   gepubliceerd,
   bron,
+  zoekbaar = true,
 } = Astro.props;
 const volledigeTitel = titel ? `${titel} · AI Ontcijferd` : "AI Ontcijferd — AI zonder hype";
 const pad = Astro.url.pathname.replace(/\/$/, "") || "/";
@@ -33,6 +35,13 @@ const PUBLIEKE_REPO = "https://github.com/nftaurelius/ai-ontcijferd-open/blob/ma
 const kandidaten = [`src/pages${pad === "/" ? "/index" : pad}.astro`, `src/pages${pad}/index.astro`];
 const eigenPagina = kandidaten.find((k) => fs.existsSync(path.join(process.cwd(), k)));
 const bronPad = bron ?? (eigenPagina ? `site/${eigenPagina}` : undefined);
+// Zoekfunctie (bouwplan B56, Pagefind): het soort pagina, als label bij een zoekresultaat en als filter.
+const SOORT_PER_PAD: [string, string][] = [
+  ["/vragen/", "Vraag"], ["/fiches/", "Fiche"], ["/edities/", "Weekeditie"], ["/plus/dag/", "Dagbrief"],
+  ["/plus/dossiers/", "Dossier"], ["/materiaal/", "Lespakket"], ["/jobs/", "Taakkaart"], ["/jargon/", "Jargon"],
+  ["/cursus", "Cursus"], ["/voor/", "Doelgroep"], ["/werkwijzen/", "Werkwijze"],
+];
+const soort = SOORT_PER_PAD.find(([p]) => pad.startsWith(p))?.[1] ?? "Pagina";
 const schemas = [websiteSchema(), ...(schema ? (Array.isArray(schema) ? schema : [schema]) : [])];
 ---
 
@@ -75,8 +84,10 @@ const schemas = [websiteSchema(), ...(schema ? (Array.isArray(schema) ? schema :
           {MENU.map((m) => (
             <a href={m.href} aria-current={actief(m) ? "page" : undefined}><span class="menu-label">{m.tekst}</span><span class="menu-kort">{m.kort}</span></a>
           ))}
+          <form class="kop-zoek" action="/zoeken" method="get" role="search" data-kop-zoek><input type="search" name="q" placeholder="Zoeken" aria-label="Zoek op de site" /></form>
           <a class="kop-knop" href="/nieuwsbrief" aria-current={pad === "/nieuwsbrief" ? "page" : undefined}>Gratis nieuwsbrief</a>
         </nav>
+        <a class="kop-zoek-gsm" href="/zoeken" aria-label="Zoeken"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5L21 21" /></svg></a>
         <a class="kop-mail" href="/nieuwsbrief" aria-label="Gratis nieuwsbrief"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" /><path d="M3 6l9 7 9-7" /></svg></a>
         <details class="gsm-menu">
           <summary aria-label="Menu"><span class="gsm-menu-nu">{MENU.find(actief)?.tekst ?? (pad === "/" ? "Start" : "Menu")}</span><span class="gsm-menu-knop" aria-hidden="true">Menu</span></summary>
@@ -94,7 +105,7 @@ const schemas = [websiteSchema(), ...(schema ? (Array.isArray(schema) ? schema :
       </div>
     </header>
 
-    <main class="pagina" id="hoofdinhoud" tabindex="-1">
+    <main class="pagina" id="hoofdinhoud" tabindex="-1" data-pagefind-body={zoekbaar ? "" : undefined} data-pagefind-meta={zoekbaar ? `soort:${soort}` : undefined} data-pagefind-filter={zoekbaar ? `soort:${soort}` : undefined}>
       <slot />
     </main>
 
@@ -108,7 +119,7 @@ const schemas = [websiteSchema(), ...(schema ? (Array.isArray(schema) ? schema :
             AI Ontcijferd en een link. <a href="/overnemen">Zo neem je het over</a>.
           </p>
           <p class="voetlinks">
-            <a href="/nieuwsbrief">Nieuwsbrief</a><a href="/over">Over</a><a href={`mailto:${CONTACT_EMAIL}`}>Contact</a><a href="/zo-werken-we">Zo werken we</a><a href="/vragen">Vragen en antwoorden</a><a href="/naslag">Naslag: AI Act, jargon, fiches</a><a href="/onderzoek">Onderzoek</a><a href="/correcties">Correcties</a><a href="/overnemen">Overnemen</a><a href="/meedoen">Meedoen</a><a href="/merk">Logo en huisstijl</a><a href="/privacy">Privacy</a><a href="/rss.xml">RSS</a>
+            <a href="/nieuwsbrief">Nieuwsbrief</a><a href="/over">Over</a><a href={`mailto:${CONTACT_EMAIL}`}>Contact</a><a href="/zo-werken-we">Zo werken we</a><a href="/vragen">Vragen en antwoorden</a><a href="/naslag">Naslag: AI Act, jargon, fiches</a><a href="/onderzoek">Onderzoek</a><a href="/correcties">Correcties</a><a href="/overnemen">Overnemen</a><a href="/pers">Pers</a><a href="/meedoen">Meedoen</a><a href="/merk">Logo en huisstijl</a><a href="/privacy">Privacy</a><a href="/rss.xml">RSS</a>
           </p>
           {bronPad && (
             <p class="voet-bron">
@@ -119,6 +130,12 @@ const schemas = [websiteSchema(), ...(schema ? (Array.isArray(schema) ? schema :
       </div>
     </footer>
     <script>
+      // Zoekveld in de kop: de zoekterm gaat na een # in het adres, zodat hij nooit naar een server gaat (B56).
+      document.querySelector<HTMLFormElement>("[data-kop-zoek]")?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const q = (e.currentTarget as HTMLFormElement).querySelector("input")?.value.trim() ?? "";
+        location.href = q ? `/zoeken#q=${encodeURIComponent(q)}` : "/zoeken";
+      });
       // Gsm: de kop schuift weg als je naar beneden leest en komt terug zodra je omhoog scrolt.
       const kop = document.querySelector<HTMLElement>("[data-kop]");
       const menu = kop?.querySelector<HTMLDetailsElement>(".gsm-menu");

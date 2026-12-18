@@ -46,7 +46,7 @@ const schema = {
   <section class="rij sectie">
     <div class="kantlijn">
       <p class="kantlijn-kop">Gratis tool</p>
-      <p>Versie {t.versie}<br />Prijzen en regels bijgewerkt op {datumLeesbaar(t.bijgewerkt)}</p>
+      <p>Zonder account, verstuurt niets</p>
     </div>
     <div class="proza">
       <h1 style="margin-top:0">Plakcheck en Urenrekening</h1>
@@ -61,6 +61,29 @@ const schema = {
     </div>
   </section>
 
+  <section class="rij sectie" id="vuistregels" aria-labelledby="h-vuistregels">
+    <div class="kantlijn"><p class="kantlijn-kop">Eerst de regels</p><p>Ook zonder de tool in te vullen</p></div>
+    <div class="proza">
+      <h2 id="h-vuistregels" style="margin-top:0">De Plakcheck in vijf regels</h2>
+      <p>Dit zijn dezelfde regels die de tool hieronder toepast. Ze gelden voor je werk, je zaak en je vereniging. Voor jezelf of je gezin beslis je zelf, maar wat je invoert, staat daarna bij een bedrijf.</p>
+      <ol>
+        <li><strong>Wachtwoorden, codes en sleutels: nooit.</strong> In geen enkele tool, ook niet in een goedgekeurde. Stond er al een in een gesprek? Wijzig het wachtwoord.</li>
+        <li><strong>Openbare tekst en algemene vragen zonder namen: overal.</strong> Een persbericht, een lesidee, een vraag over Excel. Lees wel na wat terugkomt.</li>
+        <li>
+          <strong>Namen en contactgegevens van anderen: alleen als drie dingen vaststaan.</strong> Er is een verwerkersovereenkomst, je invoer wordt niet gebruikt om modellen te trainen, en je organisatie heeft de tool goedgekeurd. Staat een van de drie niet vast, haal dan eerst de namen weg.
+          <br /><span class="meta">Voorbeelden: de ledenlijst van je vereniging, een klantfactuur met naam en adres, een brief aan een inwoner, de punten van leerlingen.</span>
+        </li>
+        <li>
+          <strong>Gevoelige gegevens en beroepsgeheim: nooit in je persoonlijke account.</strong> Ook niet als je ervoor betaalt. Ook in een account van je organisatie beslist niet een webtool, maar je organisatie, vaak met de DPO of je beroepsregels.
+          <br /><span class="meta">Voorbeelden: een cliëntdossier van een boekhouder of sociaal assistent, gezondheid, een rijksregisternummer, schulden, gegevens over kinderen.</span>
+        </li>
+        <li><strong>Weet je het niet, regel het dan eerst.</strong> Kijk na of training uit staat en vraag of er een verwerkersovereenkomst is. Bij gevoelige gegevens telt "weet ik niet" als nee.</li>
+      </ol>
+      <p><strong>Wat is een verwerkersovereenkomst?</strong> Het contract dat de AVG (artikel 28) eist zodra een externe dienst persoonsgegevens verwerkt voor je organisatie. Daarin staat wat de aanbieder met die gegevens mag doen. Je ICT-dienst, je DPO of de leverancier weet of er een is.</p>
+      <p>Wil je het voor jouw geval nagaan, met je eigen tool en account? Doe dan de check hieronder: vier vragen, en je krijgt een kleur, de redenen en wat je eerst regelt.</p>
+    </div>
+  </section>
+
   <section class="tool-kader" aria-label="De tool">
     <iframe id="tool" src={`${app}?embed=1`} title="Plakcheck en Urenrekening" allow="clipboard-write" height="2400"></iframe>
     <script is:inline>
@@ -72,6 +95,23 @@ const schema = {
     </script>
     <noscript><p class="meta">Deze tool heeft JavaScript nodig. <a href={app}>Open de tool apart</a>.</p></noscript>
     <p class="meta tool-apart">Werkt het kader niet goed? <a href={app}>Open de tool op een aparte pagina</a>.</p>
+  </section>
+
+  <section class="rij sectie" id="urenrekening" aria-labelledby="h-urenrekening">
+    <div class="kantlijn"><p class="kantlijn-kop">Urenrekening</p><p>Bespaar ik er tijd mee?</p></div>
+    <div class="proza">
+      <h2 id="h-urenrekening" style="margin-top:0">Zo rekent de Urenrekening</h2>
+      <p>Het tweede deel van de tool rekent na wat AI je na een jaar oplevert, met het nalezen en de kosten erbij. In woorden:</p>
+      <ol>
+        <li><strong>Winst per taak</strong> = minuten zonder AI − (minuten met AI + minuten nakijken + minuten voorbereiden).</li>
+        <li><strong>Uren per jaar</strong> = winst per taak × taken per week × werkweken × aantal mensen, gedeeld door 60.</li>
+        <li><strong>Niet elke gewonnen minuut wordt nuttig werk.</strong> In het verwachte scenario telt de tool drie kwart van de winst, in het voorzichtige de helft. Dat is een keuze van de redactie, geen feit. Verlies telt altijd volledig.</li>
+        <li><strong>Opbrengst</strong> = uren × wat een uur werk kost. <strong>Kosten</strong> = abonnement × 12 × aantal mensen + uren opleiding × uurkost × aantal mensen + andere eenmalige kosten.</li>
+      </ol>
+      <p><strong>Rekenvoorbeeld.</strong> Een zelfstandige schrijft tien klantmails per week. Zonder AI kost een mail 20 minuten, met AI 8 minuten plus 5 minuten nalezen. Dat is 7 minuten winst per mail, of 70 minuten per week. Over 44 werkweken is dat ongeveer 51 uur, waarvan de tool er in het verwachte scenario 38,5 meetelt. Aan 47 euro per uur levert dat 1.810 euro op. Een abonnement van 23 euro per maand en twee uur inwerken kosten samen 370 euro. Er blijft dus ongeveer 1.440 euro over.</p>
+      <p>Moet je eerst 3 minuten per mail namen en klantgegevens weghalen, omdat je abonnement op eigen naam niet voldoet aan regel 3 hierboven? Dan zakt de winst naar 4 minuten per mail en blijft er ongeveer 660 euro over. Veilig werken kost tijd, en die rekening hoort erbij.</p>
+      <p class="meta">De startwaarden in de tool zijn dezelfde als in dit voorbeeld: 47 euro is de gemiddelde Belgische loonkost per uur (Eurostat, 2023), 23 euro de prijs van ChatGPT Plus (nagekeken op 12 november 2026). Vul je eigen cijfers in.</p>
+    </div>
   </section>
 
   <section class="rij sectie">
@@ -91,6 +131,7 @@ const schema = {
   <section class="rij sectie">
     <div class="kantlijn"><p class="kantlijn-kop">Hou het bij</p></div>
     <div class="proza">
+      <p class="meta">Versie {t.versie} · prijzen en regels bijgewerkt op {datumLeesbaar(t.bijgewerkt)}</p>
       <p>
         Prijzen en voorwaarden van AI-diensten veranderen vaak. Bij elk gegeven in de tool staat een bron en de datum waarop we het nakeken.
         Wat ouder wordt, markeert de tool zelf. De huidige stand is van <strong>{datumLeesbaar(t.bijgewerkt)}</strong>.

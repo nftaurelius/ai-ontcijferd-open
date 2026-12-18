@@ -1,0 +1,171 @@
+---
+// Zoeken (bouwplan B56): Pagefind, een statische index die bij het bouwen ontstaat (npm run build).
+// Geen externe dienst, niets wordt bewaard of geteld: wat je intikt blijft in je browser.
+// Synoniemen: woorden die bezoekers gebruiken, gekoppeld aan de woorden die op de site staan (gebruikerstest 17/12/2026).
+import Basis from "../layouts/Basis.astro";
+
+const SYNONIEMEN: Record<string, string[]> = {
+  eindtermen: ["minimumdoelen"],
+  gdpr: ["avg", "persoonsgegevens"],
+  avg: ["persoonsgegevens", "privacy"],
+  privacy: ["persoonsgegevens"],
+  ledenlijst: ["persoonsgegevens", "leden"],
+  leden: ["persoonsgegevens"],
+  klantgegevens: ["persoonsgegevens"],
+  copilot: ["copilot", "microsoft"],
+  chatgpt: ["chatbot"],
+  deepfake: ["nepvideo", "nepbeeld"],
+  deepfakes: ["nepvideo", "nepbeeld"],
+  deepnude: ["naaktbeeld", "nudify"],
+  nepnaaktbeeld: ["naaktbeeld", "vals naaktbeeld"],
+  naaktfoto: ["naaktbeeld"],
+  lespakket: ["lesmateriaal", "pakket"],
+  lespakketten: ["lesmateriaal", "pakketten"],
+  nep: ["echt"],
+  fraude: ["oplichting"],
+  phishing: ["oplichting"],
+  scam: ["oplichting"],
+  "ai-act": ["ai act"],
+  verordening: ["ai act"],
+  wet: ["ai act"],
+  beroepsgeheim: ["vertrouwelijk", "persoonsgegevens"],
+  auteursrecht: ["copyright", "vermelden"],
+  leerkracht: ["leraar"],
+  leraar: ["leerkracht"],
+  les: ["lesmateriaal", "sessie"],
+  workshop: ["lesmateriaal", "sessie"],
+  opleiding: ["cursus", "leren"],
+  cursus: ["opleiding"],
+  eindwerk: ["schoolwerk"],
+  job: ["werk"],
+  ocmw: ["gemeente"],
+  gemeente: ["lokaal bestuur"],
+  kmo: ["zelfstandige"],
+  senior: ["ouderen"],
+  kinderen: ["kind"],
+};
+---
+
+<Basis titel="Zoeken" beschrijving="Zoek in alle vragen, fiches, edities, dagbrieven, dossiers, taakkaarten en lespakketten van AI Ontcijferd." zoekbaar={false}>
+  <section class="rij sectie">
+    <div class="kantlijn"><p>Alles op de site</p></div>
+    <div class="proza">
+      <h1 style="margin-top:0">Zoeken</h1>
+      <form class="zoekveld" action="/zoeken" method="get" role="search" data-zoekform>
+        <label for="q" class="meta">Waar ben je naar op zoek?</label>
+        <div>
+          <input id="q" type="search" name="q" autocomplete="off" placeholder="bv. ledenlijst, AI Act, nepvideo" data-zoekterm />
+          <button type="submit" class="knop">Zoek</button>
+        </div>
+      </form>
+      <div class="filter" role="group" aria-label="Filter op soort" data-soorten hidden></div>
+      <p class="meta" data-zoekstand aria-live="polite"></p>
+      <ol class="zoekresultaten" data-zoekresultaten></ol>
+      <noscript><p>De zoekfunctie heeft JavaScript nodig. Zonder JavaScript vind je alles via <a href="/vragen">Vragen en antwoorden</a>, <a href="/naslag">Naslag</a> en <a href="/voor">Voor wie?</a>.</p></noscript>
+      <p class="meta" style="margin-top:2rem">Wat je intikt, blijft in je browser: we bewaren en tellen het niet. Niet gevonden wat je zocht? <a href="mailto:redactie@aiontcijferd.be?subject=Niet%20gevonden%20op%20de%20site">Laat het ons weten</a>, dan zoeken we mee.</p>
+    </div>
+  </section>
+</Basis>
+
+<script define:vars={{ SYNONIEMEN }}>
+  const form = document.querySelector("[data-zoekform]");
+  const veld = document.querySelector("[data-zoekterm]");
+  const lijst = document.querySelector("[data-zoekresultaten]");
+  const stand = document.querySelector("[data-zoekstand]");
+  const soortenBalk = document.querySelector("[data-soorten]");
+  let pagefind = null;
+  let alles = [];
+  let gekozen = "";
+
+  async function laad() {
+    if (pagefind) return pagefind;
+    const pad = "/pagefind/pagefind.js";
+    pagefind = await import(/* @vite-ignore */ pad);
+    await pagefind.options({ excerptLength: 26 });
+    return pagefind;
+  }
+
+  // De vraag zelf, plus een versie waarin elk woord met een synoniem vervangen is.
+  function varianten(q) {
+    const uit = [q];
+    const woorden = q.toLowerCase().split(/\s+/).filter(Boolean);
+    woorden.forEach((w, i) => {
+      for (const s of SYNONIEMEN[w] ?? []) {
+        const kopie = [...woorden];
+        kopie[i] = s;
+        uit.push(kopie.join(" "));
+      }
+    });
+    return [...new Set(uit)].slice(0, 6);
+  }
+
+  function toon() {
+    const zichtbaar = gekozen ? alles.filter((r) => r.soort === gekozen) : alles;
+    lijst.innerHTML = "";
+    for (const r of zichtbaar.slice(0, 30)) {
+      const li = document.createElement("li");
+      const a = document.createElement("a");
+      a.href = r.url;
+      a.textContent = r.titel;
+      const meta = document.createElement("p");
+      meta.className = "meta";
+      meta.textContent = r.soort;
+      const uittreksel = document.createElement("p");
+      uittreksel.innerHTML = r.uittreksel; // Pagefind geeft een veilig uittreksel met <mark>
+      li.append(a, meta, uittreksel);
+      lijst.append(li);
+    }
+    soortenBalk.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.soort === gekozen)));
+  }
+
+  async function zoek(q) {
+    q = q.trim();
+    alles = [];
+    gekozen = "";
+    lijst.innerHTML = "";
+    soortenBalk.hidden = true;
+    if (!q) { stand.textContent = ""; return; }
+    stand.textContent = "Even zoeken…";
+    let pf;
+    try { pf = await laad(); } catch { stand.textContent = "Zoeken lukt nu niet. Probeer het later opnieuw."; return; }
+    const beste = new Map();
+    for (const [i, v] of varianten(q).entries()) {
+      const res = await pf.search(v);
+      for (const r of res.results.slice(0, 40)) {
+        const score = r.score * (i === 0 ? 1 : 0.8); // de eigen woorden van de bezoeker wegen iets zwaarder
+        if (!beste.has(r.id) || beste.get(r.id).score < score) beste.set(r.id, { r, score });
+      }
+    }
+    const top = [...beste.values()].sort((a, b) => b.score - a.score).slice(0, 40);
+    alles = await Promise.all(top.map(async ({ r }) => {
+      const d = await r.data();
+      return { url: d.url.replace(/\.html$/, "").replace(/\/index$/, "/"), titel: d.meta.title ?? d.url, soort: d.meta.soort ?? "Pagina", uittreksel: d.excerpt };
+    }));
+    stand.textContent = alles.length === 0 ? `Niets gevonden voor "${q}". Probeer een ander woord, of kijk bij Vragen en antwoorden.` : `${alles.length === 40 ? "Meer dan 40" : alles.length} resultaten voor "${q}"`;
+    const soorten = [...new Set(alles.map((r) => r.soort))];
+    soortenBalk.innerHTML = "";
+    if (soorten.length > 1) {
+      const knop = (soort, tekst) => { const b = document.createElement("button"); b.type = "button"; b.dataset.soort = soort; b.textContent = tekst; b.addEventListener("click", () => { gekozen = soort; toon(); }); return b; };
+      soortenBalk.append(knop("", "Alles"), ...soorten.map((s) => knop(s, s)));
+      soortenBalk.hidden = false;
+    }
+    toon();
+  }
+
+  // De zoekterm staat na een # in het adres: dat deel gaat nooit naar een server, ook niet naar de bezoekcijfers.
+  const zetAdres = (q) => history.replaceState(null, "", q.trim() ? `/zoeken#q=${encodeURIComponent(q.trim())}` : "/zoeken");
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    zetAdres(veld.value);
+    zoek(veld.value);
+  });
+  const begin = new URLSearchParams(location.hash.slice(1)).get("q") ?? new URLSearchParams(location.search).get("q") ?? "";
+  zetAdres(begin);
+  window.addEventListener("hashchange", () => {
+    const q = new URLSearchParams(location.hash.slice(1)).get("q") ?? "";
+    veld.value = q;
+    zoek(q);
+  });
+  veld.value = begin;
+  if (begin) zoek(begin); else veld.focus();
+</script>

@@ -8,7 +8,7 @@
 #   naam, aanbieder, url
 #   soort:        lesmateriaal | opleiding | richtlijn | kader | tool | overzicht | netwerk | onderzoek | evenement | hulp
 #   wat:          wat je er vindt, in een of twee zinnen
-#   doelgroepen:  Onderwijs, Werk, Lokale overheden, Zelfstandigen, Bibliotheken, Burgers (zoals in toepassingen.yaml)
+#   doelgroepen:  Onderwijs, Werk, Lokale overheden, Zelfstandigen, Bibliotheken, Ouders, Jongeren, Verenigingen, Burgers
 #   ingang:       volgen | leren | doen | lesgeven (de vier ingangen uit de visie)
 #   niveau:       N0 tot N4 (schatting van de redactie, zoals bij de pakketten)
 #   prijs:        gratis | betalend | gemengd | onbekend; prijs_tekst (optioneel) zegt het precies
@@ -240,7 +240,7 @@ wegwijzer:
     wat: >-
       Dossier met de EDUbox, een postertool met een oefening over waar AI kansen biedt en waar niet, en een
       beleidstool "Mediawijsheid voor het onderwijs".
-    doelgroepen: [Onderwijs, Burgers, Bibliotheken]
+    doelgroepen: [Onderwijs, Burgers, Bibliotheken, Ouders, Jongeren]
     ingang: leren
     niveau: "N0–N2"
     prijs: gratis
@@ -261,7 +261,7 @@ wegwijzer:
     wat: >-
       Minderjarigen die slachtoffer zijn van valse naaktbeelden gemaakt met AI kunnen dag en nacht gratis bellen naar
       116 000. Volwassenen kunnen terecht bij het Instituut voor de gelijkheid van vrouwen en mannen (0800 12 800).
-    doelgroepen: [Burgers, Onderwijs]
+    doelgroepen: [Burgers, Onderwijs, Ouders, Jongeren]
     ingang: doen
     niveau: "N0"
     prijs: gratis
@@ -368,7 +368,7 @@ wegwijzer:
     wat: >-
       Een gratis interactieve online cursus over wat AI is en wat het betekent voor werk, en een zoekpagina met
       AI-opleidingen van VDAB en partners, zoals centra voor volwassenenonderwijs.
-    doelgroepen: [Werk, Burgers]
+    doelgroepen: [Werk, Burgers, Jongeren]
     ingang: leren
     niveau: "N0–N2"
     prijs: gemengd
@@ -494,7 +494,7 @@ wegwijzer:
       Tips en waarschuwingen over phishing en online oplichting voor iedereen, een browserextensie, en het adres
       verdacht@safeonweb.be: stuur een verdacht bericht door en de links worden geblokkeerd voor wie er later op klikt.
       In 2025 kwamen er bijna 10 miljoen berichten binnen.
-    doelgroepen: [Burgers, Zelfstandigen, Werk, Bibliotheken]
+    doelgroepen: [Burgers, Zelfstandigen, Werk, Bibliotheken, Verenigingen]
     ingang: doen
     niveau: "N0–N2"
     prijs: gratis
@@ -515,7 +515,7 @@ wegwijzer:
     wat: >-
       Voor Belgische bedrijven en organisaties: waarschuwingen bij cyberdreigingen, een vragenlijst die je niveau meet
       en vergelijkt, en sjablonen voor beleid, instructies en inventarissen. Registreren geeft extra diensten.
-    doelgroepen: [Zelfstandigen, Werk, Lokale overheden, Bibliotheken]
+    doelgroepen: [Zelfstandigen, Werk, Lokale overheden, Bibliotheken, Verenigingen]
     ingang: doen
     niveau: "N1–N3"
     prijs: gratis

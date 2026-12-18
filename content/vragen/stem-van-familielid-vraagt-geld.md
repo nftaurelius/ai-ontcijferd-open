@@ -4,6 +4,7 @@ kort: Hang op en bel zelf terug op het nummer dat je kent. Met AI kan een stem n
 doelgroepen:
 - Burgers
 - Bibliotheken
+- Ouders
 dwarsvraag: 2
 niveau: N0
 verder:

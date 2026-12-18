@@ -1,4 +1,5 @@
 ---
+import MagIk from "../../components/MagIk.astro";
 import Basis from "../../layouts/Basis.astro";
 import { LICENTIES, personalisatiePrompt } from "../../lib/materiaal";
 import { SITE_URL, uitgever } from "../../lib/seo";
@@ -122,6 +123,11 @@ const schema = {
     </div>
   </section>
 
+  <section class="rij sectie" id="mag-ik">
+    <div class="kantlijn"><p class="kantlijn-kop">Mag ik...?</p></div>
+    <div class="proza"><h2 style="margin-top:0">Wat mag wel en niet</h2><MagIk /></div>
+  </section>
+
   <section class="rij sectie" id="vragen">
     <div class="kantlijn"><p class="kantlijn-kop">Vragen</p></div>
     <div class="proza">
@@ -130,7 +136,7 @@ const schema = {
       <p>Ja. De licentie laat dat toe, ook voor bedrijven en zelfstandige opleiders. Vermeld wel waar het materiaal vandaan komt.</p>
       <h3>Mag ik het logo van AI Ontcijferd gebruiken?</h3>
       <p>
-        Nee. De licentie geldt voor de inhoud, niet voor onze naam en ons logo. Zet je eigen naam op je versie en gebruik de naamsvermelding:
+        Alleen bij de naamsvermelding, onveranderd en uit de bestanden op <a href="/merk">/merk</a>. Zet je eigen naam en logo op je versie:
         zo is duidelijk dat je op ons materiaal verder bouwde, zonder dat het lijkt alsof wij jouw versie maakten of goedkeurden.
       </p>
       <h3>Moet ik mijn aangepaste versie delen?</h3>

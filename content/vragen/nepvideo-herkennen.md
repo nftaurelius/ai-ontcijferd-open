@@ -5,6 +5,8 @@ doelgroepen:
 - Burgers
 - Bibliotheken
 - Zelfstandigen
+- Ouders
+- Jongeren
 dwarsvraag: 2
 niveau: N0
 verder:

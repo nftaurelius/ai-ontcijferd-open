@@ -1,4 +1,5 @@
 ---
+import MagIk from "../components/MagIk.astro";
 import Basis from "../layouts/Basis.astro";
 import NeemDitOver from "../components/NeemDitOver.astro";
 import { alleEdities, datumLeesbaar } from "../lib/edities";
@@ -52,6 +53,11 @@ const schema = {
         veranderde.
       </p>
     </div>
+  </section>
+
+  <section class="rij sectie" id="mag-ik">
+    <div class="kantlijn"><p class="kantlijn-kop">Mag ik...?</p></div>
+    <div class="proza"><h2 style="margin-top:0">Wat mag wel en niet</h2><MagIk /></div>
   </section>
 
   <section class="rij sectie">

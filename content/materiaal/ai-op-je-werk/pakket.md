@@ -5,6 +5,7 @@ soort: lezing
 status: in-voorbereiding
 volgorde: 60
 voor: ["Werk", "Zelfstandigen", "Lokale overheden", "Bibliotheken"]
+publiek: [werk]
 deelnemers: "Iedereen die met anderen samenwerkt: zelfstandigen, medewerkers van kmo's, organisaties en diensten."
 licentie: "CC BY 4.0"
 ---

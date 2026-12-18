@@ -6,7 +6,7 @@ Geef per item:
 - id: het id zoals aangeleverd
 - relevantie: 0-5, hoe belangrijk dit is voor lezers in Vlaanderen (5 = moet erin)
 - hype: 0-5, hoeveel de framing de feiten lijkt te overstijgen (5 = vooral marketing of sensatie)
-- labels: lijst uit [Onderwijs, Werk, Lokale overheden, Zelfstandigen, Bibliotheken, Burgers]
+- labels: lijst uit [Onderwijs, Werk, Lokale overheden, Zelfstandigen, Bibliotheken, Ouders, Jongeren, Verenigingen, Burgers]
 - onderwerp: 2 tot 5 woorden die het onderwerp benoemen, zodat dubbels samen te voegen zijn
 - waarom: één zin, waarom deze score
 

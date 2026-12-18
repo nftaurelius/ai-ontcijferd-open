@@ -1,0 +1,39 @@
+---
+// "Wie kan het komen geven?" (bouwplan B58). AI Ontcijferd geeft zelf geen les ("aanvullend, niet concurrerend",
+// beslist op 11/12/2026): dit blok wijst door naar wie dat wel doet. Alleen adressen uit de wegwijzer, die de redactie
+// bij de aanbieder zelf nakeek, plus algemene wegen (begeleidingsdienst, bibliotheek).
+interface Props { voor?: "algemeen" | "onderwijs" | "lokaal" }
+const { voor = "algemeen" } = Astro.props;
+---
+
+<section class="rij sectie" id="wie-kan-het-geven">
+  <div class="kantlijn"><p class="kantlijn-kop">Wie kan het komen geven?</p></div>
+  <div class="proza">
+    <p style="margin-top:0">AI Ontcijferd maakt open materiaal en geeft zelf geen les. Wil je liever iemand die de sessie komt geven, kijk dan hier:</p>
+    <ul>
+      {voor === "onderwijs" && (
+        <>
+          <li><a href="/wegwijzer#dwengo-ai-op-school">Dwengo</a> maakt lesmateriaal over AI voor het secundair en geeft ook nascholingen.</li>
+          <li>Je <strong>pedagogische begeleidingsdienst</strong> en de nascholingscentra van hogescholen bieden vorming voor lerarenteams.</li>
+          <li>Veel <strong>bibliotheken</strong> werken met scholen samen. Vraag wat ze aanbieden.</li>
+        </>
+      )}
+      {voor === "lokaal" && (
+        <>
+          <li>Digitaal Vlaanderen beschrijft in zijn <a href="/wegwijzer#dv-ai-geletterdheidskader">AI-geletterdheidskader</a> passende opleidingen per rol, ook voor lokale besturen.</li>
+          <li>De <a href="/wegwijzer#vaia">Vlaamse AI Academie (VAIA)</a> verzamelt AI-opleidingen voor professionals, van korte cursussen tot postgraduaten.</li>
+          <li>De <a href="/wegwijzer#vvsg-ai-lokaal-bestuur">VVSG</a> heeft een themapagina over AI in het lokaal bestuur, met praktijkvoorbeelden.</li>
+        </>
+      )}
+      {voor === "algemeen" && (
+        <>
+          <li>De <a href="/wegwijzer#vdab-ai">VDAB</a> heeft een gratis online cursus en een zoekpagina met AI-opleidingen, ook in centra voor volwassenenonderwijs.</li>
+          <li>De <a href="/wegwijzer#vaia">Vlaamse AI Academie (VAIA)</a> verzamelt AI-opleidingen voor professionals.</li>
+          <li>Voor ondernemers organiseert <a href="/wegwijzer#unizo-chatgpt">UNIZO</a> reeksen van vier sessies (betalend).</li>
+          <li>Veel <strong>bibliotheken</strong> organiseren zelf sessies over AI. Vraag het aan de balie.</li>
+        </>
+      )}
+    </ul>
+    <p class="meta"><a href="/wegwijzer?wat=lesgeven">Alles in de wegwijzer</a>. Geef je zelf sessies en wil je erin? <a href="mailto:redactie@aiontcijferd.be?subject=Wegwijzer">Laat het ons weten</a>.</p>
+  </div>
+</section>

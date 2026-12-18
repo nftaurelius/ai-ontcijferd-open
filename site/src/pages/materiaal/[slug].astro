@@ -1,4 +1,5 @@
 ---
+import MagIk from "../../components/MagIk.astro";
 import Basis from "../../layouts/Basis.astro";
 import Inschrijven from "../../components/Inschrijven.astro";
 import WerkteDit from "../../components/WerkteDit.astro";
@@ -115,6 +116,7 @@ const schema = {
         <p class="naamsvermelding" id="regel">{naamsvermelding(p)}</p>
         <p><button type="button" class="knop" data-kopieer="regel">Kopieer de naamsvermelding</button></p>
         <p class="meta">Volledige licentie: <a rel="license" href={lic.url}>{lic.naam}</a>.</p>
+        <MagIk ingeklapt />
       </div>
     </section>
   </article>
