@@ -60,7 +60,7 @@ In techniek en zorg speelt dat minder. De industrieel elektromecanicien en de ve
 
 ## Wat we uit Amerikaans jobadvies meenemen
 
-Op YouTube krijgt deze vraag vaak een ondernemersantwoord. Twee populaire video's, over de ideeën van [Alex Hormozi](https://www.youtube.com/watch?v=dlkZr61G6vA) en van [Nick Saraev](https://www.youtube.com/watch?v=Pyl5yyT7h-g), vormden het vertrekpunt van dit dossier. De makers verdienen zelf aan AI-opleidingen, dus we wogen hun advies.
+Op YouTube krijgt deze vraag vaak een ondernemersantwoord. Twee populaire video's vormden het vertrekpunt van dit dossier: [een video van Nate Herk over de ideeën van Alex Hormozi](https://www.youtube.com/watch?v=dlkZr61G6vA) en [een video van Nick Saraev](https://www.youtube.com/watch?v=Pyl5yyT7h-g). De makers verdienen zelf aan AI-opleidingen, dus we wogen hun advies.
 
 **Wat standhoudt:**
 
@@ -102,7 +102,7 @@ Zo ziet dat eruit voor een administratief medewerker in een kleine zaak:
 
 Het typwerk in deze job krimpt, de rest blijft mensenwerk. Wie vooral overtypt, heeft reden om nu bij te leren. Wie vooral klanten helpt en knopen doorhakt, staat sterker.
 
-De vier vragen zijn een vuistregel van de redactie, geen meting. We geven bewust geen 'kans dat je job verdwijnt': zo'n percentage maakt bang en zegt niet wat je kunt doen. In 2027 bouwen we hierop verder met een gratis tool waarin je je eigen job opzoekt.
+De vier vragen zijn een vuistregel van de redactie, geen meting. We geven bewust geen 'kans dat je job verdwijnt': zo'n percentage maakt bang en zegt niet wat je kunt doen. Intussen staan er al taakkaarten voor drie jobs op [AI per job](/jobs); in 2027 komt er een gratis tool bij waarin je je eigen job opzoekt.
 
 ## Wat betekent dit voor jou?
 
@@ -169,6 +169,7 @@ Hoe beter je met mensen en met uitzonderingen omgaat, hoe sterker je staat. En w
 - De vier vragen en de voorbeeldtabel zijn een inschatting van de redactie. Ze zijn nog niet getest met lezers.
 - "Mijn inschatting" is van Duncan Panis. Claude werkte zijn gedachtenstroom uit tot tekst en keek de feiten na. Duncan stuurde bij en gaf het dossier vrij.
 - Bijgewerkt op 16 december 2026: de loopbaancheque is geschrapt, want die kun je niet meer bestellen.
+- Bijgewerkt op 17 december 2026: de makers van de twee vertrekvideo's juist vermeld (zie [Correcties](/correcties)), en een link naar [AI per job](/jobs).
 - Meer over onze werkwijze: [Zo werken we](/zo-werken-we).
 
 ## Bronnen

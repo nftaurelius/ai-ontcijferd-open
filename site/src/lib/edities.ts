@@ -95,7 +95,9 @@ export function haalRegel(body: string, label: string): [string | null, string] 
   return [m[1].trim(), body.replace(m[0], "").trim()];
 }
 
-export const html = (md: string) => marked.parse(md, { async: false }) as string;
+// HTML-commentaar (redactienotities zoals "NAKIJKEN: ...") hoort niet in de gepubliceerde HTML, de RSS-feed of de mail:
+// het is onzichtbaar op de pagina maar leest wel mee in de broncode en in feedlezers (gebruikerstest 17/12/2026).
+export const html = (md: string) => marked.parse(md.replace(/<!--[\s\S]*?-->/g, ""), { async: false }) as string;
 export const platteTekst = (md: string) =>
   md.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/[*_`#>]/g, "").replace(/\s+/g, " ").trim();
 

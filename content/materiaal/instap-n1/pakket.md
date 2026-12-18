@@ -68,7 +68,7 @@ zo_geef_je_dit:
 
 ## Waarvoor dit pakket dient
 
-Instap N1 is de eerste echte les. Een kennismaking zoals de [AI-proeverij](/materiaal/ai-proeverij) maakt nieuwsgierig; hier doe je het zelf. De proeverij is een aanrader, geen voorwaarde.
+Instap N1 is de eerste echte les. Een kennismaking zoals de [AI-proeverij](/materiaal/ai-proeverij) maakt nieuwsgierig; hier doe je het zelf. De proeverij is een aanrader, geen voorwaarde. Het vervolg is [Instap N2: AI voor je eigen taken](/materiaal/instap-n2), voor wie AI al elke week gebruikt.
 
 - **Vertellen, geen trucjes.** Deelnemers leren geen slimme opdrachten schrijven. Ze leren genoeg vertellen, en dat kan iedereen.
 - **Eerst doen, dan begrijpen.** Na twintig minuten voeren ze hun eerste gesprek. De uitleg komt na wat ze zelf zagen.

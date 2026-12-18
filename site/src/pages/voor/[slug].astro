@@ -11,6 +11,7 @@ import { wegwijzersVoor, prijsLeesbaar } from "../../lib/wegwijzer";
 import { vragenVoor } from "../../lib/vragen";
 import { jobsVoor } from "../../lib/jobs";
 import BarometerBlok from "../../components/BarometerBlok.astro";
+import { START_PER_DOELGROEP } from "../../lib/site";
 
 export function getStaticPaths() {
   return DOELGROEPEN.map((d) => ({ params: { slug: d.slug }, props: { d } }));
@@ -24,16 +25,28 @@ const plus = plusVoor(d.label).slice(0, 8);
 const elders = wegwijzersVoor(d.slug);
 const vragen = vragenVoor(d.slug);
 const jobs = jobsVoor(d.slug);
+const start = START_PER_DOELGROEP[d.slug] ?? [];
 ---
 
 <Basis titel={`AI voor ${d.label.toLowerCase()}`} beschrijving={`Wat betekent AI voor ${d.wie} in Vlaanderen? Alle onderwerpen uit de Stand van AI voor ${d.label.toLowerCase()}, zonder hype.`}>
   <section class="rij sectie">
-    <div class="kantlijn"><p><a href="/voor">Voor jou</a><br /><a href={`/voor/${d.slug}/rss.xml`}>RSS voor deze lijn</a></p></div>
+    <div class="kantlijn"><p><a href="/voor">Voor wie?</a><br /><a href={`/voor/${d.slug}/rss.xml`}>RSS voor deze lijn</a></p></div>
     <div class="proza">
       <h1 style="margin-top:0">AI voor {d.label.toLowerCase()}</h1>
-      <p class="lead">{d.vraag} Hier vind je elk onderwerp uit de Stand van AI dat {d.wie} raakt.</p>
+      <p class="lead">{d.vraag} Hier vind je eerst wat je meteen kunt gebruiken, en daarna elk onderwerp uit de Stand van AI dat {d.wie} raakt.</p>
     </div>
   </section>
+
+  {start.length > 0 && (
+    <section class="rij sectie" aria-labelledby="waar-kom-je-voor">
+      <div class="kantlijn"><p class="kantlijn-kop" id="waar-kom-je-voor">Waar kom je voor?</p></div>
+      <ul class="tegels">
+        {start.map((t) => (
+          <li><a href={t.href}>{t.tekst}</a><p>{t.uitleg}</p></li>
+        ))}
+      </ul>
+    </section>
+  )}
 
   {vragen.length > 0 && (
     <section class="rij sectie">

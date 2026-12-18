@@ -38,7 +38,7 @@ const schema = {
       <div class="kantlijn">
         <p class="kantlijn-kop">Dossier</p>
         <p>{datumLeesbaar(d.datum)} · <a href="/plus">Plus</a></p>
-        <p class="pagina-uitleg">Eén ontwikkeling grondig uitgelegd: wat er gebeurde, wat het betekent en wat je nu doet.</p>
+        <p class="pagina-uitleg">Eén ontwikkeling grondig uitgelegd: wat er gebeurde, wat het betekent en wat je nu doet. Gratis, zonder account.</p>
         {d.labels.length > 0 && <ul class="labels" aria-label="Voor wie">{d.labels.map((l) => <li>{l}</li>)}</ul>}
         {d.hype && <HypeMeter hype={d.hype} />}
       </div>

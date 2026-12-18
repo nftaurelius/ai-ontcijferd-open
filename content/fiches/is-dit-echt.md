@@ -4,8 +4,8 @@ samenvatting: "Met AI lijkt een valse stem, video of brief heel echt. Zien kun j
 voor: ["Burgers", "Bibliotheken"]
 niveau: "N0 · Nieuwsgierig"
 duur: "3 minuten lezen"
-versie: "1.0"
-bijgewerkt: 2026-11-26
+versie: "1.0.1"
+bijgewerkt: 2026-12-17
 nagekeken: 2026-11-26
 getest: "Nagekeken door de redactie bij de bronnen; in klare taal geschreven; nog geen feedback van gebruikers"
 bronnen:
@@ -63,4 +63,4 @@ Schaam je niet. Oplichters zijn goed in wat ze doen. In 2025 werden in België m
 
 **Mijn vertrouwenspersoon:** ............................................ **Tel.:** ............................
 
-*Samen leren? Een sessie van een uur staat gratis op aiontcijferd.be/materiaal/echt-of-nep.*
+*Samen leren? Een sessie van een uur staat gratis op [aiontcijferd.be/materiaal/echt-of-nep](/materiaal/echt-of-nep).*

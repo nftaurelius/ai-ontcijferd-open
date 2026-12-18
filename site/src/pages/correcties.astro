@@ -23,7 +23,7 @@ correcties.sort((a, b) => b.datum.localeCompare(a.datum));
   </section>
 
   <section class="rij sectie">
-    <div class="kantlijn"><p>{correcties.length === 0 ? "Nog geen correcties" : `${correcties.length} correcties`}</p></div>
+    <div class="kantlijn"><p>{correcties.length === 0 ? "Nog geen correcties" : `${correcties.length} ${correcties.length === 1 ? "correctie" : "correcties"}`}</p></div>
     <div class="proza">
       {correcties.length === 0 ? (
         <p>Er zijn nog geen correcties. Als we ons vergissen, staat het hier.</p>

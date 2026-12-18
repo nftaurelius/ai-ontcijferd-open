@@ -5,7 +5,13 @@ import { LICENTIE_URL, SITE_URL, uitgever } from "../../lib/seo";
 
 export function getStaticPaths() {
   const delen = cursusDelen();
-  return delen.map((d, i) => ({ params: { id: d.id }, props: { d, vorige: delen[i - 1] ?? null, volgende: delen[i + 1] ?? null } }));
+  return delen.map((d, i) => ({ params: { id: d.id }, props: {
+      d,
+      // Alleen bladeren binnen dezelfde groep (delen, modules, ...): anders landde de eerste module na "Systemen"
+      // en leek die het einde van de cursus (gebruikerstest 17/12/2026).
+      vorige: delen[i - 1]?.groep === d.groep ? delen[i - 1] : null,
+      volgende: delen[i + 1]?.groep === d.groep ? delen[i + 1] : null,
+    } }));
 }
 const { d, vorige, volgende } = Astro.props as { d: CursusDeel; vorige: CursusDeel | null; volgende: CursusDeel | null };
 const url = `${SITE_URL}/cursus/${d.id}`;

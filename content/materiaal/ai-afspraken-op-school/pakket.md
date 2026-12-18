@@ -1,5 +1,5 @@
 ---
-titel: "AI-afspraken op school"
+titel: "AI-afspraken op school: teamvergadering van een uur"
 samenvatting: "Een teamvergadering van een uur die eindigt met de AI-afspraken van je school: vijf vragen, groepswerk en een sjabloon van één pagina. Met draaiboek, presentatie en werkblad."
 soort: workshop
 status: beschikbaar

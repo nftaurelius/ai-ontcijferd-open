@@ -16,10 +16,10 @@ const dossiers = alleDossiers();
 
 <Basis titel="Plus" beschrijving="AI Ontcijferd Plus: elke dag een dagbrief met het AI-nieuws en wat het betekent voor jou, plus dossiers die één ontwikkeling grondig uitleggen.">
   <section class="rij sectie">
-    <div class="kantlijn"><p>Elke dag<br /><a href="/plus/rss.xml">RSS</a></p></div>
+    <div class="kantlijn"><p>Elke dag<br /><strong>Gratis, zonder account</strong><br /><a href="/plus/rss.xml">RSS</a></p></div>
     <div class="proza">
       <h1 style="margin-top:0">AI Ontcijferd Plus</h1>
-      <p class="lead">De Stand van AI blijft je wekelijkse overzicht. Plus gaat dieper en sneller: elke dag een dagbrief, en dossiers die één ontwikkeling grondig uitleggen.</p>
+      <p class="lead">De Stand van AI blijft je wekelijkse overzicht. Plus gaat dieper en sneller, en is net zo gratis: elke dag een dagbrief, en dossiers die één ontwikkeling grondig uitleggen.</p>
       <p>Elk onderwerp in de dagbrief krijgt een status: <strong>Bevestigd</strong> (twee onafhankelijke bronnen), <strong>Volgens de maker</strong> of <strong>Eén bron</strong>. Wat enkel op X of YouTube rondgaat, staat apart onder "Uit de radar": een signaal, nog geen nieuws.</p>
       <p>Volg alleen wat jou raakt: {DOELGROEPEN.map((d, i) => <>{i > 0 && ", "}<a href={`/voor/${d.slug}`}>{d.label.toLowerCase()}</a></>)}. Elke lijn heeft een eigen RSS-feed.</p>
     </div>

@@ -1,11 +1,11 @@
 ---
-titel: "Artikel 4 na de Omnibus: wat moet je nog?"
+titel: "AI Act artikel 4: wat moet je nog doen?"
 samenvatting: "De plicht rond AI-geletterdheid is afgezwakt, niet geschrapt. Op één pagina: wat de wet sinds juli 2026 vraagt, wat niet, en wat je morgen doet."
 voor: ["Werk", "Lokale overheden", "Zelfstandigen", "Onderwijs", "Bibliotheken"]
 niveau: "N1 · Starter"
 duur: "5 minuten lezen"
-versie: "1.0.1"
-bijgewerkt: 2026-12-15
+versie: "1.0.2"
+bijgewerkt: 2026-12-17
 nagekeken: 2026-11-26
 getest: "Nagekeken door de redactie bij de bronnen; nog geen feedback van gebruikers"
 bronnen:
@@ -21,7 +21,7 @@ bronnen:
 
 ## Wat veranderde
 
-Artikel 4 van de AI Act gaat over AI-geletterdheid: weten wat AI is, wat het kan en waar het misloopt. De AI Omnibus (Verordening 2026/1744) schreef het opnieuw; ze geldt sinds **27 juli 2026**.
+Artikel 4 van de AI Act gaat over AI-geletterdheid: weten wat AI is, wat het kan en waar het misloopt. Het geldt sinds 2 februari 2025; de AI Omnibus herschreef het vanaf **27 juli 2026**.
 
 | | Tot 27 juli 2026 | Sinds 27 juli 2026 |
 | --- | --- | --- |

@@ -110,7 +110,7 @@ Elk document zit erin als PDF om te printen, als Word-bestand om aan te passen e
 
 ## Wat hierna komt
 
-Het pakket verwijst naar de niveaucheck en naar een startsessie. De [niveaucheck](/niveaucheck) staat online en is ook als [pakket](/materiaal/niveaucheck) over te nemen: vul bij [LINK_NIVEAUCHECK] de link in. De startsessie is [Instap N1](/materiaal/instap-n1): de eerste les waarin deelnemers zelf met AI werken.
+Het pakket verwijst naar de niveaucheck en naar een startsessie. De [niveaucheck](/niveaucheck) staat online en is ook als [pakket](/materiaal/niveaucheck) over te nemen. In de bestanden van dit pakket staat daarvoor het invulveld `[LINK_NIVEAUCHECK]`: daar zet je de link die je zelf gebruikt. De startsessie is [Instap N1](/materiaal/instap-n1): de eerste les waarin deelnemers zelf met AI werken.
 
 ## Versies
 

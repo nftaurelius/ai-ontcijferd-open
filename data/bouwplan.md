@@ -252,6 +252,46 @@ B45 staan in fase 1 omdat het venster de jaarwissel is; B46 en B48 staan in fase
   vijfde ingang met de naam "Onderzoek" (niet "Weten"), met het voorspellingsregister en de bevragingen eronder; de
   pers krijgt binnen 72 uur antwoord. Nog open: een Zenodo-account als we DOI's willen (later).
 
+### Vindbaarheid: gebruikerstest van 17 december
+
+**Toegevoegd door Duncan op 17/12** ("begin met fase 1"). Een gebruikerstest met 22 AI-persona's (leerkracht, directie,
+raadslid, schepen, ambtenaar, journalist, ouder, senior, schrijver ...) toonde dat de inhoud sterk is maar moeilijk te
+vinden: 25 van 56 zoekopdrachten volledig gevonden, gemiddelde vindbaarheid 2,9 op 5. Rapport:
+https://claude.ai/artifact/37wm42sj5NqRKf6HFBRu4E. Plan van aanpak met drie fasen (B51 tot B68):
+https://claude.ai/artifact/7LpovQZZofP9MTH8a6iMm1. Fase 1 (B51 tot B54) moet klaar zijn voor 4 januari; fase 2 en 3
+krijgen pas een plaats in dit plan als Duncan ze goedkeurt. Hertest met dezelfde 22 profielen op 28 december.
+
+### B51 · Labels die zeggen wat erachter zit ✓ (17/12)
+- Menu met een korte ondertitel per ingang, "Vragen" (de vragenbank) als eigen ingang, "Voor jou" wordt "Voor wie?".
+  In de voettekst "Vragen en antwoorden", "Contact" (mailto), "Naslag: AI Act, jargon, fiches", "Logo en huisstijl".
+  Op Doen een vraag als titel bij Plakcheck, Urenrekening en Afsprakenkaart. Op /plus, elke dagbrief en elk dossier:
+  "Gratis, zonder account". Fiche artikel 4 heet nu "AI Act artikel 4: wat moet je als werkgever, school of bestuur
+  nog doen?" (slug ongewijzigd).
+
+### B52 · Vraag-ingangen boven het nieuws op de startpagina ✓ (17/12)
+- Zes knoppen in de woorden van de bezoeker (`VRAAGKNOPPEN` in `site/src/lib/site.ts`) en een rij "Ik ben ..." met de
+  doelgroepen (`IK_BEN`), direct onder de kop; het nieuws en de inschrijving schuiven eronder. Op de gsm twee kolommen
+  zonder uitleg, zodat ze boven de vouw staan.
+
+### B53 · Kruislinks op de logische plek ✓ (17/12)
+- Blok "Waar kom je voor?" met vier tegels bovenaan elke doelgroeppagina (`START_PER_DOELGROEP`). Wegwijzer op
+  Lesgeven ("Liever iemand die het komt geven?"). Begin hier verwijst naar de vragen, het pakket voor het zesde leerjaar
+  en de wegwijzer. De taakkaart over opdrachten noemt AI-detectie en linkt naar de Afsprakenkaart. "Neemt AI mijn job
+  over?" linkt naar het jobdossier en /jobs. Instap N1 noemt Instap N2 als vervolg. Zo werken we linkt naar Onderzoek.
+
+### B54 · Foutenlijst uit de test ✓ (17/12)
+- AI Act-kompas: de start van artikel 4 (2/2/2025) en de afzwakking (27/7/2026) staan nu allebei in de tijdlijn, en de
+  fiche noemt beide data. Redactienotities in HTML-commentaar (`NAKIJKEN`) gaan niet meer mee naar de pagina, de RSS
+  en de mail. "1 correcties" wordt "1 correctie". Jobdossier: makers van de vertrekvideo's juist vermeld (regel in
+  het correctieregister) en een link naar /jobs. Fiche "Is dit echt?": de verwijzing naar het pakket is klikbaar.
+  Cursus: vorige en volgende alleen binnen dezelfde groep. Het pakket "AI-afspraken op school" heet nu
+  "AI-afspraken op school: teamvergadering van een uur", zodat het niet meer dezelfde titel heeft als de fiche.
+- Nagekeken en **geen fout**: de plaatshouders `[LINK_NIVEAUCHECK]` en `[RESULTAAT_DEMO]` in de proeverij zijn bewuste
+  invulvelden voor de lesgever (de zin op de pakketpagina is nu duidelijker); de filters `?voor=` op /vragen,
+  /wat-kan-ai en /materiaal werken in een gewone browser (de testagents voerden geen JavaScript uit); de
+  loopbaancheque in het jobdossier was al bijgewerkt op 16/12; de fiches hebben al een afdrukknop; /cursus (online
+  lezen) en /materiaal/ai-cursus (downloads) zijn bewust twee pagina's.
+
 **Poort fase 1:** startlijst nagekeken op 28 december; B01 tot B06, B26 en B27 online of bewust verschoven; eerste
 lading van B44 vastgelegd vóór 1 januari.
 
@@ -875,3 +915,4 @@ aparte voorspellingen, en hij geeft zelf een kans op alle voorspellingen.
 | 16/12/2026 | B44 | Kansen van Duncan op alle voorspellingen, met toelichting bij zeven; nieuwe voorspelling 2027-23 (minstens één aanval); 23 voorspellingen vastgelegd op 16/12 (vingerafdrukken in `content/voorspellingen/2027.slot.json`). Geplande taken op 29/12/2026 en 13/12/2027 | #74 |
 | 16/12/2026 | B45 | Onderzoekslat in `prompts/onderzoek.md` en CLAUDE.md; `/onderzoek` met de zeven regels en drie metingen (barometer, voorspellingen, bevragingen), elk met vraag, methode, grenzen, hoe ze de lat haalt, open data (YAML, CSV, JSON op `/onderzoek/data/`), scripts en citeerregel; bouw stopt als een meting een regel niet invult. Perscontact, correcties voor metingen, links in voettekst, /over, Volgen en de drie metingen | #75 |
 | 16/12/2026 | B45 | Beslissingen Duncan: de zeven regels goedgekeurd, Onderzoek wordt een vijfde ingang in het hoofdmenu, antwoord voor de pers binnen 72 uur | #75 |
+| 17/12/2026 | B51-B54 | Fase 1 van het plan van aanpak vindbaarheid (gebruikerstest met 22 persona's): menu met ondertitels en "Vragen" als ingang, "Voor wie?", zes vraagknoppen en "Ik ben ..." bovenaan de startpagina, "Waar kom je voor?" op elke doelgroeppagina, kruislinks, artikel 4 in de tijdlijn van het kompas, geen redactienotities meer in HTML en RSS, correctie jobdossier, bladeren in de cursus per groep. Linkcheck 0 fouten; filters nagekeken in een browser | #77 |

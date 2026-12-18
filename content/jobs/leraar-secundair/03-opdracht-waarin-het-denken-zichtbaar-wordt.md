@@ -1,6 +1,6 @@
 ---
 taak: "Een opdracht herwerken zodat het denken van de leerling zichtbaar wordt"
-kort: "Een taak die een chatbot volledig kan maken, ombouwen tot een opdracht met tussenstappen, een korte mondelinge toelichting en een eerlijke regel voor AI-gebruik."
+kort: "Ook over AI-detectie: die werkt niet betrouwbaar. Een taak die een chatbot volledig kan maken, ombouw je tot een opdracht met tussenstappen, een korte mondelinge toelichting en een eerlijke regel voor AI-gebruik."
 niveau: "N2 · Gebruiker"
 duur: "20 minuten"
 kan:
@@ -16,14 +16,15 @@ niet_plakken:
 regels:
   - "Vertrouw niet op AI-detectoren: ze zijn onbetrouwbaar en kunnen leerlingen onterecht beschuldigen. Zie de fiche [AI-afspraken op school](/fiches/ai-afspraken-op-school)."
   - "Zeg bij elke opdracht hoeveel AI mag. 62% van de scholieren merkt dat de regels per leraar verschillen (Grote Scholierenbevraging 2026)."
+  - "Leg die regels vast met je klas op één A4 met de [Afsprakenkaart](/afsprakenkaart) (kies \"In de klas\")."
 bronnen:
   - naam: "AI Ontcijferd, fiche AI-afspraken op school"
     url: "https://aiontcijferd.be/fiches/ai-afspraken-op-school"
   - naam: "VRT NWS, Grote Scholierenbevraging 2026 over AI (28 april 2026)"
     url: "https://www.vrt.be/vrtnws/nl/2026/04/28/scholieren-en-ai/"
 getest: "Door de redactie op 11 december 2026: uitgevoerd in Claude (Opus 5.5) met een verzonnen opdracht (hieronder), de tijd voor de mondelinge toelichting nagerekend. Nog niet in de gratis versies van ChatGPT, Gemini of Copilot, en nog niet in een klas."
-nagekeken: 2026-12-11
-versie: "1.0"
+nagekeken: 2026-12-17
+versie: "1.0.1"
 status: gecontroleerd
 ---
 

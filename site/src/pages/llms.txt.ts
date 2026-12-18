@@ -23,7 +23,7 @@ export function GET() {
     "- [Wat kan AI al?](https://aiontcijferd.be/wat-kan-ai): demo's en praktijkvoorbeelden van AI, met bron en kanttekening, per doelgroep",
     "- [Jargonfilter](https://aiontcijferd.be/jargon): AI-termen in gewoon Nederlands",
     "- [Fiches](https://aiontcijferd.be/fiches): praktische checklists",
-    "- [Voor jou](https://aiontcijferd.be/voor): onderwerpen per doelgroep",
+    "- [Voor wie?](https://aiontcijferd.be/voor): per doelgroep de vragen, tools en onderwerpen",
     "- [Terugblik](https://aiontcijferd.be/terugblik): alle hype-meter-oordelen, met terugblik op wie gelijk had",
     "- [Onderzoek](https://aiontcijferd.be/onderzoek): wat AI Ontcijferd zelf meet (AI-barometer, voorspellingsregister, bevragingen), met methode, grenzen, open data (CSV, YAML) en citeerregel per meting",
     "- [Voorspellingen](https://aiontcijferd.be/voorspellingen): voorspellingsregister over AI voor 2027, met kansen, vooraf vastgelegde criteria, Brier-score en kalibratie, plus een register van uitspraken van anderen",

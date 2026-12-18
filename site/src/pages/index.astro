@@ -6,7 +6,7 @@ import Inschrijven from "../components/Inschrijven.astro";
 import { alleEdities, datumLeesbaar, weekNummer } from "../lib/edities";
 import { alleDagbrieven, alleDossiers } from "../lib/plus";
 import { markeerEerste, splitsTitel } from "../lib/opmaak";
-import { MENU } from "../lib/site";
+import { MENU, VRAAGKNOPPEN, IK_BEN } from "../lib/site";
 import { alleTools } from "../lib/tools";
 import { beschikbarePakketten } from "../lib/materiaal";
 import BarometerBlok from "../components/BarometerBlok.astro";
@@ -31,13 +31,34 @@ const aantalPakketten = beschikbarePakketten().length;
     </div>
     <div>
       <h1 style="font-size:2.3rem;margin:0 0 0.75rem">AI zonder hype.</h1>
-      <p class="lead" style="margin-bottom:1.25rem">
-        Wat er in AI gebeurt, zonder ruis en zonder jargon, en wat het betekent voor Vlaanderen.
+      <p class="lead" style="margin-bottom:0">
+        Wat er in AI gebeurt, zonder ruis en zonder jargon, en wat het betekent voor Vlaanderen. Met gratis antwoorden,
+        tools en lespakketten om er zelf mee aan de slag te gaan.
       </p>
+    </div>
+  </section>
+
+  <section class="rij sectie" aria-labelledby="waarvoor">
+    <div class="kantlijn">
+      <p class="kantlijn-kop" id="waarvoor">Waar kom je voor?</p>
+      <p>Of blader verder voor het nieuws.</p>
+    </div>
+    <div>
+      <ul class="vraagknoppen">
+        {VRAAGKNOPPEN.map((v) => (
+          <li><a href={v.href}><strong>{v.vraag}</strong><span>{v.uitleg}</span></a></li>
+        ))}
+      </ul>
+      <p class="ik-ben"><span>Ik ben</span>{IK_BEN.map((d) => <a href={d.href}>{d.tekst}</a>)}<a href="/voor">iemand anders</a></p>
+    </div>
+  </section>
+
+  <section class="rij sectie" aria-labelledby="volg">
+    <div class="kantlijn"><p class="kantlijn-kop" id="volg">Volg het nieuws</p></div>
+    <div>
       <ul class="ritme" aria-label="Hoe je ons leest">
         <li><strong>Elke vrijdag</strong> <a href="/edities">de Stand van AI</a>: de week in vijf minuten.</li>
-        <li><strong>Elke dag</strong> <a href="/plus">een korte dagbrief</a>, en af en toe een dossier dat één ontwikkeling grondig uitlegt.</li>
-        <li><strong>Nieuw in AI?</strong> <a href="/begin-hier">Begin hier</a>: in tien minuten wat je moet weten.</li>
+        <li><strong>Elke dag</strong> <a href="/plus">een korte dagbrief</a>, gratis, en af en toe een dossier dat één ontwikkeling grondig uitlegt.</li>
       </ul>
       <Inschrijven variant="kort" />
     </div>
