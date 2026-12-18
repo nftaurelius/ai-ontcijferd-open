@@ -355,7 +355,7 @@ volgende fase") en gebouwd op 18/12 (B14 uitgebreid, B55 tot B59, hieronder).
 
 ### Fase 3 van het plan van aanpak (gebouwd vanaf 18/12, in drie PR's)
 
-### B60 · Tien nieuwe vragen (acht ✓ op 18/12)
+### B60 · Tien nieuwe vragen (negen ✓ op 18/12)
 - ✓ Kan ik zien of een leerling AI gebruikte? · Is Copilot met mijn werkaccount veiliger dan de gratis versie? · Ik heb
   beroepsgeheim, mag ik AI gebruiken? (met een voorbeeld vóór en na) · Mag ik AI gebruiken voor mijn eindwerk? (met
   een voorbeeldvermelding) · Vanaf welke leeftijd mag mijn kind een chatbot gebruiken? (tabel uit "AI thuis") · Is
@@ -363,12 +363,25 @@ volgende fase") en gebouwd op 18/12 (B14 uitgebreid, B55 tot B59, hieronder).
   Mag de ledenlijst van onze vereniging in een chatbot?
 - Aangevuld: de stemvraag (herkenningstekens, politie 101 en 112), de nepvideovraag (blok sociale media) en de vraag
   over werkgegevens (werkaccount in Copilot, de DPO als aanspreekpunt).
-- Nog open: "Waar kan ik les volgen?" (met B65) en "Moet ik vermelden dat ik AI gebruikte?" voor auteurs (met B66).
+- ✓ Waar kan ik in mijn buurt les volgen over AI? (met B65) · Wie betaalt mijn AI-opleiding? (met B63, extra)
+- Nog open: "Moet ik vermelden dat ik AI gebruikte?" voor auteurs (met B66).
 
 ### B61 · Leesversie van de raadsbriefing ✓ (18/12)
 - `content/materiaal/briefing-raadsleden/bestanden/00-leesversie.md` en `.pdf` (één A4, Georgia/Arial-stijl met Gelasio
   en Liberation Sans), bovenaan het pakket gelinkt; pakket naar versie 1.1. De toezichthouder: "eind 2026 nog niet
   officieel, het BIPT moet die rol krijgen".
+
+### B62 · Wat doen Vlaamse gemeenten met AI? ✓ (18/12)
+- Stand per thema `/gemeenten-en-ai` (`content/gemeenten/stand.yaml`, lib `gemeenten.ts`): twaalf voorbeelden in zes
+  thema's, elk met status (in gebruik, proef, aangekondigd, bewust niet) en bron met datum. Volgende stand 18/3/2027.
+
+### B63 · Steun en subsidies in de wegwijzer ✓ (18/12)
+- Soort `steun` met verplicht veld `aanvragen`, filter `/wegwijzer?soort=steun`: AI-adoptietrajecten VLAIO, sectorfondsen,
+  opleidingscheques. Kmo-portefeuille en opleidingsverlof bewust niet (lopen af), wel in de vraag "Wie betaalt mijn AI-opleiding?".
+
+### B65 · Les volgen in je buurt ✓ (18/12)
+- Vraag "Waar kan ik in mijn buurt les volgen over AI?", adressen Opleidingskompas en Ligo, tegels voor burgers en
+  zelfstandigen. De zoekterm "les volgen" vindt de vraag nu als eerste (zoektest 22 van 22).
 
 ### B64 · Echt of nep, ook voor beelden zonder geldvraag ✓ (18/12)
 - Fiche "Is deze foto of video echt? Een fiche voor de balie" (vijf stappen: bewering, wie eerst, omgekeerd zoeken,
@@ -1012,3 +1025,4 @@ aparte voorspellingen, en hij geeft zelf een kans op alle voorspellingen.
 | 17/12/2026 | B51-B54 | Fase 1 van het plan van aanpak vindbaarheid (gebruikerstest met 22 persona's): menu met ondertitels en "Vragen" als ingang, "Voor wie?", zes vraagknoppen en "Ik ben ..." bovenaan de startpagina, "Waar kom je voor?" op elke doelgroeppagina, kruislinks, artikel 4 in de tijdlijn van het kompas, geen redactienotities meer in HTML en RSS, correctie jobdossier, bladeren in de cursus per groep. Linkcheck 0 fouten; filters nagekeken in een browser | #77 |
 | 18/12/2026 | B14, B55-B59 | Fase 2 van het plan van aanpak vindbaarheid: vaste volgorde op elke doelgroeppagina, portalen voor ouders, jongeren en verenigingen, zoeken met Pagefind, Plakcheck en Afsprakenkaart leesbaar zonder in te vullen, leerlijnen en filter op duur, tabel "Mag ik...?", /pers met kerncijfers, feeds, citeerregel onder elk artikel. Linkcheck 0 fouten, zoektest 21 van 22 | #78 |
 | 18/12/2026 | B60 (8 van 10), B61, B64, B67, B68 | Fase 3, deel 1: acht nieuwe vragen, drie vragen aangevuld, leesversie raadsbriefing, balie-fiche voor beelden, fiche werving en selectie, leerpad voor werknemers. Linkcheck 0 fouten, beide nieuwe fiches op één A4 | #80 |
+| 18/12/2026 | B62, B63, B65 | Fase 3 deel 2 van het plan van aanpak vindbaarheid. B62: stand per thema `/gemeenten-en-ai` (`content/gemeenten/stand.yaml`, lib `gemeenten.ts`): twaalf Vlaamse voorbeelden in zes thema's met status (in gebruik, proef, aangekondigd, bewust niet) en bron; onder Volgen, op /voor/lokale-overheden, deelbeeld en llms.txt; volgende stand 18/3/2027. B63: soort `steun` met veld `aanvragen` en filter "Steun en subsidies" (`/wegwijzer?soort=steun`) in de wegwijzer, met AI-adoptietrajecten VLAIO (vanaf 1/1/2027), sectorfondsen en opleidingscheques; kmo-portefeuille (stopt 1/1/2027) en opleidingsverlof (geen nieuwe opleidingen na 31/3/2027) bewust niet als adres; cybersecurity-item bijgewerkt; vraag "Wie betaalt mijn AI-opleiding?". B65: vraag "Waar kan ik in mijn buurt les volgen over AI?", wegwijzer-items Opleidingskompas en Ligo, tegels op /voor/burgers en /voor/zelfstandigen, zoeksynoniemen; zoektest 22 van 22 | #81 |

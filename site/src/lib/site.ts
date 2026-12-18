@@ -9,7 +9,7 @@ export const LINKEDIN = ""; // url van de LinkedIn-pagina van AI Ontcijferd, als
 // zeiden bezoekers niet wat erachter zit). Sinds 17/12 ook "Vragen" (de vragenbank) als eigen ingang in het menu.
 export const MENU = [
   { href: "/vragen", tekst: "Vragen", kort: "met een antwoord", uitleg: "Mag ik dit in een chatbot plakken? Is die video echt? Echte vragen met een kort, nagekeken antwoord en wat je doet.", ook: [] as string[] },
-  { href: "/volgen", tekst: "Volgen", kort: "nieuws en dagbrief", uitleg: "Wat gebeurt er? De Stand van AI, de dagbrief, dossiers en praktijkvoorbeelden.", ook: ["/edities", "/plus", "/wat-kan-ai", "/barometer", "/profielen", "/terugblik"] },
+  { href: "/volgen", tekst: "Volgen", kort: "nieuws en dagbrief", uitleg: "Wat gebeurt er? De Stand van AI, de dagbrief, dossiers en praktijkvoorbeelden.", ook: ["/edities", "/plus", "/wat-kan-ai", "/barometer", "/profielen", "/gemeenten-en-ai", "/terugblik"] },
   { href: "/leren", tekst: "Leren", kort: "uitleg, AI Act, cursus", uitleg: "Hoe werkt het? Begin hier, het AI Act-kompas, de cursus en de jargonfilter.", ook: ["/begin-hier", "/niveaucheck", "/leerpad", "/ai-act", "/jargon", "/naslag", "/wegwijzer", "/cursus"] },
   { href: "/doen", tekst: "Doen", kort: "tools en fiches", uitleg: "Wat kan ik ermee? De Plakcheck, de afsprakenkaart, bijsluiters van AI-tools, AI per job, prompts en fiches.", ook: ["/plakcheck", "/afsprakenkaart", "/bijsluiters", "/werkwijzen", "/jobs", "/fiches", "/gratis"] },
   { href: "/lesgeven", tekst: "Lesgeven", kort: "zelf een sessie geven", uitleg: "Hoe geef ik het door? Open lespakketten om zelf een sessie te geven, en alles om over te nemen.", ook: ["/materiaal", "/overnemen"] },
@@ -30,6 +30,7 @@ export const INGANGEN: Record<string, { titel: string; vraag: string; lead: stri
       { href: "/wat-kan-ai", tekst: "Wat kan AI al?", uitleg: "Demo's en praktijkvoorbeelden, met bron en wat ze niet tonen." },
       { href: "/barometer", tekst: "AI-barometer", uitleg: "Hoe ver staat AI op de werkvloer, en hoe staat de wereld ertegenover? Twee meters met vaste drempels en bronnen.", ritme: "Elke maand" },
       { href: "/profielen", tekst: "Nieuwe profielen", uitleg: "Welke rollen doet AI in organisaties ontstaan? Elf profielen, met waarom nu en of je iemand intern kunt laten doorgroeien.", ritme: "Elk kwartaal" },
+      { href: "/gemeenten-en-ai", tekst: "Gemeenten en AI", uitleg: "Wat doen Vlaamse steden en gemeenten met AI, en wat bewust nog niet? Voorbeelden per thema, elk met bron.", ritme: "Elk kwartaal" },
       { href: "/terugblik", tekst: "Terugblik", uitleg: "Klopte onze hype-meter achteraf? Elk kwartaal kijken we terug." },
       { href: "/voorspellingen", tekst: "Voorspellingen", uitleg: "Wat verwachten we van AI in 2027? Elke voorspelling met een kans en een vooraf vastgelegd criterium, en eind 2027 de afrekening.", ritme: "Afrekening eind 2027" },
       { href: "/nieuwsbrief", tekst: "Nieuwsbrief", uitleg: "De Stand van AI elke vrijdag in je mailbox. Gratis." },
@@ -153,6 +154,7 @@ export const START_PER_DOELGROEP: Record<string, Tegelblok[]> = {
         { href: "/fiches/tien-vragen-bij-een-ai-voorstel-in-de-raad", tekst: "Tien vragen voor de raad", uitleg: "Voor raadsleden en schepenen, bij een voorstel of bij AI die al in gebruik is." },
         { href: "/materiaal/briefing-raadsleden", tekst: "Briefing voor raad en college", uitleg: "Een sessie van 45 minuten om zelf te geven, of een leesversie van één pagina." },
         { href: "/materiaal/van-afspraken-naar-ai-beleid", tekst: "Van afspraken naar AI-beleid", uitleg: "Een werksessie van een halve dag: je gaat naar huis met een beleidstekst." },
+        { href: "/gemeenten-en-ai", tekst: "Wat doen andere gemeenten?", uitleg: "Chatbots, camera's, archief: Vlaamse voorbeelden met bron, ook wat bewust nog niet." },
       ],
     },
     {
@@ -172,6 +174,13 @@ export const START_PER_DOELGROEP: Record<string, Tegelblok[]> = {
         { href: "/plakcheck#urenrekening", tekst: "Bespaar ik er tijd mee? (Urenrekening)", uitleg: "Reken na wat AI na een jaar oplevert, met nalezen en kosten erbij." },
         { href: "/vragen/ai-in-mijn-kleine-zaak", tekst: "Wat kan AI in mijn kleine zaak?", uitleg: "Concrete taken, en waar je beter niet aan begint." },
         { href: "/fiches/ai-oplichting-gericht-op-je-zaak", tekst: "Oplichting gericht op je zaak", uitleg: "Valse facturen, een nieuw rekeningnummer, een nagemaakte stem." },
+      ],
+    },
+    {
+      kop: "Steun",
+      tegels: [
+        { href: "/wegwijzer?soort=steun", tekst: "Steun en subsidies", uitleg: "Wat je terugkrijgt voor een AI-traject of opleiding, en hoe je het aanvraagt." },
+        { href: "/vragen/wie-betaalt-mijn-ai-opleiding", tekst: "Wie betaalt een opleiding?", uitleg: "De kmo-portefeuille stopt in 2027. Dit blijft er, en dit komt erbij." },
       ],
     },
   ],
@@ -232,6 +241,13 @@ export const START_PER_DOELGROEP: Record<string, Tegelblok[]> = {
         { href: "/vragen/stem-van-familielid-vraagt-geld", tekst: "Een bekende stem vraagt geld", uitleg: "Iemand belt met de stem van je kind of kleinkind. Wat doe je?" },
         { href: "/vragen/moeilijke-brief-begrijpen", tekst: "Een moeilijke brief begrijpen", uitleg: "Hoe AI helpt bij een brief van de overheid, en wat je beter niet doet." },
         { href: "/begin-hier", tekst: "Nieuw in AI?", uitleg: "In tien minuten wat je moet weten, in gewone woorden." },
+      ],
+    },
+    {
+      kop: "Zelf bijleren",
+      tegels: [
+        { href: "/vragen/waar-les-volgen-over-ai", tekst: "Waar kan ik les volgen?", uitleg: "Cursussen met een lesgever in je buurt, ook voor wie nog nooit met AI werkte." },
+        { href: "/vragen/wie-betaalt-mijn-ai-opleiding", tekst: "Wie betaalt een opleiding?", uitleg: "Werkgever, sectorfonds of opleidingscheque, en wat er in 2027 verandert." },
       ],
     },
   ],

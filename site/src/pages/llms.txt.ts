@@ -36,6 +36,7 @@ export function GET() {
     "- [Niveaucheck](https://aiontcijferd.be/niveaucheck): vijf vragen, een niveau van N0 (Nieuwsgierig) tot N4 (Bouwer), met wat je hierna leert",
     "- [Vragen over AI](https://aiontcijferd.be/vragen): echte vragen over AI (privacy, nepbeelden, afspraken, de AI Act, werk) met een kort, nagekeken antwoord en bronnen, elk op een eigen pagina",
     "- [Wegwijzer](https://aiontcijferd.be/wegwijzer): wat anderen in Vlaanderen al goed aanbieden over AI (richtlijnen, lesmateriaal, opleidingen, hulp), per doelgroep, met prijs, licentie en datum van controle",
+    "- [Wat doen Vlaamse gemeenten met AI?](https://aiontcijferd.be/gemeenten-en-ai): voorbeelden van Vlaamse steden en gemeenten per thema (chatbots voor inwoners, hulp voor medewerkers, besluiten, camera's, archief), met status en bron; elk kwartaal bijgewerkt",
     "- [Nieuwe profielen](https://aiontcijferd.be/profielen): elf rollen die AI in organisaties doet ontstaan of groeien, met waarom nu, voor wie, intern doorgroeien en Belgische vacatures als bewijs; elk kwartaal bijgewerkt",
     "- [Bijsluiters van AI-tools](https://aiontcijferd.be/bijsluiters): wat ChatGPT, Claude, Gemini, Copilot en Mistral Vibe met je invoer doen en wat ze kosten, met bron en datum",
     "- [Neem het over](https://aiontcijferd.be/overnemen): alles staat onder CC BY 4.0; zo vermeld je de bron, met kant-en-klare teksten",

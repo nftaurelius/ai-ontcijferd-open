@@ -6,7 +6,7 @@
 # Velden
 #   slug          kort, uniek; wordt het anker op de pagina (/wegwijzer#<slug>)
 #   naam, aanbieder, url
-#   soort:        lesmateriaal | opleiding | richtlijn | kader | tool | overzicht | netwerk | onderzoek | evenement | hulp
+#   soort:        lesmateriaal | opleiding | richtlijn | kader | tool | overzicht | netwerk | onderzoek | evenement | hulp | steun
 #   wat:          wat je er vindt, in een of twee zinnen
 #   doelgroepen:  Onderwijs, Werk, Lokale overheden, Zelfstandigen, Bibliotheken, Ouders, Jongeren, Verenigingen, Burgers
 #   ingang:       volgen | leren | doen | lesgeven (de vier ingangen uit de visie)
@@ -15,6 +15,7 @@
 #   licentie:     zoals de bron het zegt; "niet vermeld" als de bron niets zegt (dan alleen verwijzen, niet overnemen)
 #   taal:         nl | en | nl en en
 #   verwijs_als:  wanneer je erheen gaat, in de jij-vorm ("je ..."); de pagina zet er "Ga hierheen als" voor
+#   aanvragen:    (verplicht bij soort steun) waar en hoe je het aanvraagt, met termijnen; de pagina zet er "Zo vraag je het aan" voor
 #   bij_ons:      optioneel: wat wij ernaast hebben {tekst, href}
 #   verhouding:   aanvulling (wij hebben het niet) | overlap (wij hebben iets gelijkaardigs) | bron (wij bouwen erop)
 #   laatstGecontroleerd, status (gecontroleerd | TE CONTROLEREN), bron
@@ -557,8 +558,8 @@ wegwijzer:
     soort: hulp
     wat: >-
       Een traject met een door VLAIO erkende dienstverlener om je cyberveiligheid te verbeteren. VLAIO betaalt de helft
-      voor kmo's, maatwerkbedrijven en vzw's, en 35% voor grotere ondernemingen die onder NIS2 vallen. Voor kleinere
-      opleidingen en adviezen kan ook de kmo-portefeuille.
+      voor kmo's, maatwerkbedrijven en vzw's, en 35% voor grotere ondernemingen die onder NIS2 vallen. De
+      kmo-portefeuille stopt op 1 januari 2027; volgens VLAIO zijn deze trajecten de vervanging voor cyberadvies.
     doelgroepen: [Zelfstandigen, Werk]
     ingang: doen
     niveau: "N1–N3"
@@ -568,9 +569,134 @@ wegwijzer:
     taal: nl
     verwijs_als: "je een specialist wilt inschakelen en steun zoekt"
     verhouding: aanvulling
-    laatstGecontroleerd: 2026-12-14
+    laatstGecontroleerd: 2026-12-18
     status: gecontroleerd
-    bron: "vlaio.be, Cybersecurity subsidies en Welke financiële steun kan je krijgen?"
+    bron: "vlaio.be, Cybersecurity subsidies, Welke financiële steun kan je krijgen? en nieuwsbericht over de stopzetting van de kmo-portefeuille (1/10/2026)"
+
+  # ------------------------------------------------------------------ Steun en subsidies (bouwplan B63, 18/12/2026)
+  # Wie betaalt een opleiding of traject? Alleen maatregelen die nu (of vanaf 1/1/2027) aan te vragen zijn.
+  # Niet opgenomen: de kmo-portefeuille (geen nieuwe aanvragen vanaf 1/1/2027) en het Vlaams opleidingsverlof
+  # (geen nieuwe opleidingen na 31/3/2027). Die staan wel in de vraag "Wie betaalt mijn AI-opleiding?".
+  - slug: vlaio-ai-adoptietrajecten
+    naam: "AI-adoptietrajecten: AI-kompas en AI-sprint"
+    aanbieder: VLAIO
+    url: https://www.vlaio.be/nl/nieuws/met-ai-aan-de-slag-je-kmo-vlaio-ondersteunt-je-met-ai-adoptietrajecten
+    soort: steun
+    wat: >-
+      Een traject met een door VLAIO geselecteerde dienstverlener. Het AI-kompas is verplicht: je kijkt hoe ver je
+      bedrijf staat, kiest kansrijke toepassingen en maakt een plan. Met de AI-sprint, die je kunt toevoegen, werk je
+      één toepassing uit tot een werkende proefversie. Bedoeld voor kmo's met weinig AI-kennis die verder willen dan losse proefjes.
+    doelgroepen: [Zelfstandigen, Werk]
+    ingang: doen
+    niveau: "N1–N3"
+    prijs: gemengd
+    prijs_tekst: "VLAIO betaalt de helft, tot 30.000 euro steun per kmo (zonder btw); vaste prijs per dienstverlener"
+    licentie: niet van toepassing
+    taal: nl
+    verwijs_als: "je kmo een AI-plan wil laten maken en een eerste toepassing echt wil uitproberen"
+    aanvragen: >-
+      Vanaf 1 januari 2027, via een van de tien geselecteerde dienstverleners die je zelf kiest (lijst en voorwaarden op
+      vlaio.be/ai-adoptietrajecten). De bedrijfsadviseurs van VLAIO helpen kiezen. Hardware en onderhoud tellen niet mee.
+    bij_ons: {tekst: "Van afspraken naar AI-beleid (gratis werksessie)", href: "/materiaal/van-afspraken-naar-ai-beleid"}
+    verhouding: aanvulling
+    laatstGecontroleerd: 2026-12-18
+    status: gecontroleerd
+    bron: "vlaio.be, nieuwsbericht 'Met AI aan de slag in je kmo?' (11/12/2026)"
+
+  - slug: sectorfondsen
+    naam: "Opleidingen en premies van je sectorfonds"
+    aanbieder: Sectorfondsen (via VLAIO)
+    url: https://www.vlaio.be/nl/subsidies-financiering/subsidiedatabank/maatregelen/sectorale-ondersteuningsmaatregelen
+    soort: steun
+    wat: >-
+      Sectorfondsen worden beheerd door werkgevers en vakbonden van een sector samen. Ze organiseren gratis opleidingen
+      voor werknemers of betalen een premie voor een betalende opleiding. Het aanbod verschilt per sector: kijk in de
+      kalender van je fonds of er iets over digitale vaardigheden of AI bij is.
+    doelgroepen: [Werk, Zelfstandigen]
+    ingang: leren
+    niveau: "N0–N3"
+    prijs: gemengd
+    prijs_tekst: "vaak gratis voor werknemers in de sector, of een opleidingspremie; verschilt per fonds"
+    licentie: niet van toepassing
+    taal: nl
+    verwijs_als: "je als werkgever of werknemer een AI-opleiding zoekt die je sector betaalt"
+    aanvragen: >-
+      Bij het sectorfonds van je paritair comité (het nummer staat op je loonbrief of in je arbeidsovereenkomst). De
+      VLAIO-pagina linkt naar de fondsen; de meeste hebben een eigen opleidingskalender.
+    verhouding: aanvulling
+    laatstGecontroleerd: 2026-12-18
+    status: gecontroleerd
+    bron: "vlaio.be, Subsidiedatabank: Sectorale ondersteuningsmaatregelen"
+
+  - slug: opleidingscheques
+    naam: "Opleidingscheques voor werknemers"
+    aanbieder: Vlaamse overheid (Werk en Sociale Economie)
+    url: https://www.vlaanderen.be/opleidingscheques-voor-werknemers
+    soort: steun
+    wat: >-
+      De Vlaamse overheid betaalt een deel van een opleiding die in de Vlaamse opleidingsdatabank staat. Werknemers
+      zonder diploma secundair onderwijs krijgen meer, onder meer voor ICT-vaardigheden. De Vlaamse Regering kondigde aan
+      dat de cheques samen met het opleidingsverlof opgaan in een nieuw Vlaams leerkrediet; hoe dat eruitziet, is nog niet bekend.
+    doelgroepen: [Werk]
+    ingang: leren
+    niveau: "N0–N3"
+    prijs: gemengd
+    prijs_tekst: "de helft van de factuur, tot 125 euro per schooljaar (tot 250 euro in twee gevallen)"
+    licentie: niet van toepassing
+    taal: nl
+    verwijs_als: "je als werknemer zelf een erkende opleiding betaalt"
+    aanvragen: >-
+      Online in het WSE-loket, met het ODB-nummer van de opleiding, binnen drie maanden na de start (liefst voor je
+      betaalt). Hulp via 1700.
+    verhouding: aanvulling
+    laatstGecontroleerd: 2026-12-18
+    status: gecontroleerd
+    bron: "vlaanderen.be/opleidingscheques-voor-werknemers; Partena Professional over de Septemberverklaring (leerkrediet)"
+
+  # ------------------------------------------------------------------ Les volgen in je buurt (bouwplan B65, 18/12/2026)
+  - slug: opleidingskompas
+    naam: "Opleidingskompas: cursussen voor volwassenen in je buurt"
+    aanbieder: Vlaamse overheid (Onderwijs en Vorming)
+    url: https://www.vlaanderen.be/volwassenenonderwijs
+    soort: overzicht
+    wat: >-
+      Zoek een cursus bij een centrum voor volwassenenonderwijs (CVO) of een centrum voor basiseducatie, op niveau en in
+      je buurt, ook over ICT. Twijfel je wat bij je past, dan geeft een leerwinkel gratis advies over een opleiding.
+    doelgroepen: [Burgers, Werk, Jongeren]
+    ingang: leren
+    niveau: "N0–N3"
+    prijs: gemengd
+    prijs_tekst: "verschilt per centrum en per cursus"
+    licentie: niet van toepassing
+    taal: nl
+    verwijs_als: "je een lessenreeks met een lesgever in je buurt zoekt"
+    bij_ons: {tekst: "Waar kan ik les volgen over AI?", href: "/vragen/waar-les-volgen-over-ai"}
+    verhouding: aanvulling
+    laatstGecontroleerd: 2026-12-18
+    status: gecontroleerd
+    bron: "vlaanderen.be/volwassenenonderwijs en 'Op zoek naar een centrum of opleiding volwassenenonderwijs'"
+
+  - slug: ligo
+    naam: "Ligo: computer en smartphone leren, in kleine groepen"
+    aanbieder: Ligo (centra voor basiseducatie)
+    url: https://www.ligo.be
+    soort: opleiding
+    wat: >-
+      Dertien centra in Vlaanderen en Brussel voor volwassenen zonder diploma secundair onderwijs, onder meer om te
+      leren werken met computer en smartphone. Rustig tempo, kleine groepen. AI staat niet apart in het aanbod, wel de
+      basis die je nodig hebt om ermee te beginnen.
+    doelgroepen: [Burgers]
+    ingang: leren
+    niveau: "N0–N1"
+    prijs: gratis
+    prijs_tekst: "de meeste cursussen gratis; soms een kleine bijdrage voor materiaal"
+    licentie: niet van toepassing
+    taal: nl
+    verwijs_als: "je eerst vlot met je computer of smartphone wilt leren werken"
+    verhouding: aanvulling
+    laatstGecontroleerd: 2026-12-18
+    status: gecontroleerd
+    bron: "ligo.be (startpagina)"
 
   # ------------------------------------------------------------------ Bibliotheken
   - slug: librai

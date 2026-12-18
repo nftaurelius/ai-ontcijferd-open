@@ -10,7 +10,7 @@ const { p } = Astro.props as { p: Pakket };
 const naam = p.titel.replace(/\?$/, ""); // "Echt of nep?" zonder dubbel vraagteken
 ---
 
-<Basis titel={`Gaf je ${naam}? Laat het weten`} beschrijving={`Gaf je ${naam} van AI Ontcijferd? Vertel in een korte mail wat werkte en wat niet.`}>
+<Basis zoekbaar={false} titel={`Gaf je ${naam}? Laat het weten`} beschrijving={`Gaf je ${naam} van AI Ontcijferd? Vertel in een korte mail wat werkte en wat niet.`}>
   <section class="rij sectie">
     <div class="kantlijn"><p>Open lesmateriaal</p></div>
     <div class="proza">

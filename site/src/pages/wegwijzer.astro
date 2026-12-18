@@ -69,6 +69,7 @@ const schema = {
         <button type="button" data-ingang="" aria-pressed="true">Alles</button>
         {groepen.map((g) => <button type="button" data-ingang={g.ingang} aria-pressed="false">{g.vraag}</button>)}
         <button type="button" data-gratis aria-pressed="false">Alleen gratis</button>
+        <button type="button" data-steun aria-pressed="false">Steun en subsidies</button>
       </div>
       <p class="meta" id="filter-leeg" hidden>Nog geen adressen met deze filter. Ken je er een? Laat het ons weten (onderaan).</p>
     </div>
@@ -79,11 +80,12 @@ const schema = {
       <div class="kantlijn"><p class="kantlijn-kop">{g.titel}</p><p>{g.vraag}</p></div>
       <div class="proza">
         {g.items.map((w) => (
-          <article class="wegwijs" id={w.slug} data-voor={w.doelgroepSlugs.join(" ")} data-ingang={w.ingang} data-prijs={w.prijs}>
+          <article class="wegwijs" id={w.slug} data-voor={w.doelgroepSlugs.join(" ")} data-ingang={w.ingang} data-prijs={w.prijs} data-soort={w.soort}>
             <p class="meta toepassing-kop"><span class="soort">{SOORT_LABELS[w.soort] ?? w.soort}</span>{w.aanbieder}</p>
             <h2><a href={w.url} rel="noopener" target="_blank">{w.naam}</a></h2>
             <p>{w.wat}</p>
             {w.verwijsAls && <p><strong>Ga hierheen als</strong> {w.verwijsAls}.</p>}
+            {w.aanvragen && <p><strong>Zo vraag je het aan:</strong> {w.aanvragen}</p>}
             {w.bijOns && <p class="wegwijs-bijons">Bij ons ernaast: <a href={w.bijOns.href}>{w.bijOns.tekst}</a></p>}
             <ul class="labels">{w.doelgroepen.map((d) => <li>{d}</li>)}</ul>
             <p class="meta" style="margin:0">
@@ -125,7 +127,7 @@ const schema = {
   const kaarten = Array.from(document.querySelectorAll<HTMLElement>(".wegwijs"));
   const groepen = Array.from(document.querySelectorAll<HTMLElement>(".wegwijs-groep"));
   const leeg = document.getElementById("filter-leeg");
-  const staat = { voor: "", ingang: "", gratis: false };
+  const staat = { voor: "", ingang: "", gratis: false, steun: false };
 
   function pasToe() {
     let zichtbaar = 0;
@@ -133,7 +135,8 @@ const schema = {
       const ok =
         (!staat.voor || (k.dataset.voor ?? "").split(" ").includes(staat.voor)) &&
         (!staat.ingang || k.dataset.ingang === staat.ingang) &&
-        (!staat.gratis || k.dataset.prijs === "gratis");
+        (!staat.gratis || k.dataset.prijs === "gratis") &&
+        (!staat.steun || k.dataset.soort === "steun");
       k.hidden = !ok;
       if (ok) zichtbaar++;
     }
@@ -142,21 +145,25 @@ const schema = {
     document.querySelectorAll<HTMLButtonElement>("button[data-voor]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.voor === staat.voor)));
     document.querySelectorAll<HTMLButtonElement>("button[data-ingang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.ingang === staat.ingang)));
     document.querySelector("button[data-gratis]")?.setAttribute("aria-pressed", String(staat.gratis));
+    document.querySelector("button[data-steun]")?.setAttribute("aria-pressed", String(staat.steun));
     const params = new URLSearchParams();
     if (staat.voor) params.set("voor", staat.voor);
     if (staat.ingang) params.set("wat", staat.ingang);
+    if (staat.steun) params.set("soort", "steun");
     history.replaceState(null, "", params.size ? `?${params}${location.hash}` : location.pathname + location.hash);
   }
 
   document.querySelectorAll<HTMLButtonElement>("button[data-voor]").forEach((b) => b.addEventListener("click", () => { staat.voor = b.dataset.voor ?? ""; pasToe(); }));
   document.querySelectorAll<HTMLButtonElement>("button[data-ingang]").forEach((b) => b.addEventListener("click", () => { staat.ingang = b.dataset.ingang ?? ""; pasToe(); }));
   document.querySelector("button[data-gratis]")?.addEventListener("click", () => { staat.gratis = !staat.gratis; pasToe(); });
+  document.querySelector("button[data-steun]")?.addEventListener("click", () => { staat.steun = !staat.steun; pasToe(); });
 
-  // Deellink: /wegwijzer?voor=onderwijs&wat=lesgeven
+  // Deellink: /wegwijzer?voor=onderwijs&wat=lesgeven (en ?soort=steun voor steun en subsidies)
   const p = new URLSearchParams(location.search);
   const voor = p.get("voor");
   const wat = p.get("wat");
   if (voor && document.querySelector(`button[data-voor="${CSS.escape(voor)}"]`)) staat.voor = voor;
   if (wat && document.querySelector(`button[data-ingang="${CSS.escape(wat)}"]`)) staat.ingang = wat;
-  if (staat.voor || staat.ingang) pasToe();
+  if (p.get("soort") === "steun") staat.steun = true;
+  if (staat.voor || staat.ingang || staat.steun) pasToe();
 </script>

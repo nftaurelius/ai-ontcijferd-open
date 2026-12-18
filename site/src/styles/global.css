@@ -2381,3 +2381,9 @@ main:focus {
 .leerpad { list-style: none; padding: 0; margin: 1rem 0; }
 .leerpad > li { border-left: 2px solid var(--inkt); padding: 0.1rem 0 0.8rem 0.9rem; }
 .leerpad ul { margin: 0; padding-left: 1.1rem; }
+
+/* Gemeenten en AI (bouwplan B62) */
+.gm-thema { margin: 0 0 2.4rem; scroll-margin-top: 1rem; }
+.gm-thema > h3 { margin: 0 0 0.3rem; }
+.gm-thema > p { margin: 0 0 0.6rem; }
+.gm-thema .pf-profiel h4 { margin: 0.4rem 0 0.4rem; font-size: 1.05rem; }

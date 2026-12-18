@@ -1,0 +1,147 @@
+# Wat doen Vlaamse gemeenten met AI? (bouwplan B62, 18/12/2026)
+# Een "stand per thema" (formaat B20, zoals /profielen): een blijvende pagina die we bijwerken in plaats van nieuwe artikels.
+# Pagina: /gemeenten-en-ai (site/src/pages/gemeenten-en-ai.astro), lib: site/src/lib/gemeenten.ts.
+#
+# Regels
+# - Elk voorbeeld heeft minstens één bron met datum. Bij voorkeur de gemeente zelf, een raadsdocument, de VVSG,
+#   de Vlaamse overheid of een nieuwsmedium. Een leverancier alleen als tweede bron, en dan staat dat erbij.
+# - Status zegt wat de bron zegt, niet wat we vermoeden. Weten we niet of iets nog draait, dan staat dat bij `let_op`.
+# - Ook "bewust (nog) niet" telt: een bestuur dat uitlegt waarom het iets niet doet, helpt andere besturen.
+# - Geen namen van medewerkers; schepenen of burgemeesters alleen als ze publiek iets verklaarden en dat nodig is.
+# - Elk kwartaal nakijken: `versie`, `nagekeken`, `volgende` en `wijzigingen` bijwerken.
+#
+# Status:
+#   in-gebruik   = de bron zegt dat het draait
+#   proef        = een test of proefproject, met begin- of einddatum
+#   aangekondigd = gepland of aangekondigd, nog niet bevestigd in gebruik
+#   bewust-niet  = het bestuur zegt dat het dit (nog) niet doet, en waarom
+
+stand:
+  titel: "Wat doen Vlaamse gemeenten met AI?"
+  versie: "1.0"
+  nagekeken: 2026-12-18
+  volgende: 2027-03-18
+  kort: "Voorbeelden van Vlaamse steden en gemeenten die AI gebruiken, testen of bewust nog niet inzetten, per thema en met bron: van chatbots voor inwoners tot camera's tegen sluikstort."
+  wijzigingen:
+    - datum: 2026-12-18
+      wat: "Eerste stand: twaalf voorbeelden in zes thema's."
+
+statussen:
+  in-gebruik: { naam: "In gebruik", uitleg: "De bron zegt dat het draait." }
+  proef: { naam: "Proef", uitleg: "Een test of proefproject." }
+  aangekondigd: { naam: "Aangekondigd", uitleg: "Gepland, nog niet bevestigd in gebruik." }
+  bewust-niet: { naam: "Bewust (nog) niet", uitleg: "Het bestuur legt uit waarom het dit (nog) niet doet." }
+
+themas:
+  - slug: inwonersvragen
+    naam: "Vragen van inwoners beantwoorden"
+    kort: "Het vaakst gezien: een chatbot op de website of in WhatsApp die antwoordt met informatie van de gemeente zelf."
+    voorbeelden:
+      - gemeente: Kortrijk
+        wat: "Een virtuele assistent op de stadswebsite, gebouwd op de taalmodellen achter ChatGPT. Inwoners vinden er dag en nacht antwoord op vragen zoals hoe ze een rijbewijs aanvragen of wanneer het containerpark open is."
+        status: in-gebruik
+        sinds: "oktober 2023 (de eerste in Vlaanderen)"
+        let_op: "De bron is van de lancering. Hoeveel inwoners het gebruiken en hoe vaak het fout zit, vonden we niet."
+        bronnen:
+          - { naam: "VRT NWS, 10 oktober 2023", url: "https://www.vrt.be/vrtnws/nl/2023/10/10/de-chatbot/" }
+          - { naam: "Arinti (bouwer), casebeschrijving", url: "https://arinti.ai/cases/stad-kortrijk" }
+      - gemeente: "Elf gemeenten in de regio Antwerpen"
+        wat: "Regi, een gedeelde virtuele assistent op de websites van Brecht, Hemiksem, Hove, Lint, Mortsel, Ranst, Rumst, Schelle, Wijnegem, Wommelgem en Zandhoven. Regi haalt informatie van gemeentelijke en intergemeentelijke websites en krijgt geleidelijk functies zoals afspraken maken en documenten opvragen."
+        status: in-gebruik
+        sinds: "2024, na een project van 2022 tot 2024 met 500.000 euro Vlaamse subsidie"
+        let_op: "De VVSG-praktijkfiche noemt de moeilijkheden (elf gemeenten op één lijn, betrouwbare gegevens, draagvlak), maar geen gemeten resultaten."
+        bronnen:
+          - { naam: "VVSG-praktijkendatabank, Regi van de regio (15 april 2025)", url: "https://www.vvsg.be/kennis/praktijken/praktijkendatabank/regi-van-de-regio-slimme-virtuele-medewerker" }
+          - { naam: "VRT NWS, 18 april 2024", url: "https://www.vrt.be/vrtnws/nl/2024/04/18/slimme-virtuele-assistent-in-11-gemeenten-in-antwerpen/" }
+      - gemeente: Wichelen
+        wat: "TamTam, het WhatsApp-kanaal van de gemeente: inwoners krijgen nieuws volgens hun interesses en een AI-assistent beantwoordt hun vragen."
+        status: in-gebruik
+        sinds: "januari 2025 (de eerste gemeente met AI op WhatsApp)"
+        bronnen:
+          - { naam: "VRT NWS, 11 januari 2025", url: "https://www.vrt.be/vrtnws/nl/2025/01/11/wichelen-eerste-gemeente-in-vlaanderen-die-met-inwoners-communic/" }
+          - { naam: "Vlaamse overheid, Gemeentehuis van de toekomst: Lokale Digitale Assistent", url: "https://www.vlaanderen.be/lokaal-bestuur/digitale-transformatie/gemeentehuis-van-de-toekomst/goedgekeurde-projecten/lokale-digitale-assistent" }
+      - gemeente: Brasschaat
+        wat: "Een AI-assistent in WhatsApp die vragen van inwoners beantwoordt met informatie van de gemeentelijke website. Medewerkers volgen de antwoorden op en sturen bij."
+        status: in-gebruik
+        sinds: "oktober 2026"
+        let_op: "Een assistent die alleen uit de eigen website antwoordt, is maar zo goed als die website."
+        bronnen:
+          - { naam: "VRT NWS, 19 oktober 2026", url: "https://www.vrt.be/vrtnws/nl/2026/10/19/brasschaat-whatsapp-dienstverlening-gemeente" }
+
+  - slug: medewerkers
+    naam: "Hulp voor medewerkers"
+    kort: "Grotere steden kiezen een AI-assistent in een beveiligde werkomgeving, met richtlijnen en opleiding erbij."
+    voorbeelden:
+      - gemeente: Gent
+        wat: "Medewerkers werken met Microsoft Copilot met Enterprise Data Protection, binnen formele richtlijnen voor generatieve AI die geregeld worden bijgewerkt, ook over AI-beelden in de communicatie van de stad. Er zijn opleidingen over prompten, documenten analyseren en de valkuilen van AI."
+        status: in-gebruik
+        sinds: "uiterlijk februari 2026 (antwoord op een raadsvraag)"
+        bronnen:
+          - { naam: "Stad Gent, antwoord op een mondelinge vraag over AI-beelden (commissie, 5 februari 2026)", url: "https://raadpleegomgeving.stad.gent/document/698b560e6c21b613fc15aefe" }
+          - { naam: "Stad Gent, antwoord op een raadsvraag over AI en opleiding (maart 2025)", url: "https://raadpleegomgeving.stad.gent/document/67d42d8d3874474f7dfe5ab2" }
+      - gemeente: Gent
+        wat: "Een eigen platform voor AI-toepassingen van de stadsdiensten, dat privacy, veiligheid en onafhankelijkheid moet bewaken en waar kan Europese of Gentse alternatieven gebruikt."
+        status: in-gebruik
+        sinds: "voorgesteld in september 2026"
+        let_op: "Welke toepassingen er al op draaien, staat niet in de bron."
+        bronnen:
+          - { naam: "VRT NWS, september 2026", url: "https://www.vrt.be/vrtnws/p.5wjjWn5lm" }
+
+  - slug: besluiten
+    naam: "Openbaarheid en besluiten"
+    kort: "AI om duizenden besluiten doorzoekbaar te maken, op onderwerp en wijk."
+    voorbeelden:
+      - gemeente: Gent
+        wat: "PROBE (Proactieve Openbaarheid van Bestuur): Gent, District09 en het Agentschap Binnenlands Bestuur bouwden een AI-onderdeel dat besluiten verrijkt met onderwerp en plaats, zodat inwoners bijvoorbeeld vinden wat de stad over verkeer aan de Dampoort besliste. Het onderdeel werkt ook bij de Vlaamse overheid."
+        status: proef
+        sinds: "subsidiedossier 2019, resultaten voorgesteld in januari 2024"
+        let_op: "De technische uitleg is openbaar; hoe breed het nu gebruikt wordt, vonden we niet."
+        bronnen:
+          - { naam: "Stad Gent, PROBE: Proactieve Openbaarheid van Bestuur", url: "https://stad.gent/nl/over-gent-stadsbestuur/stadsbestuur/wat-doet-het-bestuur/gent-internationaal/gesubsidieerde-projecten/probe-proactieve-openbaarheid-van-bestuur" }
+          - { naam: "Presentatie Actief openbaar dankzij AI, Lokale AI voor de burger (31 januari 2024)", url: "https://assets.vlaanderen.be/image/upload/v1706701808/abb_lb_AIevent_actief_openbaar_dankzij_AI_e6wsrf.pdf" }
+
+  - slug: openbare-ruimte
+    naam: "Openbare ruimte en camera's"
+    kort: "AI kijkt mee naar camerabeelden en geeft een melding; een medewerker beslist. Hier liggen de meeste vragen over privacy."
+    voorbeelden:
+      - gemeente: Antwerpen
+        wat: "Een team dat sluikstorters opspoort met camera's en AI. De software meldt veranderingen, bijvoorbeeld aan een vuilnisbak; een medewerker kijkt na of het om sluikstort gaat en zoekt de dader. Het team groeide van 20 naar 31 medewerkers."
+        status: in-gebruik
+        sinds: "uitbreiding aangekondigd in oktober 2026"
+        bronnen:
+          - { naam: "VRT NWS, 27 oktober 2026", url: "https://www.vrt.be/vrtnws/nl/2026/10/27/sluikstort-antwerpen-camerateam-ai/" }
+      - gemeente: Mechelen
+        wat: "Een proef met een slimme verkeerscamera op het kruispunt De Vijfhoek die zelf het verkeer analyseert om gevaarlijke situaties te zien. Weggebruikers blijven volgens de stad anoniem. Gesteund door het Europese Citcom.AI."
+        status: aangekondigd
+        sinds: "aangekondigd in mei 2025, installatie gepland in het tweede kwartaal van 2026"
+        let_op: "Of de camera intussen hangt, vonden we niet bevestigd."
+        bronnen:
+          - { naam: "VRT NWS, 13 mei 2025", url: "https://www.vrt.be/vrtnws/nl/2025/05/13/mechelen-slimme-camera-ai-verkeer-verkeersveiligheid-privacy-mob/" }
+      - gemeente: "Gent (politie)"
+        wat: "De Gentse politie gebruikt geen AI om camerabeelden van sluikstort te verwerken. Ze verwacht wel dat AI later kan helpen om beelden sneller te bekijken."
+        status: bewust-niet
+        sinds: "antwoord op een raadsvraag, april 2025"
+        bronnen:
+          - { naam: "Stad Gent, antwoord op een mondelinge vraag over technologie tegen sluikstort (april 2025)", url: "https://raadpleegomgeving.stad.gent/document/680b2768ad7d022ab589fee4" }
+
+  - slug: archief
+    naam: "Archief en erfgoed"
+    kort: "Oude documenten sneller doorzoekbaar maken, met tekstherkenning en automatische transcriptie."
+    voorbeelden:
+      - gemeente: "Gent (Archief Gent)"
+        wat: "Op een deel van de collectie past het archief al AI toe. Voor handschrift nog niet. Het archiefsysteem kan koppelen met Transkribus, een dienst die handschrift omzet in tekst, maar Archief Gent kocht die koppeling nog niet. Het wil eerst weten hoe goed de modellen werken op de eigen collectie, en er is nog geen e-depot om de beelden in te bewaren. Een nieuwe beeldbank met tekstherkenning volgt eind 2026."
+        status: bewust-niet
+        sinds: "antwoord op een raadsvraag, april 2026"
+        bronnen:
+          - { naam: "Stad Gent, antwoord op een mondelinge vraag over AI in het stadsarchief (commissie, 15 april 2026)", url: "https://raadpleegomgeving.stad.gent/document/69e0a5541589e27b5ffbb5ca" }
+
+  - slug: inwoners-helpen
+    naam: "Inwoners helpen met AI"
+    kort: "Niet AI in de dienstverlening, maar inwoners leren ermee omgaan."
+    voorbeelden:
+      - gemeente: Gent
+        wat: "Inwoners kunnen met digitale vragen, ook over AI, terecht in 35 Gentse digipunten. De digihelpers krijgen daarvoor een opleiding over AI."
+        status: in-gebruik
+        sinds: "maart 2025 (antwoord op een raadsvraag)"
+        bronnen:
+          - { naam: "Stad Gent, antwoord op een raadsvraag over AI en opleiding (maart 2025)", url: "https://raadpleegomgeving.stad.gent/document/67d42d8d3874474f7dfe5ab2" }

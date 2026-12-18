@@ -23,6 +23,7 @@ export type Wegwijs = {
   licentie: string;
   taal: string;
   verwijsAls: string;
+  aanvragen?: string;
   bijOns?: { tekst: string; href: string };
   laatstGecontroleerd: string;
   status: string;
@@ -47,6 +48,7 @@ export const SOORT_LABELS: Record<string, string> = {
   onderzoek: "Onderzoek",
   evenement: "Evenement",
   hulp: "Hulplijn",
+  steun: "Steunmaatregel",
 };
 
 export const TAAL_LABELS: Record<string, string> = { nl: "Nederlands", en: "Engels", "nl en en": "Nederlands en Engels" };
@@ -76,6 +78,8 @@ export function alleWegwijzers(): Wegwijs[] {
         if (!g) throw new Error(`wegwijzer.yaml: onbekende doelgroep "${d}" bij ${slug}`);
         return g.slug;
       });
+      if (!SOORT_LABELS[String(w.soort)]) throw new Error(`wegwijzer.yaml: onbekende soort "${w.soort}" bij ${slug}`);
+      if (String(w.soort) === "steun" && !w.aanvragen) throw new Error(`wegwijzer.yaml: steunmaatregel ${slug} zonder aanvragen`);
       if (!INGANG_LABELS[w.ingang as Ingang]) throw new Error(`wegwijzer.yaml: onbekende ingang "${w.ingang}" bij ${slug}`);
       return {
         slug,
@@ -93,6 +97,7 @@ export function alleWegwijzers(): Wegwijs[] {
         licentie: String(w.licentie ?? "niet vermeld"),
         taal: String(w.taal ?? "nl"),
         verwijsAls: String(w.verwijs_als ?? ""),
+        aanvragen: w.aanvragen ? String(w.aanvragen).trim() : undefined,
         bijOns: w.bij_ons ? { tekst: String(w.bij_ons.tekst), href: String(w.bij_ons.href) } : undefined,
         laatstGecontroleerd: datumTekst(w.laatstGecontroleerd),
         status: String(w.status),
