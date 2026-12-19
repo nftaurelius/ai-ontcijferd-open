@@ -1,0 +1,146 @@
+[
+  {
+    "ernst": "belangrijk",
+    "passage": "**Status:** Eén bron",
+    "probleem": "Bij geen enkel hoofdonderwerp staat een hype-meter. Daardoor ontbreekt de verplichte afweging tussen aandacht en verwachte impact voor Vlaanderen.",
+    "voorstel": "Voeg per hoofdonderwerp één toegestane stand toe, met één zin uitleg. De numerieke triagescores zijn geen vervanging voor die afweging."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "Het artikel zegt niet welke toepassingen of leveranciers worden getest.",
+    "probleem": "Bruxelles Today beschrijft wel degelijk twee toepassingen: aangepaste papieren oefeningen en een afgeschermde digitale leeromgeving. Alleen productnamen en leveranciers ontbreken.",
+    "voorstel": "Beperk deze kanttekening tot het ontbreken van productnamen en leveranciers."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "SD Worx: AI remt aanwervingen bij kmo's, ontslagen blijven uit",
+    "probleem": "De kop maakt van verwachtingen vastgestelde gevolgen en van weinig aanwijzingen voor grootschalige ontslagen een absolute afwezigheid van ontslagen. Business AM meldt dat 94 procent geen invloed op ontslagen verwacht.",
+    "voorstel": "Maak in de kop duidelijk dat het om verwachtingen van bevraagde kmo's gaat. Gebruik de 94 procent in de tekst om de ontslagclaim correct te onderbouwen."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Uit een bevraging van SD Worx bij 413 Belgische kmo's blijkt dat AI vooral de productiviteit verhoogt.",
+    "probleem": "De bevraging meet gerapporteerde productiviteitswinst, geen aangetoond causaal effect van AI. De latere kanttekening herstelt de stellige openingszin niet volledig.",
+    "voorstel": "Benoem meteen dat bedrijven zelf een productiviteitsstijging rapporteren."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "Het artikel noemt geen periode of precieze vraagstelling.",
+    "probleem": "Voor het veldwerk ontbreekt inderdaad een periode, maar Business AM noemt wel een termijn: bedrijven met productiviteitswinst willen binnen een jaar meer output realiseren.",
+    "voorstel": "Specificeer dat de afnameperiode van de bevraging ontbreekt. Behoud de termijn van één jaar bij de groeiplannen."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "wie in ICT of consultancy werkt, merkt het eerst, en dan vooral aan minder openstaande vacatures en niet aan ontslagen.",
+    "probleem": "De bron toont geen volgorde in de tijd en meet geen openstaande vacatures. De sectorpercentages gaan over verwachte dalingen van nieuwe aanwervingen.",
+    "voorstel": "Beperk de conclusie tot de hogere aandelen bedrijven in deze sectoren die minder aanwervingen verwachten."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "de meeste bevraagde kmo's gebruiken AI om met dezelfde mensen meer te doen.",
+    "probleem": "De 84 procent betreft alleen bedrijven die productiviteitswinst zien, niet alle bevraagde kmo's. Bovendien gaat het om een doel voor het komende jaar, niet noodzakelijk om huidig gebruik.",
+    "voorstel": "Behoud zowel de deelgroep als het karakter van een voornemen."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Andere AI-toepassingen, zoals financiële modellen of fraudedetectie, blijven buiten schot.",
+    "probleem": "Anthropic zegt dat werk aan modellen buiten taalmodellen niet wordt geviseerd. Het garandeert niet dat zulke werkzaamheden nooit worden geblokkeerd en waarschuwt expliciet voor onterechte blokkades.",
+    "voorstel": "Maak onderscheid tussen niet bedoeld zijn als doelwit en gegarandeerd ongemoeid blijven. Benoem bovendien dat de uitzondering over werk aan andere modeltypen gaat."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "Bij de beslissingen die onderzoekers zelf het belangrijkst vonden, wist 51 procent van hen achteraf juist wat de agent had gedaan.",
+    "probleem": "OpenAI rapporteert 51 procent correcte antwoorden op meerkeuzevragen over die beslissingen. Dat is niet hetzelfde als 51 procent van de onderzoekers.",
+    "voorstel": "Gebruik correcte antwoorden als teleenheid en vermeld dat het om een meerkeuzetest gaat. De test meet herkenning achteraf, niet rechtstreeks toezicht tijdens het werk."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "gemeten met een classificatiemodel op 150.000 gesprekken.",
+    "probleem": "OpenAI spreekt over 150.000 interne contextvensters, niet over 150.000 afzonderlijke gesprekken. Ook lijkt deze zin de meerkeuzetest onder dezelfde meetmethode te scharen.",
+    "voorstel": "Gebruik de juiste analyse-eenheid en leg die kort uit. Scheid de classificatie van ontwerpbeslissingen van de meerkeuzetest bij onderzoekers."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Het aantal ontwerpbeslissingen van Codex steeg tussen april en november 16 keer, bij een verkeer dat 8 keer toenam.",
+    "probleem": "OpenAI sluit bulkwerkstromen uit bij deze vergelijking. Die afbakening ontbreekt. Ook is 'verkeer' voor de lezer onduidelijk.",
+    "voorstel": "Vermeld de uitsluiting van bulkwerkstromen en verduidelijk welke gebruiksmaat wordt vergeleken, zonder een niet-gedefinieerde eenheid in te vullen."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "OpenAI zegt dat de meeste beslissingen de kern van een studie niet wijzigen, maar geeft twee voorbeelden die dat wel deden",
+    "probleem": "OpenAI beschrijft twee ingrijpendere wijzigingen die kostbaar konden zijn om terug te draaien. Het stelt niet vast dat die daadwerkelijk de kernbevindingen van de studies veranderden.",
+    "voorstel": "Beschrijf de voorbeelden als ingrijpende, ongemelde wijzigingen. Schrijf geen bewezen effect op de onderzoeksuitkomsten toe."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "wie taken uitbesteedt aan een AI-agent, doet er goed aan te vragen dat die meldt welke keuzes hij maakte.",
+    "probleem": "De analyse mist de expliciete tegenstem uit hetzelfde OpenAI-bericht: medewerkers met beslissingsverantwoordelijkheid zeggen dat agenten ook kunnen helpen relevante informatie te verzamelen en toezicht te ondersteunen.",
+    "voorstel": "Neem die bevinding kort op, met het voorbehoud dat dit ervaringen van OpenAI-medewerkers zijn en geen onafhankelijk aangetoond effect."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "mits je de betaalde versie hebt of de lichtere gratis variant aanvaardt.",
+    "probleem": "OpenAI bevestigt live video en schermdeling op iOS en Android voor de genoemde betaalde abonnementen. Het bericht noemt Quip voor Free en Go, maar bevestigt daarvoor geen live video.",
+    "voorstel": "Schrap de suggestie dat de gratis variant deze cameratoepassing ondersteunt. Benoem de bevestigde abonnementen en mobiele platformen."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "je kunt je camera op een afwasmachine of een bord richten en stap voor stap uitleg krijgen",
+    "probleem": "Dit presenteert een gebruiksbelofte als vaststaand resultaat. De voorbeelden komen uitsluitend van OpenAI en zijn niet onafhankelijk getoetst.",
+    "voorstel": "Schrijf deze mogelijkheden expliciet toe aan de maker, ook in het blok 'Voor wie'."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "het betekent ook dat je beelden van je omgeving naar een bedrijf stuurt.",
+    "probleem": "Het OpenAI-bericht beschrijft verwerking van videobeelden, maar specificeert hier niet waar die verwerking gebeurt of hoe de beelden worden doorgestuurd. De concrete uitspraak over de gegevensstroom heeft geen onderbouwing.",
+    "voorstel": "Onderbouw dit met toegankelijke technische of privacydocumentatie. Beperk de tekst anders tot wat OpenAI wel vermeldt over cameratoegang en beeldverwerking."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Google brengt Gemini Helium uit: sneller en goedkoper dan voorganger",
+    "probleem": "De kop presenteert Googles prestatieclaim als feit. De kosten- en snelheidsvoordelen hangen bovendien samen met specifieke instellingen en tests.",
+    "voorstel": "Schrijf de vergelijking in de kop toe aan Google en vermijd een onvoorwaardelijke claim over alle toepassingen."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Zo scoort Helium 55 op de Artificial Analysis Intelligence Index (Gemini Hydrogen: 50) en 52,0 procent op AutomationBench, dat meerstapswerkflows voor bedrijven meet. Het haalt 64,7 procent op HLE-Diamond, een test voor redeneren over meerdere vakgebieden.",
+    "probleem": "De testversies en relevante instellingen ontbreken. Google noemt Intelligence Index v5.1 en AutomationBench v1.5; de scores 55 en 64,7 procent gelden bij xhigh. Voor de Intelligence Index ontbreekt bovendien wat de test meet.",
+    "voorstel": "Vermeld versies en instellingen. Leg per score uit wat wordt getest en wat er niet uit volgt. Laat de indexscore weg zolang de betekenis ervan niet met een bron kan worden toegelicht."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Interne coderesultaten, zoals 20 tot 30 procent lagere geschatte kosten, zijn niet onafhankelijk herhaald.",
+    "probleem": "De vergelijkingsbasis en instelling ontbreken: Google vergelijkt met Hydrogen bij de instelling medium in interne praktijktests voor programmeren. Ook blijkt uit het ontbreken van een onafhankelijke bron niet dat nergens een herhaling bestaat.",
+    "voorstel": "Vermeld Hydrogen, de instelling en de testcontext. Zeg dat Google hier geen onafhankelijke bevestiging voor geeft."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "**Status:** Volgens de maker",
+    "probleem": "Bij GPT-Live-1.2 en Gemini Helium maakt dit label wel duidelijk van wie de claims komen, maar niet expliciet dat de kernclaims slechts één bron hebben. Bij Anthropic en het OpenAI-onderzoek wordt het ontbreken van onafhankelijke toetsing wel genoemd.",
+    "voorstel": "Maak ook bij beide productintroducties expliciet dat onafhankelijke bevestiging ontbreekt."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "31 scoort op zijn index en het beste open model onder 50 miljard parameters is",
+    "probleem": "De radar noemt niet wat de index meet en wat de score niet aantoont. 'Het beste open model' maakt van de hoogste score op één index een algemeen kwaliteitsoordeel.",
+    "voorstel": "Beperk de rangschikking tot deze index, licht de meetgrenzen toe en behoud de preciezere bronterm 'open-weights', met uitleg dat de modelgewichten beschikbaar zijn."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "AI-bedrijven waren volgens het State of Belgian Tech Report 2026 vorig jaar goed voor 67 procent van de Belgische tech-investeringen",
+    "probleem": "De tekst suggereert rechtstreekse raadpleging van het rapport. De herleidbare informatie komt hier van @EUECONOMICS, dat naar De Tijd verwijst. De link maakt die bronketen niet zichtbaar.",
+    "voorstel": "Controleer en link het oorspronkelijke rapport, of beperk het bericht tot de kop van De Tijd als signaal. Schrijf de gedetailleerde claim niet rechtstreeks aan een ongecontroleerd rapport toe."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "vergelijk eerst op je eigen documenten voor je overstapt, want de benchmarks zeggen weinig over jouw werk.",
+    "probleem": "De Vlaamse vertaalslag bij de internationale onderwerpen blijft grotendeels algemeen productadvies. Er staat geen concreet, als hypothetisch herkenbaar voorbeeld uit een Vlaamse zaak, gemeente of organisatie.",
+    "voorstel": "Maak de relevantie concreet met een duidelijk hypothetische lokale taak. Koppel die aan de genoemde onzekerheden, zoals ontbrekende informatie over Nederlands, zonder lokale prestaties te suggereren."
+  },
+  {
+    "ernst": "klein",
+    "passage": "Het contextvenster is 1 miljoen tokens.",
+    "probleem": "Contextvenster wordt niet uitgelegd. Ook API, benchmark, multimodale data, distillatie en parameters verschijnen elders zonder uitleg bij het eerste gebruik.",
+    "voorstel": "Leg elk vakwoord bij de eerste vermelding kort uit of vervang het door gewone taal."
+  }
+]

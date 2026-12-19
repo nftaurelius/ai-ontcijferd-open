@@ -1,0 +1,122 @@
+[
+  {
+    "passage": "Status: Eén bron (hype-meter ontbreekt)",
+    "beslissing": "verwerkt",
+    "toelichting": "Bij elk hoofdonderwerp is één toegestane stand met één zin uitleg toegevoegd."
+  },
+  {
+    "passage": "Het artikel zegt niet welke toepassingen of leveranciers worden getest.",
+    "beslissing": "verwerkt",
+    "toelichting": "Beperkt tot het ontbreken van productnamen en leveranciers."
+  },
+  {
+    "passage": "SD Worx: AI remt aanwervingen bij kmo's, ontslagen blijven uit",
+    "beslissing": "verwerkt",
+    "toelichting": "Kop spreekt nu over meldingen en verwachtingen; de 94 procent staat in de tekst."
+  },
+  {
+    "passage": "Uit een bevraging van SD Worx bij 413 Belgische kmo's blijkt dat AI vooral de productiviteit verhoogt.",
+    "beslissing": "verwerkt",
+    "toelichting": "Nu geformuleerd als door bedrijven zelf gerapporteerde productiviteitsstijging."
+  },
+  {
+    "passage": "Het artikel noemt geen periode of precieze vraagstelling.",
+    "beslissing": "verwerkt",
+    "toelichting": "Beperkt tot de afnameperiode en vraagstelling; de termijn van een jaar bij de groeiplannen is behouden."
+  },
+  {
+    "passage": "wie in ICT of consultancy werkt, merkt het eerst, en dan vooral aan minder openstaande vacatures",
+    "beslissing": "verwerkt",
+    "toelichting": "Conclusie beperkt tot het hogere aandeel bedrijven dat minder aanwervingen verwacht."
+  },
+  {
+    "passage": "de meeste bevraagde kmo's gebruiken AI om met dezelfde mensen meer te doen.",
+    "beslissing": "verwerkt",
+    "toelichting": "Deelgroep (bedrijven met productiviteitswinst) en voornemen voor het komende jaar zijn expliciet gemaakt."
+  },
+  {
+    "passage": "Andere AI-toepassingen, zoals financiële modellen of fraudedetectie, blijven buiten schot.",
+    "beslissing": "verwerkt",
+    "toelichting": "Onderscheid gemaakt tussen niet bedoeld als doelwit en gegarandeerd ongemoeid."
+  },
+  {
+    "passage": "wist 51 procent van hen achteraf juist wat de agent had gedaan",
+    "beslissing": "verwerkt",
+    "toelichting": "Teleenheid is nu correcte antwoorden op een meerkeuzetest, met vermelding wat die meet."
+  },
+  {
+    "passage": "gemeten met een classificatiemodel op 150.000 gesprekken",
+    "beslissing": "verwerkt",
+    "toelichting": "Aangepast naar contextvensters en de twee metingen gescheiden."
+  },
+  {
+    "passage": "Het aantal ontwerpbeslissingen van Codex steeg tussen april en november 16 keer, bij een verkeer dat 8 keer toenam.",
+    "beslissing": "verwerkt",
+    "toelichting": "Uitsluiting van bulkwerkstromen toegevoegd en verkeer toegelicht zonder het te definiëren; de bron geeft geen definitie."
+  },
+  {
+    "passage": "OpenAI zegt dat de meeste beslissingen de kern van een studie niet wijzigen, maar geeft twee voorbeelden die dat wel deden",
+    "beslissing": "verwerkt",
+    "toelichting": "Voorbeelden beschreven als ingrijpende, ongemelde wijzigingen zonder bewezen effect."
+  },
+  {
+    "passage": "wie taken uitbesteedt aan een AI-agent, doet er goed aan te vragen dat die meldt welke keuzes hij maakte.",
+    "beslissing": "verwerkt",
+    "toelichting": "Tegenstem van OpenAI-medewerkers opgenomen met voorbehoud."
+  },
+  {
+    "passage": "mits je de betaalde versie hebt of de lichtere gratis variant aanvaardt.",
+    "beslissing": "verwerkt",
+    "toelichting": "Suggestie dat gratis live video heeft is geschrapt; betaalde abonnementen en iOS/Android benoemd."
+  },
+  {
+    "passage": "je kunt je camera op een afwasmachine of een bord richten en stap voor stap uitleg krijgen",
+    "beslissing": "verwerkt",
+    "toelichting": "Toegeschreven aan OpenAI en als niet onafhankelijk getest aangeduid."
+  },
+  {
+    "passage": "het betekent ook dat je beelden van je omgeving naar een bedrijf stuurt.",
+    "beslissing": "verwerkt",
+    "toelichting": "Beperkt tot wat OpenAI vermeldt over beeldverwerking; geen claim over gegevensstroom meer."
+  },
+  {
+    "passage": "Google brengt Gemini Helium uit: sneller en goedkoper dan voorganger",
+    "beslissing": "verwerkt",
+    "toelichting": "Kop schrijft de vergelijking toe aan Google."
+  },
+  {
+    "passage": "Zo scoort Helium 55 op de Artificial Analysis Intelligence Index ... 64,7 procent op HLE-Diamond",
+    "beslissing": "verwerkt",
+    "toelichting": "Versie en instelling vermeld, indexscore weggelaten omdat de bron niet toelicht wat die meet, en beperkingen per test toegelicht."
+  },
+  {
+    "passage": "Interne coderesultaten, zoals 20 tot 30 procent lagere geschatte kosten, zijn niet onafhankelijk herhaald.",
+    "beslissing": "verwerkt",
+    "toelichting": "Vergelijking met Hydrogen, instelling medium en testcontext toegevoegd; er is geen onafhankelijke bevestiging door Google gegeven."
+  },
+  {
+    "passage": "Status: Volgens de maker",
+    "beslissing": "verwerkt",
+    "toelichting": "Bij GPT-Live-1.2 en Helium staat nu dat onafhankelijke bevestiging ontbreekt."
+  },
+  {
+    "passage": "31 scoort op zijn index en het beste open model onder 50 miljard parameters is",
+    "beslissing": "verwerkt",
+    "toelichting": "Rangschikking beperkt tot die index, meetgrenzen genoemd en open-weights uitgelegd."
+  },
+  {
+    "passage": "AI-bedrijven waren volgens het State of Belgian Tech Report 2026 vorig jaar goed voor 67 procent van de Belgische tech-investeringen",
+    "beslissing": "verwerkt",
+    "toelichting": "Detailclaim geschrapt omdat de bron een X-post is; NAKIJKEN-commentaar toegevoegd voor de eindredactie."
+  },
+  {
+    "passage": "vergelijk eerst op je eigen documenten voor je overstapt, want de benchmarks zeggen weinig over jouw werk.",
+    "beslissing": "verwerkt",
+    "toelichting": "Concreet hypothetisch voorbeeld van een Vlaams boekhoudkantoor toegevoegd, gekoppeld aan de onzekerheid over Nederlands."
+  },
+  {
+    "passage": "Het contextvenster is 1 miljoen tokens.",
+    "beslissing": "verwerkt",
+    "toelichting": "Contextvenster, API, benchmarks, multimodale data, distillatie, parameters en contextvensters kort uitgelegd; alleen parameters zijn niet apart uitgelegd omdat de bron er geen uitleg voor biedt."
+  }
+]
