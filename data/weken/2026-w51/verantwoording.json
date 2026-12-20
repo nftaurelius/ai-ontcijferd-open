@@ -1,0 +1,102 @@
+[
+  {
+    "passage": "deelnemers aan de AI Check van VRT NWS haalden gemiddeld 7,1 op 12",
+    "beslissing": "verwerkt",
+    "toelichting": "De publicatiedatum van 11 december staat nu in het weekoverzicht en de sectie, met een NAKIJKEN-opmerking om het onderwerp eventueel te schrappen."
+  },
+  {
+    "passage": "zelfs duidelijke beelden en geluiden moeilijk te beoordelen zijn",
+    "beslissing": "verwerkt",
+    "toelichting": "De hype-meteruitleg verwijst nu naar de moeite met sommige voorbeelden in deze test, zonder 'duidelijk'."
+  },
+  {
+    "passage": "Het is dus geen representatieve steekproef van Vlaanderen.",
+    "beslissing": "verwerkt",
+    "toelichting": "Vervangen door: representativiteit is op basis van VRT's publicatie niet vast te stellen; 'vrijwillig' is geschrapt."
+  },
+  {
+    "passage": "Dat beperkt het risico, maar het is een claim van de politie zelf.",
+    "beslissing": "verwerkt",
+    "toelichting": "Nu geschreven als veiligheidsmaatregel volgens de politie, zonder onafhankelijke vaststelling door VRT van minder fouten."
+  },
+  {
+    "passage": "Die ziet je scherm en klikt, typt en navigeert in je programma's, op commando via stem of tekst.",
+    "beslissing": "verwerkt",
+    "toelichting": "Werking, beschikbaarheid, Windows-planning en privacy zijn nu toegeschreven aan OpenAI."
+  },
+  {
+    "passage": "Business Premium komt neer op 5 uur per week.",
+    "beslissing": "verwerkt",
+    "toelichting": "Voorwaarde toegevoegd: maximaal ongeveer 5 uur als je je volledige beschikbare gebruiksruimte aan Skydive besteedt, volgens OpenAI."
+  },
+  {
+    "passage": "De kop klopt niet helemaal met de eigen cijfers.",
+    "beslissing": "verwerkt",
+    "toelichting": "Herschreven naar het onderscheid tussen reactietijd per stap (17 en 26 keer) en volledige taken (ruim 5 keer), zonder te zeggen dat de cijfers elkaar tegenspreken."
+  },
+  {
+    "passage": "Een onafhankelijke test is er niet.",
+    "beslissing": "verwerkt",
+    "toelichting": "Overal beperkt tot wat dit stuk niet heeft bevestigd of opgenomen, bij Skydive, VRT en het sollicitatiepaper."
+  },
+  {
+    "passage": "De auteurs tonen dat de shortlist slechter kan uitvallen dan een willekeurige selectie",
+    "beslissing": "verwerkt",
+    "toelichting": "Nu: volgens het model kan de uiteindelijke selectie slechter uitvallen dan bij een willekeurige shortlist, onder de beschreven voorwaarden."
+  },
+  {
+    "passage": "HR-afdelingen, uitzendkantoren en andere organisaties die sollicitaties screenen, meten een tool vaak aan hoe goed die de recruiter nabootst.",
+    "beslissing": "verwerkt",
+    "toelichting": "Voorwaardelijk gemaakt: relevant voor wie zo'n tool gebruikt; 'vaak' wordt toegeschreven aan de auteurs, niet aan Vlaamse praktijk."
+  },
+  {
+    "passage": "Het onderzoek krijgt weinig aandacht",
+    "beslissing": "verwerkt",
+    "toelichting": "Beide aandachtsclaims geschrapt; sollicitatieonderzoek van Onderschat naar Terecht, met uitleg zonder aandachtsclaim."
+  },
+  {
+    "passage": "audits (onafhankelijke controles)",
+    "beslissing": "verwerkt",
+    "toelichting": "Audits nu uitgelegd als systematische controles, zonder onafhankelijkheid."
+  },
+  {
+    "passage": "Dan is de geschatte kans dat screening de kwaliteit verlaagt gemiddeld 26 procent.",
+    "beslissing": "verwerkt",
+    "toelichting": "Vergelijking met willekeurige shortlist herhaald en de kanttekening over afzonderlijk goede voorspellers toegevoegd."
+  },
+  {
+    "passage": "Wat de auteurs niet vermelden: uit welk bedrijf of land de gegevens komen",
+    "beslissing": "verwerkt",
+    "toelichting": "Beperkt tot de samenvatting, met een NAKIJKEN-opmerking om de volledige studie na te lezen."
+  },
+  {
+    "passage": "zelfs experts zijn het oneens over wat die vraagt",
+    "beslissing": "verwerkt",
+    "toelichting": "Kop en tekst spreken nu van 'twee beoordelaars' en 'matig eens'; 'experts' en 'getrainde beoordelaars' zijn geschrapt."
+  },
+  {
+    "passage": "Twee menselijke beoordelaars kwamen maar matig overeen (κ = 0,48).",
+    "beslissing": "verwerkt",
+    "toelichting": "Beperkingen toegevoegd bij de uitkomst: feedback zonder essays gezien, elk bericht eindigde met een verzoek, en dit is betrokken op de Vlaamse toepassing."
+  },
+  {
+    "passage": "Onderzoekers codeerden 500 door AI geschreven feedbackberichten",
+    "beslissing": "verwerkt",
+    "toelichting": "Onderscheid gemaakt tussen de 500 berichten en de beoordelaarsvergelijking; de omvang van de dubbel beoordeelde set staat als onbekend, met NAKIJKEN."
+  },
+  {
+    "passage": "Het betrouwbaarheidsinterval (0,33 tot 0,63), de marge waarbinnen de echte waarde waarschijnlijk ligt, is breed.",
+    "beslissing": "verwerkt",
+    "toelichting": "95% toegevoegd en uitleg omgezet naar statistische onzekerheid rond de geschatte overeenstemming; 'matig' is nu toegeschreven aan de auteurs."
+  },
+  {
+    "passage": "De essays zijn Amerikaans en Engelstalig, geen Nederlandstalige.",
+    "beslissing": "verwerkt",
+    "toelichting": "Land- en taalclaims geschrapt, 'grade 6–12' behouden zonder Vlaamse gelijkstelling, en een NAKIJKEN-opmerking toegevoegd."
+  },
+  {
+    "passage": "Dit paper laat zien dat die beoordeling lastig is, ook voor getrainde beoordelaars.",
+    "beslissing": "verwerkt",
+    "toelichting": "Vervangen door een voorwaardelijk voorbeeld van een leerkracht met een 'voeg een voorbeeld toe'-verzoek, los van gemeten leerwinst."
+  }
+]

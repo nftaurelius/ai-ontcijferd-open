@@ -1,0 +1,42 @@
+[
+  {
+    "term": "hallucineren",
+    "uitleg_leek": "Een chatbot die informatie verzint die geloofwaardig klinkt maar niet klopt.",
+    "voorbeeld": "Een chatbot van een gemeente noemt openingsuren die nergens op de website staan."
+  },
+  {
+    "term": "benchmark",
+    "uitleg_leek": "Een vaste test waarmee je AI-systemen op dezelfde taken met elkaar vergelijkt.",
+    "voorbeeld": "OpenAI testte Skydive op OSWorld 2.1, een reeks taken in desktopsoftware."
+  },
+  {
+    "term": "arXiv",
+    "uitleg_leek": "Een openbaar platform waar onderzoekers papers delen, vaak voordat vakgenoten ze hebben beoordeeld.",
+    "voorbeeld": "De studie over AI-screening van sollicitanten staat op arXiv."
+  },
+  {
+    "term": "proxy",
+    "uitleg_leek": "Een vervangende maatstaf die je gebruikt omdat je het eigenlijke doel niet direct kunt meten.",
+    "voorbeeld": "Een screeningtool leert van eerdere keuzes van recruiters in plaats van van de echte geschiktheid van kandidaten."
+  },
+  {
+    "term": "ankerbias",
+    "uitleg_leek": "De neiging om latere oordelen te laten sturen door de eerste indruk of het eerste getal.",
+    "voorbeeld": "Een recruiter die een kandidaat bovenaan de AI-lijst ziet, beoordeelt die positiever."
+  },
+  {
+    "term": "kappa (κ)",
+    "uitleg_leek": "Een maat voor hoeveel twee beoordelaars overeenkomen, na correctie voor toeval. Rond 0,5 is matig.",
+    "voorbeeld": "Twee leerkrachten die dezelfde AI-feedback beoordelen, scoorden κ = 0,48."
+  },
+  {
+    "term": "ICAP-raamwerk",
+    "uitleg_leek": "Een kader uit het onderwijsonderzoek dat leeractiviteiten indeelt naar hoeveel denkwerk ze van de leerling vragen.",
+    "voorbeeld": "Een tekst overschrijven vraagt minder denkwerk dan zelf een voorbeeld bedenken."
+  },
+  {
+    "term": "prebunken",
+    "uitleg_leek": "Mensen vooraf trainen om nepberichten te herkennen, in plaats van ze achteraf te weerleggen.",
+    "voorbeeld": "Een klas oefent met de AI Check voordat ze een nepfilmpje op sociale media tegenkomt."
+  }
+]

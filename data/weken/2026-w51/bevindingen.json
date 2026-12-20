@@ -1,0 +1,122 @@
+[
+  {
+    "ernst": "belangrijk",
+    "passage": "deelnemers aan de AI Check van VRT NWS haalden gemiddeld 7,1 op 12",
+    "probleem": "Dit resultaat staat onder het weekoverzicht voor 12–18 december, maar het VRT-artikel dateert van 11 december. Zonder datum lijkt dit een ontwikkeling uit de verslagweek.",
+    "voorstel": "Vermeld dat VRT deze resultaten op 11 december publiceerde en presenteer ze als achtergrond, of haal het onderwerp uit het weekoverzicht."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "zelfs duidelijke beelden en geluiden moeilijk te beoordelen zijn",
+    "probleem": "VRT noemt de beelden en geluiden niet 'duidelijk'. De testresultaten onderbouwen ook geen algemene uitspraak over de herkenbaarheid van duidelijke beelden.",
+    "voorstel": "Beperk de uitleg bij de hype-meter tot de moeite die deelnemers hadden met bepaalde voorbeelden uit deze test."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Het is dus geen representatieve steekproef van Vlaanderen.",
+    "probleem": "Het ontbreken van informatie over de methode bewijst niet dat de steekproef niet representatief is. Ook de expliciete kwalificatie 'vrijwillige deelnemers' wordt niet toegelicht door VRT. De bron geeft bovendien wel enige informatie over de leeftijdsgroepen.",
+    "voorstel": "Zeg dat de representativiteit niet vast te stellen is op basis van de methodologische informatie die VRT publiceert."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Dat beperkt het risico, maar het is een claim van de politie zelf.",
+    "probleem": "De eerste zinshelft bevestigt risicobeperking voordat die als claim wordt gerelativeerd. De bron bevat geen test waaruit blijkt dat uitsluitend de eigen website gebruiken Nico minder fouten laat maken.",
+    "voorstel": "Schrijf dat de politie deze bronbeperking als veiligheidsmaatregel presenteert en dat VRT niet onafhankelijk vaststelt of Nico daardoor minder fouten maakt."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Die ziet je scherm en klikt, typt en navigeert in je programma's, op commando via stem of tekst.",
+    "probleem": "Deze productmogelijkheden worden als vaststaande feiten beschreven. De enige bron is OpenAI; 'volgens de maker' staat pas bij de daaropvolgende snelheidsclaim. Ook beschikbaarheid, limieten en stopmogelijkheden worden verderop zonder duidelijke toeschrijving gepresenteerd.",
+    "voorstel": "Maak bij de introductie duidelijk dat de beschreven werking en het aanbod volgens OpenAI gelden. Trek die toeschrijving door naar de praktische productinformatie."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "Business Premium komt neer op 5 uur per week.",
+    "probleem": "OpenAI noemt vijf uur uitsluitend wanneer de volledige gedeelde gebruiksruimte aan Skydive wordt besteed. De tekst laat die voorwaarde weg en suggereert een afzonderlijk tegoed van vijf uur.",
+    "voorstel": "Vermeld dat volgens OpenAI maximaal ongeveer vijf uur mogelijk is als je je volledige beschikbare gebruiksruimte aan Skydive besteedt."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "De kop klopt niet helemaal met de eigen cijfers.",
+    "probleem": "Dit oordeel gaat verder dan de cijfers toelaten. De claim van meer dan tien keer sneller is verenigbaar met de gemelde reactietijden van 17 en 26 keer sneller. Het probleem is dat de brede formulering reactietijd en volledige taakduur onvoldoende onderscheidt, niet dat de cijfers elkaar noodzakelijk tegenspreken.",
+    "voorstel": "Bekritiseer het ontbreken van een duidelijke maatstaf: de claim geldt niet voor de gemeten duur van volledige taken, waarvoor OpenAI ruim vijf keer sneller rapporteert."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "Een onafhankelijke test is er niet.",
+    "probleem": "De OpenAI-publicatie toont niet aan dat nergens een onafhankelijke test bestaat. Dezelfde te stellige afwezigheidsclaim staat bij de VRT-test en het sollicitatieonderzoek.",
+    "voorstel": "Beperk de uitspraak tot de onderbouwing van het artikel: de genoemde resultaten zijn hier niet met een onafhankelijke bron bevestigd."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "De auteurs tonen dat de shortlist slechter kan uitvallen dan een willekeurige selectie",
+    "probleem": "Het onderzoek gaat over de verwachte kwaliteit van de uiteindelijk geselecteerde kandidaten na beide stappen. Het toont niet specifiek aan dat de shortlist zelf slechter is. Bovendien betreft het resultaat een analytisch model, geen algemene praktijkvaststelling.",
+    "voorstel": "Benoem dat volgens het model de uiteindelijke selectie slechter kan uitvallen dan bij een willekeurige voorselectie, onder de beschreven voorwaarden."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "HR-afdelingen, uitzendkantoren en andere organisaties die sollicitaties screenen, meten een tool vaak aan hoe goed die de recruiter nabootst.",
+    "probleem": "Onder de Vlaamse vertaalslag wordt een algemene beschrijving uit het onderzoek een uitspraak over de praktijk bij Vlaamse organisaties. De bron bevat daarvoor geen lokale gegevens.",
+    "voorstel": "Maak de toepassing voorwaardelijk: dit is relevant voor een Vlaamse organisatie die haar selectietool beoordeelt op overeenstemming met recruiters. Schrijf niet dat dit hier vaak gebeurt."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "Het onderzoek krijgt weinig aandacht",
+    "probleem": "Geen bron onderbouwt hoeveel aandacht dit onderzoek krijgt. Daardoor mist 'Onderschat' een dragende vergelijking tussen aandacht en verwachte Vlaamse impact. Ook 'Het onderzoek krijgt nauwelijks aandacht' bij AI-feedback is niet onderbouwd.",
+    "voorstel": "Schrap beide feitelijke aandachtsclaims of onderbouw ze. Heroverweeg 'Onderschat' voor sollicitaties; 'Terecht' past beter bij een beperkte bespreking van één modelstudie zonder aangetoonde Vlaamse effecten."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "audits (onafhankelijke controles)",
+    "probleem": "Het onderzoeksabstract spreekt over monitoring en auditing, maar stelt niet dat die controles onafhankelijk moeten zijn. De uitleg voegt een eigenschap toe die niet uit de bron volgt.",
+    "voorstel": "Leg audits hier uit als systematische controles, zonder onafhankelijkheid aan de auteurs toe te schrijven."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Dan is de geschatte kans dat screening de kwaliteit verlaagt gemiddeld 26 procent.",
+    "probleem": "Bij dit getal ontbreekt de expliciete vergelijking met willekeurige voorselectie. Daarnaast ontbreekt een belangrijke kanttekening uit het abstract: het nadeel kan optreden terwijl beide beoordelingsstappen afzonderlijk kandidaatkwaliteit goed voorspellen.",
+    "voorstel": "Herhaal bij de 26 procent de vergelijkingsbasis en voeg toe dat afzonderlijk goede voorspellers samen toch een slechtere uiteindelijke selectie kunnen opleveren."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "Wat de auteurs niet vermelden: uit welk bedrijf of land de gegevens komen",
+    "probleem": "Alleen het abstract en de publicatiegegevens zijn beschikbaar als onderbouwing. Daaruit volgt niet dat de auteurs deze informatie nergens in het volledige onderzoek vermelden.",
+    "voorstel": "Beperk de uitspraak tot het abstract: daarin worden bedrijf en land niet genoemd. Laat de volledige studie redactioneel controleren voordat je een uitspraak over de hele publicatie doet."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "zelfs experts zijn het oneens over wat die vraagt",
+    "probleem": "De bron spreekt over twee menselijke codeerders, niet over experts. Ook de latere kwalificatie 'getrainde beoordelaars' wordt niet expliciet onderbouwd. De kop maakt hun specifieke classificatieverschillen bovendien breder dan het onderzoek rechtvaardigt.",
+    "voorstel": "Gebruik 'beoordelaars' en begrens de conclusie tot het indelen van het gevraagde denkwerk volgens dit beoordelingsschema."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Twee menselijke beoordelaars kwamen maar matig overeen (κ = 0,48).",
+    "probleem": "Een essentiële beperking ontbreekt: de beoordelaars zagen de feedback, maar niet de essays. Verder eindigde elk feedbackbericht met een verzoek, waardoor de indeling in de praktijk vooral tussen Active en Constructive ging. Dat maakt de bevinding smaller dan een algemeen probleem met het beoordelen van AI-feedback.",
+    "voorstel": "Vermeld beide onderzoeksvoorwaarden direct bij de uitkomst en betrek ze bij de Vlaamse interpretatie voor leerkrachten."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Onderzoekers codeerden 500 door AI geschreven feedbackberichten",
+    "probleem": "Samen met de daaropvolgende kappa-score wekt dit de indruk dat alle 500 berichten door beide mensen zijn beoordeeld. Het abstract verduidelijkt die omvang niet; de gerapporteerde groepen van 27 en 73 tellen op tot 100.",
+    "voorstel": "Maak onderscheid tussen de volledige verzameling van 500 berichten en de vergelijking tussen beoordelaars. Controleer de omvang van de dubbel beoordeelde set voordat je beide cijfers met elkaar verbindt."
+  },
+  {
+    "ernst": "klein",
+    "passage": "Het betrouwbaarheidsinterval (0,33 tot 0,63), de marge waarbinnen de echte waarde waarschijnlijk ligt, is breed.",
+    "probleem": "Het betrouwbaarheidsniveau van 95 procent ontbreekt. De uitleg suggereert bovendien rechtstreeks een waarschijnlijkheid voor de echte waarde, terwijl de bron alleen een frequentistisch betrouwbaarheidsinterval rapporteert.",
+    "voorstel": "Vermeld het 95%-betrouwbaarheidsinterval en omschrijf het eenvoudig als een aanduiding van de statistische onzekerheid rond de geschatte overeenstemming."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "De essays zijn Amerikaans en Engelstalig, geen Nederlandstalige.",
+    "probleem": "Het abstract noemt PERSUADE 2.0 en grade 6–12, maar vermeldt land en taal niet expliciet. De aanduiding 'Amerikaans' komt alleen uit de triage; voor 'Engelstalig' ontbreekt hier een controleerbare onderbouwing. '6e tot 12e leerjaar' kan bovendien gelezen worden als een directe Vlaamse onderwijsindeling.",
+    "voorstel": "Controleer land en taal in de studie of datasetdocumentatie. Behoud voorlopig de bronbenaming grade 6–12 zonder een onbevestigde Vlaamse gelijkstelling."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Dit paper laat zien dat die beoordeling lastig is, ook voor getrainde beoordelaars.",
+    "probleem": "De Vlaamse vertaalslag blijft algemeen en verplaatst het resultaat van een specifiek schema naar het beoordelen van werkelijk denkwerk bij leerlingen. De studie meet geen feitelijke leeractiviteit of leerwinst.",
+    "voorstel": "Maak de relevantie concreet als voorwaardelijke toepassing: een leerkracht die feedback laat vragen om een extra voorbeeld, kan niet uit die formulering alleen afleiden welk denkwerk nodig is. Houd dat onderscheid los van gemeten leerwinst."
+  }
+]
