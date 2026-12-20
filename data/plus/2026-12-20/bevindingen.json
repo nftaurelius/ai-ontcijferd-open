@@ -1,0 +1,98 @@
+[
+  {
+    "ernst": "kritiek",
+    "passage": "volgens henzelf sneller en bruikbaarder in het dagelijks gebruik",
+    "probleem": "Deze snelheidsclaim wordt aan beide makers toegeschreven. Google noemt snelheidswinst, maar de OpenAI-bron bevat geen vergelijking waaruit blijkt dat het nieuwe model sneller is.",
+    "voorstel": "Beperk de snelheidsclaim tot Google. Beschrijf bij OpenAI alleen de aangekondigde functies en verbeteringen die de bron noemt."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "het Centrum voor Cybersecurity België (CCB) wijst op de rol van AI bij het verlagen van de drempel",
+    "probleem": "VRT koppelt de lagere technische drempel aan experts en aan uitspraken van Inti De Ceukelaire. De weergegeven CCB-uitspraken onderbouwen deze specifieke toeschrijving niet.",
+    "voorstel": "Schrijf de uitleg over de lagere drempel toe aan de experts die VRT opvoert, niet specifiek aan het CCB."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Cyberaanvallen stapelen zich op en AI verlaagt de drempel voor aanvallers",
+    "probleem": "De kop presenteert het drempelverlagende effect als vastgesteld feit. De tekst nuanceert terecht dat dit een expertinschatting is en dat AI-gebruik bij de genoemde incidenten niet is aangetoond.",
+    "voorstel": "Maak ook in de kop duidelijk dat het om een inschatting van experts gaat."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Ethisch hacker Inti De Ceukelaire zegt zelfs dat de hack bij de recyclageparken het werk was van een tiener uit Frankrijk.",
+    "probleem": "Door de plaatsing na de kanttekening over ontbrekend bewijs, en door 'zelfs', lijkt de leeftijd van de dader een tegenargument voor AI-gebruik. De bron gebruikt dit voorbeeld juist bij de uitleg over een lagere technische drempel. Ze zegt niet of deze tiener AI gebruikte.",
+    "voorstel": "Verwijder de suggestie dat dit voorbeeld AI-gebruik tegenspreekt. Maak duidelijk dat de bron over AI-gebruik bij deze specifieke hack geen uitsluitsel geeft."
+  },
+  {
+    "ernst": "klein",
+    "passage": "De cijfers zijn waarschijnlijk te laag",
+    "probleem": "Dit kan ook slaan op de eerder genoemde aantallen getroffen personen en gestolen rekeningnummers. Het CCB spreekt uitsluitend over onderrapportage van incidenten.",
+    "voorstel": "Benoem expliciet dat het gemelde aantal cyberincidenten volgens het CCB een onderschatting is."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "De operatie richtte zich op Afrika en Latijns-Amerika, niet op Europa.",
+    "probleem": "De bron noemt Afrika en Latijns-Amerika als doelregio's, maar sluit Europa niet expliciet uit. Ze vermeldt bovendien een wereldwijd advertentiebereik.",
+    "voorstel": "Schrap 'niet op Europa'. Beperk de geografische conclusie tot de regio's die de bron noemt."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "Het is de standaard voor betalende ChatGPT-gebruikers; gratis gebruikers krijgen de lichtere variant GPT-Live-1.2 Quip.",
+    "probleem": "De bron maakt geen algemene tweedeling tussen betalende en gratis gebruikers. Ze noemt Plus, Pro, Business en Enterprise voor GPT-Live-1.2, en Free én Go voor Quip. De Go-categorie verdwijnt in het concept. Ook de typering 'lichtere variant' wordt niet expliciet onderbouwd.",
+    "voorstel": "Neem de genoemde abonnementsindeling over en laat 'lichtere' weg tenzij daar een aanvullende bron voor is."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "op 4 van 5 video- en 4 van 5 spraakbenchmarks (standaardtests om modellen te vergelijken) beter scoort dan de rest",
+    "probleem": "Voor video claimt OpenAI een hogere óf gelijke score, niet uitsluitend een hogere. Bovendien gaat de vergelijking over de modellen die OpenAI zelf evalueerde, niet over alle andere modellen.",
+    "voorstel": "Maak onderscheid tussen video en spraak. Vermeld bij video 'hoger of gelijk' en beperk beide vergelijkingen tot de door OpenAI geteste modellen."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Dat heet \"full-duplex\": het model hoeft niet te wachten tot jij uitgesproken bent.",
+    "probleem": "De uitleg laat de belangrijkste vernieuwingscontext weg. Volgens OpenAI kon GPT-Live-1 al tegelijk luisteren en spreken. GPT-Live-1.2 voegt live video toe aan die gelijktijdige verwerking.",
+    "voorstel": "Onderscheid de bestaande gelijktijdige spraakverwerking van de nieuw aangekondigde toevoeging van video."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "maar bedenk dat je dan inhoud van je scherm deelt met OpenAI",
+    "probleem": "De zin volgt op zowel meekijken bij een formulier als bij een defect toestel. Cameragebruik betekent niet automatisch dat je ook je scherm deelt. De bron beschrijft live video en schermdeling als afzonderlijke mogelijkheden.",
+    "voorstel": "Maak onderscheid tussen het delen van camerabeelden en het delen van scherminhoud."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Volgens Google gebruikt het ruim 40% minder uitvoertokens dan voorganger Gemini Hydrogen bij dezelfde score.",
+    "probleem": "De vergelijking mist een relevante voorwaarde: Google noemt Heliums standaardinstelling voor redeneerverwerking en vergelijkt die met Hydrogens hoogste intelligentiescore. Ook blijft onduidelijk wat die score meet. Bij de verderop genoemde kostenbesparing van 20 tot 30% ontbreekt de instelling 'medium thinking'.",
+    "voorstel": "Vermeld bij beide claims de testinstelling en vergelijkingsbasis. Leg bij de score uit wat de test meet; laat de claim weg als dat niet voldoende kan worden vastgesteld."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "de veiligheidstest TrustyWebBench, waarvan de scores van 1,5% en 7,5% laag blijven",
+    "probleem": "Het is niet duidelijk welke score bij welk model hoort. De test meet volgens Google of een model vanaf het begin veilige code genereert, niet algemene modelveiligheid. 'Laag blijven' geeft bovendien een oordeel zonder uitleg over de beoordelingsmethode of moeilijkheidsgraad.",
+    "voorstel": "Koppel 1,5% aan Hydrogen en 7,5% aan Helium. Benoem de specifieke meettaak en het interne karakter. Vermijd een algemeen veiligheidsoordeel op basis van deze percentages."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Het is beschikbaar via de Gemini API, Google AI Studio en de Gemini-app.",
+    "probleem": "Google zegt dat de uitrol die dag begint. Dat bevestigt niet dat het model al voor alle bedoelde gebruikers beschikbaar is.",
+    "voorstel": "Beschrijf dit als een aangekondigde of gestarte uitrol, volgens Google."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "**Status:** Eén bron",
+    "probleem": "Bij geen van de vier onderwerpen staat een hype-meter. De statuslabels vervangen niet de vereiste beoordeling van aandacht tegenover verwachte impact voor Vlaanderen.",
+    "voorstel": "Voeg per onderwerp één van de vijf toegestane standen toe, met één verklarende zin. Gebruik bronafhankelijkheid en ontbrekende onafhankelijke bevestiging als kanttekeningen, niet als automatische maat voor hype."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "**Jongeren:** live vertalen van borden en menu's op reis wordt makkelijker",
+    "probleem": "Dit herhaalt vooral een gebruiksvoorbeeld van de maker. Het maakt de Vlaamse relevantie niet concreet en presenteert 'makkelijker' als vaststaande verbetering, terwijl de kwaliteit in het Nederlands onbekend blijft. Ook de vertaalslag bij Google blijft algemeen.",
+    "voorstel": "Maak duidelijk dat dit een door OpenAI voorgesteld gebruik is. Koppel de relevantie aan een concrete, als hypothetisch herkenbare Vlaamse situatie en benoem welke lokale bruikbaarheid nog moet worden getest."
+  },
+  {
+    "ernst": "klein",
+    "passage": "Het CCB zegt: \"Wereldwijd is niemand voorbereid op de snelheid waarmee dit evolueert.\"",
+    "probleem": "Uit dezelfde VRT-bron wordt eerder al 'sowieso een onderschatting' letterlijk geciteerd. Daarmee overschrijdt het onderwerp de redactieregel van maximaal één kort citaat per bron.",
+    "voorstel": "Parafraseer een van beide citaten."
+  }
+]

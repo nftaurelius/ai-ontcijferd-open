@@ -1,0 +1,82 @@
+[
+  {
+    "passage": "volgens henzelf sneller en bruikbaarder in het dagelijks gebruik",
+    "beslissing": "verwerkt",
+    "toelichting": "Snelheidsclaim beperkt tot Google; bij OpenAI alleen de in de bron genoemde functies (natuurlijker, live video)."
+  },
+  {
+    "passage": "het Centrum voor Cybersecurity België (CCB) wijst op de rol van AI bij het verlagen van de drempel",
+    "beslissing": "verwerkt",
+    "toelichting": "De lagere drempel is nu toegeschreven aan experts; het CCB wordt alleen geciteerd voor het record en de onderschatting."
+  },
+  {
+    "passage": "Cyberaanvallen stapelen zich op en AI verlaagt de drempel voor aanvallers",
+    "beslissing": "verwerkt",
+    "toelichting": "Kop vermeldt nu dat het om een inschatting van experts gaat."
+  },
+  {
+    "passage": "Ethisch hacker Inti De Ceukelaire zegt zelfs dat de hack bij de recyclageparken het werk was van een tiener uit Frankrijk.",
+    "beslissing": "verwerkt",
+    "toelichting": "'Zelfs' en de tegenstellende plaatsing zijn weg; de tekst zegt nu dat de bron over AI-gebruik bij deze hack geen uitsluitsel geeft."
+  },
+  {
+    "passage": "De cijfers zijn waarschijnlijk te laag",
+    "beslissing": "verwerkt",
+    "toelichting": "Nu expliciet over het aantal gemelde incidenten bij het CCB, met De Ceukelaires aanvulling over niet-gemelde lekken."
+  },
+  {
+    "passage": "De operatie richtte zich op Afrika en Latijns-Amerika, niet op Europa.",
+    "beslissing": "verwerkt",
+    "toelichting": "'Niet op Europa' geschrapt; alleen de door de bron genoemde regio's en landen blijven staan."
+  },
+  {
+    "passage": "Het is de standaard voor betalende ChatGPT-gebruikers; gratis gebruikers krijgen de lichtere variant GPT-Live-1.2 Quip.",
+    "beslissing": "verwerkt",
+    "toelichting": "Abonnementen volgen nu de bron (Plus, Pro, Business, Enterprise; Free en Go voor Quip) en 'lichtere' is vervangen door OpenAI's eigen claim."
+  },
+  {
+    "passage": "op 4 van 5 video- en 4 van 5 spraakbenchmarks (standaardtests om modellen te vergelijken) beter scoort dan de rest",
+    "beslissing": "verwerkt",
+    "toelichting": "Video 'hoger of gelijk', spraak 'hoger', beide beperkt tot de door OpenAI geëvalueerde modellen."
+  },
+  {
+    "passage": "Dat heet \"full-duplex\": het model hoeft niet te wachten tot jij uitgesproken bent.",
+    "beslissing": "verwerkt",
+    "toelichting": "Onderscheid gemaakt tussen de bestaande gelijktijdige audioverwerking van GPT-Live-1 en de nieuwe toevoeging van video."
+  },
+  {
+    "passage": "maar bedenk dat je dan inhoud van je scherm deelt met OpenAI",
+    "beslissing": "verwerkt",
+    "toelichting": "Camerabeelden en schermdeling worden nu als aparte functies beschreven."
+  },
+  {
+    "passage": "Volgens Google gebruikt het ruim 40% minder uitvoertokens dan voorganger Gemini Hydrogen bij dezelfde score.",
+    "beslissing": "verwerkt",
+    "toelichting": "Standaardinstelling en 'medium thinking' toegevoegd; dat de bron niet zegt welke test de score meet, staat nu in de tekst en als NAKIJKEN-opmerking."
+  },
+  {
+    "passage": "de veiligheidstest TrustyWebBench, waarvan de scores van 1,5% en 7,5% laag blijven",
+    "beslissing": "verwerkt",
+    "toelichting": "Scores gekoppeld aan Hydrogen en Helium, meettaak en intern karakter benoemd, oordeel 'laag blijven' geschrapt."
+  },
+  {
+    "passage": "Het is beschikbaar via de Gemini API, Google AI Studio en de Gemini-app.",
+    "beslissing": "verwerkt",
+    "toelichting": "Herschreven als uitrol die volgens Google nu start."
+  },
+  {
+    "passage": "**Status:** Eén bron",
+    "beslissing": "verwerkt",
+    "toelichting": "Per onderwerp een hype-meterstand met één zin uitleg toegevoegd; statuslabels blijven als aparte vermelding."
+  },
+  {
+    "passage": "**Jongeren:** live vertalen van borden en menu's op reis wordt makkelijker",
+    "beslissing": "verwerkt",
+    "toelichting": "Nu aangeduid als door OpenAI voorgesteld gebruik, met een hypothetische Vlaamse situatie (student op uitwisseling) en de onbevestigde Nederlandse kwaliteit."
+  },
+  {
+    "passage": "Het CCB zegt: \"Wereldwijd is niemand voorbereid op de snelheid waarmee dit evolueert.\"",
+    "beslissing": "verwerkt",
+    "toelichting": "Het citaat over 'onderschatting' is geparafraseerd, zodat er één citaat per bron overblijft."
+  }
+]
