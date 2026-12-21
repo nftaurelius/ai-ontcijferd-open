@@ -167,6 +167,15 @@ export const START_PER_DOELGROEP: Record<string, Tegelblok[]> = {
         { href: "/vragen/ai-beelden-vermelden", tekst: "Een AI-beeld in het infoblad", uitleg: "Wanneer je moet vermelden dat een beeld met AI gemaakt is." },
       ],
     },
+    {
+      kop: "Welzijn en sociale dienst",
+      tegels: [
+        { href: "/vragen/ai-bij-aanvraag-sociale-steun", tekst: "AI bij een aanvraag voor steun?", uitleg: "Als hulpmiddel wel; wie AI mee laat beslissen, krijgt vanaf december 2027 strenge regels." },
+        { href: "/vragen/beroepsgeheim-en-ai", tekst: "Beroepsgeheim en AI", uitleg: "Wat je wel en niet in een chatbot zet als maatschappelijk werker." },
+        { href: "/vragen/moeilijke-brief-begrijpen", tekst: "Een cliënt met een moeilijke brief", uitleg: "Hoe AI helpt een brief uit te leggen, zonder persoonsgegevens." },
+        { href: "/vragen/persoonsgegevens-in-chatbot-geplakt", tekst: "Gegevens in een chatbot geplakt", uitleg: "Wat je meteen doet, en wanneer het een datalek is." },
+      ],
+    },
   ],
   zelfstandigen: [
     {
