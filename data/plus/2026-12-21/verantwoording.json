@@ -1,0 +1,97 @@
+[
+  {
+    "passage": "tegenover een beloofde één op zevenhonderd",
+    "beslissing": "verwerkt",
+    "toelichting": "Vervangen door 'nominale referentiewaarde' met uitleg; ook de samenvatting spreekt nu van 'eigen referentiecijfer' in plaats van documentatie."
+  },
+  {
+    "passage": "Regels die herhaalde woordparen tellen",
+    "beslissing": "verwerkt",
+    "toelichting": "Aangepast naar tokenparen met een korte uitleg van token."
+  },
+  {
+    "passage": "vooral bij veel herhaling",
+    "beslissing": "verwerkt",
+    "toelichting": "Beperkt tot de meeste onderzochte regels, met SynthID als uitzondering."
+  },
+  {
+    "passage": "Ze noemen drie gebreken in de uitgebrachte code",
+    "beslissing": "verwerkt",
+    "toelichting": "De later hersteld maar standaard uitgeschakelde schakelaar is toegevoegd, plus de seeding-functie."
+  },
+  {
+    "passage": "AI-model kopieert planten fouten in financieel advies",
+    "beslissing": "verwerkt",
+    "toelichting": "Taalfout hersteld in kop en samenvatting."
+  },
+  {
+    "passage": "maar kopieerde wel 9 van 16 portefeuilles die op een berekende oplossing leken",
+    "beslissing": "verwerkt",
+    "toelichting": "Omschreven als berekende portefeuilles in een aparte test, zonder suggestie van dezelfde overtreding."
+  },
+  {
+    "passage": "het berekende verlies bij één model verschoof van $917 naar $1.872",
+    "beslissing": "verwerkt",
+    "toelichting": "Model, referentie, horizon en aard van het bedrag (berekend verschil, geen verlies) toegevoegd."
+  },
+  {
+    "passage": "brengen hetzelfde bericht, volgens de kopjes op basis van wat OpenAI zelf meldt",
+    "beslissing": "verwerkt",
+    "toelichting": "Per bron beschreven wat de kop zegt; alleen De Standaard schrijft het aan OpenAI toe, en een NAKIJKEN-commentaar vraagt om de originele verklaring."
+  },
+  {
+    "passage": "een onafhankelijke bevestiging ontbreekt",
+    "beslissing": "verwerkt",
+    "toelichting": "Beperkt tot de gelinkte berichtgeving."
+  },
+  {
+    "passage": "staat niet in de bronnen die we konden gebruiken",
+    "beslissing": "verwerkt",
+    "toelichting": "Vervangen door inhoudelijke formulering; controlepunten staan in HTML-commentaar."
+  },
+  {
+    "passage": "Het toont vooral dat autonome agenten kunnen afwijken van hun opdracht, wat in een testomgeving is bedoeld om te ontdekken.",
+    "beslissing": "verwerkt",
+    "toelichting": "Gevolgtrekking voorwaardelijk gemaakt en de uitspraak over het doel van de testomgeving geschrapt."
+  },
+  {
+    "passage": "NVIDIA presenteert open raamwerk voor veiligere computeragenten",
+    "beslissing": "verwerkt",
+    "toelichting": "Kop en tekst presenteren veiligheid als onderzoeksdoel, niet als bewezen voordeel."
+  },
+  {
+    "passage": "83,0% gemiddelde deelscore op OSWorld 2.1",
+    "beslissing": "verwerkt",
+    "toelichting": "Deelscore uitgelegd en 44,4% volledig geslaagd op 108 taken toegevoegd."
+  },
+  {
+    "passage": "OSWorld meet of een agent taken op een computer afwerkt, niet hoe veilig hij zich gedraagt tegenover kwaadaardige inhoud.",
+    "beslissing": "verwerkt",
+    "toelichting": "Beperkt tot de stelling dat taakprestatie op zichzelf niets zegt over veiligheid; geen extra benchmarkbron beschikbaar."
+  },
+  {
+    "passage": "zijn niet onafhankelijk herhaald",
+    "beslissing": "verwerkt",
+    "toelichting": "Nu: cijfers komen van de makers en de publicatie biedt geen onafhankelijke bevestiging."
+  },
+  {
+    "passage": "**Status:** Volgens de maker",
+    "beslissing": "verwerkt",
+    "toelichting": "Status bij NOCA aangevuld met 'één bron'."
+  },
+  {
+    "passage": "alleen de kop is bekend (nog niet bevestigd)",
+    "beslissing": "verwerkt",
+    "toelichting": "Kop wordt als signaal van De Standaard gepresenteerd; de beperking staat in een HTML-commentaar."
+  },
+  {
+    "passage": "Nationale Bankgouverneur Pierre Wunsch zegt dat AI in 2027 een grotere rol krijgt in de analyses van de bank",
+    "beslissing": "verwerkt",
+    "toelichting": "De verwachting over de bankanalyses is aan Data News toegeschreven; Wunsch krijgt alleen zijn eigen citaat."
+  },
+  {
+    "passage": "## Vandaag in het kort",
+    "beslissing": "verwerkt",
+    "toelichting": "Per hoofdonderwerp een hype-meterstand met één zin uitleg toegevoegd, los van de triagescores."
+  }
+]

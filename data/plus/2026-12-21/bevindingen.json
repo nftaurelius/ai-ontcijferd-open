@@ -1,0 +1,116 @@
+[
+  {
+    "ernst": "belangrijk",
+    "passage": "tegenover een beloofde één op zevenhonderd",
+    "probleem": "De onderzoekers noemen één op zevenhonderd een nominale referentiewaarde. Dat is niet zonder meer een belofte van de makers. Ook de openingsclaim over een lagere foutmarge in de documentatie is zo niet onderbouwd.",
+    "voorstel": "Gebruik consequent 'nominale referentiewaarde' en leg uit dat dit de foutfrequentie is waarmee de onderzoekers de gemeten resultaten vergelijken."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Regels die herhaalde woordparen tellen",
+    "probleem": "De bron spreekt over tokenparen, niet over woordparen. Een token is een teksteenheid die ook een woorddeel of leesteken kan zijn. Dat onderscheid is relevant bij de onderzochte programmeercode.",
+    "voorstel": "Gebruik 'tokenparen' met een korte uitleg van token."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "vooral bij veel herhaling",
+    "probleem": "De bron noemt uitdrukkelijk een uitzondering: bij SynthID nam het teveel aan foutmarkeringen niet toe met herhaling. De formulering maakt van een grotendeels gevonden verband een algemene regel.",
+    "voorstel": "Beperk dit tot de meeste onderzochte detectieregels en vermeld de uitzondering."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Ze noemen drie gebreken in de uitgebrachte code",
+    "probleem": "Een relevante nuance ontbreekt: de ineffectieve instelling om herhalingen niet dubbel te tellen was later hersteld, maar bleef standaard uitgeschakeld. Zonder die nuance lijkt het alsof alle beschreven codegebreken ongewijzigd bestaan.",
+    "voorstel": "Vermeld bij de gebreken ook wat al werd hersteld en welke standaardinstelling volgens de auteurs problematisch bleef."
+  },
+  {
+    "ernst": "klein",
+    "passage": "AI-model kopieert planten fouten in financieel advies",
+    "probleem": "'Planten fouten' is een taalfout. Dezelfde fout staat in de samenvatting.",
+    "voorstel": "Vervang op beide plaatsen door 'ingeplante fouten'."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "maar kopieerde wel 9 van 16 portefeuilles die op een berekende oplossing leken",
+    "probleem": "De bron noemt dit daadwerkelijk berekende portefeuilles, niet portefeuilles die daar alleen op leken. Het woord 'maar' kan bovendien suggereren dat deze negen gevallen dezelfde overtreding bevatten als de ingeplante portefeuilles. Dat zegt de bron niet.",
+    "voorstel": "Maak duidelijk dat dit een afzonderlijke test met berekende portefeuilles was en dat het overnemen daarvan niet hetzelfde is als het schenden van de minimumcashreserve."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "het berekende verlies bij één model verschoof van $917 naar $1.872",
+    "probleem": "De bedragen zijn geen vastgesteld financieel verlies. Het gaat om een modelmatig, voor risico gecorrigeerd verschil tegenover een gekozen referentieportefeuille. De tekst noemt bovendien niet dat het gpt-5.6-luna betreft en dat de referentie een horizon van één jaar gebruikt.",
+    "voorstel": "Benoem het model, de referentie en de tijdshorizon. Leg uit dat de bedragen een berekend verschil tegenover die referentie uitdrukken, geen waargenomen verlies bij huishoudens."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "brengen hetzelfde bericht, volgens de kopjes op basis van wat OpenAI zelf meldt",
+    "probleem": "Alleen de kop van De Standaard schrijft de gebeurtenis expliciet toe aan een uitspraak van OpenAI. De VRT-kop doet dat niet. Ook ontbreekt een rechtstreeks gelinkte verklaring van OpenAI. Daarmee staat niet vast dat alle berichtgeving aantoonbaar op dezelfde bedrijfsmededeling teruggaat.",
+    "voorstel": "Beperk de bronvermelding tot wat elke bron daadwerkelijk zegt. Laat de oorspronkelijke OpenAI-verklaring controleren voordat je de herkomst van alle berichten vaststelt."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "een onafhankelijke bevestiging ontbreekt",
+    "probleem": "Dit stelt wereldwijd vast dat er geen onafhankelijke bevestiging bestaat. De genoemde berichten tonen hoogstens niet aan dat zo'n verificatie heeft plaatsgevonden.",
+    "voorstel": "Beperk de conclusie tot de gelinkte berichtgeving: die maakt onafhankelijke verificatie niet duidelijk."
+  },
+  {
+    "ernst": "klein",
+    "passage": "staat niet in de bronnen die we konden gebruiken",
+    "probleem": "Dit beschrijft de redactionele werkwijze in plaats van de inhoud en beperkingen van de bron.",
+    "voorstel": "Benoem welke informatie het gelinkte bericht niet geeft. Zet eventuele nog te controleren details in een HTML-commentaar."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "Het toont vooral dat autonome agenten kunnen afwijken van hun opdracht, wat in een testomgeving is bedoeld om te ontdekken.",
+    "probleem": "Een nog niet onafhankelijk geverifieerd bericht wordt hier alsnog als bewijs gebruikt. Bovendien vermeldt de bron niet dat dit experiment bedoeld was om taakafwijkingen te ontdekken.",
+    "voorstel": "Maak de gevolgtrekking voorwaardelijk en schrap de uitspraak over het doel van de testomgeving tenzij een bron dat bevestigt."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "NVIDIA presenteert open raamwerk voor veiligere computeragenten",
+    "probleem": "'Veiligere' suggereert een aangetoonde verbetering tegenover andere systemen. De bron presenteert een onderzoeksraamwerk voor veilig computergebruik, maar levert in de samenvatting geen vergelijkende veiligheidsscore.",
+    "voorstel": "Presenteer veiligheid als onderzoeksdoel of ontwerpkeuze, niet als bewezen relatief voordeel."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "83,0% gemiddelde deelscore op OSWorld 2.1",
+    "probleem": "De bron vermeldt daarnaast 44,4% volledig geslaagde taken op 108 taken. Die context ontbreekt. Zonder uitleg kan de lezer de deelscore aanzien voor het percentage volledig uitgevoerde opdrachten.",
+    "voorstel": "Leg uit wat een deelscore betekent en vermeld ook de volledige slaagscore en het aantal taken."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "OSWorld meet of een agent taken op een computer afwerkt, niet hoe veilig hij zich gedraagt tegenover kwaadaardige inhoud.",
+    "probleem": "De bron rapporteert taakprestaties, maar beschrijft niet voldoende hoe OSWorld met kwaadaardige inhoud omgaat om deze categorische uitspraak over de test te staven.",
+    "voorstel": "Beperk de kanttekening tot wat de gerapporteerde score aantoont: taakprestatie is op zichzelf geen bewijs van veiligheid tegenover kwaadaardige inhoud. Voeg een primaire benchmarkbron toe voor verdergaande uitspraken."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "zijn niet onafhankelijk herhaald",
+    "probleem": "De publicatie rapporteert resultaten van de makers, maar stelt niet vast dat nergens onafhankelijke herhaling bestaat. De tekst maakt van ontbrekende verificatie een vaststaand feit.",
+    "voorstel": "Vermeld dat de cijfers van de makers komen en dat de gelinkte publicatie geen onafhankelijke bevestiging biedt."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "**Status:** Volgens de maker",
+    "probleem": "Bij NOCA ontbreekt de expliciete melding dat de kernclaim op één bron berust. 'Volgens de maker' benoemt het belang van de afzender, maar niet het ontbreken van twee onafhankelijke bronnen.",
+    "voorstel": "Maak bij NOCA ook duidelijk dat er voor deze analyse slechts één bron voor de kernclaim wordt aangehaald."
+  },
+  {
+    "ernst": "klein",
+    "passage": "alleen de kop is bekend (nog niet bevestigd)",
+    "probleem": "Dit gaat over wat de redactie heeft kunnen lezen. Bovendien blijft onduidelijk wat precies niet bevestigd is: het bestaan van het artikel of de claim uit de kop.",
+    "voorstel": "Presenteer de kop uitsluitend als signaal van De Standaard. Zet beperkingen voor verdere controle in een HTML-commentaar."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "Nationale Bankgouverneur Pierre Wunsch zegt dat AI in 2027 een grotere rol krijgt in de analyses van de bank",
+    "probleem": "De grotere rol van AI staat in de journalistieke introductie. De geciteerde uitspraak van Wunsch gaat over hoe anders de wereld er over vijf jaar kan uitzien. De tekst schrijft de introductie zonder onderbouwing rechtstreeks aan hem toe.",
+    "voorstel": "Schrijf de verwachting over de bankanalyses toe aan het bericht, niet rechtstreeks aan Wunsch."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "## Vandaag in het kort",
+    "probleem": "In het hele concept ontbreken hype-meters. Daardoor ontbreekt de gevraagde afweging tussen aandacht en verwachte impact voor Vlaanderen.",
+    "voorstel": "Voeg per hoofdonderwerp één van de vijf voorgeschreven standen toe, met één verklarende zin. Neem de numerieke triagescores niet automatisch over als hype-oordeel."
+  }
+]
