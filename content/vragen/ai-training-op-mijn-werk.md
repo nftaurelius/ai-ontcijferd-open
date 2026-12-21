@@ -26,10 +26,10 @@ bronnen:
   url: https://digital-strategy.ec.europa.eu/nl/faqs/general-purpose-ai-models-ai-act-questions-answers
 - naam: 'Europese Commissie: raadpleging over technologie en auteursrecht (29 september 2026)'
   url: https://digital-strategy.ec.europa.eu/en/news/commission-seeks-feedback-challenges-and-way-forward-area-effect-technology-copyright
-- naam: 'Tech Insider: vier AI-bedrijven steunen één robots.txt-instructie tegen training (oktober 2026)'
-  url: https://tech-insider.org/ai-training-opt-out-standard-openai-google-microsoft-anthropic-robots-txt-2026/
+- naam: 'IETF: Machine-Readable Training Preference Signal (internetdraft, oktober 2026)'
+  url: https://datatracker.ietf.org/doc/draft-kelley-aipref-training-preference-signal/
 nagekeken: '2026-12-18'
-versie: '1.0'
+versie: '1.1'
 status: gecontroleerd
 getest: Antwoord nagekeken door de redactie; nog geen feedback van gebruikers.
 ---

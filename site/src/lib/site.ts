@@ -241,6 +241,7 @@ export const START_PER_DOELGROEP: Record<string, Tegelblok[]> = {
         { href: "/vragen/ai-training-op-mijn-werk", tekst: "Mag AI van mijn werk leren?", uitleg: "Wat de wet toelaat, en hoe je nee zegt tegen training op je boek, foto's of muziek." },
         { href: "/vragen/ai-gebruik-vermelden-als-auteur", tekst: "Moet ik AI-gebruik vermelden?", uitleg: "Wat de AI Act vraagt, wat platformen vragen, en een voorbeeldvermelding." },
         { href: "/vragen/ai-beelden-vermelden", tekst: "Een beeld gemaakt met AI", uitleg: "Wanneer een vermelding moet, en waarom we ze altijd aanraden." },
+        { href: "/plus/dossiers/2026-12-18-ai-en-auteursrecht", tekst: "Dossier: AI en auteursrecht", uitleg: "De regels, de rechtszaken, wat Europa bekijkt en wat je vandaag doet." },
         { href: "/vragen/traint-chatbot-op-wat-ik-intik", tekst: "Leest de chatbot mee met mijn manuscript?", uitleg: "Wat aanbieders doen met wat je intikt, en hoe je training uitzet." },
       ],
     },

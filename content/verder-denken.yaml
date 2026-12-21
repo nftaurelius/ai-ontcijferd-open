@@ -2,6 +2,11 @@
 # Ze geven de filosofische achtergrond bij AI Ontcijferd. Nieuwste bovenaan.
 # Velden: titel, url, datum, samenvatting (één zin, neutraal), en optioneel `bij_ons` (tekst, href): een pagina van
 # AI Ontcijferd die op het essay voortbouwt. Duncan beslist welke essays hier staan.
+- titel: "Als het goed is, is het goed"
+  url: https://duncanpanis.be/geschriften/als-het-goed-is-is-het-goed
+  datum: 2026-12-20
+  samenvatting: "Wanneer is een boek met AI gemaakt? Een pleidooi voor een spectrum in plaats van ja of nee, een werkwijzepagina in plaats van een stempel, en een eerlijke overgang voor makers."
+  bij_ons: {tekst: "Ons dossier AI en auteursrecht, met de feiten en de stand van de regels", href: "/plus/dossiers/2026-12-18-ai-en-auteursrecht"}
 - titel: "De Butlerian Jihad"
   url: https://duncanpanis.be/geschriften/butlerian-jihad/
   datum: 2026-11-29

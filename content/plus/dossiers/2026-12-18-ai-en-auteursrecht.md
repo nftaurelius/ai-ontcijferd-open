@@ -1,7 +1,7 @@
 ---
 titel: "AI en auteursrecht: mag AI van je werk leren, en wat kun je ertegen doen?"
 datum: 2026-12-18
-status: concept
+status: klaar
 labels: ["Makers", "Zelfstandigen", "Bibliotheken", "Onderwijs"]
 samenvatting: "In Europa mag AI leren van boeken, foto's en muziek, tenzij de maker nee zegt. Wat die regel inhoudt, wat de AI Act toevoegt, wat rechters en een schikking van 1,5 miljard dollar veranderden, wat Europa nu bekijkt en wat je als maker vandaag doet."
 ---
@@ -72,7 +72,21 @@ Meer in de vraag [Mag een AI-bedrijf mijn werk gebruiken om te trainen?](/vragen
 
 ## Mijn inschatting
 
-<!-- Duncan schrijft hier zijn inschatting. Pas daarna status op klaar. -->
+**Ik stel de vraag niet in ja of nee.** Een boek is een ketting van taken: een idee, research, versies, correcties, redactie. Wie één stap door AI laat doen, heeft nog geen "AI-boek" geschreven. Wat een werk menselijk maakt, is waar het begint: het idee, de creativiteit en de bedoeling van de maker. Dat werkte ik uit in mijn essay [Als het goed is, is het goed](https://duncanpanis.be/geschriften/als-het-goed-is-is-het-goed).
+
+**Leren van andermans werk is geen diefstal.** Een schrijver leest honderden boeken voor hij er zelf een schrijft. Ik zie niet waarom dat voor AI anders zou zijn. Wat een mens maakt, is zodra het in de wereld bestaat in wezen van ons allemaal; de erkenning blijft bij de maker. De 1,5 miljard dollar die Anthropic betaalde, was de prijs van piraterij, niet van leren.
+
+**Een opt-out is een redelijk systeem, voor een overgang.** In Europa bestaat die regel al grotendeels. Ik zou hem twee tot vijf jaar laten gelden en daarna makers de kans geven hun rechten te verkopen.
+
+**De AI-bedrijven moeten zelf over de brug komen.** Ik begrijp de angst in de creatieve beroepen. Een sterk gebaar zou zijn dat de grote AI-bedrijven eenmalig tien procent van hun winst van 2027 verdelen onder de makers wier werk ze gebruikten. Vrijwillig, zonder te wachten op een wet.
+
+**Het probleem is de slop, niet de machine.** Een boek over dertig dagen afvallen dat in één prompt gemaakt is, toont weinig creativiteit. Een voedingsdeskundige die met AI haar jarenlange kennis tot een boek ordent, maakt iets anders. Ik verwacht dat lezers het eerste vanzelf links laten liggen, zoals na de eerste golf slechte drukwerken in de vijftiende eeuw.
+
+**Geen stempel, wel een werkwijzepagina.** Een label met ja of nee doet het spectrum geen recht. Ik wil dat een maker zegt in welke mate en waarvoor hij AI gebruikte, bijvoorbeeld "voor vijftien à twintig procent met AI, voor het idee en de research". Zo'n werkwijzepagina is het nieuwe soort bronnenlijst, en betrouwbaarder dan een detector die achteraf gokt.
+
+**Voor bibliotheken blijft kwaliteit het criterium.** Een goed boek dat met AI gemaakt is, hoeven we niet te weren. Als het goed is, is het goed.
+
+**Ik ben hier niet neutraal.** Ik schrijf zelf met AI: ik vertrek van een idee of een gedachtestroom, werk het uit met Claude van Anthropic en herwerk het daarna. Dat staat in het colofon van mijn essays, en zo is ook deze inschatting gemaakt.
 
 ## Zo is dit gemaakt
 
@@ -88,7 +102,7 @@ Meer in de vraag [Mag een AI-bedrijf mijn werk gebruiken om te trainen?](/vragen
 4. [Sabam safeguards rights of its authors for AI use](https://www.sabam.be/en/news/sabam-safeguards-rights-its-authors-ai-use), Sabam, 13 december 2023
 5. [Vragen en antwoorden over AI-modellen voor algemene doeleinden](https://digital-strategy.ec.europa.eu/nl/faqs/general-purpose-ai-models-ai-act-questions-answers), Europese Commissie
 6. [AI Act GPAI: praktijkcode en sjabloon voor de samenvatting](https://www.aiactblog.nl/nl/onderwerpen/gpai), AI Act Blog
-7. [AI Training Opt-Out: 4 Giants Agree on 1 Standard](https://tech-insider.org/ai-training-opt-out-standard-openai-google-microsoft-anthropic-robots-txt-2026/), Tech Insider, oktober 2026
+7. [Machine-Readable Training Preference Signal](https://datatracker.ietf.org/doc/draft-kelley-aipref-training-preference-signal/), internetdraft bij de IETF, oktober 2026
 8. [GEMA siegt gegen OpenAI im Streit um Liedtexte](https://www.lto.de/recht/nachrichten/n/42o1413924-lg-muenchen-i-gema-openai-chatgpt-songtexte-ki), LTO, 11 november 2025 (LG München I, 42 O 14139/24)
 9. [Court Grants Final Approval of $1.5 Billion Anthropic Copyright Settlement](https://authorsguild.org/?p=47189), Authors Guild, juli 2026
 10. [Anthropic, Authors' $1.5 Billion Deal Earns Final Approval](https://news.bloomberglaw.com/ip-law/anthropic-authors-1-5-billion-deal-receives-final-approval), Bloomberg Law, 20 juli 2026
