@@ -1,6 +1,6 @@
 ---
 vraag: Mag een AI-bedrijf mijn boek, foto's of muziek gebruiken om AI te trainen, en hoe zeg ik nee?
-kort: In de EU mag dat voor commerciële AI zonder toestemming, tenzij je het uitdrukkelijk verbiedt (een opt-out). Zet dat verbod in een vorm die een machine kan lezen, vraag je uitgever en je beheersvennootschap wat zij al regelen, en blokkeer AI-crawlers op je website. Grote AI-bedrijven moeten zo'n verbod sinds augustus 2025 respecteren.
+kort: In de EU mag dat voor commerciële AI zonder toestemming, tenzij je het uitdrukkelijk verbiedt (een opt-out). Wil je dat niet, dan raden we een opt-out aan voor een vaste termijn van twee tot vijf jaar. Zet dat verbod in een vorm die een machine kan lezen, vraag je uitgever en je beheersvennootschap wat zij al regelen, en blokkeer AI-crawlers op je website. Grote AI-bedrijven moeten zo'n verbod sinds augustus 2025 respecteren.
 doelgroepen:
 - Makers
 - Zelfstandigen
@@ -28,8 +28,8 @@ bronnen:
   url: https://digital-strategy.ec.europa.eu/en/news/commission-seeks-feedback-challenges-and-way-forward-area-effect-technology-copyright
 - naam: 'IETF: Machine-Readable Training Preference Signal (internetdraft, oktober 2026)'
   url: https://datatracker.ietf.org/doc/draft-kelley-aipref-training-preference-signal/
-nagekeken: '2026-12-18'
-versie: '1.1'
+nagekeken: '2026-12-21'
+versie: '1.2'
 status: gecontroleerd
 getest: Antwoord nagekeken door de redactie; nog geen feedback van gebruikers.
 ---
@@ -50,9 +50,12 @@ uit. En voor illegale kopieën (boeken van piratensites) geldt de uitzondering s
 
 ## Wat je doet
 
-- **Zet het verbod bij je werk.** Op je website, in je colofon of algemene voorwaarden: "De maker behoudt zich het
-  recht voor op tekst- en datamining zoals bedoeld in artikel 4 van Richtlijn (EU) 2019/790." Op een website hoort
-  het ook in een vorm die een machine leest.
+- **Beslis eerst of je het wilt.** Wil je niet dat AI van je werk leert, dan raden we een opt-out aan voor een vooraf
+  bepaalde termijn, van twee tot vijf jaar. Zo bescherm je je werk nu, terwijl de regels en de vergoedingen in Europa
+  nog vorm krijgen, en kun je daarna opnieuw kiezen. Je kunt een opt-out altijd intrekken.
+- **Zet het verbod bij je werk, met de termijn erbij.** Op je website, in je colofon of algemene voorwaarden: "De maker
+  behoudt zich tot 31 december 2029 het recht voor op tekst- en datamining zoals bedoeld in artikel 4 van Richtlijn
+  (EU) 2019/790." Op een website hoort het ook in een vorm die een machine leest.
 - **Blokkeer AI-crawlers op je website** in het bestand robots.txt. Eind oktober 2026 zeiden OpenAI, Google,
   Microsoft en Anthropic dat ze één gedeelde instructie tegen training gaan volgen; dat is nog een voorstel, geen
   vastgelegde standaard. Blokkeer daarom ook de crawlers apart.

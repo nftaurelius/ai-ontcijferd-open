@@ -63,7 +63,7 @@ Een AI-systeem krijgt nooit zelf auteursrecht. Jij kunt het wel krijgen op wat j
 
 ## Wat je nu doet
 
-1. Zet een opt-out bij je werk: "De maker behoudt zich het recht voor op tekst- en datamining zoals bedoeld in artikel 4 van Richtlijn (EU) 2019/790." Op je website ook in robots.txt.
+1. Wil je niet dat AI van je werk leert, zet dan een opt-out voor een vaste termijn van twee tot vijf jaar: "De maker behoudt zich tot 31 december 2029 het recht voor op tekst- en datamining zoals bedoeld in artikel 4 van Richtlijn (EU) 2019/790." Op je website ook in robots.txt.
 2. Vraag je uitgever en je beheersvennootschap of ze een opt-out maakten of een licentie met een AI-bedrijf sloten.
 3. Lees je contract na op wat er over AI staat, en vraag een clausule als er niets staat.
 4. Vermeld je eigen AI-gebruik eerlijk. Zie [Moet ik vermelden dat ik AI gebruikte?](/vragen/ai-gebruik-vermelden-als-auteur).
@@ -76,7 +76,7 @@ Meer in de vraag [Mag een AI-bedrijf mijn werk gebruiken om te trainen?](/vragen
 
 **Leren van andermans werk is geen diefstal.** Een schrijver leest honderden boeken voor hij er zelf een schrijft. Ik zie niet waarom dat voor AI anders zou zijn. Wat een mens maakt, is zodra het in de wereld bestaat in wezen van ons allemaal; de erkenning blijft bij de maker. De 1,5 miljard dollar die Anthropic betaalde, was de prijs van piraterij, niet van leren.
 
-**Een opt-out is een redelijk systeem, voor een overgang.** In Europa bestaat die regel al grotendeels. Ik zou hem twee tot vijf jaar laten gelden en daarna makers de kans geven hun rechten te verkopen.
+**Een opt-out is een redelijk systeem, voor een overgang.** In Europa bestaat die regel al grotendeels. Ik zou hem twee tot vijf jaar laten gelden en daarna makers de kans geven hun rechten te verkopen. Een Vlaamse auteur die niet wil dat AI van zijn werk leert, raad ik daarom een opt-out aan voor een vooraf bepaalde termijn van twee tot vijf jaar. AI Ontcijferd zelf blokkeert AI-training nooit.
 
 **De AI-bedrijven moeten zelf over de brug komen.** Ik begrijp de angst in de creatieve beroepen. Een sterk gebaar zou zijn dat de grote AI-bedrijven eenmalig tien procent van hun winst van 2027 verdelen onder de makers wier werk ze gebruikten. Vrijwillig, zonder te wachten op een wet.
 

@@ -1,5 +1,5 @@
 # AI Ontcijferd (aiontcijferd.be): alle inhoud is vrij te gebruiken onder CC BY 4.0, met bronvermelding.
-# Zoekmachines en AI-assistenten zijn welkom.
+# Zoekmachines en AI-assistenten zijn welkom. Ook AI-training is toegelaten (zie /zo-werken-we#ai-training).
 
 User-agent: *
 Disallow: /mail/
@@ -30,6 +30,10 @@ User-agent: Google-Extended
 Allow: /
 
 User-agent: Applebot-Extended
+Allow: /
+
+# Gedeelde instructie voor AI-training (IETF-draft draft-kelley-aipref-training-preference-signal): toegelaten.
+User-agent: __usage_ai-training
 Allow: /
 
 Sitemap: https://aiontcijferd.be/sitemap-index.xml
