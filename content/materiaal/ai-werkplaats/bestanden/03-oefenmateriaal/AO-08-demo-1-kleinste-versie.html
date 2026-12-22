@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo 1: de kleinste versie</title>
+<style>
+:root{--ink:#20262B;--grey:#5C6368;--line:#CFD3CC;--vlak:#E8EAE4;--papier:#F2F3EF;--geel:#FFD400}
+*{box-sizing:border-box}body{margin:0;background:var(--papier);color:var(--ink);font:20px/1.45 Arial,Helvetica,sans-serif}
+main{max-width:820px;margin:0 auto;padding:32px 20px}h1{font:700 38px/1.15 Georgia,serif;margin:0 0 6px}p.sub{color:var(--grey);margin:0 0 24px}
+ul{list-style:none;margin:0;padding:0}li{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:14px 0}
+.naam{font-weight:700;min-width:130px}.st{flex:1;min-width:200px}.weg{color:var(--ink)}.vrij::before{content:"\2713  "}
+button{font:700 18px Arial,sans-serif;padding:10px 18px;border:2px solid var(--ink);background:var(--geel);color:var(--ink);cursor:pointer;border-radius:4px}button.licht{background:#fff}
+button:focus-visible,input:focus-visible{outline:3px solid #1b5fc1;outline-offset:2px}
+label{display:block;margin:12px 0 4px;font-weight:700}input[type=text],input[type=date],input[type=search]{font:20px Arial,sans-serif;padding:9px;width:100%;border:2px solid var(--grey);border-radius:4px;background:#fff;color:var(--ink)}
+form{background:var(--vlak);padding:18px 20px;margin:0 0 24px}form h2{font:700 24px Georgia,serif;margin:0}.knoppen{display:flex;gap:12px;margin-top:18px}.fout{font-weight:700;color:#9b1c1c;margin:10px 0 0}
+.filter{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;margin-bottom:16px}.filter>div{flex:1;min-width:220px}.filter label.vink{display:flex;gap:10px;align-items:center;margin:0 0 10px;font-weight:400}.vink input{width:22px;height:22px}
+footer{margin-top:36px;font-size:14px;color:var(--grey)}footer a{color:inherit}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<h1>Uitleenlijst</h1>
+<p class="sub">Demo 1 · de kleinste nuttige versie</p>
+<form id="f" hidden novalidate>
+<h2 id="ft"></h2>
+<label for="wie">Voornaam en tak</label><input type="text" id="wie" autocomplete="off">
+<label for="tot">Terug op</label><input type="date" id="tot">
+<p class="fout" id="fout" role="alert" hidden></p>
+<div class="knoppen"><button type="submit">Leen uit</button><button type="button" class="licht" id="annuleer">Annuleer</button></div>
+</form>
+<ul id="lijst"></ul>
+<footer>Uitleenlijst van Bram, demo bij "AI-werkplaats: zelf iets bouwen", door Duncan Panis, AI Ontcijferd (aiontcijferd.be), <a href="https://creativecommons.org/licenses/by/4.0/deed.nl">CC BY 4.0</a>. Alle gegevens zijn verzonnen. Deze versie heeft met opzet drie zwakke plekken.</footer>
+</main>
+<script>
+// Demo 1: de kleinste nuttige versie. Ze heeft met opzet drie zwakke plekken:
+// ze onthoudt niets, ze aanvaardt een lege naam, en ze aanvaardt een datum in het verleden.
+const SPULLEN = ["Tent 1", "Tent 2", "Tent 3", "Tent 4", "Tent 5", "Gasvuur 1", "Gasvuur 2", "Aanhangwagen"];
+const $ = id => document.getElementById(id);
+let kiest = null;
+const toonDatum = d => d ? new Date(d + "T12:00").toLocaleDateString("nl-BE", { day: "numeric", month: "long", year: "numeric" }) : "";
+
+function teken() {
+  $("lijst").replaceChildren(...zichtbaar().map(({ naam, i }) => {
+    const li = document.createElement("li"), uit = weg[i];
+    const n = document.createElement("span"); n.className = "naam"; n.textContent = naam;
+    const s = document.createElement("span"); s.className = "st " + (uit ? "weg" : "vrij");
+    s.textContent = uit ? "weg tot " + toonDatum(uit.tot) + " (" + uit.wie + ")" : "vrij";
+    const b = document.createElement("button"); b.type = "button"; b.className = uit ? "licht" : "";
+    b.textContent = uit ? "Terug" : "Leen uit"; b.setAttribute("aria-label", b.textContent + ": " + naam);
+    b.onclick = () => uit ? (delete weg[i], bewaar(), teken()) : open(i);
+    li.append(n, s, b); return li;
+  }));
+}
+function open(i) {
+  kiest = i; $("ft").textContent = SPULLEN[i] + " uitlenen"; $("f").reset(); $("fout").hidden = true;
+  $("f").hidden = false; $("wie").focus();
+}
+$("annuleer").onclick = () => { $("f").hidden = true; };
+const weg = {};
+const bewaar = () => {};
+const zichtbaar = () => SPULLEN.map((naam, i) => ({ naam, i }));
+$("f").onsubmit = e => {
+  e.preventDefault();
+  weg[kiest] = { wie: $("wie").value, tot: $("tot").value };
+  $("f").hidden = true; teken();
+};
+teken();
+</script>
+</body>
+</html>

@@ -878,7 +878,8 @@ de eerste bevraging (B11) loopt.
 - **Vorm:** een dag of twee halve dagen, per twee, rond een taak uit het eigen werk: een quiz, checklist, formulier
   of eenvoudige pagina. Met "Zelf bouwen: wanneer wel, wanneer niet" (onderhoud, veiligheid, persoonsgegevens; B17 (d)).
   Natuurlijke volgende stap na "In gesprek met een maker", dat eindigt met een plan van één bladzijde.
-- **Wacht op Duncan:** wordt dit de vorm voor Instap 3? Instap 3 is van hem.
+- **Stand 22/12:** Instap N3 is de AI-werkplaats van Duncan geworden (AO-08, `/materiaal/ai-werkplaats`): drie uur bouwen met
+  een bouwagent, voor persoonlijk gebruik. **Wacht op Duncan:** is de bouwdag dan nog nodig, of schrappen we ze?
 - **Klaar als:** pakket op `/materiaal`, getest door de redactie.
 
 ### B40 · "Welke AI-tool kies je?"
@@ -968,7 +969,7 @@ de eerste bevraging (B11) loopt.
 - B28: methode en woordkeuze van de uitkomsten.
 - B30: een stand "ontsporend" op meter 2 (naam en criteria beslist op 11/12); de drempels per indicator en de
   uitsluiting van oorlogsdaden nakijken (voorstel van 14/12).
-- B39: wordt de bouwdag de vorm voor Instap 3?
+- B39: de bouwdag schrappen of houden, nu Instap N3 de AI-werkplaats is?
 - B45: Zenodo-account voor DOI's (later).
 - B46: de vijftien taken van de modeltest.
 - B47: de nieuwsbrief versturen (april).
@@ -1078,3 +1079,4 @@ hier gewoon verder.
 | 22/12/2026 | B50 | Experimentenarchief: formaat, vastleggen met vingerafdruk, pagina's per experiment, model, soort en ijkproef, afgeschermd kader voor tools; elf losse experimenten uit de eigen geschiedenis; naam "Het lab". Lespakketten wachten op het onderzoek in Duncans andere project | #90 |
 | 22/12/2026 | B50 | Archief online als "Het lab" op /lab. Tweede, zwaardere set van tien ijkproeven, vastgesteld door Duncan: vijf open, vijf gesloten met sleutel | #90, #91 |
 | 22/12/2026 | B16 | Pakket "Studeren met AI" van Duncan (AO-07, v0.9) online op /materiaal/studeren-met-ai: 40 dia's, werkblad, oefenopgaven, drie oefenhoofdstukken, keuzekaarten, handout, lesgeversdossier met 20 vragen. QR-codes op dia 1 en een toegevoegde dia 41. Eén regel in de toolbijlage verbeterd (hulplijnen: 1813 dag en nacht, Awel van 16 tot 22 uur, niet op zon- en feestdagen; bron vlaanderen.be). Gelinkt vanuit twee vragen en het blok voor de klas | #92 |
+| 22/12/2026 | - | Pakket "Instap N3: AI-werkplaats, zelf iets bouwen" van Duncan (AO-08, v0.10) online op /materiaal/ai-werkplaats: 37 dia's, instapopdracht, spiekkaart, gratis route, projectkaart, vier oefenplannen, twee demopagina's, lesgeversdossier met 24 vragen. QR-codes op dia 1 en een toegevoegde dia 38; notitie bij dia 7 verbeterd; demo's getest; standen van Claude Code en Codex nagekeken bij de makers. Vervangt de lege instap-3 (doorverwezen) | #94 |

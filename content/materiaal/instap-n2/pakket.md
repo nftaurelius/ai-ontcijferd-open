@@ -77,6 +77,8 @@ Instap N2 is de tweede trede. In [Instap N1](/materiaal/instap-n1) leerden deeln
 - **Inrichten dient de drie taken.** De contextbrief, het project en het bestand zijn geen losse trucjes: ze maken je drie taken sneller.
 - **Een gewoonte, geen demo.** De sessie eindigt met een proef van dertig dagen.
 
+Lopen drie taken vlot? Dan is [Instap N3, de AI-werkplaats](/materiaal/ai-werkplaats), de volgende trede.
+
 ## Het verloop
 
 | Fase | Blok | Wat deelnemers doen |

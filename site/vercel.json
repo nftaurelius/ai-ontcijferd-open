@@ -5,6 +5,21 @@
   "ignoreCommand": "git diff --quiet HEAD^ HEAD -- . ../content",
   "redirects": [
     {
+      "source": "/materiaal/instap-3",
+      "destination": "/materiaal/ai-werkplaats",
+      "permanent": true
+    },
+    {
+      "source": "/materiaal/instap-n3",
+      "destination": "/materiaal/ai-werkplaats",
+      "permanent": true
+    },
+    {
+      "source": "/materiaal/instap-n3.zip",
+      "destination": "/materiaal/ai-werkplaats.zip",
+      "permanent": true
+    },
+    {
       "source": "/materiaal/instap-1",
       "destination": "/materiaal/instap-n1",
       "permanent": true
