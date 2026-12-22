@@ -752,8 +752,9 @@ van een uur na vier weken (zie ook B42).
 ### B46 · De Vlaamse modeltest
 - **Toegevoegd door Duncan op 15/12** (tweede laag).
 - **Voor wie:** wie een AI-tool kiest, lesgevers, gemeenten, journalisten. Dwarsvraag 6; voedt B40 en de bijsluiters.
-- **Waarom:** EuroEval en DUMB meten Nederlands taalbegrip en kennis, voor technische lezers. Niemand test de gratis
-  tools die mensen echt gebruiken op echte Vlaamse taken, uitgelegd voor wie geen technicus is.
+- **Waarom:** EuroEval en DUMB meten Nederlands taalbegrip en kennis, voor technische lezers. Het ITEA-project NARRATE
+  mat in 2026 ook kennis over Vlaanderen, om een basismodel te kiezen. We vonden geen test van de gratis tools die
+  mensen echt gebruiken, met open Vlaamse taken en uitleg voor wie geen technicus is (nagekeken 22/12).
 - **Vorm:** een takenset van vijftien taken in vijf soorten: klare taal (een brief van de gemeente herschrijven),
   Belgisch recht en de AI Act, samenvatten (raadsverslag, beleidsnota), Vlaamse feiten zonder verzinsels (gemeenten,
   instellingen, procedures), werktaken uit de taakkaarten (B12). Per taak een beoordelingsschaal die vooraf vastligt
@@ -764,6 +765,7 @@ van een uur na vier weken (zie ook B42).
   ronde.
 - **Samen met:** de open test van B12 in twee gratis tools; de taakkaarten zijn een deel van de takenset.
 - **Wie:** agents. **Wacht op Duncan:** de keuze van de vijftien taken.
+- **Stand 22/12:** voorstel met vijftien taken en drie reserves klaar, niet publiek tot de ronde gesloten is.
 - **Klaar als:** ronde 1 online met takenset, schalen, ruwe antwoorden en beoordelingen; opgenomen op `/onderzoek`
   (B45); bijsluiters en B40 verwijzen ernaar; elk kwartaal een nieuwe ronde als geplande taak.
 
@@ -1085,3 +1087,4 @@ hier gewoon verder.
 | 22/12/2026 | B28 | Methode goedgekeurd door Duncan. Uitgebouwd tot 62 jobs in elf sectoren, achttien proeven met invoer en uitvoer, een pagina per job, eigen job samenstellen, links vanaf /doen, /voor/werk, /jobs en de vraag "Neemt AI mijn job over?" | #93 |
 | 22/12/2026 | B16 | Pakket "Studeren met AI" van Duncan (AO-07, v0.9) online op /materiaal/studeren-met-ai: 40 dia's, werkblad, oefenopgaven, drie oefenhoofdstukken, keuzekaarten, handout, lesgeversdossier met 20 vragen. QR-codes op dia 1 en een toegevoegde dia 41. Eén regel in de toolbijlage verbeterd (hulplijnen: 1813 dag en nacht, Awel van 16 tot 22 uur, niet op zon- en feestdagen; bron vlaanderen.be). Gelinkt vanuit twee vragen en het blok voor de klas | #92 |
 | 22/12/2026 | - | Pakket "Instap N3: AI-werkplaats, zelf iets bouwen" van Duncan (AO-08, v0.10) online op /materiaal/ai-werkplaats: 37 dia's, instapopdracht, spiekkaart, gratis route, projectkaart, vier oefenplannen, twee demopagina's, lesgeversdossier met 24 vragen. QR-codes op dia 1 en een toegevoegde dia 38; notitie bij dia 7 verbeterd; demo's getest; standen van Claude Code en Codex nagekeken bij de makers. Vervangt de lege instap-3 (doorverwezen) | #94 |
+| 22/12/2026 | B46 | Voorstel voor de vijftien taken van ronde 1, met een vast oordeel in vier standen; andere benchmarks nagekeken. Wacht op Duncans keuze | - |
