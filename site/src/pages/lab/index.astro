@@ -48,7 +48,7 @@ const REPO = "https://github.com/nftaurelius/ai-ontcijferd-open/blob/main/";
       <h2 id="lezen" style="margin-top:0">Twee soorten experimenten</h2>
       <ul>
         <li><strong>Losse experimenten</strong> probeerden we één keer. Ze tonen wat mogelijk was op die dag. Ze bewijzen niet dat een model beter is dan een ander, want de opdracht verschilt telkens.</li>
-        <li><strong>IJkproeven</strong> zijn vaste opdrachten die we letterlijk herhalen bij elk nieuw topmodel. Alleen daar zie je vooruitgang, omdat alleen het model verandert.{ijk.length === 0 && " De eerste ronde moet nog gebeuren."}</li>
+        <li><strong>IJkproeven</strong> zijn vaste opdrachten die we letterlijk herhalen bij elk nieuw topmodel. Alleen daar zie je vooruitgang, omdat alleen het model verandert.{!alle.some((e) => e.type === "ijkproef") && " De eerste ronde moet nog gebeuren."}</li>
       </ul>
       <h2>Wat je hier niet vindt</h2>
       <ul>

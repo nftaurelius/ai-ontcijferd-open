@@ -12,22 +12,23 @@ import { canon } from "./voorspellingen";
 // De naam van het archief op de site (Duncan, 22/12/2026).
 export const ARCHIEF_NAAM = "Het lab";
 
-export const SOORTEN = { tekst: "Tekst", code: "Code", beeld: "Beeld", agent: "Agent" } as const;
+export const SOORTEN = { tekst: "Tekst", code: "Code", beeld: "Beeld", muziek: "Muziek", agent: "Agent" } as const;
 export type Soort = keyof typeof SOORTEN;
 export const SOORT_UITLEG: Record<Soort, string> = {
   tekst: "Brieven, uitleg, oefeningen en antwoorden.",
   code: "Tools en pagina's die een model bouwde. Je kunt ze hier uitproberen.",
   beeld: "Beelden die een model maakte.",
+  muziek: "Muziek die een model componeerde.",
   agent: "Taken in meerdere stappen, die een model grotendeels zelf uitvoerde.",
 };
-export const OPDRACHT = { exact: "Letterlijk bewaard", gereconstrueerd: "Gereconstrueerd", "niet-bewaard": "Niet bewaard" } as const;
+export const OPDRACHT = { exact: "Letterlijk bewaard", gereconstrueerd: "Gereconstrueerd", "niet-bewaard": "Niet bewaard", gesloten: "Nog geheim" } as const;
 export const INVOER = { letterlijk: "Letterlijk bewaard", samengevat: "Samengevat", geen: "Geen aparte invoer" } as const;
 const VORMEN = ["tekst", "html", "beeld"] as const;
 const VRIJ = ["verder", "noten"]; // mag nog veranderen na vastlegging; gelijk houden met pipeline/experimenten.py
 
 export type Uitvoer = { bestand: string; naam: string; vorm: (typeof VORMEN)[number]; volledig: boolean; noot?: string; alt?: string };
 export type Model = { id: string; naam: string; maker: string };
-export type Proef = { id: string; naam: string; soort: Soort; vastgesteld: string | null; opdracht: string; bekijken: string[] };
+export type Proef = { id: string; naam: string; soort: Soort; vastgesteld: string | null; toegang: "open" | "gesloten"; hulpmiddelen: string; wat: string; opdracht: string | null; vingerafdruk: string | null; bekijken: string[] };
 export type Experiment = {
   slug: string; map: string; titel: string; kort: string; soort: Soort; type: "los" | "ijkproef"; proef?: string;
   datum: string; datumZeker: boolean; modellen: Model[]; tool: string; toegang: string; wie: string;
@@ -59,11 +60,26 @@ export function modellen(): Model[] {
   return (modelCache ??= Object.entries(laad("modellen.yaml")).map(([id, m]: [string, any]) => ({ id, naam: m.naam, maker: m.maker })));
 }
 
+/** Gesloten proef: vingerafdruk van alle bestanden in data/ijkproeven/<id>/. Vastgesteld = moet gelijk zijn aan `sha256`. */
+function geheimeDruk(p: any): string | null {
+  const map = path.resolve(process.cwd(), "../data/ijkproeven", p.id);
+  // In de publieke kopie van de repo ontbreekt deze map: dan geldt de vastgelegde vingerafdruk.
+  if (!fs.existsSync(map)) return p.sha256 ?? null;
+  const druk = sha(canon(Object.fromEntries(fs.readdirSync(map).filter((f) => !f.startsWith("_")).sort().map((f) => [f, sha(fs.readFileSync(path.join(map, f)))]))));
+  if (p.vastgesteld && p.sha256 !== druk) throw new Error(`ijkproef ${p.id}: het materiaal is veranderd na het vaststellen (nu ${druk})`);
+  return druk;
+}
+
 let proefCache: Proef[] | null = null;
 /** De ijkproeven die vastliggen (met AO_CONCEPTEN=1 ook de voorgestelde). */
 export function proeven(): Proef[] {
   return (proefCache ??= (laad("ijkproeven.yaml").proeven as any[])
-    .map((p) => ({ ...p, vastgesteld: p.vastgesteld ? iso(p.vastgesteld) : null }))
+    .map((p) => {
+      if (!(p.soort in SOORTEN)) throw new Error(`ijkproef ${p.id}: onbekende soort "${p.soort}"`);
+      if (p.toegang === "open" && !p.opdracht) throw new Error(`ijkproef ${p.id}: open, maar zonder opdracht`);
+      if (p.toegang === "gesloten" && p.opdracht) throw new Error(`ijkproef ${p.id}: gesloten, dus de opdracht hoort niet in dit publieke bestand`);
+      return { ...p, opdracht: p.opdracht ?? null, vingerafdruk: p.toegang === "gesloten" ? geheimeDruk(p) : null, vastgesteld: p.vastgesteld ? iso(p.vastgesteld) : null };
+    })
     .filter((p) => p.vastgesteld || process.env.AO_CONCEPTEN === "1"));
 }
 
@@ -89,12 +105,13 @@ export function experimenten(): Experiment[] {
     const lees = (f: string) => (fs.existsSync(path.join(MAP, slug, f)) ? fs.readFileSync(path.join(MAP, slug, f), "utf8") : null);
     const opdrachtTekst = lees("opdracht.txt");
     const invoerTekst = lees("invoer.md");
-    if (e.opdracht !== "niet-bewaard" && !opdrachtTekst) fout("opdracht.txt ontbreekt");
+    if (!["niet-bewaard", "gesloten"].includes(e.opdracht) && !opdrachtTekst) fout("opdracht.txt ontbreekt");
     if (e.invoer !== "geen" && !invoerTekst) fout("invoer.md ontbreekt");
     if (e.type === "ijkproef") {
       const p = (laad("ijkproeven.yaml").proeven as any[]).find((x) => x.id === e.proef) ?? fout(`onbekende ijkproef "${e.proef}"`);
       if (!p.vastgesteld) fout(`ijkproef "${e.proef}" is nog niet vastgesteld`);
-      if (e.opdracht !== "exact" || opdrachtTekst!.trim() !== p.opdracht.trim()) fout("de opdracht is niet letterlijk die van de ijkproef");
+      if (p.toegang === "gesloten" ? e.opdracht !== "gesloten" || opdrachtTekst : false) fout("een gesloten ijkproef krijgt `opdracht: gesloten`, zonder opdracht.txt");
+      if (p.toegang === "open" && (e.opdracht !== "exact" || opdrachtTekst!.trim() !== p.opdracht.trim())) fout("de opdracht is niet letterlijk die van de ijkproef");
     }
     for (const u of e.uitvoer as Uitvoer[]) {
       if (!VORMEN.includes(u.vorm)) fout(`onbekende vorm "${u.vorm}"`);

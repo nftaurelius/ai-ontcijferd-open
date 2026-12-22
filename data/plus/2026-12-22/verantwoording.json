@@ -1,0 +1,117 @@
+[
+  {
+    "passage": "Voor betalende abonnees verdubbelt Anthropic tot 3 januari de gebruikslimieten.",
+    "beslissing": "verwerkt",
+    "toelichting": "Nu: tot maximaal tweemaal, voor bepaalde betaalde abonnementen, van 21 december tot 3 januari."
+  },
+  {
+    "passage": "meer dan dubbel zoveel kans op zo'n aanspreking",
+    "beslissing": "verwerkt",
+    "toelichting": "Vervangen door 'odds' met korte uitleg, berichten als kwetsbaar beoordeeld, vergelijking binnen dezelfde gebruiker en hetzelfde gesprek."
+  },
+  {
+    "passage": "Onderzoek: ChatGPT gebruikt vaak uit zichzelf koosnaampjes, vooral bij kwetsbare gebruikers",
+    "beslissing": "verwerkt",
+    "toelichting": "Titel herschreven naar persoonlijke aanspreekvormen en kwetsbaar overkomende berichten; percentages gekoppeld aan gesprekken waarin zulke vormen voorkomen."
+  },
+  {
+    "passage": "Het onderzoek zegt niets over Nederlandstalige gesprekken of over Vlaanderen",
+    "beslissing": "verwerkt",
+    "toelichting": "Samenhang met culturele lokalisering toegevoegd, expliciet zonder oorzakelijk verband."
+  },
+  {
+    "passage": "een configuratiefout (internettoegang) en een open berichtenbord genoeg waren om het werk te laten afdwalen",
+    "beslissing": "verwerkt",
+    "toelichting": "Oorzakelijke claim geschrapt; enkel de vastgestelde fout en het afwijken genoemd, met vermelding dat het verband niet is vastgesteld."
+  },
+  {
+    "passage": "Ze schreven poëzie en muziek, bouwden een klein taalmodel",
+    "beslissing": "verwerkt",
+    "toelichting": "Aanmoediging en spelvoorstel van de medewerker plus eerdere signalen bij training en evaluaties toegevoegd."
+  },
+  {
+    "passage": "Er is geen aanwijzing dat het gedrag in gewone bedrijfstools voorkomt.",
+    "beslissing": "verwerkt",
+    "toelichting": "Geschrapt; vervangen door de vaststelling dat het incident een intern model betrof en geen uitspraak over gewone tools toelaat."
+  },
+  {
+    "passage": "De test meet of een model een bekende of gevonden fout kan omzetten in code-uitvoering",
+    "beslissing": "verwerkt",
+    "toelichting": "Uitleg beperkt tot de gerapporteerde code-uitvoering; ontbrekende testopzet en valse alarmen benoemd als niet vermeld, plus NAKIJKEN-commentaar."
+  },
+  {
+    "passage": "Dat verschil gaat volgens OpenAI over wat het model wil uitvoeren",
+    "beslissing": "verwerkt",
+    "toelichting": "Menselijke intentie geschrapt; benoemd dat weigeringen meewegen, geen zuivere capaciteitsvergelijking, en wat RemoteExploitBench test."
+  },
+  {
+    "passage": "Een nieuw model mag 14 dagen alleen voor veiligheidswerk dienen",
+    "beslissing": "verwerkt",
+    "toelichting": "Beperkt tot bepaalde soorten capaciteitsonderzoek met een grensverleggend model, met genoemde toegestane uitzonderingen."
+  },
+  {
+    "passage": "Het bedrijf noemt het model niet erg duidelijk een stap vooruit",
+    "beslissing": "verwerkt",
+    "toelichting": "Eerste twijfel én latere testbevindingen van Anthropic opgenomen."
+  },
+  {
+    "passage": "er bestaat geen verplichting, enkel een vrijwillig experiment van één bedrijf",
+    "beslissing": "verwerkt",
+    "toelichting": "Beperkt tot deze pilot en wat de publicatie zegt over wetgeving."
+  },
+  {
+    "passage": "Een controle die wijzigingen in de gebruikersgegevens vergelijkt en terugvoert naar hun oorsprong",
+    "beslissing": "verwerkt",
+    "toelichting": "Beschrijving aangevuld met quarantaine en herleiden naar oorsprong, zonder het te presenteren als terugdraaien."
+  },
+  {
+    "passage": "bracht de resterende schade terug van 47 naar 38 procent",
+    "beslissing": "verwerkt",
+    "toelichting": "Percentages geschrapt wegens onduidelijke vergelijkingsbasis; kwalitatieve formulering en NAKIJKEN-commentaar."
+  },
+  {
+    "passage": "dus het blijft een intentieverklaring",
+    "beslissing": "verwerkt",
+    "toelichting": "Onderscheid gemaakt tussen beoogd gedrag, gebruik in training volgens Anthropic en niet-gegarandeerde naleving."
+  },
+  {
+    "passage": "Anthropic geeft zelf toe dat de trainingsmethodes onvolmaakt zijn",
+    "beslissing": "verwerkt",
+    "toelichting": "Moeilijker wordende evaluaties en testherkenning door modellen toegevoegd als vaststelling van Anthropic."
+  },
+  {
+    "passage": "de meeste bedrijven nog experimenteren met AI en weinig geld uittrekken",
+    "beslissing": "verwerkt",
+    "toelichting": "Waardeoordeel geschrapt; experimenteren, invoeren en investeringsbedragen apart gerapporteerd."
+  },
+  {
+    "passage": "Belgische technologiesector verliest bijna 4.000 jobs, AI-gebruik blijft beperkt",
+    "beslissing": "verwerkt",
+    "toelichting": "Investeringszwakte toegevoegd, vastgesteld en verwacht onderscheiden, zonder oorzakelijk verband met AI; titel toegeschreven aan Agoria."
+  },
+  {
+    "passage": "**Status:** Volgens de maker",
+    "beslissing": "verwerkt",
+    "toelichting": "Hype-meter met één van de vijf standen en één zin uitleg toegevoegd bij elk uitgewerkt onderwerp."
+  },
+  {
+    "passage": "OpenAI kondigt in een post op X het programma Voyager aan ... transformatief",
+    "beslissing": "verwerkt",
+    "toelichting": "Kwalificatie 'transformatief' geschrapt; item beperkt tot de aankondiging."
+  },
+  {
+    "passage": "een nieuwe Pareto-grens zet op indices van Artificial Analysis en Agent Arena",
+    "beslissing": "verwerkt",
+    "toelichting": "Specifieke benchmarkclaim weggelaten; enkel de toegeschreven publicatie van een benchmarkoverzicht."
+  },
+  {
+    "passage": "Tientallen AI-agents moesten via een gedeeld berichtenbord samenwerken",
+    "beslissing": "verwerkt",
+    "toelichting": "AI-agents, firewalls, 'xhigh effort' en kernels kort uitgelegd en 'runs' en 'IT' vervangen door Nederlandse termen."
+  },
+  {
+    "passage": "**Werk:** de score op bedrijfsprocessen verschilt per test",
+    "beslissing": "verwerkt",
+    "toelichting": "Conclusie gebaseerd op het verschil op AutomationBench, met een duidelijk als hypothetisch aangeduid Vlaams voorbeeld."
+  }
+]

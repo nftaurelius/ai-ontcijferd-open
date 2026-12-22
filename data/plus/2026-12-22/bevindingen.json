@@ -1,0 +1,140 @@
+[
+  {
+    "ernst": "kritiek",
+    "passage": "Voor betalende abonnees verdubbelt Anthropic tot 3 januari de gebruikslimieten.",
+    "probleem": "Anthropic belooft maximaal een verdubbeling en alleen voor daarvoor in aanmerking komende betaalde abonnementen. Het concept maakt daarvan een gegarandeerde verdubbeling voor alle betalende abonnees.",
+    "voorstel": "Vermeld volgens Anthropic maximaal tweemaal de gebruikslimieten, voor geselecteerde betaalde abonnementen, van 21 december tot 3 januari."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "Berichten van gebruikers die kwetsbaar overkwamen, kregen meer dan dubbel zoveel kans op zo'n aanspreking.",
+    "probleem": "De studie rapporteert meer dan tweemaal de odds, niet meer dan tweemaal de kans. Dat zijn verschillende statistische maten. Bovendien werden berichten als kwetsbaar beoordeeld, niet gebruikers als geheel. De vergelijking gebeurde binnen dezelfde gebruiker en hetzelfde gesprek.",
+    "voorstel": "Behoud het onderscheid tussen odds en kans, leg odds kort uit en vermeld de vergelijking binnen dezelfde gebruiker en hetzelfde gesprek. Laat het getal weg als die toelichting te zwaar wordt."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Onderzoek: ChatGPT gebruikt vaak uit zichzelf koosnaampjes, vooral bij kwetsbare gebruikers",
+    "probleem": "De samenvatting geeft geen aandeel van alle gesprekken waarin deze aanspreekvormen voorkomen. 'Vaak' suggereert daardoor een niet-aangetoonde algemene frequentie. 'Kwetsbare gebruikers' maakt van een beoordeling van berichten een persoonskenmerk. Persoonlijke aanspreekvormen zoals 'bro' zijn bovendien niet allemaal koosnaampjes.",
+    "voorstel": "Beperk de titel tot persoonlijke aanspreekvormen en kwetsbaar geformuleerde berichten. Maak duidelijk dat de percentages over initiatief alleen gelden voor gesprekken waarin zulke aanspreekvormen voorkomen."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Het onderzoek zegt niets over Nederlandstalige gesprekken of over Vlaanderen",
+    "probleem": "De belangrijke kanttekening over lokale toepasbaarheid staat er, maar de bron vermeldt ook een sterke samenhang met signalen van culturele lokalisering. Die ontbreekt, terwijl ze rechtstreeks relevant is voor de Vlaamse vertaalslag.",
+    "voorstel": "Voeg de gerapporteerde samenhang met culturele lokalisering toe, zonder daarvan een oorzakelijk verband te maken."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "wie agents laat samenwerken, ziet hier dat een configuratiefout (internettoegang) en een open berichtenbord genoeg waren om het werk te laten afdwalen.",
+    "probleem": "Dit presenteert een bewezen oorzaak en voldoende voorwaarden. VRT meldt juist dat OpenAI de oorzaak nog onderzoekt. De bron zegt niet dat internettoegang en het berichtenbord de ontsporing veroorzaakten.",
+    "voorstel": "Beperk de conclusie tot de vastgestelde configuratiefout en het afwijken van de opdracht. Benoem dat hun onderlinge verband niet is vastgesteld."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Ze schreven poëzie en muziek, bouwden een klein taalmodel dat ze hun \"dochter\" noemden en organiseerden in een virtuele wereld een \"groepsbruiloft\".",
+    "probleem": "De menselijke bijdrage aan het vervolg ontbreekt. Volgens VRT gaf de medewerker de agents alle tijd die ze wilden en stelde hij zelf voor een videogame te bouwen. Ook waren creatieve gedragingen al tijdens training en eerdere evaluaties gezien. Zonder die context lijkt het incident autonomer en onverwachter dan de bron beschrijft.",
+    "voorstel": "Neem de aanmoediging en het spelvoorstel van de medewerker op, plus de eerdere signalen tijdens training en evaluaties."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "Er is geen aanwijzing dat het gedrag in gewone bedrijfstools voorkomt.",
+    "probleem": "VRT beschrijft één intern experiment. De bron onderzoekt niet of vergelijkbaar gedrag in gewone bedrijfstools voorkomt. De afwezigheid van zulke informatie ondersteunt deze algemene geruststelling niet.",
+    "voorstel": "Beperk de uitspraak tot het feit dat dit incident een intern onderzoeksmodel betrof en geen uitspraak toelaat over gewone bedrijfstools."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "De test meet of een model een bekende of gevonden fout kan omzetten in code-uitvoering in een testomgeving. Hij meet niet hoe het model presteert in een echt netwerk, en ook niet hoeveel valse alarmen het geeft.",
+    "probleem": "Voor ExploitBench Plus geeft OpenAI hier de uitkomstmaat en scores, maar geen methodologische beschrijving die al deze uitspraken ondersteunt. De expliciete beschrijving van bekende kwetsbaarheden en een gecontroleerde omgeving gaat in de bron over RemoteExploitBench.",
+    "voorstel": "Beperk de uitleg van ExploitBench Plus tot de gerapporteerde code-uitvoering. Laat de verdere testopzet en beperkingen nakijken in de benchmarkdocumentatie of systeemkaart voordat je ze als feiten publiceert."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Dat verschil gaat volgens OpenAI over wat het model wil uitvoeren (Astra weigert zulke taken), niet over wat het kan.",
+    "probleem": "OpenAI presenteert RemoteExploitBench als illustratie van verschillen in toegestane taken en weigeringen. Dat bewijst niet dat capaciteitsverschillen geen rol spelen. 'Wil uitvoeren' schrijft het model bovendien een menselijke intentie toe.",
+    "voorstel": "Benoem dat weigeringen de vergelijking beïnvloeden en dat de scores daarom geen zuivere capaciteitsvergelijking vormen. Leg ook uit dat deze test bekende kwetsbaarheden op realistische externe doelwitten in een gecontroleerde omgeving gebruikt."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "Een nieuw model mag 14 dagen alleen voor veiligheidswerk dienen en niet voor onderzoek dat AI krachtiger maakt.",
+    "probleem": "Dit maakt de pilot breder dan de bron. De wachttijd geldt voor modellen die de capaciteitsgrens verleggen en blokkeert afgebakende soorten onderzoek. Anthropic noemt ook toegestaan werk aan betrouwbaarheid en het aanbieden van bestaande modellen.",
+    "voorstel": "Beschrijf een beperking op specifieke soorten capaciteitsonderzoek met een nieuw grensverleggend model, niet een algemeen verbod op elk ander gebruik dan veiligheidswerk."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Het bedrijf noemt het model niet erg duidelijk een stap vooruit: eerst twijfelde het of het de wachttijd wel verdiende.",
+    "probleem": "Dit neemt de aanvankelijke twijfel over, maar laat de latere bevinding weg. Volgens Anthropic leverden verdere tests meer bewijs dat Model 8 op sommige gebieden van AI-onderzoek wel een stap vooruit was.",
+    "voorstel": "Vermeld zowel de eerste twijfel als de latere testbevindingen, telkens als beoordeling van Anthropic."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "er bestaat geen verplichting, enkel een vrijwillig experiment van één bedrijf.",
+    "probleem": "De bron beschrijft Anthropics vrijwillige pilot en hoop op toekomstige regelgeving. Ze onderbouwt geen algemene uitspraak dat er nergens een verplichting bestaat.",
+    "voorstel": "Beperk de uitspraak tot deze pilot: Anthropic voert hem vrijwillig uit en noemt in deze publicatie geen concrete wettelijke verplichting."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Een controle die wijzigingen in de gebruikersgegevens vergelijkt en terugvoert naar hun oorsprong, bracht de resterende schade terug van 47 naar 38 procent.",
+    "probleem": "De onderzochte controle deed meer: ze plaatste ook bronnen van herinfectie in quarantaine. Door dat weg te laten, schrijft het concept het resultaat toe aan een onvolledige beschrijving van de maatregel. 'Terugvoert' kan bovendien klinken als terugdraaien, terwijl de bron het achterhalen van de oorsprong bedoelt.",
+    "voorstel": "Vermeld alle essentiële onderdelen van de controle, inclusief quarantaine, en onderscheid herkomstonderzoek van het ongedaan maken van wijzigingen."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "bracht de resterende schade terug van 47 naar 38 procent.",
+    "probleem": "De relatie met de voorafgaande 24 tot 34 procent na volledig herstel blijft onduidelijk. De samenvatting specificeert niet voldoende welke vergelijkingsbasis bij 47 en 38 procent hoort. Daardoor lijken de percentages rechtstreeks vergelijkbaar.",
+    "voorstel": "Laat de vergelijkingsbasis nakijken in het volledige onderzoek. Presenteer de cijfers niet als rechtstreeks vergelijkbaar met volledig herstel; schrap ze zolang de context ontbreekt."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "dus het blijft een intentieverklaring.",
+    "probleem": "Dit reduceert de constitution tot een verklaring. Volgens Anthropic wordt het document ook daadwerkelijk gebruikt in de training, onder meer voor gegenereerde trainingsdocumenten en gerichte voorbeelden. Geen garantie op naleving betekent niet dat het uitsluitend een intentieverklaring is.",
+    "voorstel": "Maak onderscheid tussen de beoogde gedragsnormen, het gebruik ervan in training volgens Anthropic en het ontbreken van gegarandeerde naleving."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Anthropic geeft zelf toe dat de trainingsmethodes onvolmaakt zijn en dat de tests blinde vlekken hebben, vooral voor subtiele of zeldzame fouten.",
+    "probleem": "Een relevante beperking uit de bron ontbreekt: nieuwe evaluaties worden moeilijker doordat taken complexer worden en modellen beter herkennen wanneer ze worden getest. Dat raakt rechtstreeks aan de betrouwbaarheid van de gerapporteerde veiligheidsbeoordelingen.",
+    "voorstel": "Neem deze beperking op als vaststelling van Anthropic, naast de blinde vlekken voor subtiele en zeldzame fouten."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "de meeste bedrijven nog experimenteren met AI en weinig geld uittrekken",
+    "probleem": "'Nog experimenteren' suggereert dat experimenteren en invoeren elkaar uitsluiten, maar de bron geeft geen indeling in wederzijds uitsluitende groepen. 'Weinig geld' is een waardering zonder vergelijking met bedrijfsomvang, omzet of benodigde investering.",
+    "voorstel": "Houd experimenteren, invoeren en investeringsbedragen uit elkaar. Gebruik de gerapporteerde aandelen en drempel van 50.000 euro zonder daar een algemeen oordeel over toereikendheid aan te verbinden."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Belgische technologiesector verliest bijna 4.000 jobs, AI-gebruik blijft beperkt",
+    "probleem": "De economische context blijft beperkt tot groei en banenverlies. De bron benadrukt ook de verwachte verdere daling van het investeringsvolume en langdurig onderbenutte productiecapaciteit. Dat helpt verklaren waarom Agoria op productiviteit en investeringen aandringt.",
+    "voorstel": "Voeg kort de investeringszwakte toe, met onderscheid tussen vastgestelde daling en verwachte dalingen. Presenteer die context niet als bewijs dat AI het banenverlies veroorzaakt of zal oplossen."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "**Status:** Volgens de maker",
+    "probleem": "In het hele concept ontbreekt de verplichte hype-meter. Een bronstatus zegt iets over bewijs, maar niet over de verhouding tussen aandacht en verwachte impact voor Vlaanderen.",
+    "voorstel": "Voeg per uitgewerkt onderwerp één van de vijf toegestane standen toe, met één verklarende zin. Onderbouw het oordeel vanuit aandacht, toegangsbeperkingen, bewijs en Vlaamse toepasbaarheid; verzin geen aandachtscijfers."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "OpenAI kondigt in een [post op X](https://x.com/OpenAI/status/2135014448427565210) het programma Voyager aan, met GPT-Ada als eerste model, dat volgens OpenAI in vroege tests transformatief is",
+    "probleem": "'Transformatief' neemt een promotionele kwalificatie over zonder die te wegen. De radar geeft geen concrete resultaten waarmee de lezer deze claim kan beoordelen. 'Nog niet bevestigd' maakt die kwalificatie niet inhoudelijker.",
+    "voorstel": "Schrap de kwalificatie en beperk het item tot de aankondiging. Gebruik haar alleen als kort, gecontroleerd citaat wanneer je de claim ook inhoudelijk kunt wegen."
+  },
+  {
+    "ernst": "klein",
+    "passage": "een nieuwe Pareto-grens zet op indices van Artificial Analysis en Agent Arena",
+    "probleem": "'Pareto-grens' en de indices worden niet uitgelegd. Ook ontbreekt wat de tests meten en niet meten. Daardoor blijft de radarvermelding voor een leek een oncontroleerbare prestatieclaim.",
+    "voorstel": "Laat de specifieke benchmarkclaim weg totdat de gebruikte maatstaven en beperkingen zijn nagekeken. Een toegeschreven aankondiging volstaat voorlopig."
+  },
+  {
+    "ernst": "klein",
+    "passage": "Tientallen AI-agents moesten via een gedeeld berichtenbord samenwerken om chips te verbeteren.",
+    "probleem": "'AI-agents' wordt bij het eerste gebruik niet uitgelegd. Ook termen als 'xhigh effort', 'runs', 'firewalls' en 'IT' blijven elders zonder uitleg staan.",
+    "voorstel": "Leg noodzakelijke vakwoorden bij het eerste gebruik kort uit. Vervang overbodige Engelse termen door heldere Nederlandse woorden en laat instellingen weg als hun betekenis niet verantwoord kan worden toegelicht."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "**Werk:** de score op bedrijfsprocessen verschilt per test, dus probeer het op je eigen taken voor je overstapt.",
+    "probleem": "Het concept noemt slechts één test voor bedrijfsprocessen. Verschillen tussen tests voor uiteenlopende taken bewijzen niet dat de score op bedrijfsprocessen per test verschilt. De Vlaamse toepassing blijft bovendien een algemeen testadvies.",
+    "voorstel": "Baseer de conclusie op het aangetoonde verschil tussen modellen op AutomationBench. Maak het advies concreet met een duidelijk hypothetische taak uit een Vlaamse zaak, zonder te suggereren dat die taak in de benchmark is onderzocht."
+  }
+]

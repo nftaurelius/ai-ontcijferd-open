@@ -1,6 +1,7 @@
 ---
 // Experimenten per proef (bouwplan B50), model na model.
 import Basis from "../../../layouts/Basis.astro";
+import { datumLeesbaar } from "../../../lib/edities";
 import ExperimentLijst from "../../../components/ExperimentLijst.astro";
 import { ARCHIEF_NAAM, experimenten, proeven } from "../../../lib/experimenten";
 
@@ -13,13 +14,15 @@ const lijst = experimenten().filter((e) => e.proef === p.id).reverse();
 
 <Basis titel={`${p.naam} · IJkproef`} beschrijving={`Dezelfde opdracht bij elk nieuw topmodel: ${p.naam.toLowerCase()}. In volgorde van datum.`} bron="content/experimenten/ijkproeven.yaml">
   <section class="rij sectie">
-    <div class="kantlijn"><p class="kantlijn-kop">IJkproef</p><p>{p.vastgesteld ? `Vastgesteld op ${p.vastgesteld}` : "Voorstel, nog niet vastgesteld"}</p></div>
+    <div class="kantlijn"><p class="kantlijn-kop">IJkproef</p><p>{p.vastgesteld ? `Vastgesteld op ${datumLeesbaar(p.vastgesteld)}` : "Voorstel, nog niet vastgesteld"}</p></div>
     <div class="proza taakkaart-tekst">
       <p class="meta" style="margin-top:0"><a href="/lab">{ARCHIEF_NAAM}</a></p>
       <h1 style="margin-top:0">{p.naam}</h1>
-      <p class="lead">Elk model kreeg letterlijk deze opdracht. Alleen het model verandert.</p>
+      <p class="lead">{p.wat}</p>
+      <p>Elk model krijgt letterlijk dezelfde opdracht. Alleen het model verandert.</p>
       <h2>De opdracht</h2>
-      <pre>{p.opdracht}</pre>
+      {p.opdracht ? <pre>{p.opdracht}</pre> : <p>Deze proef heeft een juist antwoord. Daarom houden we de opdracht en de sleutel geheim tot de proef met pensioen gaat: anders leert een later model ze uit het hoofd. Dan komt alles hier online. Met de vingerafdruk kun je nagaan dat we ondertussen niets veranderden: <code class="ex-druk">{p.vingerafdruk}</code></p>}
+      <p class="meta">Hulpmiddelen: {p.hulpmiddelen}</p>
       <h2>Waar we naar kijken</h2>
       <ul>{p.bekijken.map((b) => <li>{b}</li>)}</ul>
       <h2>Model na model</h2>

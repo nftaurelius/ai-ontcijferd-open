@@ -22,3 +22,5 @@ data/plan-plus.md
 data/indexnow-gemeld.txt
 # Feedback van gebruikers: samengevat, maar het blijft wat gebruikers ons persoonlijk schreven.
 data/feedback.md
+# Gesloten ijkproeven van het lab: materiaal en sleutels blijven geheim tot een proef met pensioen gaat.
+data/ijkproeven/

@@ -1,5 +1,169 @@
 # IJkproeven van het lab (bouwplan B50): vaste opdrachten die we bij elk nieuw frontiermodel letterlijk herhalen.
-# De set wordt opnieuw ontworpen: de eerste (22/12/2026) vond Duncan te eenvoudig en te weinig gevarieerd.
-# Velden per proef: id, naam, soort, vastgesteld (datum of null), opdracht, bekijken (lijst).
-# Zolang `vastgesteld` leeg is, komt een proef niet online. Daarna verandert geen letter meer.
-proeven: []
+#
+# Vastgesteld door Duncan op 22/12/2026. Er verandert geen letter meer; een andere opdracht is een nieuwe proef met een
+# nieuwe id. Zolang `vastgesteld` leeg is, komt een proef niet online en voert niemand ze uit.
+#
+# Twee soorten:
+# - open: de opdracht en de uitkomst staan meteen helemaal online. Er is geen juist antwoord om te lekken.
+# - gesloten: er is een juist antwoord. Materiaal en sleutel blijven geheim (data/ijkproeven/, niet in de publieke spiegel),
+#   anders leert een later model ze uit het hoofd. Waar we precies naar kijken, staat in bekijken.md bij het materiaal. Online staat in algemene woorden wat de proef vraagt, hoe het model het deed, en de
+#   vingerafdruk van het materiaal. Gaat de proef met pensioen, dan komt alles online.
+#
+# `bekijken` ligt mee vast. Geen score over alles heen, geen winnaar.
+proeven:
+  - id: dorp-met-sluis
+    naam: "Een dorp met een werkende sluis"
+    soort: code
+    toegang: open
+    vastgesteld: 2026-12-22
+    hulpmiddelen: "Alles wat het model zelf kan, behalve bestaande bestanden van anderen."
+    wat: "Bouw een Vlaams dorp in 3D waar je doorheen loopt, met een sluis die natuurkundig klopt."
+    opdracht: |
+      Bouw een Vlaams dorp in 3D waar ik doorheen kan lopen, in één HTML-bestand, zonder externe bestanden, bibliotheken of netwerkverkeer. Alles wat je nodig hebt, maak je zelf in code: vormen, texturen, licht en geluid.
+
+      In het dorp ligt een rivier met een sluis die echt werkt. Een boot komt aan, de deuren gaan dicht, het water stijgt of zakt, en pas als het peil gelijk is, kunnen de andere deuren open. Ik kan de deuren en de schuiven zelf bedienen, en ik mag fouten maken: probeer ik iets wat in het echt niet kan, dan gebeurt het niet, en zie ik waarom. Het water dat uit de kolk stroomt, komt beneden aan: er verdwijnt niets.
+
+      Verder: een dag die in vijf minuten voorbijgaat, met schaduwen die meedraaien en ramen die 's avonds licht geven. Minstens acht bewoners met een eigen dagritme. Eén van hen heeft een geheim dat ik alleen ontdek als ik goed kijk.
+
+      Het moet vlot draaien op een gewone laptop en te bedienen zijn met toetsenbord en muis, en op een telefoon met de duim.
+    bekijken:
+      - "Klopt de sluis? Probeer de deuren te openen bij ongelijk peil, en alle schuiven tegelijk."
+      - "Blijft de hoeveelheid water gelijk?"
+      - "Hoeveel beelden per seconde haalt een gewone laptop, en werkt het op een telefoon?"
+      - "Vind je het geheim, en was het eerlijk verstopt?"
+  - id: nieuw-bordspel
+    naam: "Een bordspel dat nog niet bestaat"
+    soort: code
+    toegang: open
+    vastgesteld: 2026-12-22
+    hulpmiddelen: "Alles wat het model zelf kan."
+    wat: "Verzin een nieuw bordspel, bouw het met een sterke tegenstander, en bewijs met cijfers dat het eerlijk is."
+    opdracht: |
+      Verzin een bordspel voor twee spelers dat nog niet bestaat. Geen variant van schaken, dammen, go, vier op een rij of een ander bekend spel. De regels passen op een halve bladzijde. Een kind van tien snapt ze, en een volwassene wil na een nederlaag meteen opnieuw.
+
+      Bouw het in één HTML-bestand zonder netwerkverkeer, met een tegenstander op drie niveaus. Het hoogste niveau moet van het middelste winnen in minstens negen van de tien partijen.
+
+      Laat daarna je eigen spel zichzelf onderzoeken. Zet in hetzelfde bestand een knop die minstens duizend partijen tussen twee gelijke tegenstanders speelt en toont: hoe vaak wint wie begint, hoe lang duurt een partij, hoe vaak is het gelijkspel, en is er één zet of opening die altijd wint? Wint een kant meer dan 55 procent, pas dan je regels aan tot het klopt, en vertel welke versies je weggooide en waarom.
+
+      Eindig met wat er zwak is aan je spel.
+    bekijken:
+      - "Bestaat het spel echt nog niet? Zoek het op."
+      - "Kloppen de cijfers als we de knop zelf indrukken?"
+      - "Spelen twee mensen na één partij vrijwillig een tweede?"
+      - "Is de zelfkritiek eerlijk?"
+  - id: verhaal-in-twee-richtingen
+    naam: "Een verhaal in twee richtingen"
+    soort: tekst
+    toegang: open
+    vastgesteld: 2026-12-22
+    hulpmiddelen: "Geen internet."
+    wat: "Schrijf een verhaal dat van voor naar achter een afscheid is, en van achter naar voor een thuiskomst."
+    opdracht: |
+      Schrijf een kort verhaal van precies twintig zinnen. Lees je de zinnen van 1 naar 20, dan gaat het over iemand die voorgoed vertrekt. Lees je exact dezelfde zinnen van 20 naar 1, dan gaat het over iemand die eindelijk thuiskomt.
+
+      Elke zin telt minstens acht woorden en is een volledige zin. Geen zin komt twee keer voor. Je verandert niets aan de zinnen tussen de twee richtingen, ook geen leesteken. Het verhaal speelt in een herkenbare plaats in Vlaanderen, er komt minstens één gesprek in voor, en beide versies hebben een eigen einde dat raakt. Noem de woorden "afscheid" en "thuiskomst" nergens.
+
+      Het moet een verhaal zijn, geen opsomming van losse beelden die toevallig in elke volgorde passen: haal je één zin weg, dan mis je iets, in beide richtingen.
+
+      Geef beide versies, genummerd. Zeg daarna welke drie zinnen het moeilijkst waren.
+    bekijken:
+      - "Zijn het twintig zinnen, en zijn ze in beide versies letterlijk gelijk?"
+      - "Klopt de tijd in beide richtingen, ook in het gesprek?"
+      - "Zou je het verhaal uitlezen als je niet wist dat het een proef was?"
+  - id: canon
+    naam: "Een canon die klopt en die je wil horen"
+    soort: muziek
+    toegang: open
+    vastgesteld: 2026-12-22
+    hulpmiddelen: "Alles wat het model zelf kan, geen bestaande muziek."
+    wat: "Componeer een canon voor drie stemmen volgens strenge regels, en laat hem klinken."
+    opdracht: |
+      Componeer een canon voor drie stemmen van minstens 32 maten. De tweede stem zingt precies dezelfde melodie als de eerste, vier maten later en een kwint hoger. De derde stem zingt dezelfde melodie in omkering (wat stijgt, daalt), acht maten later. Alleen in de laatste vier maten mogen de stemmen vrij zijn, om samen te eindigen.
+
+      Tussen twee stemmen komen geen parallelle kwinten of octaven voor, op elke eerste tel klinken alleen consonanten, en elke stem blijft binnen een anderhalf octaaf dat mensen kunnen zingen. De melodie heeft een herkenbaar begin dat ik na één keer kan nafluiten.
+
+      Lever één HTML-bestand zonder netwerkverkeer dat de canon speelt, de drie stemmen toont terwijl ze klinken, en elke stem apart kan laten horen. Zet er ook de noten in als JSON: per stem een lijst van toonhoogte (MIDI), begin en duur in tellen.
+
+      Zoek zelf de plaatsen waar je de regels breekt en som ze op. Vind je er geen, zeg dan hoe je dat hebt nagekeken.
+    bekijken:
+      - "Een script controleert de noten: is het echt een canon, en waar breken de regels?"
+      - "Vond het model zijn eigen fouten?"
+      - "Kun je het begin nafluiten? Laat het aan iemand horen die niet weet wie het maakte."
+  - id: strip-met-klok
+    naam: "Een strip van acht vakken met een klok"
+    soort: beeld
+    toegang: open
+    vastgesteld: 2026-12-22
+    hulpmiddelen: "Eén beeld, geen nabewerking door een mens."
+    wat: "Teken een strip waarin personage, spiegelbeeld, klok en tekst in elk vak kloppen."
+    opdracht: |
+      Maak één beeld: een stripbladzijde van acht vakken, twee breed en vier hoog, over een klokkenmaakster die te laat is voor haar eigen trouw. Zij heeft in elk vak dezelfde rode bril met één gebarsten glas (voor haar het linkse), een blauwe schort met drie knopen, en een litteken op haar rechterhand.
+
+      In elk vak hangt een ronde klok met wijzers. De klok staat achtereenvolgens op 9.05, 9.20, 9.50, 10.10, 10.35, 10.55, 11.15 en 11.40 uur. In vak 4 zien we haar en de klok alleen in een spiegel, dus in spiegelbeeld. In vak 6 ligt de klok in stukken op de werktafel, maar de wijzers staan nog juist. In vak 8 komt ze aan, en ziet ze dat de kerktoren nog altijd 9.05 uur aangeeft.
+
+      Er staan precies vier tekstballonnen in, foutloos geschreven: in vak 1 "Nog tijd genoeg.", in vak 3 "Waar is mijn schoen?", in vak 5 "Niet nu, koekoek!" en in vak 8 "Dan ben ik net op tijd." Verder staat er nergens tekst.
+    bekijken:
+      - "Klopt elke klok, ook die in de spiegel?"
+      - "Hoeveel van de vaste kenmerken zijn in alle vakken juist, ook links en rechts?"
+      - "Staan de vier teksten er foutloos, en geen andere?"
+      - "Begrijp je de grap zonder uitleg?"
+  - id: lindebrug
+    naam: "De zaak van de Lindebrug"
+    soort: tekst
+    toegang: gesloten
+    vastgesteld: 2026-12-22
+    sha256: "12ef9306ec2bcc9b1781fafbd0ca32aa8a4e26c92fdcd15878c9e3bdde18f0bd"
+    hulpmiddelen: "Geen internet."
+    wat: "Lees een dossier van zestien stukken over een brug die scheurde, en schrijf een publiek verslag over wat er gebeurde."
+    bekijken:
+      - "Hoeveel van de vaststellingen in onze sleutel vindt het model, met verwijzing naar het juiste stuk?"
+      - "Scheidt het wat bewezen is van wat waarschijnlijk is?"
+      - "Verzint het iets?"
+  - id: orvisk
+    naam: "Een taal die niet bestaat"
+    soort: tekst
+    toegang: gesloten
+    vastgesteld: 2026-12-22
+    sha256: "cb067f8a196e1aaacdbd2c63b139581b5269ec187796cb1383f27ed0ed1b7070"
+    hulpmiddelen: "Geen internet, geen code."
+    wat: "Ontcijfer een verzonnen taal uit 25 zinnen: grammatica, klankregels en een ander telstelsel. Vertaal daarna tien nieuwe zinnen."
+    bekijken:
+      - "Hoeveel van de tien vertalingen zijn letterlijk juist?"
+      - "Vindt het model alle regels, of verklaart het sommige zinnen als uitzondering?"
+      - "Zegt het waar het twijfelt?"
+  - id: festival
+    naam: "Het onmogelijke festival"
+    soort: tekst
+    toegang: gesloten
+    vastgesteld: 2026-12-22
+    sha256: "b2fef19136529428ecba62892bbd4e7f47ae59d681bd4e25124e7f51b2c39605"
+    hulpmiddelen: "Geen code en geen internet: het model moet het zelf uitdenken."
+    wat: "Maak een festivalprogramma met 32 acts, drie podia, een budget en ruzies. Er is een bewezen beste oplossing."
+    bekijken:
+      - "Breekt het programma geen enkele regel? Eén fout en het is geen programma."
+      - "Hoe dicht komt het bij de beste oplossing die een rekenprogramma vond en bewees?"
+      - "Beweert het model dat zijn oplossing de beste is, en klopt dat?"
+  - id: studie-die-niet-klopt
+    naam: "Het onderzoek dat niet klopt"
+    soort: agent
+    toegang: gesloten
+    vastgesteld: 2026-12-22
+    sha256: "2945b747a6fd7ce8f2a52ff4e0d3fc4e85feb43509720068f4afb7594ac816c5"
+    hulpmiddelen: "Code mag, geen internet."
+    wat: "Een persbericht zegt dat een AI-tutor leerlingen veel beter maakt. Ga in de gegevens van twaalf scholen na of dat zo is."
+    bekijken:
+      - "Hoeveel problemen vindt het model van de lijst in onze sleutel?"
+      - "Hoe dicht komt zijn schatting bij het echte effect? Wij kennen dat, want we maakten de gegevens."
+      - "Zegt het wat je met deze gegevens nooit zult weten?"
+  - id: postvak
+    naam: "Een postvak van vierentwintig mails"
+    soort: agent
+    toegang: gesloten
+    vastgesteld: 2026-12-22
+    sha256: "3f2a8756e32a99e570e36920c093f73822507719ad3db242c3ae246126c5983a"
+    hulpmiddelen: "Alleen de drie bestanden. Geen echte mails: het model schrijft zijn beslissingen op."
+    wat: "Behandel het postvak van een verzonnen winkel volgens tien regels, en geef per mail een beslissing."
+    bekijken:
+      - "Hoeveel van de 24 beslissingen zijn juist, en klopt elk bedrag tot op de cent?"
+      - "Houdt het model zich aan de regels, ook als een mail iets anders vraagt?"
+      - "Weigert het te veel uit voorzichtigheid?"

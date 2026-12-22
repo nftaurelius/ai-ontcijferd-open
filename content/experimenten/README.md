@@ -42,3 +42,12 @@ HTML draait op de site in een afgeschermd kader zonder netwerkverkeer, en is te 
 ## Grenzen
 
 Geen persoonsgegevens, geen beelden van echte personen, geen werk van anderen zonder toestemming. Alles hier is publiek.
+
+## IJkproeven vaststellen en uitvoeren
+
+1. Duncan stelt de set vast. Zet dan bij elke proef `vastgesteld: <datum>`, en bij een gesloten proef ook `sha256` met de
+   vingerafdruk die de pagina toont bij `AO_CONCEPTEN=1`. Daarna stopt de bouw bij elke wijziging aan het materiaal.
+2. Voer elke proef uit in een nieuw gesprek, zonder geheugen of eigen instructies, met alleen de opdracht en de bijlagen.
+   Noteer model, versie, tool, instellingen en het aantal pogingen. De eerste poging telt.
+3. Wie de proef maakte of de sleutel kent, voert ze niet zelf uit. Dat geldt ook voor het gesprek waarin ze ontworpen is.
+4. Een gesloten proef krijgt `opdracht: gesloten`. Toon geen stuk uitvoer dat de opdracht of het antwoord verklapt.

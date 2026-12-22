@@ -34,7 +34,7 @@ const lees = (f: string) => fs.readFileSync(path.join(e.map, f), "utf8");
 
       <h2>De opdracht</h2>
       {e.opdrachtTekst && <pre data-kopieer-blok>{e.opdrachtTekst.trim()}</pre>}
-      <p class="meta"><strong>{OPDRACHT[e.opdracht]}.</strong> {e.opdrachtNoot}</p>
+      <p class="meta"><strong>{OPDRACHT[e.opdracht]}.</strong> {e.opdrachtNoot}{e.opdracht === "gesloten" && proef && <> Waarom, lees je bij <a href={`/lab/proef/${proef.id}`}>de ijkproef</a>.</>}</p>
       {e.invoerTekst && <>
         <h3>De invoer</h3>
         <blockquote class="ex-bewaard" set:html={md(e.invoerTekst)} />
