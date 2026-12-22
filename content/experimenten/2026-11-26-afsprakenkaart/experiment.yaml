@@ -1,0 +1,29 @@
+titel: "Een maker van afsprakenkaarten"
+kort: "Kies klas, werk, gemeente, vereniging of thuis, beantwoord acht vragen en krijg een kaart van één A4."
+soort: "code"
+type: "los"
+datum: 2026-11-26
+datum_zeker: true
+modellen:
+- "claude-opus-5-5"
+tool: "Claude, in een bouwsessie van de redactie"
+toegang: "niet genoteerd"
+wie: "Gebouwd door een agent, in opdracht van Duncan Panis"
+opdracht: "niet-bewaard"
+opdracht_noot: "De tool ontstond in een lang gesprek met veel stappen. Dat gesprek staat niet in onze repo. Je kunt dit experiment dus niet letterlijk overdoen."
+invoer: "geen"
+invoer_noot: ""
+pogingen: "niet genoteerd"
+tijd: "niet genoteerd"
+nabewerking: "In deze versie: niet genoteerd. Latere versies kregen wijzigingen na nazicht door de eindredacteur."
+werkte: "Vijf contexten, acht vragen en een kaart die op één A4 past. Het testpaneel stond meteen op 42 van 42."
+werkte_niet: "De afspraken zelf zijn keuzes, geen code. Ze stonden op \"TE CONTROLEREN\" tot de eindredacteur ze dezelfde dag naliep; daarna volgde versie 1.0.1."
+uitvoer:
+- "bestand": "uitvoer.html"
+  "naam": "Versie 1.0.0, zoals ze in onze repo kwam"
+  "vorm": "html"
+  "volledig": true
+  "noot": "De eerste versie in de geschiedenis van onze repo (commit 76bb021). Prijzen, regels en voorwaarden in deze versie zijn van toen en worden niet bijgewerkt. Gebruik voor een echte vraag de tool van vandaag."
+verder:
+- "tekst": "De tool van vandaag"
+  "href": "/afsprakenkaart"

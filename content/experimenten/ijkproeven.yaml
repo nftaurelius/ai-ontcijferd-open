@@ -1,0 +1,5 @@
+# IJkproeven van het lab (bouwplan B50): vaste opdrachten die we bij elk nieuw frontiermodel letterlijk herhalen.
+# De set wordt opnieuw ontworpen: de eerste (22/12/2026) vond Duncan te eenvoudig en te weinig gevarieerd.
+# Velden per proef: id, naam, soort, vastgesteld (datum of null), opdracht, bekijken (lijst).
+# Zolang `vastgesteld` leeg is, komt een proef niet online. Daarna verandert geen letter meer.
+proeven: []

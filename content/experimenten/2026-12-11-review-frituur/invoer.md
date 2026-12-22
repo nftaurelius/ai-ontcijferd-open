@@ -1,0 +1,1 @@
+**Verzonnen review (frituur, 2 sterren):** "Veertig minuten gewacht op een bestelling voor afhalen. Frieten waren lauw. Nooit meer." **Wat er volgens de uitbater gebeurde:** het was vrijdagavond, een frituurketel was stuk en de wachttijd was langer dan gemeld bij de bestelling; de lauwe frieten kan hij niet nagaan.

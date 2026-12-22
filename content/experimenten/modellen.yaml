@@ -1,0 +1,9 @@
+# De modellen in het experimentenarchief. Sleutel = wat in `modellen` van een experiment staat, en het adres van de
+# pagina (/lab/model/<sleutel>). Geen oordeel en geen rangorde: alleen naam en maker.
+claude-fable-5-2: { naam: "Claude Fable 5.2", maker: "Anthropic" }
+claude-opus-5-6: { naam: "Claude Opus 5.6", maker: "Anthropic" }
+claude-opus-5-5: { naam: "Claude Opus 5.5", maker: "Anthropic" }
+claude-sonnet-5-5: { naam: "Claude Sonnet 5.5", maker: "Anthropic" }
+claude-haiku-5-5: { naam: "Claude Haiku 5.5", maker: "Anthropic" }
+gpt-6-astra: { naam: "GPT-6 Astra", maker: "OpenAI" }
+grok-4.7: { naam: "Grok 4.7", maker: "xAI" }

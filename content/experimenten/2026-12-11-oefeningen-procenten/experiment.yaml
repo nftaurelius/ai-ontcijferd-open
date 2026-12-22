@@ -1,0 +1,29 @@
+titel: "Oefeningen op procenten op drie niveaus"
+kort: "Vijftien oefeningen over korting en btw, met oplossingen die we narekenden."
+soort: "tekst"
+type: "los"
+datum: 2026-12-11
+datum_zeker: true
+modellen:
+- "claude-opus-5-5"
+tool: "Claude, in een werksessie van de redactie"
+toegang: "niet genoteerd"
+wie: "Uitgevoerd door een agent van de redactie, met een verzonnen voorbeeld"
+opdracht: "exact"
+opdracht_noot: "De opdracht zoals ze op de taakkaart staat. De vakjes tussen [haakjes] vulden we in met de invoer hieronder."
+invoer: "letterlijk"
+invoer_noot: ""
+pogingen: "niet genoteerd"
+tijd: "niet genoteerd"
+nabewerking: "Alleen ingekort, niet herschreven."
+werkte: "Alle oplossingen klopten (nagerekend). De verdiepingsoefeningen vroegen echt iets anders: terugrekenen en twee kortingen vergelijken. Oefening 6 is een goede klasdiscussie: veel leerlingen denken dat twee keer 10% hetzelfde is als 20%."
+werkte_niet: "Vier van deze zes oefeningen gaan over kleding of schoenen, ondanks de vraag om af te wisselen. Vraag desnoods om andere contexten (een gsm-abonnement, een festivalticket, een bijbaan)."
+uitvoer:
+- "bestand": "uitvoer.md"
+  "naam": "Wat eruit kwam"
+  "vorm": "tekst"
+  "volledig": false
+  "noot": "Zes van de vijftien oefeningen. De andere negen zijn niet bewaard."
+verder:
+- "tekst": "De taakkaart, om het zelf te proberen"
+  "href": "/jobs/leraar-secundair/oefeningen-op-drie-niveaus"

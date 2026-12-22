@@ -1,0 +1,29 @@
+---
+// Experimenten per proef (bouwplan B50), model na model.
+import Basis from "../../../layouts/Basis.astro";
+import ExperimentLijst from "../../../components/ExperimentLijst.astro";
+import { ARCHIEF_NAAM, experimenten, proeven } from "../../../lib/experimenten";
+
+export function getStaticPaths() {
+  return proeven().map((p) => ({ params: { proef: p.id }, props: { p } }));
+}
+const { p } = Astro.props;
+const lijst = experimenten().filter((e) => e.proef === p.id).reverse();
+---
+
+<Basis titel={`${p.naam} · IJkproef`} beschrijving={`Dezelfde opdracht bij elk nieuw topmodel: ${p.naam.toLowerCase()}. In volgorde van datum.`} bron="content/experimenten/ijkproeven.yaml">
+  <section class="rij sectie">
+    <div class="kantlijn"><p class="kantlijn-kop">IJkproef</p><p>{p.vastgesteld ? `Vastgesteld op ${p.vastgesteld}` : "Voorstel, nog niet vastgesteld"}</p></div>
+    <div class="proza taakkaart-tekst">
+      <p class="meta" style="margin-top:0"><a href="/lab">{ARCHIEF_NAAM}</a></p>
+      <h1 style="margin-top:0">{p.naam}</h1>
+      <p class="lead">Elk model kreeg letterlijk deze opdracht. Alleen het model verandert.</p>
+      <h2>De opdracht</h2>
+      <pre>{p.opdracht}</pre>
+      <h2>Waar we naar kijken</h2>
+      <ul>{p.bekijken.map((b) => <li>{b}</li>)}</ul>
+      <h2>Model na model</h2>
+      {lijst.length ? <ExperimentLijst lijst={lijst} /> : <p>Nog niet uitgevoerd.</p>}
+    </div>
+  </section>
+</Basis>

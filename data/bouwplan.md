@@ -777,7 +777,7 @@ van een uur na vier weken (zie ook B42).
 - **Klaar als:** nulmeting (eerste kwartaal 2027) online op `/onderzoek`, geplande taak per kwartaal, taakkaarten
   tonen "laatst gemeten".
 
-### B50 · Het experimentenarchief: wat konden modellen, en wanneer?
+### B50 · Het experimentenarchief: wat konden modellen, en wanneer? (22/12: online als "Het lab"; ijkproeven volgen)
 - **Toegevoegd door Duncan op 15/12** (bij de tweede laag).
 - **Voor wie:** iedereen die wil zien in plaats van lezen: lezers, lesgevers (voorbeelden voor een sessie),
   journalisten, beleidsmakers, en wie inspiratie zoekt voor eigen werk.
@@ -812,7 +812,7 @@ van een uur na vier weken (zie ook B42).
   `data/kosten.csv`) hoort er ook in.
 - **Grenzen:** geen persoonsgegevens, geen beelden van echte personen, geen werk van anderen zonder toestemming.
 - **Vorm:** gegevens in `content/experimenten/<datum>-<slug>/` (`experiment.yaml` plus de uitvoerbestanden), pagina's
-  `/experimenten`, `/experimenten/model/<model>`, `/experimenten/proef/<proef>` en `/experimenten/<slug>`, en een
+  `/lab`, `/lab/model/<model>`, `/lab/proef/<proef>` en `/lab/<slug>`, en een
   blok op `/onderzoek` (B45).
 - **Wie:** agents bouwen het formaat en de pagina's, voeren de ijkproeven uit en zetten Duncans experimenten om.
   **Wacht op Duncan:** de publieke naam (bv. "Het lab" of "Proefboek"), waar zijn experimenten uit het verleden
@@ -820,6 +820,12 @@ van een uur na vier weken (zie ook B42).
 - **Klaar als:** archief online met minstens tien experimenten van Duncan en een eerste ronde ijkproeven bij de
   huidige frontiermodellen; drie manieren om te kijken werken; elk experiment met volledige gegevens of een eerlijk
   label; geplande taak die bij een nieuw frontiermodel de ijkproeven opnieuw uitvoert (als PR).
+- **Stand 22/12:** formaat in `content/experimenten/` (uitleg in de README), lib `site/src/lib/experimenten.ts`, vastleggen
+  met `pipeline/experimenten.py` (vingerafdruk per experiment; de bouw stopt bij een wijziging achteraf). Pagina's per
+  experiment, model, soort en ijkproef. Tools die een model bouwde, draaien in een afgeschermd kader. Elf losse
+  experimenten van de redactie: zeven taakkaarten, de eerste versie van drie tools en "Zo werd deze site gebouwd". Naam
+  "Het lab" gekozen door Duncan op 22/12. De eerste set ijkproeven vond hij te eenvoudig. **Nog open:** een zwaardere
+  en gevarieerdere set, Duncans eigen experimenten (later), eerste ronde, geplande taak.
 
 **Poort fase 2:** iemand anders dan Duncan gaf de proeverij; elk portaal toont een pakket, een tool en werkwijzen;
 de eerste bevraging (B11) loopt.
@@ -961,8 +967,8 @@ de eerste bevraging (B11) loopt.
 - B46: de vijftien taken van de modeltest.
 - B47: de nieuwsbrief versturen (april).
 - B48: het taakpanel als indicator in meter 1 van de barometer?
-- B50: de publieke naam van het archief; waar je experimenten uit het verleden staan en welke publiek mogen; de set
-  ijkproeven.
+- B50: de tweede set ijkproeven nalezen (de eerste was te eenvoudig); op een later moment zijn eigen experimenten
+  uitzoeken en zeggen welke publiek mogen.
 
 Beslist op 25/11: akkoord op AI per job (B12); geen externe testers als voorwaarde, wel feedback van gebruikers
 (B26); een leraar via contacten van de bib kan later voor B08; bevragingen vanaf 4/1; ACV blijft in de wegwijzer.
@@ -982,6 +988,10 @@ B44 koos Duncan: betogingen van minstens 1.000 deelnemers, een debatvraag over A
 aparte voorspellingen, en hij geeft zelf een kans op alle voorspellingen.
 
 ## Volgorde voor de komende bouwsessies
+
+**Nieuwe lespakketten** (Duncan, 22/12): in een ander project loopt onderzoek naar nieuwe onderwerpen voor lespakketten,
+met een rangschikking. Bouw hier daarom geen lespakket (B10, B16, B21, B35, B36, B39, B40, B41, B49) tot die lijst er
+is. Wat geen lespakket is, gaat hier gewoon verder.
 
 1. ~~B02 · vragenbank, eerste 24 vragen, met B26~~ (klaar 25/11)
 2. ~~B01 · fiche artikel 4 na de Omnibus~~ (klaar 26/11)
@@ -1007,7 +1017,7 @@ aparte voorspellingen, en hij geeft zelf een kans op alle voorspellingen.
 22. B28 · zoeker per job, na B12
 23. B46 en B48 · modeltest ronde 1 en nulmeting taakpanel (januari en februari, samen met de test van B12 in gratis
     tools)
-23a. B50 · experimentenarchief (formaat en pagina's kunnen meteen; vullen zodra Duncan zijn experimenten aanwijst)
+23a. B50 · Het lab (online 22/12); nog open: ijkproeven, eigen experimenten van Duncan
 24. ~~B29 · nieuwe profielen~~ (klaar 15/12, eerder dan gepland); volgende stand 15/3/2027
 25. B36 en B35 · eerlijk evalueren, dan de trajectkit (maart)
 26. B47 · Staat van AI in Vlaanderen (april)
@@ -1059,3 +1069,4 @@ aparte voorspellingen, en hij geeft zelf een kans op alle voorspellingen.
 | 22/12/2026 | B31 | Online op Duncans akkoord. Cijfer in de cursusmodule "AI in je organisatie" verbeterd (nieuwe technologie, niet AI alleen), met regel in de correcties | #88 |
 | 22/12/2026 | B32 | Pakket "Collega's meenemen" v1.0: werksessie van een halve dag, per organisatie een leidinggevende en iemand die het werk doet; vijf stille vragen, vier oefengesprekken, veranderplan van één A4 voor een proef van vier weken, terugkommoment. QR-codes nagekeken. Gelinkt vanuit de stand Digitale transformatie, de vraag over collega's en de lezing | #89 |
 | 22/12/2026 | B32 | Lezing "AI op je werk" van Duncan (AO-06, v0.9) online op /materiaal/ai-op-je-werk: 34 dia's, werkboekje, rolkaarten, handout, lesgeversdossier met 28 vragen. Naast de cursus en "Collega's meenemen" gelegd; drie zinnen in de lezing verbeterd (AI Act pas vanaf december 2027, Deens onderzoek gaat over gebruikers), in "Collega's meenemen" de proef van vier weken uitgelegd tegenover zes in de cursus, begrip digitaliseren uitgelegd in de stand | #89 |
+| 22/12/2026 | B50 | Experimentenarchief: formaat, vastleggen met vingerafdruk, pagina's per experiment, model, soort en ijkproef, afgeschermd kader voor tools; elf losse experimenten uit de eigen geschiedenis; naam "Het lab". Lespakketten wachten op het onderzoek in Duncans andere project | #90 |

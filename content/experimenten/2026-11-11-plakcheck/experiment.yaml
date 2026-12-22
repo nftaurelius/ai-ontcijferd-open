@@ -1,0 +1,29 @@
+titel: "Een tool die zegt of iets in een chatbot mag"
+kort: "De Plakcheck en de Urenrekening: één HTML-bestand, zonder netwerkverkeer, met bronnen bij elk gegeven."
+soort: "code"
+type: "los"
+datum: 2026-11-11
+datum_zeker: true
+modellen:
+- "claude-fable-5-2"
+tool: "Claude, in een bouwsessie van de redactie"
+toegang: "niet genoteerd"
+wie: "Gebouwd door een agent, in opdracht van Duncan Panis"
+opdracht: "niet-bewaard"
+opdracht_noot: "De tool ontstond in een lang gesprek met veel stappen. Dat gesprek staat niet in onze repo. Je kunt dit experiment dus niet letterlijk overdoen."
+invoer: "geen"
+invoer_noot: ""
+pogingen: "niet genoteerd"
+tijd: "niet genoteerd"
+nabewerking: "In deze versie: niet genoteerd. Latere versies kregen wijzigingen na nazicht door de eindredacteur."
+werkte: "De tool werkte als één bestand, met een ingebouwd testpaneel, een kaart om af te drukken en deelbare links. Elk gegeven dat kan verouderen, kreeg een bron, een datum en een status."
+werkte_niet: "Niet elk gegeven was nagekeken: een deel stond nog op \"TE CONTROLEREN\". De eindredacteur las de tool na, en op 12 november kwam er een aangepaste versie. Pas op 23 november stonden alle dertig gegevens op \"gecontroleerd\"."
+uitvoer:
+- "bestand": "uitvoer.html"
+  "naam": "Versie 1.0.1, zoals ze in onze repo kwam"
+  "vorm": "html"
+  "volledig": true
+  "noot": "De eerste versie in de geschiedenis van onze repo (commit d103c4b). Prijzen, regels en voorwaarden in deze versie zijn van toen en worden niet bijgewerkt. Gebruik voor een echte vraag de tool van vandaag."
+verder:
+- "tekst": "De tool van vandaag"
+  "href": "/plakcheck"

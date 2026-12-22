@@ -1,0 +1,49 @@
+{
+  "uitleg": "Vingerafdrukken (SHA-256) van de vastgelegde experimenten. Gemaakt met pipeline/experimenten.py; niet met de hand aanpassen.",
+  "experimenten": {
+    "2026-11-11-plakcheck": {
+      "datum": "2026-12-22",
+      "sha256": "885fbc135fd40797a618776eabc617511b46f962e6aaab1b5b841b5a621d2696"
+    },
+    "2026-11-26-afsprakenkaart": {
+      "datum": "2026-12-22",
+      "sha256": "cf36c49b2d67c8516327ca7fd267684fcaefd3aa8606e86b81b077e96ee36aad"
+    },
+    "2026-12-11-boze-mail-beantwoorden": {
+      "datum": "2026-12-22",
+      "sha256": "b6ea4c7b00288fb19834cb7fc1780dee2730cf040615a9e5228b7dbd5fec2c65"
+    },
+    "2026-12-11-feedback-op-labverslag": {
+      "datum": "2026-12-22",
+      "sha256": "77e8f5e554a36d71ad76d609a18cfdb8532d026daf836b3fd729fc6a95576c38"
+    },
+    "2026-12-11-instagram-kapsalon": {
+      "datum": "2026-12-22",
+      "sha256": "4f1f766cfd137228e991cc9739bb167a78e226440d4b707570f325896ad9a2d3"
+    },
+    "2026-12-11-oefeningen-procenten": {
+      "datum": "2026-12-22",
+      "sha256": "2e643a34b190dea0ab57ec058cf02b50b6f1ecdcab87ced803db290054eeb4cc"
+    },
+    "2026-12-11-offerte-loodgieter": {
+      "datum": "2026-12-22",
+      "sha256": "0154ab12909505b4ac49b6b746d332ac4d968219c6c55d59fa7ae8e36a4e57e2"
+    },
+    "2026-12-11-review-frituur": {
+      "datum": "2026-12-22",
+      "sha256": "bd0bb7ebdb44b778ac844a7a1b6e0f6bee8b3fb5f2cad0c1b6fda839f622aa2a"
+    },
+    "2026-12-11-verdachte-mail-leverancier": {
+      "datum": "2026-12-22",
+      "sha256": "13896b63a3a80708ce739099bf684b86f6b4d32e71d3020cfc39d9f969fc6f99"
+    },
+    "2026-12-16-organisatiescan": {
+      "datum": "2026-12-22",
+      "sha256": "d156f17988899991afdb3fa7740da90c3304d4916ef2392941758751924588e2"
+    },
+    "2026-12-22-zo-werd-deze-site-gebouwd": {
+      "datum": "2026-12-22",
+      "sha256": "64d49e415a9e2515aa608a372434c29b12605d11d3584b0a28e6fa4fb828703f"
+    }
+  }
+}

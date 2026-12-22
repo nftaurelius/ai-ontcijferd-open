@@ -1,0 +1,24 @@
+---
+// Experimenten per soort (bouwplan B50), nieuwste eerst.
+import Basis from "../../../layouts/Basis.astro";
+import ExperimentLijst from "../../../components/ExperimentLijst.astro";
+import { ARCHIEF_NAAM, experimenten, SOORTEN, SOORT_UITLEG, type Soort } from "../../../lib/experimenten";
+
+export function getStaticPaths() {
+  return (Object.keys(SOORTEN) as Soort[]).filter((s) => experimenten().some((e) => e.soort === s)).map((s) => ({ params: { soort: s }, props: { s } }));
+}
+const { s } = Astro.props as { s: Soort };
+const lijst = experimenten().filter((e) => e.soort === s);
+---
+
+<Basis titel={`${SOORTEN[s]} · ${ARCHIEF_NAAM}`} beschrijving={`Experimenten met AI. ${SOORT_UITLEG[s]} Met model, datum en de uitvoer zoals ze was.`} bron="content/experimenten">
+  <section class="rij sectie">
+    <div class="kantlijn"><p class="kantlijn-kop">Soort</p><p>{lijst.length} {lijst.length === 1 ? "experiment" : "experimenten"}</p></div>
+    <div class="proza">
+      <p class="meta" style="margin-top:0"><a href="/lab">{ARCHIEF_NAAM}</a></p>
+      <h1 style="margin-top:0">{SOORTEN[s]}</h1>
+      <p class="lead">{SOORT_UITLEG[s]}</p>
+      <ExperimentLijst lijst={lijst} />
+    </div>
+  </section>
+</Basis>

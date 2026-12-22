@@ -2387,3 +2387,14 @@ main:focus {
 .gm-thema > h3 { margin: 0 0 0.3rem; }
 .gm-thema > p { margin: 0 0 0.6rem; }
 .gm-thema .pf-profiel h4 { margin: 0.4rem 0 0.4rem; font-size: 1.05rem; }
+
+/* Experimentenarchief (bouwplan B50) */
+.ex-lijst { list-style: none; padding: 0; }
+.ex-lijst li { border-top: 1px solid var(--lijn); padding: 0.8rem 0; }
+.ex-lijst h3 { margin: 0.15rem 0; }
+.ex-lijst p { margin: 0.2rem 0; }
+.ex-bewaard { background: var(--vlak); padding: 0.2rem 1.1rem; margin: 0 0 0.6rem; border: 0; overflow-x: auto; overflow-wrap: anywhere; }
+.ex-bewaard table { border-collapse: collapse; font-size: 0.9rem; width: 100%; }
+.ex-bewaard th, .ex-bewaard td { border-bottom: 1px solid var(--lijn); padding: 0.3rem 0.6rem 0.3rem 0; text-align: left; vertical-align: top; overflow-wrap: normal; }
+.ex-druk { overflow-wrap: anywhere; font-size: 0.8rem; }
+.on-inhoud + h2 { margin-top: 1.6rem; }

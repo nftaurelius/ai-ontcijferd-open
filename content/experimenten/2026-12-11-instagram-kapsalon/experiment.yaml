@@ -1,0 +1,29 @@
+titel: "Een tekst voor een kapsalon op Instagram"
+kort: "Hoogstens veertig woorden, zonder superlatieven en zonder verzonnen beloftes."
+soort: "tekst"
+type: "los"
+datum: 2026-12-11
+datum_zeker: true
+modellen:
+- "claude-opus-5-5"
+tool: "Claude, in een werksessie van de redactie"
+toegang: "niet genoteerd"
+wie: "Uitgevoerd door een agent van de redactie, met een verzonnen voorbeeld"
+opdracht: "exact"
+opdracht_noot: "De opdracht zoals ze op de taakkaart staat. De vakjes tussen [haakjes] vulden we in met de invoer hieronder."
+invoer: "letterlijk"
+invoer_noot: ""
+pogingen: "niet genoteerd"
+tijd: "niet genoteerd"
+nabewerking: "Alleen ingekort, niet herschreven."
+werkte: "Geen superlatieven, en alle feiten kwamen uit de gegevens. De Instagram-versie telt 36 woorden met de hashtags, binnen de 40."
+werkte_niet: "In de lange versie stond \"een persoonlijke aanpak, want ik neem voor elke klant de tijd\". Dat volgt min of meer uit \"ik werk alleen, op afspraak\", maar het is een belofte die jij moet kunnen waarmaken. Laat staan wat klopt, schrap wat niet klopt."
+uitvoer:
+- "bestand": "uitvoer.md"
+  "naam": "Wat eruit kwam"
+  "vorm": "tekst"
+  "volledig": false
+  "noot": "Alleen de korte versie voor Instagram. De lange versie voor de website is niet bewaard, op één zin na (zie \"Wat niet werkte\")."
+verder:
+- "tekst": "De taakkaart, om het zelf te proberen"
+  "href": "/jobs/zelfstandige/tekst-voor-website-of-sociale-media"

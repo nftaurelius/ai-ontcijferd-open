@@ -1,0 +1,25 @@
+---
+// Experimenten per model (bouwplan B50), oudste eerst.
+import Basis from "../../../layouts/Basis.astro";
+import ExperimentLijst from "../../../components/ExperimentLijst.astro";
+import { ARCHIEF_NAAM, experimenten, modellen } from "../../../lib/experimenten";
+
+export function getStaticPaths() {
+  return modellen().filter((m) => experimenten().some((e) => e.modellen.some((x) => x.id === m.id))).map((m) => ({ params: { model: m.id }, props: { m } }));
+}
+const { m } = Astro.props;
+const lijst = experimenten().filter((e) => e.modellen.some((x) => x.id === m.id)).reverse();
+---
+
+<Basis titel={`${m.naam} · ${ARCHIEF_NAAM}`} beschrijving={`Wat we met ${m.naam} probeerden, in volgorde van datum: opdracht, uitvoer en wat er niet aan klopte.`} bron="content/experimenten">
+  <section class="rij sectie">
+    <div class="kantlijn"><p class="kantlijn-kop">Model</p><p>Maker: {m.maker}<br />{lijst.length} {lijst.length === 1 ? "experiment" : "experimenten"}</p></div>
+    <div class="proza">
+      <p class="meta" style="margin-top:0"><a href="/lab">{ARCHIEF_NAAM}</a></p>
+      <h1 style="margin-top:0">{m.naam}</h1>
+      <p class="lead">Wat we met dit model probeerden, het oudste eerst.</p>
+      <ExperimentLijst lijst={lijst} />
+      <p class="meta">Dit is geen test en geen oordeel over het model. We bewaren wat we deden, en dat was niet voor elk model hetzelfde.</p>
+    </div>
+  </section>
+</Basis>

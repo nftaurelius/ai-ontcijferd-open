@@ -1,0 +1,1 @@
+Sinds 2019 knip ik in de Kerkstraat dames, heren en kinderen, op afspraak. Gevoelige huid? Ik werk met producten zonder parfum. Maak je afspraak via telefoon of de website, van dinsdag tot zaterdag. #kapper #knippen #gevoeligehuid

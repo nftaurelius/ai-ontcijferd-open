@@ -1,0 +1,29 @@
+titel: "Een boze mail van een inwoner beantwoorden"
+kort: "Een antwoord op een klacht over een gft-container, met alleen de feiten die de gemeente opgaf."
+soort: "tekst"
+type: "los"
+datum: 2026-12-11
+datum_zeker: true
+modellen:
+- "claude-opus-5-5"
+tool: "Claude, in een werksessie van de redactie"
+toegang: "niet genoteerd"
+wie: "Uitgevoerd door een agent van de redactie, met een verzonnen voorbeeld"
+opdracht: "exact"
+opdracht_noot: "De opdracht zoals ze op de taakkaart staat. De vakjes tussen [haakjes] vulden we in met de invoer hieronder."
+invoer: "samengevat"
+invoer_noot: "Samengevat op de taakkaart; de letterlijke invoer is niet bewaard."
+pogingen: "niet genoteerd"
+tijd: "niet genoteerd"
+nabewerking: "geen"
+werkte: "De toon is rustig, de fout in de planning wordt erkend omdat ze in de feiten stond, en er staat geen belofte in die niet klopte. 97 woorden, met aanhef en groet."
+werkte_niet: "\"Die fout is intussen rechtgezet\" stond niet letterlijk in de feiten; het volgt eruit, maar vraag het na voor je het schrijft. En \"Voor de gemiste ophalingen hoeft u niet te betalen\" is sterker dan \"u kunt ze terugvragen\": de inwoner betaalt eerst en vraagt daarna terug. Zo'n verschuiving pas je aan."
+uitvoer:
+- "bestand": "uitvoer.md"
+  "naam": "Wat eruit kwam"
+  "vorm": "tekst"
+  "volledig": true
+  "noot": ""
+verder:
+- "tekst": "De taakkaart, om het zelf te proberen"
+  "href": "/jobs/medewerker-gemeente/boze-mail-beantwoorden"

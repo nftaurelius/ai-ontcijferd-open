@@ -1,0 +1,1 @@
+**Verzonnen mail:** "Beste klant, door een wissel van bank zijn onze rekeninggegevens gewijzigd. Gelieve de openstaande factuur van 2.340 euro vanaf nu te betalen op [NIEUW REKENINGNUMMER]. De betaling is dringend, omdat we anders de levering van volgende week moeten uitstellen. Met vriendelijke groeten, de boekhouding van [LEVERANCIER]."

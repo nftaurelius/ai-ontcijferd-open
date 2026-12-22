@@ -1,0 +1,1 @@
+**Verzonnen werkbeschrijving (loodgieter):** "Uitbraak bestaand bad + wastafel. Plaatsen inloopdouche 120 x 90 met glazen wand, thermostatische kraan, inbouw. Nieuwe afvoer 50 mm aansluiten op bestaande. Wastafelmeubel 80 cm plaatsen + aansluiten. Tegelwerk niet inbegrepen. Elektriciteit (verlichting, stopcontact) niet inbegrepen. Afvoer puin: container door klant."

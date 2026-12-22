@@ -1,0 +1,110 @@
+---
+// Eén experiment (bouwplan B50): opdracht, invoer, uitvoer zoals ze was, wat werkte en wat niet, en alle gegevens.
+// Een tool die een model bouwde, draait in een afgeschermd kader: sandbox zonder toegang tot onze site, en een
+// Content Security Policy die elk netwerkverkeer weigert. Ze start pas na een klik.
+import fs from "node:fs";
+import path from "node:path";
+import { marked } from "marked";
+import Basis from "../../layouts/Basis.astro";
+import WerkteDit from "../../components/WerkteDit.astro";
+import { datumLeesbaar } from "../../lib/edities";
+import { ARCHIEF_NAAM, INVOER, OPDRACHT, SOORTEN, bestandAdres, experimenten, proeven, type Experiment } from "../../lib/experimenten";
+
+export function getStaticPaths() {
+  return experimenten().map((e) => ({ params: { slug: e.slug }, props: { e } }));
+}
+const { e } = Astro.props as { e: Experiment };
+const proef = proeven().find((p) => p.id === e.proef);
+const md = (t: string) => marked.parse(t, { async: false }) as string;
+const lees = (f: string) => fs.readFileSync(path.join(e.map, f), "utf8");
+---
+
+<Basis titel={`${e.titel} · ${ARCHIEF_NAAM}`} beschrijving={`${e.kort} Met ${e.modellen.length > 2 ? "verschillende modellen" : e.modellen.map((m) => m.naam).join(" en ")}, ${datumLeesbaar(e.datum)}.`} bron={`content/experimenten/${e.slug}/experiment.yaml`}>
+  <article class="rij sectie">
+    <div class="kantlijn">
+      <p class="kantlijn-kop">{e.type === "ijkproef" ? "IJkproef" : "Los experiment"}</p>
+      <p>{!e.datumZeker && "Rond "}{datumLeesbaar(e.datum)}<br /><a href={`/lab/soort/${e.soort}`}>{SOORTEN[e.soort]}</a><br />Licentie: CC BY 4.0</p>
+      <p>{e.modellen.map((m, i) => <>{i > 0 && <br />}<a href={`/lab/model/${m.id}`}>{m.naam}</a></>)}</p>
+    </div>
+    <div class="proza taakkaart-tekst">
+      <p class="meta" style="margin-top:0"><a href="/lab">{ARCHIEF_NAAM}</a>{!e.vastgelegd && " · concept, nog niet vastgelegd"}</p>
+      <h1 class="taaktitel" style="margin-top:0">{e.titel}</h1>
+      <p class="lead">{e.kort}</p>
+      {proef && <p>Dit is een <a href={`/lab/proef/${proef.id}`}>ijkproef</a>: elk nieuw topmodel krijgt letterlijk dezelfde opdracht.</p>}
+
+      <h2>De opdracht</h2>
+      {e.opdrachtTekst && <pre data-kopieer-blok>{e.opdrachtTekst.trim()}</pre>}
+      <p class="meta"><strong>{OPDRACHT[e.opdracht]}.</strong> {e.opdrachtNoot}</p>
+      {e.invoerTekst && <>
+        <h3>De invoer</h3>
+        <blockquote class="ex-bewaard" set:html={md(e.invoerTekst)} />
+        <p class="meta"><strong>{INVOER[e.invoer]}.</strong> {e.invoerNoot}</p>
+      </>}
+
+      <h2>De uitkomst</h2>
+      {e.uitvoer.map((u) => <>
+        <h3>{u.naam}</h3>
+        {u.vorm === "tekst" && <div class="ex-bewaard ex-uitvoer" set:html={md(lees(u.bestand))} />}
+        {u.vorm === "beeld" && <img src={bestandAdres(e, u)} alt={u.alt} loading="lazy" style="max-width:100%;height:auto" />}
+        {u.vorm === "html" && (
+          <div class="tool-kader" data-ex-html={bestandAdres(e, u)} data-ex-titel={`${e.titel}: ${u.naam}`}>
+            <button type="button" class="knop">Open het resultaat hier</button>
+            <p class="meta">Het draait afgeschermd: het kan niets versturen en niet bij de rest van deze site. Kopiëren, printen en deellinks kunnen daardoor weigeren.</p>
+            <noscript><p class="meta">Om het resultaat hier te openen, is JavaScript nodig.</p></noscript>
+          </div>
+        )}
+        <p class="meta"><strong>{u.volledig ? "Volledig." : "Niet volledig."}</strong> {u.noot} <a href={bestandAdres(e, u)}>Bekijk het bestand zoals het bewaard is</a></p>
+      </>)}
+
+      <h2>Wat werkte</h2>
+      <p>{e.werkte}</p>
+      <h2>Wat niet werkte</h2>
+      <p>{e.werkteNiet}</p>
+
+      <h2>De gegevens</h2>
+      <dl class="on-lat">
+        <dt>Wie</dt><dd>{e.wie}</dd>
+        <dt>Waarin</dt><dd>{e.tool}</dd>
+        <dt>Gratis of betaald</dt><dd>{e.toegang}</dd>
+        <dt>Pogingen</dt><dd>{e.pogingen}</dd>
+        <dt>Tijd</dt><dd>{e.tijd}</dd>
+        <dt>Wat een mens aanpaste</dt><dd>{e.nabewerking}</dd>
+        {e.vastgelegd && <><dt>Vastgelegd</dt><dd>{datumLeesbaar(e.vastgelegd)}, vingerafdruk <code class="ex-druk">{e.vingerafdruk}</code></dd></>}
+      </dl>
+      {e.noten.length > 0 && <><h2>Later toegevoegd</h2><ul>{e.noten.map((n) => <li>{datumLeesbaar(n.datum)}: {n.tekst}</li>)}</ul></>}
+      {e.verder.length > 0 && <><h2>Verder</h2><ul>{e.verder.map((v) => <li><a href={v.href}>{v.tekst}</a></li>)}</ul></>}
+      <WerkteDit titel={`Experiment: ${e.titel}`} versie="1.0" pad={`/lab/${e.slug}`} />
+    </div>
+  </article>
+</Basis>
+
+<script is:inline>
+  document.querySelectorAll("pre[data-kopieer-blok]").forEach((pre) => {
+    const knop = document.createElement("button");
+    knop.type = "button"; knop.className = "knop kopieer-prompt"; knop.textContent = "Kopieer de opdracht en probeer het zelf";
+    knop.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(pre.innerText); knop.textContent = "Gekopieerd"; }
+      catch { knop.textContent = "Selecteer de tekst en kopieer met Ctrl+C"; }
+    });
+    pre.after(knop);
+  });
+  document.querySelectorAll("[data-ex-html]").forEach((kader) => {
+    const knop = kader.querySelector("button");
+    knop.addEventListener("click", async () => {
+      knop.disabled = true;
+      try {
+        const antwoord = await fetch(kader.dataset.exHtml);
+        if (!antwoord.ok) throw new Error(String(antwoord.status));
+        const html = await antwoord.text();
+        const f = document.createElement("iframe");
+        f.setAttribute("sandbox", "allow-scripts");
+        f.title = kader.dataset.exTitel;
+        const csp = '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; img-src data: blob:; font-src data:; base-uri \'none\'; form-action \'none\'">';
+        const doc = /<head[^>]*>/i.test(html) ? html.replace(/<head[^>]*>/i, (m) => m + csp) : csp + html;
+        f.srcdoc = doc;
+        knop.replaceWith(f);
+        f.focus();
+      } catch { knop.disabled = false; knop.textContent = "Dat lukte niet. Probeer opnieuw"; }
+    });
+  });
+</script>

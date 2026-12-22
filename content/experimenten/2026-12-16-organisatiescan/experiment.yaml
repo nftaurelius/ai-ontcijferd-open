@@ -1,0 +1,29 @@
+titel: "Een scan die toont waar een organisatie staat met AI"
+kort: "Vijftien vragen in vijf onderdelen, met per onderdeel een fase en een volgende stap."
+soort: "code"
+type: "los"
+datum: 2026-12-16
+datum_zeker: true
+modellen:
+- "claude-opus-5-5"
+tool: "Claude, in een bouwsessie van de redactie"
+toegang: "niet genoteerd"
+wie: "Gebouwd door een agent, in opdracht van Duncan Panis"
+opdracht: "niet-bewaard"
+opdracht_noot: "De tool ontstond in een lang gesprek met veel stappen. Dat gesprek staat niet in onze repo. Je kunt dit experiment dus niet letterlijk overdoen."
+invoer: "geen"
+invoer_noot: ""
+pogingen: "niet genoteerd"
+tijd: "niet genoteerd"
+nabewerking: "In deze versie: niet genoteerd. Latere versies kregen wijzigingen na nazicht door de eindredacteur."
+werkte: "Elk onderdeel krijgt een fase in woorden, zonder totaalscore. Het testpaneel stond op 17 van 17. We probeerden hem uit met vier verzonnen organisaties."
+werkte_niet: "De indeling in fases bleef een voorstel tot de eindredacteur ze goedkeurde, op 22 december. Een echte organisatie had de scan toen nog niet ingevuld."
+uitvoer:
+- "bestand": "uitvoer.html"
+  "naam": "Versie 1.0, zoals ze in onze repo kwam"
+  "vorm": "html"
+  "volledig": true
+  "noot": "De eerste versie in de geschiedenis van onze repo (commit 302eb23). Prijzen, regels en voorwaarden in deze versie zijn van toen en worden niet bijgewerkt. Gebruik voor een echte vraag de tool van vandaag."
+verder:
+- "tekst": "De tool van vandaag"
+  "href": "/organisatiescan"

@@ -1,0 +1,1 @@
+**Verzonnen observaties (labverslag, derde jaar, chemie):** onderzoeksvraag duidelijk; hypothese ontbreekt; tabel met meetresultaten volledig maar zonder eenheden; besluit herhaalt de resultaten zonder terug te koppelen naar de onderzoeksvraag. Criteria: onderzoeksvraag en hypothese, resultaten, besluit.

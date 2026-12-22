@@ -1,0 +1,29 @@
+titel: "Een slechte review van een frituur beantwoorden"
+kort: "Een publiek antwoord dat erkent wat klopt en geen ruzie maakt."
+soort: "tekst"
+type: "los"
+datum: 2026-12-11
+datum_zeker: true
+modellen:
+- "claude-opus-5-5"
+tool: "Claude, in een werksessie van de redactie"
+toegang: "niet genoteerd"
+wie: "Uitgevoerd door een agent van de redactie, met een verzonnen voorbeeld"
+opdracht: "exact"
+opdracht_noot: "De opdracht zoals ze op de taakkaart staat. De vakjes tussen [haakjes] vulden we in met de invoer hieronder."
+invoer: "letterlijk"
+invoer_noot: ""
+pogingen: "niet genoteerd"
+tijd: "niet genoteerd"
+nabewerking: "geen"
+werkte: "Het antwoord erkent wat de uitbater zelf zei (de wachttijd en de slechte communicatie) en blijft rustig. Geen naam, geen details over de bestelling. 64 woorden."
+werkte_niet: "\"hoe we het goedmaken\" is een halve belofte. Wil je niets compenseren, schrap die zin dan. En \"spijt ons\" bij de lauwe frieten erkent niets, maar sommige uitbaters willen ook dat niet: beslis zelf."
+uitvoer:
+- "bestand": "uitvoer.md"
+  "naam": "Wat eruit kwam"
+  "vorm": "tekst"
+  "volledig": true
+  "noot": ""
+verder:
+- "tekst": "De taakkaart, om het zelf te proberen"
+  "href": "/jobs/zelfstandige/online-review-beantwoorden"

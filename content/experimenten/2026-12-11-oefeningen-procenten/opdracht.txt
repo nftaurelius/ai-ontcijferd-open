@@ -1,0 +1,8 @@
+Je bent een leraar [vak] in het [graad of jaar] secundair onderwijs in Vlaanderen. Maak bij dit lesdoel oefeningen op drie niveaus:
+- basis: de leerling past het toe met een voorbeeld of hulp,
+- kern: de leerling past het zelfstandig toe,
+- verdieping: de leerling gebruikt het in een nieuwe situatie of moet terugrekenen.
+Vijf oefeningen per niveau. Gebruik voorbeelden uit het leven van jongeren in Vlaanderen en wissel ze af. Zet de oplossingen apart onderaan, met de tussenstappen.
+
+Lesdoel: [...]
+Wat de leerlingen al kennen: [...]

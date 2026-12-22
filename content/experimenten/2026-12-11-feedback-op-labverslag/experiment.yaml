@@ -1,0 +1,29 @@
+titel: "Feedback schrijven op een labverslag"
+kort: "Van vier losse observaties naar feedback voor een leerling, zonder naam en zonder punten."
+soort: "tekst"
+type: "los"
+datum: 2026-12-11
+datum_zeker: true
+modellen:
+- "claude-opus-5-5"
+tool: "Claude, in een werksessie van de redactie"
+toegang: "niet genoteerd"
+wie: "Uitgevoerd door een agent van de redactie, met een verzonnen voorbeeld"
+opdracht: "exact"
+opdracht_noot: "De opdracht zoals ze op de taakkaart staat. De vakjes tussen [haakjes] vulden we in met de invoer hieronder."
+invoer: "samengevat"
+invoer_noot: "Samengevat op de taakkaart; de letterlijke invoer is niet bewaard."
+pogingen: "niet genoteerd"
+tijd: "niet genoteerd"
+nabewerking: "geen"
+werkte: "Alle drie de criteria kwamen aan bod, met een concreet voorbeeld voor de hypothese. Geen punten, geen oordeel over de leerling. 95 woorden."
+werkte_niet: "Het voorbeeld van een hypothese gaat over oplossen in water. Dat paste bij deze verzonnen proef, maar de chatbot verzon het zelf; bij een echte proef kijk je na of het voorbeeld past."
+uitvoer:
+- "bestand": "uitvoer.md"
+  "naam": "Wat eruit kwam"
+  "vorm": "tekst"
+  "volledig": true
+  "noot": ""
+verder:
+- "tekst": "De taakkaart, om het zelf te proberen"
+  "href": "/jobs/leraar-secundair/feedback-zonder-leerlinggegevens"

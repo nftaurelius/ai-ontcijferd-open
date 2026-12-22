@@ -1,0 +1,18 @@
+---
+// Een lijst experimenten (bouwplan B50): op de overzichtspagina, per model, per soort en per ijkproef.
+import { datumLeesbaar } from "../lib/edities";
+import { SOORTEN, type Experiment } from "../lib/experimenten";
+const { lijst } = Astro.props as { lijst: Experiment[] };
+---
+<ul class="ex-lijst">
+  {lijst.map((e) => (
+    <li>
+      <p class="meta">
+        {!e.datumZeker && "rond "}{datumLeesbaar(e.datum)} · {SOORTEN[e.soort]} · {e.modellen.length > 2 ? `${e.modellen.length} modellen` : e.modellen.map((m) => m.naam).join(" en ")}
+        {!e.vastgelegd && <> · <strong>concept</strong></>}
+      </p>
+      <h3><a href={`/lab/${e.slug}`}>{e.titel}</a></h3>
+      <p>{e.kort}</p>
+    </li>
+  ))}
+</ul>

@@ -1,0 +1,1 @@
+**Verzonnen gegevens (kapsalon):** "Kapsalon Knip, sinds 2019 in de Kerkstraat. Ik werk alleen, op afspraak. Knippen voor dames, heren en kinderen. Ik werk met producten zonder parfum, voor wie een gevoelige huid heeft. Afspraak via telefoon of de website. Dinsdag tot zaterdag."

@@ -1,0 +1,63 @@
+---
+// Het experimentenarchief (bouwplan B50): wat modellen konden, per model en per datum. Lib: src/lib/experimenten.ts.
+import Basis from "../../layouts/Basis.astro";
+import WerkteDit from "../../components/WerkteDit.astro";
+import ExperimentLijst from "../../components/ExperimentLijst.astro";
+import { ARCHIEF_NAAM, SOORTEN, experimenten, modellen, proeven, type Soort } from "../../lib/experimenten";
+
+const alle = experimenten();
+const soorten = (Object.keys(SOORTEN) as Soort[]).filter((s) => alle.some((e) => e.soort === s));
+const perModel = modellen().map((m) => ({ ...m, n: alle.filter((e) => e.modellen.some((x) => x.id === m.id)).length })).filter((m) => m.n > 0);
+const ijk = proeven();
+const REPO = "https://github.com/nftaurelius/ai-ontcijferd-open/blob/main/";
+---
+
+<Basis
+  titel={`${ARCHIEF_NAAM}: wat konden modellen, en wanneer?`}
+  beschrijving="Echte experimenten met AI, met model, datum, opdracht en de uitvoer zoals ze was. Ook wat niet werkte."
+  bron="content/experimenten"
+>
+  <section class="rij sectie">
+    <div class="kantlijn"><p>{alle.length} {alle.length === 1 ? "experiment" : "experimenten"}<br />Uitvoer blijft zoals ze was<br />CC BY 4.0</p></div>
+    <div class="proza">
+      <h1 style="margin-top:0">{ARCHIEF_NAAM}</h1>
+      <p class="lead"><span class="markeer">Wat konden modellen, en wanneer?</span> Hier bewaren we wat we met AI probeerden: de opdracht, de uitkomst zoals ze was, en wat er niet aan klopte.</p>
+      <p>Modellen verdwijnen en worden vervangen. Wat ze maakten, blijft hier staan. Zo kun je later zelf vergelijken, zonder op een benchmark of een belofte af te gaan.</p>
+      <h2>Kijk per soort</h2>
+      <nav class="on-inhoud" aria-label="Per soort">{soorten.map((s) => <a href={`/lab/soort/${s}`}>{SOORTEN[s]} ({alle.filter((e) => e.soort === s).length})</a>)}</nav>
+      <h2>Kijk per model</h2>
+      <nav class="on-inhoud" aria-label="Per model">{perModel.map((m) => <a href={`/lab/model/${m.id}`}>{m.naam} ({m.n})</a>)}</nav>
+      {ijk.length > 0 && <>
+        <h2>Kijk per ijkproef</h2>
+        <nav class="on-inhoud" aria-label="Per ijkproef">{ijk.map((p) => <a href={`/lab/proef/${p.id}`}>{p.naam}</a>)}</nav>
+      </>}
+    </div>
+  </section>
+
+  <section class="rij sectie" aria-labelledby="lijst">
+    <div class="kantlijn"><p class="kantlijn-kop">Alles</p><p>Nieuwste eerst</p></div>
+    <div class="proza">
+      <h2 id="lijst" style="margin-top:0">Alle experimenten</h2>
+      <ExperimentLijst lijst={alle} />
+    </div>
+  </section>
+
+  <section class="rij sectie" aria-labelledby="lezen">
+    <div class="kantlijn"><p class="kantlijn-kop">Zo lees je dit</p></div>
+    <div class="proza">
+      <h2 id="lezen" style="margin-top:0">Twee soorten experimenten</h2>
+      <ul>
+        <li><strong>Losse experimenten</strong> probeerden we één keer. Ze tonen wat mogelijk was op die dag. Ze bewijzen niet dat een model beter is dan een ander, want de opdracht verschilt telkens.</li>
+        <li><strong>IJkproeven</strong> zijn vaste opdrachten die we letterlijk herhalen bij elk nieuw topmodel. Alleen daar zie je vooruitgang, omdat alleen het model verandert.{ijk.length === 0 && " De eerste ronde moet nog gebeuren."}</li>
+      </ul>
+      <h2>Wat je hier niet vindt</h2>
+      <ul>
+        <li><strong>Geen ranglijst en geen score.</strong> We tonen wat een model deed, niet hoe slim het is.</li>
+        <li><strong>Geen toevalstreffers zonder uitleg.</strong> Weten we hoeveel pogingen het kostte, dan staat het erbij. Weten we het niet, dan staat dat er ook.</li>
+        <li><strong>Geen echte personen of gegevens.</strong> Alle voorbeelden zijn verzonnen, tenzij het over deze site zelf gaat.</li>
+      </ul>
+      <p class="meta">Na publicatie verandert een experiment niet meer. Elk experiment heeft een vingerafdruk, en de site bouwt niet als er iets wijzigt. De bestanden staan in <a href={`${REPO}content/experimenten`}>onze publieke repo</a>. Wat we meten in plaats van tonen, staat bij <a href="/onderzoek">Onderzoek</a>.</p>
+      <WerkteDit titel={ARCHIEF_NAAM} versie="1.0" pad="/lab" />
+    </div>
+  </section>
+</Basis>

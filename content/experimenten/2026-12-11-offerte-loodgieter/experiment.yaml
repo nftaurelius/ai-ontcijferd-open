@@ -1,0 +1,29 @@
+titel: "Een offerte van een loodgieter verstaanbaar maken"
+kort: "Van een werkbeschrijving in vaktaal naar een offerte die een klant begrijpt."
+soort: "tekst"
+type: "los"
+datum: 2026-12-11
+datum_zeker: true
+modellen:
+- "claude-opus-5-5"
+tool: "Claude, in een werksessie van de redactie"
+toegang: "niet genoteerd"
+wie: "Uitgevoerd door een agent van de redactie, met een verzonnen voorbeeld"
+opdracht: "exact"
+opdracht_noot: "De opdracht zoals ze op de taakkaart staat. De vakjes tussen [haakjes] vulden we in met de invoer hieronder."
+invoer: "letterlijk"
+invoer_noot: ""
+pogingen: "niet genoteerd"
+tijd: "niet genoteerd"
+nabewerking: "Alleen ingekort, niet herschreven."
+werkte: "Elk punt kwam uit de beschrijving, de maten bleven gelijk, en er kwam geen werk bij. De uitleg van \"thermostatische kraan\" is bruikbaar voor een klant."
+werkte_niet: "\"stopcontact\" werd \"stopcontacten\" (meervoud). Klein, maar precies het soort verschil waarover een klant later kan discussiëren. Lees de hoeveelheden dus woord voor woord na."
+uitvoer:
+- "bestand": "uitvoer.md"
+  "naam": "Wat eruit kwam"
+  "vorm": "tekst"
+  "volledig": false
+  "noot": "Ingekort door de redactie toen we de taakkaart schreven. De volledige uitvoer is niet bewaard."
+verder:
+- "tekst": "De taakkaart, om het zelf te proberen"
+  "href": "/jobs/zelfstandige/offerte-helder-verwoorden"

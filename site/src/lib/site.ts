@@ -32,6 +32,7 @@ export const INGANGEN: Record<string, { titel: string; vraag: string; lead: stri
       { href: "/profielen", tekst: "Nieuwe profielen", uitleg: "Welke rollen doet AI in organisaties ontstaan? Elf profielen, met waarom nu en of je iemand intern kunt laten doorgroeien.", ritme: "Elk kwartaal" },
       { href: "/gemeenten-en-ai", tekst: "Gemeenten en AI", uitleg: "Wat doen Vlaamse steden en gemeenten met AI, en wat bewust nog niet? Voorbeelden per thema, elk met bron.", ritme: "Elk kwartaal" },
       { href: "/digitale-transformatie", tekst: "Digitale transformatie", uitleg: "Waarom je bij taken begint en niet bij een tool, en wat onderzoek zegt over mensen meenemen. Met hoe zeker we het weten.", ritme: "Elk kwartaal" },
+      { href: "/lab", tekst: "Het lab", uitleg: "Wat konden modellen, en wanneer? Echte opdrachten met de uitkomst zoals ze was, ook wat niet werkte." },
       { href: "/terugblik", tekst: "Terugblik", uitleg: "Klopte onze hype-meter achteraf? Elk kwartaal kijken we terug." },
       { href: "/voorspellingen", tekst: "Voorspellingen", uitleg: "Wat verwachten we van AI in 2027? Elke voorspelling met een kans en een vooraf vastgelegd criterium, en eind 2027 de afrekening.", ritme: "Afrekening eind 2027" },
       { href: "/nieuwsbrief", tekst: "Nieuwsbrief", uitleg: "De Stand van AI elke vrijdag in je mailbox. Gratis." },

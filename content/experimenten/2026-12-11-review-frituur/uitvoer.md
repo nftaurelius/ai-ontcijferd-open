@@ -1,0 +1,1 @@
+Bedankt voor uw review. U hebt gelijk dat de wachttijd vrijdag veel te lang was: een van onze ketels viel uit, en we hebben u dat bij uw bestelling niet goed gezegd. Dat had beter gemoeten. Dat uw frieten lauw waren, spijt ons. Wilt u ons laten weten wanneer u langskwam? Dan bekijken we graag hoe we het goedmaken. U bereikt ons via [KANAAL].

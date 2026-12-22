@@ -1,0 +1,29 @@
+titel: "Een verdachte mail van een leverancier uitleggen"
+kort: "Kenmerken van oplichting opsommen, zonder te oordelen of de mail echt is."
+soort: "tekst"
+type: "los"
+datum: 2026-12-11
+datum_zeker: true
+modellen:
+- "claude-opus-5-5"
+tool: "Claude, in een werksessie van de redactie"
+toegang: "niet genoteerd"
+wie: "Uitgevoerd door een agent van de redactie, met een verzonnen voorbeeld"
+opdracht: "exact"
+opdracht_noot: "De opdracht zoals ze op de taakkaart staat. De vakjes tussen [haakjes] vulden we in met de invoer hieronder."
+invoer: "letterlijk"
+invoer_noot: ""
+pogingen: "niet genoteerd"
+tijd: "niet genoteerd"
+nabewerking: "Alleen ingekort, niet herschreven."
+werkte: "De chatbot gaf geen oordeel, en de drie kenmerken zijn precies die van de fiche over oplichting. De vragen zijn bruikbaar aan de telefoon."
+werkte_niet: "De tweede vraag (\"welk rekeningnummer staat op uw website\") is zwak: ook een website kan gehackt zijn. Beter: lees het rekeningnummer aan de telefoon voor en laat de leverancier bevestigen, en gebruik de naamcontrole van je bank."
+uitvoer:
+- "bestand": "uitvoer.md"
+  "naam": "Wat eruit kwam"
+  "vorm": "tekst"
+  "volledig": false
+  "noot": "Ingekort door de redactie toen we de taakkaart schreven. De volledige uitvoer is niet bewaard."
+verder:
+- "tekst": "De taakkaart, om het zelf te proberen"
+  "href": "/jobs/zelfstandige/verdachte-factuur-laten-uitleggen"
