@@ -13,6 +13,8 @@ verder:
   href: /vragen/antwoord-van-ai-controleren
 - tekst: Fiche AI-afspraken op school
   href: /fiches/ai-afspraken-op-school
+- tekst: 'Pakket: Studeren met AI, een werkplaats van drie uur'
+  href: /materiaal/studeren-met-ai
 bronnen:
 - naam: 'APA Style, How to cite ChatGPT (McAdoo, bijgewerkt 15 september 2025)'
   url: https://apastyle.apa.org/blog/how-to-cite-chatgpt

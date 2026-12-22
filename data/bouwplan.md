@@ -306,7 +306,7 @@ volgende fase") en gebouwd op 18/12 (B14 uitgebreid, B55 tot B59, hieronder).
   /wegwijzer, /wat-kan-ai en /materiaal. Bestaande vragen, fiches, pakketten, wegwijzer-items en tools zijn eraan
   gekoppeld (alleen waar ze echt over die groep gaan). De labels staan ook in de pijplijn (`pipeline/triage.py`) en
   in de prompts (triage, dagbrief, dossier, statuut), zodat nieuws voortaan ook naar die portalen gaat. Makers volgen
-  in fase 3. Jongeren heeft nog geen eigen lespakket ("Studeren met AI" is in voorbereiding).
+  in fase 3. Jongeren heeft sinds 22/12 een eigen lespakket: "Studeren met AI" (B16).
 
 ### B56 · Zoeken ✓ (18/12)
 - Pagefind (statisch, zonder externe dienst): `npm run build` maakt na Astro de index in `dist/pagefind`; Vercel bouwt
@@ -837,10 +837,13 @@ de eerste bevraging (B11) loopt.
 
 ## Fase 3. Voorjaar 2027 (maart tot juni): dieper en breder
 
-### B16 · Studeren en leren zonder je denken uit te besteden
+### B16 · Studeren en leren zonder je denken uit te besteden ✓ (pakket v0.9 van Duncan, online 22/12, PR #92; nog te geven)
 - **Voor wie:** studenten en scholieren. Dwarsvraag 5 (53% van de 18- tot 24-jarige gebruikers denkt minder zelf;
   14% van de scholieren besteedt schoolwerk volledig uit).
 - **Vorm:** het pakket "Studeren met AI" (staat in voorbereiding) afwerken, met de grens tussen hulp en fraude.
+- **Stand 22/12:** pakket van Duncan (AO-07, v0.9) online op `/materiaal/studeren-met-ai`: werkplaats van 3 uur vanaf
+  16 jaar, met de eigen cursus als bron, zeven valkuilen en een examenplanning. **Nog open:** een eerste sessie, en de
+  punten met "(nakijken)" en "(te testen)" in de toolbijlage (vooral de minimumleeftijd per assistent).
 
 ### B17 · Digitale soevereiniteit
 - **Voor wie:** gemeenten, scholen, kmo's, verenigingen. Rol: wegwijzer en gereedschap, geen implementatiepartner.
@@ -992,8 +995,9 @@ aparte voorspellingen, en hij geeft zelf een kans op alle voorspellingen.
 ## Volgorde voor de komende bouwsessies
 
 **Nieuwe lespakketten** (Duncan, 22/12): in een ander project loopt onderzoek naar nieuwe onderwerpen voor lespakketten,
-met een rangschikking. Bouw hier daarom geen lespakket (B10, B16, B21, B35, B36, B39, B40, B41, B49) tot die lijst er
-is. Wat geen lespakket is, gaat hier gewoon verder.
+met een rangschikking. De lijst is er sinds 22/12; de pakketten worden daar één voor één gebouwd en komen hier online
+als ze af zijn. Bouw hier dus zelf geen lespakket (B10, B21, B35, B36, B39, B40, B41, B49). Wat geen lespakket is, gaat
+hier gewoon verder.
 
 1. ~~B02 · vragenbank, eerste 24 vragen, met B26~~ (klaar 25/11)
 2. ~~B01 · fiche artikel 4 na de Omnibus~~ (klaar 26/11)
@@ -1073,3 +1077,4 @@ is. Wat geen lespakket is, gaat hier gewoon verder.
 | 22/12/2026 | B32 | Lezing "AI op je werk" van Duncan (AO-06, v0.9) online op /materiaal/ai-op-je-werk: 34 dia's, werkboekje, rolkaarten, handout, lesgeversdossier met 28 vragen. Naast de cursus en "Collega's meenemen" gelegd; drie zinnen in de lezing verbeterd (AI Act pas vanaf december 2027, Deens onderzoek gaat over gebruikers), in "Collega's meenemen" de proef van vier weken uitgelegd tegenover zes in de cursus, begrip digitaliseren uitgelegd in de stand | #89 |
 | 22/12/2026 | B50 | Experimentenarchief: formaat, vastleggen met vingerafdruk, pagina's per experiment, model, soort en ijkproef, afgeschermd kader voor tools; elf losse experimenten uit de eigen geschiedenis; naam "Het lab". Lespakketten wachten op het onderzoek in Duncans andere project | #90 |
 | 22/12/2026 | B50 | Archief online als "Het lab" op /lab. Tweede, zwaardere set van tien ijkproeven, vastgesteld door Duncan: vijf open, vijf gesloten met sleutel | #90, #91 |
+| 22/12/2026 | B16 | Pakket "Studeren met AI" van Duncan (AO-07, v0.9) online op /materiaal/studeren-met-ai: 40 dia's, werkblad, oefenopgaven, drie oefenhoofdstukken, keuzekaarten, handout, lesgeversdossier met 20 vragen. QR-codes op dia 1 en een toegevoegde dia 41. Eén regel in de toolbijlage verbeterd (hulplijnen: 1813 dag en nacht, Awel van 16 tot 22 uur, niet op zon- en feestdagen; bron vlaanderen.be). Gelinkt vanuit twee vragen en het blok voor de klas | #92 |

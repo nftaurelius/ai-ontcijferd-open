@@ -12,6 +12,8 @@ verder:
   href: /materiaal/wanneer-geen-ai
 - tekst: 'Vraag: Hoe controleer ik een antwoord van AI?'
   href: /vragen/antwoord-van-ai-controleren
+- tekst: 'Pakket: Studeren met AI, een werkplaats van drie uur'
+  href: /materiaal/studeren-met-ai
 bronnen:
 - naam: 'VRT NWS: Helft middelbare scholieren gebruikt wekelijks AI voor schoolwerk (28 april 2026)'
   url: https://www.vrt.be/vrtnws/nl/2026/04/28/scholieren-en-ai/

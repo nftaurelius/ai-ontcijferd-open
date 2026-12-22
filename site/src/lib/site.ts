@@ -283,7 +283,7 @@ export const START_PER_DOELGROEP: Record<string, Tegelblok[]> = {
 
 // Lesgeven (bouwplan B58, gebruikerstest 17/12/2026): pakketten voor de klas en leerlijnen van een paar sessies.
 // Duur en wat deelnemers nodig hebben komen uit pakket.md; hier staat alleen de volgorde.
-export const VOOR_DE_KLAS = ["ai-in-het-zesde-leerjaar", "ai-afspraken-op-school", "ai-thuis"];
+export const VOOR_DE_KLAS = ["ai-in-het-zesde-leerjaar", "studeren-met-ai", "ai-afspraken-op-school", "ai-thuis"];
 export const LEERLIJNEN: { titel: string; voor: string; uitleg: string; stappen: string[] }[] = [
   {
     titel: "Volwassen beginners, in drie sessies",
