@@ -1,0 +1,684 @@
+<!doctype html>
+<html lang="nl-BE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://aiontcijferd.be/organisatiescan">
+<title>Organisatiescan AI | AI Ontcijferd</title>
+<meta name="description" content="Waar staat je organisatie met AI? Vijftien vragen in vijf onderdelen, per onderdeel een fase en een volgende stap. Gratis, draait in je browser en verstuurt niets.">
+<style>
+:root{
+  /* Huisstijl AI Ontcijferd 1.0: inkt op papier, geel alleen voor de markering en de blokjes, alles hoekig */
+  --papier:#F2F3EF;
+  --blad:#FFFFFF;
+  --inkt:#20262B;
+  --inkt-zacht:#5C6368;
+  --lijn:#CFD3CC;
+  --stift:#FFD400;
+  --vlak:#E8EAE4;
+  --serif:"Literata","Literata Variable",Georgia,serif;
+  --sans:"Atkinson Hyperlegible Next",Arial,Helvetica,sans-serif;
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--papier);color:var(--inkt);font-family:var(--serif);font-size:1.0625rem;line-height:1.6}
+a{color:var(--inkt);text-underline-offset:.15em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--inkt);outline-offset:2px}
+h1,h2,h3,h4{font-family:var(--serif);line-height:1.15;margin:0;font-weight:700}
+p{margin:0 0 1rem}
+ul,ol{margin:0 0 1rem;padding-left:1.25rem}
+li{margin-bottom:.4rem}
+.alleen-lezer{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:1rem;top:-4rem;background:var(--inkt);color:#fff;padding:.6rem 1rem;font-family:var(--sans);z-index:10}
+.skip:focus{top:0}
+.smal{max-width:70rem;margin-inline:auto;padding-inline:1rem}
+.smal > *{max-width:46rem}
+
+.kop{padding-top:2rem;padding-bottom:1rem}
+.merk{font-family:var(--sans);font-weight:700;font-size:1rem;margin:0 0 1.5rem}
+.merk a{text-decoration:none}
+.kop h1{font-size:clamp(2rem,6.2vw,3.4rem);letter-spacing:-.015em;max-width:18ch;margin-bottom:1rem}
+.lede{font-size:1.2rem;line-height:1.5;max-width:38rem}
+.privacy{font-family:var(--sans);font-size:1rem;line-height:1.5;background:var(--vlak);padding:.9rem 1rem;margin:1.5rem 0 0}
+.stand{font-family:var(--sans);font-size:.9rem;color:var(--inkt-zacht);margin:.75rem 0 0}
+
+section{padding-top:2.25rem}
+h2{font-size:clamp(1.6rem,4.2vw,2.2rem);margin-bottom:.75rem}
+.intro{max-width:38rem}
+.klein{font-family:var(--sans);font-size:.92rem;color:var(--inkt-zacht);line-height:1.5}
+
+/* Keuze van de context */
+fieldset{border:0;margin:0;padding:0;min-width:0}
+.keuze{display:grid;grid-template-columns:auto 1fr;column-gap:.8rem;align-items:start;padding:.8rem .9rem;background:var(--blad);border:1px solid var(--lijn);cursor:pointer;font-family:var(--sans)}
+.keuze input{width:1.3rem;height:1.3rem;margin:.15rem 0 0;accent-color:var(--inkt)}
+.keuze .titel{display:block;font-weight:600;line-height:1.35}
+.keuze .vb{display:block;font-size:.93rem;color:var(--inkt-zacht);line-height:1.4;margin-top:.15rem}
+.keuze.gekozen{border-color:var(--inkt);box-shadow:inset 4px 0 0 var(--inkt);background:var(--vlak)}
+.keuze.gekozen .vb{color:var(--inkt)}
+
+/* Gegevens bovenaan de kaart */
+.velden{display:grid;gap:1rem;margin-top:1rem}
+@media (min-width:36rem){.velden{grid-template-columns:1fr 1fr}}
+.veld{display:flex;flex-direction:column;gap:.25rem;font-family:var(--sans)}
+.veld.vol{grid-column:1/-1}
+.veld label{font-weight:600;line-height:1.3}
+.veld input,.veld textarea{font:inherit;color:var(--inkt);background:var(--blad);padding:.6rem .7rem;border:1px solid var(--inkt-zacht);min-height:44px;width:100%;border-radius:0}
+.veld textarea{min-height:4.5rem;resize:vertical}
+.veld .hulp{font-size:.9rem;color:var(--inkt-zacht);line-height:1.4;margin:0}
+
+/* Vragen */
+.vraag{margin-top:2rem}
+.vraag > legend{font-family:var(--serif);font-weight:700;font-size:1.4rem;line-height:1.2;padding:0;margin-bottom:.35rem;display:flex;gap:.6rem;align-items:baseline}
+.nr{flex:none;display:inline-grid;place-items:center;width:1.9rem;height:1.9rem;background:var(--stift);color:var(--inkt);font-family:var(--sans);font-size:1rem;font-weight:700;transform:translateY(-.1rem)}
+.hint{font-family:var(--sans);font-size:.95rem;color:var(--inkt-zacht);margin:0 0 .8rem}
+.keuzes{display:grid;gap:.45rem}
+.keuzes .keuze{padding:.65rem .85rem}
+.vast{font-family:var(--sans);font-size:.95rem;background:var(--vlak);padding:.7rem .9rem;margin:0 0 .6rem}
+
+/* Knoppen */
+.knoppen{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0}
+.knop{font:inherit;font-family:var(--sans);font-weight:700;font-size:1rem;padding:.7rem 1.1rem;min-height:44px;border:0;background:var(--stift);color:var(--inkt);cursor:pointer;border-radius:0}
+.knop.licht{background:var(--blad);font-weight:600;box-shadow:inset 0 0 0 1px var(--inkt)}
+.uitvoer{font-family:var(--sans);background:var(--blad);border:1px solid var(--lijn);padding:.8rem;margin:0 0 1rem;overflow-wrap:anywhere}
+.uitvoer textarea{width:100%;min-height:6rem;font:inherit;font-size:.9rem;border:1px solid var(--lijn);padding:.5rem}
+
+
+/* Bronnen en transparantie */
+.bron{font-family:var(--sans);font-size:.95rem;border-top:1px solid var(--lijn);padding:.7rem 0}
+.bron p{margin:0 0 .3rem}
+.label{display:inline-block;font-family:var(--sans);font-size:.8rem;font-weight:700;padding:.05rem .45rem;border:1px solid var(--inkt);margin-right:.4rem}
+.label.vol{background:var(--inkt);color:#fff}
+.transparantie{background:var(--vlak);padding:1.2rem 1.2rem .4rem}
+details summary{cursor:pointer;font-family:var(--sans);font-weight:600}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.85rem;background:var(--blad);border:1px solid var(--lijn);padding:.7rem}
+.voet{padding:2rem 1rem 3rem;font-family:var(--sans);font-size:.9rem;color:var(--inkt-zacht)}
+
+/* Testpaneel */
+#testpaneel{position:fixed;inset:0;z-index:50;background:rgba(32,38,43,.55);padding:1rem;overflow:auto}
+#testpaneel[hidden]{display:none}
+.testblad{background:var(--blad);max-width:46rem;margin:2rem auto;padding:1.5rem}
+.testlijst{list-style:none;padding:0;font-family:var(--sans);font-size:.92rem}
+.testlijst li{border-top:1px solid var(--lijn);padding:.35rem 0;margin:0}
+.testlijst .ok,.testlijst .fout{font-weight:700}
+
+.ingesloten .kop{padding-top:1rem}
+.ingesloten .kop h1{font-size:clamp(1.6rem,5vw,2.3rem)}
+.ingesloten #insluiten{display:none}
+/* Organisatiescan */
+.onderdeel{margin-top:2.5rem}
+.onderdeel > h3{font-size:1.5rem;display:flex;gap:.6rem;align-items:baseline;margin-bottom:.3rem}
+.onderdeel .waarom{font-family:var(--sans);font-size:.95rem;color:var(--inkt-zacht);margin:0 0 .5rem}
+.vraag{margin-top:1.4rem}
+.vraag > legend{font-size:1.15rem}
+.voortgang{font-family:var(--sans);font-size:.95rem;margin:1rem 0 0}
+.uitslag{background:var(--blad);border:1px solid var(--lijn);padding:1.6rem 1.6rem 1rem;max-width:46rem;margin-top:1rem}
+.uitslag h3{font-size:clamp(1.5rem,4.5vw,2rem);margin:0 0 .3rem}
+.uitslag .sub{font-family:var(--sans);font-size:.95rem;color:var(--inkt-zacht);margin:0 0 1rem}
+.uitslag .begin{background:var(--vlak);padding:.8rem 1rem;margin:0 0 1.2rem;font-family:var(--sans)}
+.rij-onderdeel{display:grid;grid-template-columns:1fr;gap:.3rem;border-top:1px solid var(--lijn);padding:.9rem 0}
+.rij-onderdeel h4{font-size:1.1rem;margin:0}
+.fasebalk{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;max-width:22rem;margin:.2rem 0}
+.fasebalk span{height:.9rem;background:var(--vlak);border:1px solid var(--lijn)}
+.fasebalk span.aan{background:var(--inkt);border-color:var(--inkt)}
+.fasenaam{font-family:var(--sans);font-weight:700;margin:0}
+.stap{margin:.2rem 0 .1rem}
+.links{font-family:var(--sans);font-size:.93rem;margin:0}
+.links a{margin-right:.9rem;white-space:nowrap}
+.weetniet{font-family:var(--sans);font-size:.9rem;color:var(--inkt-zacht);margin:.2rem 0 0}
+.fasetabel{width:100%;border-collapse:collapse;font-family:var(--sans);font-size:.95rem;margin:0 0 1rem}
+.fasetabel th,.fasetabel td{text-align:left;border-top:1px solid var(--lijn);padding:.45rem .5rem .45rem 0;vertical-align:top}
+.uitslag .voetregel{font-family:var(--sans);font-size:.78rem;color:var(--inkt-zacht);margin:1rem 0 0;padding-top:.6rem;border-top:1px solid var(--lijn)}
+.papierkop{display:none}
+
+@media print{
+  @page{size:A4;margin:12mm 14mm}
+  body{background:#fff;font-size:10pt;line-height:1.35}
+  body > *:not(main),#testpaneel{display:none !important}
+  section{padding:0}
+  a{text-decoration:none}
+  /* Uitslag afdrukken: alleen de uitslag */
+  body:not(.papier) main > section:not(#uitslag-deel),body:not(.papier) #uitslag-deel > *:not(.uitslag){display:none !important}
+  .uitslag{border:0;padding:0;max-width:none;margin:0}
+  .uitslag h3{font-size:16pt}
+  .rij-onderdeel{padding:2mm 0;break-inside:avoid}
+  .rij-onderdeel h4{font-size:10.5pt}
+  .stap{font-size:9.5pt;margin:0}
+  .links{font-size:8.5pt}
+  .fasebalk span{height:3mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .uitslag .begin{padding:2mm 3mm;margin-bottom:3mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  /* Lege vragenlijst afdrukken */
+  body.papier main > section:not(#vragen-deel){display:none !important}
+  body.papier #vragen-deel > .intro,body.papier .voortgang,body.papier .knoppen{display:none !important}
+  body.papier .papierkop{display:block}
+  body.papier .onderdeel{margin-top:4mm;break-inside:avoid}
+  body.papier .onderdeel > h3{font-size:12pt}
+  body.papier .waarom{display:none}
+  body.papier .vraag{margin-top:1.5mm}
+  body.papier .vraag > legend{font-size:9.5pt;margin-bottom:.5mm}
+  body.papier .hint{display:none}
+  body.papier .keuzes{grid-template-columns:repeat(5,1fr);gap:1mm}
+  body.papier .keuze{padding:.6mm 1mm;font-size:8.5pt;line-height:1.25;border-color:#999;background:#fff;box-shadow:none}
+  body.papier .keuze input{width:3mm;height:3mm}
+  body.papier .nr{width:5mm;height:5mm;font-size:8pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#start">Naar de eerste vraag</a>
+
+<header class="kop smal">
+  <p class="merk"><a href="https://aiontcijferd.be/" target="_top" rel="noopener">AI Ontcijferd</a></p>
+  <h1>Waar staat je organisatie met AI?</h1>
+  <p class="lede">Vijftien vragen in vijf onderdelen. Per onderdeel krijg je een fase en een volgende stap, met materiaal om die stap te zetten. Ongeveer tien minuten.</p>
+  <p class="privacy"><strong>Deze tool verstuurt niets en bewaart niets.</strong> Alles gebeurt in je eigen browser. Je antwoorden staan alleen in een link als je die zelf maakt.</p>
+  <p class="stand" id="stand"></p>
+</header>
+
+<main id="start">
+  <noscript><p class="smal"><strong>Deze tool heeft JavaScript nodig.</strong> Alles gebeurt in je browser; zonder JavaScript kan dat niet. Je kunt ook de lege vragenlijst afdrukken vanaf aiontcijferd.be/organisatiescan.</p></noscript>
+
+  <section id="vragen-deel" class="smal" aria-labelledby="h-vragen">
+    <div class="papierkop">
+      <h2>Organisatiescan AI</h2>
+      <p class="klein">Kruis per vraag één antwoord aan. Tel per onderdeel de punten: a = 0, b = 1, c = 2, d = 3, "weet ik niet" = 0. Fase: 0 tot 2 punten = 1 Verkennen, 3 tot 5 = 2 Proberen, 6 of 7 = 3 Afspreken, 8 of 9 = 4 Verankeren. De volgende stap per fase staat op aiontcijferd.be/organisatiescan.</p>
+    </div>
+    <h2 id="h-vragen">Vijftien vragen</h2>
+    <p class="intro">Antwoord voor je hele organisatie, zoals het nu is, niet zoals het zou moeten. Vul je dit samen in, met iemand van de leiding en iemand die AI elke dag gebruikt, dan zie je het scherpst. Weet je het niet, kies dan "Weet ik niet": dat zegt ook iets.</p>
+    <div class="knoppen">
+      <button type="button" class="knop licht" id="k-papier">Druk de lege vragenlijst af</button>
+    </div>
+    <form id="f-vragen" novalidate></form>
+    <p class="voortgang" id="voortgang" role="status" aria-live="polite"></p>
+  </section>
+
+  <section id="uitslag-deel" class="smal" aria-labelledby="h-uitslag">
+    <h2 id="h-uitslag">Jullie uitslag</h2>
+    <p class="intro">Geen totaalscore: een organisatie kan ver staan met afspraken en nog nergens met proeven. Per onderdeel zie je de fase en wat je nu het best doet.</p>
+    <div class="knoppen">
+      <button type="button" class="knop" id="k-print">Druk de uitslag af of bewaar als pdf</button>
+      <button type="button" class="knop licht" id="k-link">Maak een link met deze uitslag</button>
+      <button type="button" class="knop licht" id="k-tekst">Kopieer als tekst</button>
+    </div>
+    <p class="klein">De link bevat alleen je antwoorden, in het stuk na het hekje. Je browser stuurt dat stuk niet naar een server.</p>
+    <div class="uitvoer" id="uitvoer" hidden></div>
+    <p class="alleen-lezer" role="status" aria-live="polite" id="kopie-live"></p>
+    <article class="uitslag" id="uitslag" aria-label="De uitslag"></article>
+  </section>
+
+  <section id="fases" class="smal" aria-labelledby="h-fases">
+    <h2 id="h-fases">De vier fases</h2>
+    <table class="fasetabel" id="fasetabel"></table>
+  </section>
+
+  <section id="bronnen" class="smal" aria-labelledby="h-bronnen">
+    <h2 id="h-bronnen">Feiten en bronnen</h2>
+    <div id="bron-inhoud"></div>
+  </section>
+
+  <section id="transparantie-blok" class="smal" aria-labelledby="h-trans">
+    <div class="transparantie">
+      <h2 id="h-trans">Wie maakte dit, en hoe</h2>
+      <div id="trans-inhoud"></div>
+    </div>
+  </section>
+
+  <section id="insluiten" class="smal" aria-labelledby="h-insluiten">
+    <h2 id="h-insluiten" class="alleen-lezer">Insluiten</h2>
+    <details>
+      <summary>Zet deze tool op je eigen site</summary>
+      <p>Koepels, besturen, bibliotheken en ondersteuners mogen deze tool gratis insluiten. Ook ingesloten verstuurt hij niets.</p>
+      <pre id="insluit-code"></pre>
+    </details>
+  </section>
+</main>
+
+<footer class="voet smal"><p id="voet-tekst"></p></footer>
+
+<section id="testpaneel" hidden aria-labelledby="h-test">
+  <div class="testblad">
+    <h2 id="h-test" tabindex="-1">Testpaneel</h2>
+    <p class="klein">Verborgen paneel voor de redactie. Openen en sluiten: Ctrl+Shift+T, Alt+Shift+T of #test achter het adres. Sluiten kan ook met Escape.</p>
+    <div class="knoppen">
+      <button type="button" class="knop" id="k-test-opnieuw">Tests opnieuw uitvoeren</button>
+      <button type="button" class="knop licht" id="k-test-sluit">Sluiten</button>
+    </div>
+    <div id="test-uit"></div>
+  </div>
+</section>
+
+<!--
+  CONFIGURATIE. Alles wat kan veranderen staat in dit blok.
+  Elk feit heeft een bron, een datum "laatstGecontroleerd" en een status ("gecontroleerd" of "TE CONTROLEREN").
+  De vragen, de punten, de grenzen van de fases en de volgende stappen zijn redactionele keuzes: ze staan in de code
+  (ONDERDELEN, FASES, STAPPEN) en hun stand staat onder "fases". Bij een wijziging: meta.versie en
+  meta.configBijgewerktOp ophogen, en "fases.status" terug op "TE CONTROLEREN" tot de eindredacteur ze naleest.
+-->
+<script type="application/json" id="ao-config">
+{
+  "meta": {
+    "tool": "Organisatiescan",
+    "versie": "1.0",
+    "configBijgewerktOp": "2026-12-22",
+    "canonicalUrl": "https://aiontcijferd.be/organisatiescan",
+    "insluitUrl": "https://aiontcijferd.be/organisatiescan/app/",
+    "houdbaarheidDagen": { "feiten": 180 },
+    "toegestaneStatussen": ["gecontroleerd", "TE CONTROLEREN"],
+    "toegestaneControleurs": ["model", "eindredacteur"]
+  },
+  "redactie": {
+    "uitgever": "AI Ontcijferd",
+    "site": "https://aiontcijferd.be/",
+    "eindredacteur": "Duncan Panis",
+    "nagekekenDoorEindredacteurOp": "2026-12-22",
+    "gebouwdMet": "Claude Opus 5.5 van Anthropic",
+    "gebouwdOp": "2026-12-16"
+  },
+  "fases": {
+    "uitleg": "De vijf onderdelen, de vijftien vragen, de punten per antwoord, de grenzen tussen de vier fases en de volgende stap per fase zijn keuzes van de redactie. Ze vertrekken van de vaste werkvormen uit onze pakketten voor organisaties (afspraken, beleid, proef, terugkommoment) en van de afhankelijkheidsvraag uit bouwplan B17.",
+    "status": "gecontroleerd",
+    "nagekekenDoorEindredacteurOp": "2026-12-22"
+  },
+  "feiten": [
+    {
+      "id": "artikel4",
+      "wat": "Organisaties die AI inzetten, moeten maatregelen nemen die de AI-geletterdheid van hun mensen ondersteunen, rekening houdend met hun kennis, ervaring en waarvoor ze AI gebruiken. Een bepaald niveau garanderen of een attest is niet nodig (AI Act, artikel 4, sinds de Omnibus van 27 juli 2026). Daarom vraagt het onderdeel Mensen en vaardigheden naar uitleg op maat van de taak.",
+      "bron": "AI Literacy: Questions & Answers, Europese Commissie (bijgewerkt 20 oktober 2026)",
+      "url": "https://digital-strategy.ec.europa.eu/en/faqs/ai-literacy-questions-answers",
+      "laatstGecontroleerd": "2026-11-26",
+      "status": "gecontroleerd",
+      "gecontroleerdDoor": "model",
+      "meerBronnen": [
+        { "naam": "Fiche: Artikel 4 na de Omnibus", "url": "https://aiontcijferd.be/fiches/artikel-4-na-de-omnibus" }
+      ]
+    }
+  ]
+}
+</script>
+
+<script>
+(function () {
+'use strict';
+var AO = window.AO = {};
+var SITE = 'https://aiontcijferd.be';
+
+/* =====================================================================
+   VRAGEN. Redactionele keuzes, na te kijken door de eindredacteur.
+   Elke vraag heeft vier antwoorden (a tot d, 0 tot 3 punten) en "Weet ik niet" (0 punten).
+   ===================================================================== */
+var ONDERDELEN = [
+  { id: 'mensen', naam: 'Mensen en vaardigheden', waarom: 'Wie gebruikt AI, en weet die hoe?', vragen: [
+    { vraag: 'Hoeveel mensen gebruiken AI voor hun werk?', a: ['Niemand, of we weten het niet', 'Een paar, op eigen houtje', 'Een flink deel, en we weten wie', 'Wie het nodig heeft, gebruikt het en weet hoe'] },
+    { vraag: 'Kregen de mensen die AI gebruiken uitleg of vorming?', a: ['Nee', 'Wie wil, zoekt zelf iets', 'Ja, een eenmalige sessie of uitleg', 'Ja, op maat van hun taak, en nieuwe collega’s krijgen het ook'] },
+    { vraag: 'Is er iemand bij wie je terechtkunt met vragen over AI?', a: ['Nee', 'Informeel: een collega die er veel van weet', 'Ja, iemand is aangeduid', 'Ja, aangeduid en met tijd en mandaat'] }
+  ]},
+  { id: 'afspraken', naam: 'Afspraken en beleid', waarom: 'Wat mag, wat niet, en wie beslist?', vragen: [
+    { vraag: 'Zijn er afspraken over wat wel en niet mag met AI?', a: ['Nee', 'Mondeling, of per team verschillend', 'Ja, op papier en bekend bij iedereen', 'Ja, in een beleid dat de leiding goedkeurde'] },
+    { vraag: 'Weet de leiding waarvoor AI gebruikt wordt?', a: ['Nee', 'Ongeveer', 'Ja, er is een overzicht', 'Ja, en ze beslist mee over nieuw gebruik'] },
+    { vraag: 'Worden de afspraken herbekeken?', a: ['Er zijn geen afspraken', 'Nog nooit', 'Als er iets misloopt', 'Op een vast moment, bijvoorbeeld elk jaar'] }
+  ]},
+  { id: 'data', naam: 'Data en privacy', waarom: 'Wat gaat erin, en wat doet de tool ermee?', vragen: [
+    { vraag: 'Weten de mensen wat ze nooit in een AI-tool zetten?', a: ['Nee', 'Sommigen', 'Ja, er is een duidelijke regel', 'Ja, met voorbeelden uit ons eigen werk, en we kijken het na'] },
+    { vraag: 'Weet je wat de AI-tools die jullie gebruiken met jullie gegevens doen (bewaren, trainen, waar)?', a: ['Nee', 'Voor sommige tools', 'Voor alle tools die we gebruiken', 'Ja, en we kozen tools of instellingen daarop'] },
+    { vraag: 'Weet je wat je doet als er gegevens in een AI-tool terechtkomen die er niet in horen?', a: ['Nee', 'Ongeveer', 'Ja, we weten wie we verwittigen', 'Ja, er is een plan en we oefenden het'] }
+  ]},
+  { id: 'tools', naam: 'Tools en afhankelijkheden', waarom: 'Welke tools, en wat als ze wegvallen?', vragen: [
+    { vraag: 'Welke AI-tools worden gebruikt?', a: ['Dat weten we niet', 'Wat ieder zelf kiest, ook gratis tools met een privéaccount', 'Een korte lijst die de organisatie koos', 'Een lijst met per tool een eigenaar, en voorwaarden die we nalazen'] },
+    { vraag: 'Wat als een AI-tool morgen veel duurder wordt of verdwijnt?', a: ['Daar dachten we nog niet over na', 'We zouden dan iets anders zoeken', 'We weten welk werk erop steunt', 'We hebben een alternatief en kunnen onze gegevens meenemen'] },
+    { vraag: 'Weet je waar de AI-tools en jullie gegevens staan (bij welk bedrijf, in welk land)?', a: ['Nee', 'Voor een deel', 'Ja', 'Ja, en dat woog mee bij de keuze'] }
+  ]},
+  { id: 'proeven', naam: 'Proeven en meten', waarom: 'Wordt AI ingezet waar het iets oplevert?', vragen: [
+    { vraag: 'Is AI al ingezet voor een concrete taak?', a: ['Nee', 'Losse proeven door enkelen', 'Een afgesproken proef rond één taak', 'Na een proef bewust ingevoerd voor meerdere taken'] },
+    { vraag: 'Weten jullie of het iets oplevert?', a: ['Nee', 'We hebben een gevoel', 'We vergeleken voor en na (tijd, kwaliteit)', 'We meten het, en stoppen wat niet werkt'] },
+    { vraag: 'Worden de mensen die het werk doen betrokken bij keuzes over AI?', a: ['Nee', 'Soms', 'Ja, ze kiezen mee voor welke taken', 'Ja, en hun ervaring stuurt bij'] }
+  ]}
+];
+var LETTERS = ['a', 'b', 'c', 'd'];
+var WEET = 4; // "Weet ik niet"
+var AANTAL = 15;
+
+/* Fase uit de som van drie antwoorden (0 tot 9). */
+var FASES = [
+  { nr: 1, naam: 'Verkennen', van: 0, tot: 2, uitleg: 'Er gebeurt nog weinig, of niemand heeft er zicht op.' },
+  { nr: 2, naam: 'Proberen', van: 3, tot: 5, uitleg: 'Mensen proberen AI, maar los van elkaar en zonder vaste afspraken.' },
+  { nr: 3, naam: 'Afspreken', van: 6, tot: 7, uitleg: 'Er zijn afspraken, een aanspreekpunt en een eerste overzicht.' },
+  { nr: 4, naam: 'Verankeren', van: 8, tot: 9, uitleg: 'AI zit in het beleid, wordt gemeten en op een vast moment herbekeken.' }
+];
+
+function L(naam, pad) { return { naam: naam, url: SITE + pad }; }
+var M = {
+  niveau: L('Niveaucheck', '/niveaucheck'), doos: L('AI-geletterdheid in een doos', '/materiaal/ai-geletterdheid-in-een-doos'),
+  art4: L('Fiche artikel 4', '/fiches/artikel-4-na-de-omnibus'), cursus: L('De AI-cursus', '/cursus'),
+  materiaal: L('Open lesmateriaal', '/materiaal'), profielen: L('Nieuwe profielen', '/profielen'),
+  kaart: L('Afsprakenkaart', '/afsprakenkaart'), beleid: L('Van afspraken naar AI-beleid', '/materiaal/van-afspraken-naar-ai-beleid'),
+  plak: L('Plakcheck', '/plakcheck'), chatbot: L('Werken met een chatbot zonder risico', '/materiaal/chatbot-zonder-risico'),
+  bijsluiters: L('Bijsluiters van AI-tools', '/bijsluiters'), mis: L('Wat als het misgaat?', '/materiaal/wat-als-het-misgaat'),
+  veilig: L('Veilig digitaal werken', '/materiaal/veilig-digitaal-werken'), afhankelijk: L('Voorbeeld: waar wij van afhangen', '/zo-werken-we#afhankelijkheden'),
+  jobs: L('AI per job', '/jobs'), uren: L('Urenrekening', '/plakcheck'), meedoen: L('Deel je ervaring', '/meedoen')
+};
+var STAPPEN = {
+  mensen: [
+    { stap: 'Vraag wie AI al gebruikt en waarvoor, en geef die mensen een eerste korte uitleg.', links: [M.niveau, M.doos] },
+    { stap: 'Geef wie AI gebruikt uitleg op maat van zijn taak, en duid één aanspreekpunt aan.', links: [M.doos, M.art4] },
+    { stap: 'Maak de vorming vast: elke nieuwe collega krijgt ze, en het aanspreekpunt krijgt er tijd voor.', links: [M.cursus, M.niveau] },
+    { stap: 'Laat wie het goed doet het doorgeven aan collega’s, en kijk welke rollen je de komende jaren nodig hebt.', links: [M.materiaal, M.profielen] }
+  ],
+  afspraken: [
+    { stap: 'Maak in een uur samen een eerste afsprakenkaart: wat mag, wat nooit, bij wie je terechtkunt.', links: [M.kaart, M.doos] },
+    { stap: 'Zet de afspraken op papier, maak ze voor iedereen dezelfde en laat de leiding ze kennen.', links: [M.kaart] },
+    { stap: 'Maak van de afspraken een beleid met eigenaars en een vast moment om het te herbekijken.', links: [M.beleid] },
+    { stap: 'Herbekijk het beleid op het afgesproken moment, samen met wie AI elke dag gebruikt.', links: [M.beleid] }
+  ],
+  data: [
+    { stap: 'Spreek af wat nooit in een AI-tool mag, en leg het iedereen uit met voorbeelden.', links: [M.plak, M.chatbot] },
+    { stap: 'Zoek per tool uit wat hij met jullie gegevens doet, en kies daarop.', links: [M.bijsluiters, M.plak] },
+    { stap: 'Oefen wat je doet als het misgaat, voor het misgaat.', links: [M.mis, M.veilig] },
+    { stap: 'Houd de bijsluiters van je tools bij en herhaal de oefening elk jaar.', links: [M.mis, M.bijsluiters] }
+  ],
+  tools: [
+    { stap: 'Maak een lijst van de AI-tools die mensen al gebruiken, ook gratis tools met een privéaccount.', links: [M.bijsluiters, M.plak] },
+    { stap: 'Kies samen een korte lijst van tools, en zeg welke niet meer.', links: [M.bijsluiters, M.kaart] },
+    { stap: 'Schrijf op welk werk op welke tool steunt, en wat je doet als die tool wegvalt of duurder wordt.', links: [M.afhankelijk] },
+    { stap: 'Laat afhankelijkheid meewegen bij elke nieuwe keuze, en houd een uitweg klaar.', links: [M.afhankelijk, M.beleid] }
+  ],
+  proeven: [
+    { stap: 'Kies één taak die tijd kost en waar een fout weinig schade doet, en probeer AI daar een maand.', links: [M.jobs, M.uren] },
+    { stap: 'Maak van losse proeven één afgesproken proef: welke taak, wie, hoelang, en wat je meet.', links: [M.jobs, M.uren] },
+    { stap: 'Vergelijk voor en na eerlijk: tijd, kwaliteit, kosten en wat misging.', links: [M.uren] },
+    { stap: 'Stop wat niet werkt, en deel wat werkt met andere organisaties.', links: [M.meedoen] }
+  ]
+};
+
+/* ===================================================================== REKENREGELS */
+AO.leeg = function () { var s = []; for (var i = 0; i < AANTAL; i++) s.push(null); return s; };
+AO.punten = function (antwoord) { return antwoord === null || antwoord === WEET ? 0 : antwoord; };
+AO.faseVanSom = function (som) {
+  for (var i = 0; i < FASES.length; i++) if (som >= FASES[i].van && som <= FASES[i].tot) return FASES[i];
+  return null;
+};
+AO.uitslag = function (staat) {
+  return ONDERDELEN.map(function (o, i) {
+    var a = staat.slice(i * 3, i * 3 + 3);
+    var compleet = a.every(function (x) { return x !== null; });
+    var som = a.reduce(function (t, x) { return t + AO.punten(x); }, 0);
+    var fase = compleet ? AO.faseVanSom(som) : null;
+    return { onderdeel: o, som: som, fase: fase, weetNiet: a.filter(function (x) { return x === WEET; }).length, stap: fase ? STAPPEN[o.id][fase.nr - 1] : null };
+  });
+};
+/* Waar je het best begint: het onderdeel met de laagste fase; bij gelijke fase het eerste in de lijst. */
+AO.beginHier = function (rijen) {
+  var klaar = rijen.filter(function (r) { return r.fase; });
+  if (klaar.length < ONDERDELEN.length) return null;
+  var laagste = klaar.reduce(function (b, r) { return r.fase.nr < b.fase.nr ? r : b; });
+  return laagste.fase.nr === 4 ? 'alles' : laagste;
+};
+AO.codeer = function (staat) { return staat.map(function (x) { return x === null ? '-' : x === WEET ? 'w' : String(x); }).join(''); };
+AO.decodeer = function (tekst) {
+  if (typeof tekst !== 'string' || !new RegExp('^[0-3w-]{' + AANTAL + '}$').test(tekst)) return null;
+  return tekst.split('').map(function (c) { return c === '-' ? null : c === 'w' ? WEET : Number(c); });
+};
+AO.alsTekst = function (staat, datum) {
+  var r = AO.uitslag(staat), b = AO.beginHier(r), regels = ['Organisatiescan AI (AI Ontcijferd), ingevuld op ' + datum, ''];
+  if (b === 'alles') regels.push('Alle onderdelen staan in fase 4: Verankeren.', '');
+  else if (b) regels.push('Begin bij: ' + b.onderdeel.naam, '');
+  r.forEach(function (x, i) {
+    regels.push((i + 1) + '. ' + x.onderdeel.naam + ': ' + (x.fase ? 'fase ' + x.fase.nr + ', ' + x.fase.naam : 'nog niet ingevuld'));
+    if (x.stap) regels.push('   Volgende stap: ' + x.stap.stap, '   ' + x.stap.links.map(function (l) { return l.naam + ' (' + l.url + ')'; }).join(', '));
+  });
+  regels.push('', 'Geen totaalscore: elk onderdeel heeft een eigen fase. ' + SITE + '/organisatiescan');
+  return regels.join('\n');
+};
+
+/* ===================================================================== INTERFACE */
+var cfg;
+try { cfg = JSON.parse(document.getElementById('ao-config').textContent); }
+catch (fout) { document.getElementById('start').textContent = 'De configuratie van deze tool kon niet gelezen worden. Meld dit aan de redactie van AI Ontcijferd.'; return; }
+AO.cfg = cfg;
+var staat = AO.leeg();
+var ingesloten = false;
+try { ingesloten = window.self !== window.top; } catch (f) { ingesloten = true; }
+if (/[?&]embed=1\b/.test(location.search)) ingesloten = true;
+if (ingesloten) document.documentElement.className += ' ingesloten';
+
+function $(id) { return document.getElementById(id); }
+function el(tag, attrs, kinderen) {
+  var n = document.createElement(tag);
+  if (attrs) Object.keys(attrs).forEach(function (k) {
+    var v = attrs[k];
+    if (v == null || v === false) return;
+    if (k === 'tekst') n.textContent = v;
+    else if (k === 'klasse') n.className = v;
+    else n.setAttribute(k, v === true ? '' : v);
+  });
+  (kinderen || []).forEach(function (c) { if (c != null) n.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
+  return n;
+}
+function leeg(n) { while (n.firstChild) n.removeChild(n.firstChild); }
+function vandaagIso() { var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+var MAANDEN = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
+AO.datumLeesbaar = function (iso) { var p = String(iso).split('-').map(Number); return p[2] + ' ' + MAANDEN[p[1] - 1] + ' ' + p[0]; };
+function link(l) { return el('a', { href: l.url, target: '_top', rel: 'noopener', tekst: l.naam }); }
+
+function bouwVragen() {
+  var form = $('f-vragen');
+  leeg(form);
+  var nr = 0;
+  ONDERDELEN.forEach(function (o, oi) {
+    var blok = el('div', { klasse: 'onderdeel' }, [
+      el('h3', null, [el('span', { klasse: 'nr', 'aria-hidden': 'true', tekst: String(oi + 1) }), o.naam]),
+      el('p', { klasse: 'waarom', tekst: o.waarom })
+    ]);
+    o.vragen.forEach(function (v, vi) {
+      var i = oi * 3 + vi; nr++;
+      var fs = el('fieldset', { klasse: 'vraag' }, [el('legend', { tekst: nr + '. ' + v.vraag })]);
+      var keuzes = el('div', { klasse: 'keuzes' });
+      v.a.concat(['Weet ik niet']).forEach(function (label, ai) {
+        var aan = staat[i] === ai;
+        var input = el('input', { type: 'radio', name: 'q' + i, value: String(ai), checked: aan });
+        var lab = el('label', { klasse: 'keuze' + (aan ? ' gekozen' : '') }, [input, el('span', null, [el('span', { klasse: 'titel', tekst: (ai < 4 ? LETTERS[ai] + '. ' : '') + label })])]);
+        input.addEventListener('change', function () {
+          staat[i] = ai;
+          keuzes.querySelectorAll('.keuze').forEach(function (l) { l.classList.toggle('gekozen', l.querySelector('input').checked); });
+          toonUitslag();
+        });
+        keuzes.appendChild(lab);
+      });
+      fs.appendChild(keuzes);
+      blok.appendChild(fs);
+    });
+    form.appendChild(blok);
+  });
+}
+function toonUitslag() {
+  var r = AO.uitslag(staat), doos = $('uitslag'), beantwoord = staat.filter(function (x) { return x !== null; }).length;
+  $('voortgang').textContent = beantwoord === AANTAL ? 'Alle vijftien vragen beantwoord. Je uitslag staat hieronder.' : beantwoord + ' van de vijftien vragen beantwoord.';
+  leeg(doos);
+  doos.appendChild(el('h3', { tekst: 'Waar staan we met AI?' }));
+  doos.appendChild(el('p', { klasse: 'sub', tekst: 'Organisatiescan van AI Ontcijferd, ingevuld op ' + AO.datumLeesbaar(vandaagIso()) }));
+  var b = AO.beginHier(r);
+  if (b === 'alles') doos.appendChild(el('p', { klasse: 'begin', tekst: 'Alle onderdelen staan in fase 4. Houd het vast, en deel wat werkt met andere organisaties.' }));
+  else if (b) doos.appendChild(el('p', { klasse: 'begin' }, [el('strong', { tekst: 'Waar je het best begint: ' }), b.onderdeel.naam + '. ' + b.stap.stap]));
+  else doos.appendChild(el('p', { klasse: 'begin', tekst: 'Beantwoord alle vragen van een onderdeel om de fase te zien.' }));
+  r.forEach(function (x, i) {
+    var balk = el('div', { klasse: 'fasebalk', 'aria-hidden': 'true' }, FASES.map(function (f) { return el('span', { klasse: x.fase && f.nr <= x.fase.nr ? 'aan' : null }); }));
+    var rij = el('div', { klasse: 'rij-onderdeel' }, [
+      el('h4', { tekst: (i + 1) + '. ' + x.onderdeel.naam }),
+      balk,
+      el('p', { klasse: 'fasenaam', tekst: x.fase ? 'Fase ' + x.fase.nr + ' van 4: ' + x.fase.naam : 'Nog niet ingevuld' }),
+      x.stap ? el('p', { klasse: 'stap', tekst: x.stap.stap }) : null,
+      x.stap ? el('p', { klasse: 'links' }, x.stap.links.map(link)) : null,
+      x.weetNiet ? el('p', { klasse: 'weetniet', tekst: 'Bij ' + x.weetNiet + (x.weetNiet === 1 ? ' vraag' : ' vragen') + ' wist je het niet. Dat telt als nul: uitzoeken hoe het zit, is al een stap.' }) : null
+    ]);
+    doos.appendChild(rij);
+  });
+  doos.appendChild(el('p', { klasse: 'voetregel', tekst: 'Geen totaalscore: elk onderdeel heeft een eigen fase. AI Ontcijferd · aiontcijferd.be/organisatiescan · CC BY 4.0 · versie ' + cfg.meta.versie }));
+  meldHoogte();
+}
+function bouwFaseTabel() {
+  var t = $('fasetabel');
+  leeg(t);
+  t.appendChild(el('thead', null, [el('tr', null, [el('th', { tekst: 'Fase' }), el('th', { tekst: 'Punten per onderdeel' }), el('th', { tekst: 'Wat het betekent' })])]));
+  t.appendChild(el('tbody', null, FASES.map(function (f) { return el('tr', null, [el('td', { tekst: f.nr + '. ' + f.naam }), el('td', { tekst: f.van + ' tot ' + f.tot }), el('td', { tekst: f.uitleg })]); })));
+}
+function basisAdres() { return cfg.meta.canonicalUrl || (location.origin + location.pathname); }
+function kopieer(tekst, wat) {
+  var uit = $('uitvoer');
+  uit.hidden = false; leeg(uit);
+  var vak = el('textarea', { readonly: true, 'aria-label': wat });
+  vak.value = tekst;
+  uit.appendChild(el('p', { tekst: wat + ':' })); uit.appendChild(vak);
+  var gelukt = function () { $('kopie-live').textContent = wat + ' gekopieerd.'; uit.appendChild(el('p', { klasse: 'klein', tekst: 'Gekopieerd naar je klembord.' })); meldHoogte(); };
+  var mislukt = function () { vak.focus(); vak.select(); $('kopie-live').textContent = 'Selecteer de tekst en kopieer hem zelf.'; meldHoogte(); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(tekst).then(gelukt, mislukt); else mislukt();
+}
+function bouwKnoppen() {
+  $('k-print').addEventListener('click', function () { document.body.classList.remove('papier'); window.print(); });
+  $('k-papier').addEventListener('click', function () {
+    var oud = staat; staat = AO.leeg(); bouwVragen();
+    document.body.classList.add('papier'); window.print();
+    document.body.classList.remove('papier'); staat = oud; bouwVragen(); toonUitslag();
+  });
+  $('k-link').addEventListener('click', function () { kopieer(basisAdres() + '#p=' + AO.codeer(staat), 'Link met deze uitslag'); });
+  $('k-tekst').addEventListener('click', function () { kopieer(AO.alsTekst(staat, AO.datumLeesbaar(vandaagIso())), 'De uitslag als tekst'); });
+  $('insluit-code').textContent = '<iframe src="' + (cfg.meta.insluitUrl || basisAdres()) + '?embed=1" title="Organisatiescan van AI Ontcijferd" style="width:100%;border:0" height="3400" loading="lazy"></iframe>';
+}
+function bouwBronnen() {
+  var doos = $('bron-inhoud');
+  leeg(doos);
+  cfg.feiten.forEach(function (f) {
+    doos.appendChild(el('div', { klasse: 'bron' }, [
+      el('p', null, [el('span', { klasse: f.status === 'gecontroleerd' ? 'label vol' : 'label', tekst: f.status === 'gecontroleerd' ? 'Nagekeken' : 'Te controleren' }), f.wat]),
+      el('p', { klasse: 'klein' }, [el('a', { href: f.url, target: '_blank', rel: 'noopener', tekst: f.bron }), ' · nagekeken op ' + AO.datumLeesbaar(f.laatstGecontroleerd) + (f.gecontroleerdDoor === 'model' ? ' door het AI-model, in de bron zelf' : '')]
+        .concat((f.meerBronnen || []).length ? [' · zie ook: '].concat(f.meerBronnen.map(function (b) { return el('a', { href: b.url, target: '_top', rel: 'noopener', tekst: b.naam }); })) : []))
+    ]));
+  });
+  var r = cfg.fases;
+  doos.appendChild(el('div', { klasse: 'bron' }, [
+    el('p', null, [el('span', { klasse: r.status === 'gecontroleerd' ? 'label vol' : 'label', tekst: r.status === 'gecontroleerd' ? 'Nagekeken' : 'Te controleren' }),
+      'De vragen, de fases en de volgende stappen. ' + r.uitleg + (r.nagekekenDoorEindredacteurOp ? ' Nagekeken door de eindredacteur op ' + AO.datumLeesbaar(r.nagekekenDoorEindredacteurOp) + '.' : ' De eindredacteur heeft ze nog niet nagekeken.')])
+  ]));
+}
+function bouwTransparantie() {
+  var red = cfg.redactie;
+  leeg($('trans-inhoud'));
+  $('trans-inhoud').appendChild(el('p', { tekst: 'Deze tool is ontworpen en geschreven door een AI-model, ' + red.gebouwdMet + ', op ' + AO.datumLeesbaar(red.gebouwdOp) + ', in opdracht van de eindredacteur van AI Ontcijferd, ' + red.eindredacteur + '. ' +
+    (red.nagekekenDoorEindredacteurOp ? 'Hij keek deze versie na op ' + AO.datumLeesbaar(red.nagekekenDoorEindredacteurOp) + '.' : 'Hij heeft deze versie nog niet nagekeken.') }));
+  $('trans-inhoud').appendChild(el('p', { tekst: 'Getest door de redactie: ingevuld voor vier verzonnen organisaties (een kleine vzw, een gemeente, een school en een kmo), afgedrukt en als link gedeeld. Nog niet door echte organisaties. De scan is een gespreksstarter, geen audit en geen meting: de uitslag zegt wat jullie antwoordden. De tool doet geen enkel netwerkverzoek.' }));
+  $('stand').textContent = 'Versie ' + cfg.meta.versie + ' · bijgewerkt op ' + AO.datumLeesbaar(cfg.meta.configBijgewerktOp) + ' · CC BY 4.0';
+  $('voet-tekst').textContent = 'AI Ontcijferd · aiontcijferd.be · CC BY 4.0 · versie ' + cfg.meta.versie + ' · bijgewerkt op ' + AO.datumLeesbaar(cfg.meta.configBijgewerktOp);
+}
+function leesHash() {
+  var m = /[#&]p=([0-3w-]+)/.exec(location.hash);
+  if (!m) return false;
+  var g = AO.decodeer(m[1]);
+  if (!g) return false;
+  staat = g;
+  return true;
+}
+function meldHoogte() {
+  if (!ingesloten || !window.parent || window.parent === window) return;
+  try { window.parent.postMessage({ type: 'ao-organisatiescan-hoogte', hoogte: document.documentElement.scrollHeight }, '*'); } catch (f) { /* geen ouder */ }
+}
+
+/* ===================================================================== TESTS (Ctrl+Shift+T of #test) */
+AO.tests = function () {
+  var uit = [];
+  function test(naam, fn) { var ok = false, u = ''; try { var r = fn(); ok = r === true; if (!ok) u = String(r); } catch (f) { u = f.message; } uit.push({ naam: naam, ok: ok, uitleg: u }); }
+  test('De configuratie heeft een versie, een datum en een geldige status voor de fases', function () {
+    return !!(cfg.meta.versie && /^\d{4}-\d{2}-\d{2}$/.test(cfg.meta.configBijgewerktOp) && cfg.meta.toegestaneStatussen.indexOf(cfg.fases.status) >= 0);
+  });
+  test('Elk feit heeft een bron, url, datum en geldige status', function () {
+    return cfg.feiten.every(function (f) { return f.bron && /^https:\/\//.test(f.url) && /^\d{4}-\d{2}-\d{2}$/.test(f.laatstGecontroleerd) && cfg.meta.toegestaneStatussen.indexOf(f.status) >= 0; });
+  });
+  test('Vijf onderdelen met elk drie vragen, samen vijftien', function () {
+    return ONDERDELEN.length === 5 && ONDERDELEN.every(function (o) { return o.vragen.length === 3; }) && AANTAL === 15;
+  });
+  test('Elke vraag heeft vier verschillende antwoorden', function () {
+    return ONDERDELEN.every(function (o) { return o.vragen.every(function (v) { return v.a.length === 4 && new Set(v.a).size === 4 && v.a.every(Boolean); }); });
+  });
+  test('De fases sluiten aan: elke som van 0 tot 9 hoort bij precies één fase', function () {
+    for (var s = 0; s <= 9; s++) if (FASES.filter(function (f) { return s >= f.van && s <= f.tot; }).length !== 1) return 'som ' + s;
+    return true;
+  });
+  test('Grenzen: 2 is Verkennen, 3 Proberen, 5 Proberen, 6 Afspreken, 8 Verankeren', function () {
+    return AO.faseVanSom(2).nr === 1 && AO.faseVanSom(3).nr === 2 && AO.faseVanSom(5).nr === 2 && AO.faseVanSom(6).nr === 3 && AO.faseVanSom(8).nr === 4 && AO.faseVanSom(9).nr === 4;
+  });
+  test('Elke fase van elk onderdeel heeft een volgende stap met minstens één link naar aiontcijferd.be', function () {
+    return ONDERDELEN.every(function (o) { return STAPPEN[o.id].length === 4 && STAPPEN[o.id].every(function (s) { return s.stap && s.links.length && s.links.every(function (l) { return l.naam && l.url.indexOf(SITE + '/') === 0; }); }); });
+  });
+  test('"Weet ik niet" telt als nul', function () {
+    var s = AO.leeg(); s[0] = WEET; s[1] = WEET; s[2] = WEET;
+    var r = AO.uitslag(s)[0]; return r.som === 0 && r.fase.nr === 1 && r.weetNiet === 3;
+  });
+  test('Een half ingevuld onderdeel krijgt geen fase', function () { var s = AO.leeg(); s[0] = 3; s[1] = 3; return AO.uitslag(s)[0].fase === null; });
+  test('Alles op d geeft overal fase 4 en geen "begin hier"', function () {
+    var s = AO.leeg().map(function () { return 3; }); var r = AO.uitslag(s);
+    return r.every(function (x) { return x.fase.nr === 4; }) && AO.beginHier(r) === 'alles';
+  });
+  test('Begin hier is het onderdeel met de laagste fase', function () {
+    var s = AO.leeg().map(function () { return 3; }); s[9] = 0; s[10] = 0; s[11] = 1; // tools: som 1
+    return AO.beginHier(AO.uitslag(s)).onderdeel.id === 'tools';
+  });
+  test('Bij gelijke fase begint het eerste onderdeel', function () {
+    var s = AO.leeg().map(function () { return 1; }); // overal som 3: fase 2
+    return AO.beginHier(AO.uitslag(s)).onderdeel.id === 'mensen';
+  });
+  test('Er is nergens een totaalscore', function () {
+    var s = AO.leeg().map(function () { return 2; }); var t = AO.alsTekst(s, 'vandaag');
+    return !/totaal: \d|score: \d|\d+ ?\/ ?45|\d+%/.test(t) && /Geen totaalscore/.test(t);
+  });
+  test('Een deellink overleeft heen en terug', function () {
+    var s = AO.leeg(); s[0] = 0; s[4] = WEET; s[14] = 3; s[7] = 2;
+    return JSON.stringify(AO.decodeer(AO.codeer(s))) === JSON.stringify(s);
+  });
+  test('Een kapotte of te korte link wordt geweigerd', function () {
+    return AO.decodeer('0123') === null && AO.decodeer('0123x0123012301') === null && AO.decodeer('') === null && AO.decodeer('<script>') === null;
+  });
+  test('De uitslag als tekst noemt alle vijf onderdelen', function () {
+    var t = AO.alsTekst(AO.leeg().map(function () { return 1; }), 'vandaag');
+    return ONDERDELEN.every(function (o) { return t.indexOf(o.naam) >= 0; });
+  });
+  test('De pagina laadt niets van buiten', function () {
+    var csp = document.querySelector('meta[http-equiv="Content-Security-Policy"]');
+    return !!csp && /default-src 'none'/.test(csp.content) && document.querySelectorAll('script[src],link[rel="stylesheet"],img[src^="http"]').length === 0;
+  });
+  return uit;
+};
+function draaiTests() {
+  var r = AO.tests(), goed = r.filter(function (t) { return t.ok; }).length, doos = $('test-uit');
+  leeg(doos);
+  doos.appendChild(el('p', null, [el('strong', { tekst: goed + ' van ' + r.length + ' tests geslaagd' })]));
+  doos.appendChild(el('ul', { klasse: 'testlijst' }, r.map(function (t) { return el('li', null, [el('span', { klasse: t.ok ? 'ok' : 'fout', tekst: t.ok ? 'OK ' : 'FOUT ' }), t.naam, t.uitleg ? ' (' + t.uitleg + ')' : '']); })));
+}
+function wisselTestpaneel(open) { var p = $('testpaneel'); p.hidden = !open; if (open) { draaiTests(); $('h-test').focus(); } }
+function bouwTestpaneel() {
+  $('k-test-opnieuw').addEventListener('click', draaiTests);
+  $('k-test-sluit').addEventListener('click', function () { wisselTestpaneel(false); });
+  document.addEventListener('keydown', function (e) {
+    var t = (e.key || '').toLowerCase();
+    if ((e.ctrlKey || e.altKey) && e.shiftKey && t === 't') { e.preventDefault(); wisselTestpaneel($('testpaneel').hidden); }
+    if (t === 'escape' && !$('testpaneel').hidden) wisselTestpaneel(false);
+  });
+  if (/(^#|&)test\b/.test(location.hash)) wisselTestpaneel(true);
+}
+
+leesHash();
+bouwVragen();
+bouwFaseTabel();
+toonUitslag();
+bouwKnoppen();
+bouwBronnen();
+bouwTransparantie();
+bouwTestpaneel();
+window.addEventListener('hashchange', function () { if (leesHash()) { bouwVragen(); toonUitslag(); } if (/(^#|&)test\b/.test(location.hash)) wisselTestpaneel(true); });
+window.addEventListener('resize', meldHoogte);
+window.addEventListener('load', meldHoogte);
+setTimeout(meldHoogte, 400);
+setTimeout(meldHoogte, 1500);
+})();
+</script>
+</body>
+</html>

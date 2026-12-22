@@ -42,6 +42,16 @@ const TOOLS: Basis[] = [
       "Kies klas, werk, gemeente, vereniging of thuis, loop acht vragen door en druk één pagina met jullie afspraken af. Alles draait in je browser.",
     voor: ["Onderwijs", "Werk", "Lokale overheden", "Zelfstandigen", "Bibliotheken", "Ouders", "Verenigingen", "Burgers"],
   },
+  {
+    slug: "organisatiescan",
+    naam: "Organisatiescan",
+    korteNaam: "Organisatiescan",
+    knop: "Doe de organisatiescan",
+    vraag: "Waar staat onze organisatie met AI?",
+    uitleg:
+      "Vijftien vragen in vijf onderdelen: mensen, afspraken, data, tools en proeven. Per onderdeel een fase en een volgende stap, zonder totaalscore. Alles draait in je browser.",
+    voor: ["Werk", "Lokale overheden", "Onderwijs", "Bibliotheken", "Zelfstandigen"],
+  },
 ];
 
 export function leesConfig(slug: string): Record<string, any> | null {

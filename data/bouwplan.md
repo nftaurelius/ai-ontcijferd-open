@@ -1,6 +1,6 @@
 # Bouwplan AI Ontcijferd
 
-Stand: 15 december 2026. Dit is de prioriteitenlijst voor alles wat we nog bouwen. Ze vertrekt van drie dingen:
+Stand: 22 december 2026. Dit is de prioriteitenlijst voor alles wat we nog bouwen. Ze vertrekt van drie dingen:
 
 - **De visie** (`data/visie.md`): de open plek waar Vlaanderen AI leert begrijpen, gebruiken en doorgeven. Aangevuld
   op 15/12 met een tweede laag, "zelf meten en afrekenen" (projectdocument `claude/visie-en-koers.md`).
@@ -168,7 +168,7 @@ meten en afrekenen"). Duiden alleen volstaat niet om geciteerd te worden: wie he
 wordt geciteerd als samenvatter, wie zelf meet als bron. Alles wat we zelf meten, volgt de onderzoekslat (B45). B44 en
 B45 staan in fase 1 omdat het venster de jaarwissel is; B46 en B48 staan in fase 2, B47 en B49 in fase 3.
 
-### B44 · Het voorspellingsregister (16/12: 23 voorspellingen vastgelegd; online na samenvoegen van #74)
+### B44 · Het voorspellingsregister ✓ (16/12: 23 voorspellingen vastgelegd en online; 22/12 bewaard in het Internet Archive)
 - **Toegevoegd door Duncan op 15/12.** Het vlaggenschip van de tweede laag.
 - **Voor wie:** iedereen, vooral journalisten, beleidsmakers en wie AI-voorspellingen leest. Bouwt verder op de
   hype-meter en `/terugblik`, de afrekening van B27 en de vooraf vastgelegde drempels van B30.
@@ -655,7 +655,7 @@ van een uur na vier weken (zie ook B42).
 - **Wie:** agents, op basis van B31. **Klaar als:** pakket op `/materiaal`, getest door de redactie, feedbackblok
   (B26), de lezing verwijst ernaar als vervolg.
 
-### B33 · Organisatiescan: waar staat jouw organisatie met AI?
+### B33 · Organisatiescan: waar staat jouw organisatie met AI? ✓ (22/12: goedgekeurd door Duncan, online)
 - **Voor wie:** elke organisatie, ook verenigingen en lokale besturen. Alle niveaus.
 - **Waarom:** de Niveaucheck zegt waar een persoon staat; voor een organisatie bestaat dat bij ons niet. DEN stuurt
   bezoekers eerst door een scan en dan naar het juiste aanbod; dat werkt.
@@ -666,6 +666,15 @@ van een uur na vier weken (zie ook B42).
   Daarnaast een papierversie als pakket (soort `fundament`).
 - **Wie:** agents; de indeling in fases langs Duncan. **Klaar als:** tool online, in `TOOLS` en op `/gratis`,
   testpaneel groen, Niveaucheck en scan verwijzen naar elkaar.
+- **Stand 16/12 (PR #76):** gebouwd. Tool op `/organisatiescan` (`site/public/organisatiescan/app/index.html`, geen
+  netwerkverkeer, testpaneel 17 van 17): vijftien vragen in vijf onderdelen, elk met vier antwoorden (0 tot 3 punten) en
+  "Weet ik niet" (0). Per onderdeel een fase uit de som (0-2 Verkennen, 3-5 Proberen, 6-7 Afspreken, 8-9 Verankeren), een
+  volgende stap en links naar ons materiaal; "waar je het best begint" = de laagste fase. Geen totaalscore. Uitslag op
+  één A4, deellink `#p=` met alleen de antwoorden, lege vragenlijst om af te drukken (twee pagina's). Papierversie als
+  pakket `content/materiaal/organisatiescan` (soort fundament: Markdown, Word, PDF van vijf pagina's, gemaakt in
+  `/home/claude/gen33` uit de gegevens van de tool). In `TOOLS`, op `/gratis` en `/doen`, de Niveaucheck verwijst ernaar,
+  /privacy bijgewerkt. Getest door de redactie met vier verzonnen organisaties. In `ao-config` staan de fases op
+  `TE CONTROLEREN` tot Duncan ze naleest.
 
 ### B34 · Pakket "Van afspraken naar AI-beleid" ✓ (15/12: pakket v1.0, vijf bestanden)
 - **Voor wie:** organisaties die de afsprakenkaart of de doos al gebruikten. Niveau N1–N3.
@@ -934,14 +943,12 @@ de eerste bevraging (B11) loopt.
 
 - "Mijn inschatting" voor het jaaroverzicht (B07): ingepland voor eind december.
 - Versturen van de bevragingen (B11) en de voorstellen: vanaf 4 januari.
-- B27: de nieuwsbrief eind december versturen; de afrekening in december 2027 (Duncan herinnert er zelf aan).
+- B27: de nieuwsbrief half januari versturen, na de eerste verspreiding (beslist 22/12); de afrekening in december 2027 (Duncan herinnert er zelf aan).
 - B28: methode en woordkeuze van de uitkomsten.
 - B30: een stand "ontsporend" op meter 2 (naam en criteria beslist op 11/12); de drempels per indicator en de
   uitsluiting van oorlogsdaden nakijken (voorstel van 14/12).
 - B31: de lijn van de lezing "AI op je werk"; de kennisbasis volgt die.
-- B33: de indeling in fases van de organisatiescan.
 - B39: wordt de bouwdag de vorm voor Instap 3?
-- B44 (vóór 31 december): #73 en #74 samenvoegen; daarna de pagina laten bewaren in het Internet Archive.
 - B45: Zenodo-account voor DOI's (later).
 - B46: de vijftien taken van de modeltest.
 - B47: de nieuwsbrief versturen (april).
@@ -974,12 +981,12 @@ aparte voorspellingen, en hij geeft zelf een kans op alle voorspellingen.
 4. ~~B05 · fiches "Is dit echt?" en "AI-oplichting gericht op je zaak"~~ (klaar 26/11)
 5. ~~B06 · twee fiches voor gemeenten~~ (klaar 26/11)
 6. ~~B04 · waar AI Ontcijferd van afhangt~~ (klaar 26/11)
-7. ~~B27 · "Wat brengt 2027?"~~ (online 29/11); nog open: de nieuwsbrief eind december, Duncan verstuurt
+7. ~~B27 · "Wat brengt 2027?"~~ (online 29/11); nog open: de nieuwsbrief half januari, Duncan verstuurt
 8. ~~B08 · pakket zesde leerjaar, getest door de redactie~~ (klaar 30/11, online 8/12); nog open: op KlasCement vanaf 4/1, Duncan plaatst
 9. ~~B11 · vragenlijsten klaarzetten~~ (klaar 10/12); nog open: verspreiden vanaf 4/1 (Duncan verstuurt), resultaten in maart
 10. ~~B13 · AI thuis~~ (klaar 10/12); nog open: aanbieden aan de Gezinsbond vanaf 4/1 (Duncan verstuurt)
 11. ~~B12 · AI per job, eerste drie jobs~~ (gebouwd 11/12); nog open: test in twee gratis tools
-12. ~~B44 · voorspellingsregister~~ (vastgelegd 16/12); nog open: samenvoegen vóór 31/12, Internet Archive
+12. ~~B44 · voorspellingsregister~~ (online 16/12, kopie in het Internet Archive op 22/12)
 13. ~~B45 · onderzoekslat en `/onderzoek`~~ (klaar 16/12, PR #75)
 14. B31 · kennisbasis digitale transformatie en verandermanagement (voorrang; volgt de lijn van Duncans lezing)
 15. ~~B37 · cyberveiligheid: de basis~~ (klaar 14/12); nog open: geven, feedback
@@ -987,7 +994,7 @@ aparte voorspellingen, en hij geeft zelf een kans op alle voorspellingen.
 17. ~~B09 en B42~~ (klaar 14/12); B10 en B14 in januari
 18. B32 · collega's meenemen (voorrang, na B31)
 19. ~~B38 · incidentkaart~~ (klaar 14/12); nog open: geven, feedback
-20. B33 · organisatiescan
+20. ~~B33 · organisatiescan~~ (online 22/12, PR #76)
 21. ~~B34 · van afspraken naar AI-beleid~~ (klaar 15/12); nog open: geven, feedback
 22. B28 · zoeker per job, na B12
 23. B46 en B48 · modeltest ronde 1 en nulmeting taakpanel (januari en februari, samen met de test van B12 in gratis
@@ -1031,6 +1038,7 @@ aparte voorspellingen, en hij geeft zelf een kans op alle voorspellingen.
 | 16/12/2026 | B44 | Kansen van Duncan op alle voorspellingen, met toelichting bij zeven; nieuwe voorspelling 2027-23 (minstens één aanval); 23 voorspellingen vastgelegd op 16/12 (vingerafdrukken in `content/voorspellingen/2027.slot.json`). Geplande taken op 29/12/2026 en 13/12/2027 | #74 |
 | 16/12/2026 | B45 | Onderzoekslat in `prompts/onderzoek.md` en CLAUDE.md; `/onderzoek` met de zeven regels en drie metingen (barometer, voorspellingen, bevragingen), elk met vraag, methode, grenzen, hoe ze de lat haalt, open data (YAML, CSV, JSON op `/onderzoek/data/`), scripts en citeerregel; bouw stopt als een meting een regel niet invult. Perscontact, correcties voor metingen, links in voettekst, /over, Volgen en de drie metingen | #75 |
 | 16/12/2026 | B45 | Beslissingen Duncan: de zeven regels goedgekeurd, Onderzoek wordt een vijfde ingang in het hoofdmenu, antwoord voor de pers binnen 72 uur | #75 |
+| 16/12/2026 | B33 | Organisatiescan op /organisatiescan: vijftien vragen in vijf onderdelen (mensen, afspraken, data, tools, proeven), per onderdeel een fase en een volgende stap met links naar ons materiaal, geen totaalscore; uitslag op één A4, deellink, lege vragenlijst; papierversie als pakket (Markdown, Word, PDF). Testpaneel 17 van 17; getest met vier verzonnen organisaties. Fases op 22/12 goedgekeurd door Duncan | #76 |
 | 17/12/2026 | B51-B54 | Fase 1 van het plan van aanpak vindbaarheid (gebruikerstest met 22 persona's): menu met ondertitels en "Vragen" als ingang, "Voor wie?", zes vraagknoppen en "Ik ben ..." bovenaan de startpagina, "Waar kom je voor?" op elke doelgroeppagina, kruislinks, artikel 4 in de tijdlijn van het kompas, geen redactienotities meer in HTML en RSS, correctie jobdossier, bladeren in de cursus per groep. Linkcheck 0 fouten; filters nagekeken in een browser | #77 |
 | 18/12/2026 | B14, B55-B59 | Fase 2 van het plan van aanpak vindbaarheid: vaste volgorde op elke doelgroeppagina, portalen voor ouders, jongeren en verenigingen, zoeken met Pagefind, Plakcheck en Afsprakenkaart leesbaar zonder in te vullen, leerlijnen en filter op duur, tabel "Mag ik...?", /pers met kerncijfers, feeds, citeerregel onder elk artikel. Linkcheck 0 fouten, zoektest 21 van 22 | #78 |
 | 18/12/2026 | B60 (8 van 10), B61, B64, B67, B68 | Fase 3, deel 1: acht nieuwe vragen, drie vragen aangevuld, leesversie raadsbriefing, balie-fiche voor beelden, fiche werving en selectie, leerpad voor werknemers. Linkcheck 0 fouten, beide nieuwe fiches op één A4 | #80 |
@@ -1038,3 +1046,4 @@ aparte voorspellingen, en hij geeft zelf een kans op alle voorspellingen.
 | 18/12/2026 | B60, B66 | Fase 3 deel 3: portaal Makers en auteurs (tiende doelgroep, ook in pijplijn en prompts), twee vragen voor makers (training en opt-out, AI-gebruik vermelden), wegwijzer-adres VLAIO, dossier "AI en auteursrecht" als concept (wacht op Mijn inschatting van Duncan). Linkcheck 316 pagina's, 0 kapotte doelen; zoektest 22 van 22 | #82 |
 | 21/12/2026 | B66 | Dossier "AI en auteursrecht" online met Mijn inschatting (op basis van het essay "Als het goed is, is het goed"), tegel op /voor/makers, essay in Verder denken, primaire IETF-bron voor de robots.txt-instructie | #83 |
 | 21/12/2026 | B55 (welzijn) | Blok "Welzijn en sociale dienst" op /voor/lokale-overheden met nieuwe vraag "Mag een OCMW of sociale dienst AI gebruiken bij een aanvraag voor steun?"; /over verwijst voor lezingen alleen nog door (beslissing Duncan) | #86 |
+| 22/12/2026 | B33, B44, B27 | Organisatiescan goedgekeurd door Duncan en online; tegels op /voor/werk en /voor/lokale-overheden. Pagina /voorspellingen bewaard in het Internet Archive (22/12, link in het slot). Nieuwsbrief "Wat brengt 2027?" verschoven naar half januari | #76 |
