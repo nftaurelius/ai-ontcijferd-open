@@ -13,11 +13,13 @@
 
 stand:
   titel: "Digitale transformatie begint bij taken"
-  versie: "1.0"
+  versie: "1.1"
   nagekeken: 2026-12-22
   volgende: 2027-03-22
   kort: "Wat digitale transformatie betekent, waarom je beter bij het werk begint dan bij de tool, en wat onderzoek zegt over veranderen met AI, telkens met hoe zeker we dat weten."
   wijzigingen:
+    - datum: 2026-12-22
+      wat: "Uitgelegd hoe het woord digitaliseren in onze cursus en lezing gebruikt wordt; lezing en werksessie gelinkt."
     - datum: 2026-12-22
       wat: "Eerste stand: drie begrippen, vier stappen en tien bevindingen."
 

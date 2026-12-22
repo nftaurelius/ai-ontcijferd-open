@@ -12,6 +12,10 @@ niveau: N1
 verder:
 - tekst: 'Stand: digitale transformatie begint bij taken'
   href: /digitale-transformatie
+- tekst: 'Pakket: Collega''s meenemen'
+  href: /materiaal/collegas-meenemen
+- tekst: 'Lezing: AI op je werk'
+  href: /materiaal/ai-op-je-werk
 - tekst: 'Cursusmodule: AI in je organisatie'
   href: /cursus/m-organisatie
 - tekst: 'Vraag: Neemt AI mijn job over?'

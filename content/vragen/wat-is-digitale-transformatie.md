@@ -11,6 +11,8 @@ niveau: N0
 verder:
 - tekst: 'Stand: digitale transformatie begint bij taken'
   href: /digitale-transformatie
+- tekst: 'Lezing: AI op je werk'
+  href: /materiaal/ai-op-je-werk
 - tekst: 'Cursusmodule: AI in je organisatie'
   href: /cursus/m-organisatie
 - tekst: 'Wat doen Vlaamse gemeenten met AI?'
@@ -19,7 +21,7 @@ bronnen:
 - naam: 'Verhoef e.a., Digital transformation, Journal of Business Research, 2021'
   url: https://doi.org/10.1016/j.jbusres.2019.09.022
 nagekeken: '2026-12-22'
-versie: '1.0'
+versie: '1.1'
 status: gecontroleerd
 getest: Antwoord nagekeken door de redactie; nog geen feedback van gebruikers.
 ---
@@ -29,6 +31,9 @@ Drie woorden lopen vaak door elkaar. Onderzoekers maken dit onderscheid:
 - **Digitalisering:** een werkproces verandert. Wie online inschrijft, staat meteen in de lijst.
 - **Digitale transformatie:** de hele organisatie verandert. De uren die vrijkomen gaan naar ander werk, en iemand krijgt
   een nieuwe taak.
+
+In gewone taal heten de eerste twee vaak samen "digitaliseren". Zo gebruiken onze cursus en onze lezing het woord ook:
+digitaliseren verandert het gereedschap, transformeren verandert het werk.
 
 Het verschil zit dus niet in de techniek maar in het werk. Je kunt dure software kopen en niets veranderen. Je kunt ook
 met een gedeeld rekenblad een halve werkdag per week vrijmaken en daar iets nieuws mee doen.

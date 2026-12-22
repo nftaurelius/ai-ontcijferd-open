@@ -628,7 +628,7 @@ Vaste werkvormen die DEN goed doet en die we in deze pakketten meteen gebruiken:
 organisatie, een korte opdracht vooraf, een eigen casus, "je gaat naar huis met" een document, en een terugkommoment
 van een uur na vier weken (zie ook B42).
 
-### B31 · Kennisbasis digitale transformatie en verandermanagement (22/12: gebouwd; wacht op Duncans nazicht)
+### B31 · Kennisbasis digitale transformatie en verandermanagement ✓ (22/12: online)
 - **Voor wie:** wie AI in een organisatie wil invoeren: leidinggevenden, kmo's, lokale besturen, scholen,
   bibliotheken, verenigingen. Dwarsvragen 6 en 8.
 - **Waarom:** de pakketten B32 tot B36 en Duncans lezing hebben een gedeeld, nagekeken fundament nodig. Wie AI in een
@@ -647,9 +647,9 @@ van een uur na vier weken (zie ook B42).
   klopt niet), een beperking en bronnen; de bouw stopt als er een ontbreekt. De lijn komt uit Duncans cursusmodule "AI in
   je organisatie", die de lezing al uitwerkt. Vijf vragen (waar beginnen, collega's willen niet mee, wat is het, gewonnen
   tijd, personeel vooraf inlichten) en vier jargontermen. Gelinkt vanuit Volgen, /voor/werk en /voor/lokale-overheden.
-  Nog open: verwijzing vanuit B32.
+  B32 verwijst ernaar.
 
-### B32 · Pakket "Collega's meenemen: veranderen met AI"
+### B32 · Pakket "Collega's meenemen: veranderen met AI" ✓ (22/12: online)
 - **Voor wie:** wie AI in een team of dienst wil invoeren. Werk, Lokale overheden, Onderwijs, Bibliotheken,
   Zelfstandigen met personeel. Niveau N1–N3.
 - **Waarom:** de lezing "AI op je werk" zegt waarom en wat; dit pakket is het hoe. Verandermanagement ontbreekt nu
@@ -660,6 +660,9 @@ van een uur na vier weken (zie ook B42).
   veranderplan van één pagina voor je eigen team.
 - **Wie:** agents, op basis van B31. **Klaar als:** pakket op `/materiaal`, getest door de redactie, feedbackblok
   (B26), de lezing verwijst ernaar als vervolg.
+- **Stand 22/12:** pakket v1.0 op `/materiaal/collegas-meenemen`: draaiboek, 16 dia's, opdracht vooraf (taakgesprek),
+  veranderplan, vier gesprekskaarten en terugkommoment. In de sessie wordt geen AI-tool gebruikt. Het veranderplan is
+  ingevuld voor twee verzonnen teams. Nog niet gegeven voor een groep.
 
 ### B33 · Organisatiescan: waar staat jouw organisatie met AI? ✓ (22/12: goedgekeurd door Duncan, online)
 - **Voor wie:** elke organisatie, ook verenigingen en lokale besturen. Alle niveaus.
@@ -953,7 +956,6 @@ de eerste bevraging (B11) loopt.
 - B28: methode en woordkeuze van de uitkomsten.
 - B30: een stand "ontsporend" op meter 2 (naam en criteria beslist op 11/12); de drempels per indicator en de
   uitsluiting van oorlogsdaden nakijken (voorstel van 14/12).
-- B31: de stand over digitale transformatie nalezen (volgt je cursusmodule "AI in je organisatie").
 - B39: wordt de bouwdag de vorm voor Instap 3?
 - B45: Zenodo-account voor DOI's (later).
 - B46: de vijftien taken van de modeltest.
@@ -994,11 +996,11 @@ aparte voorspellingen, en hij geeft zelf een kans op alle voorspellingen.
 11. ~~B12 · AI per job, eerste drie jobs~~ (gebouwd 11/12); nog open: test in twee gratis tools
 12. ~~B44 · voorspellingsregister~~ (online 16/12, kopie in het Internet Archive op 22/12)
 13. ~~B45 · onderzoekslat en `/onderzoek`~~ (klaar 16/12, PR #75)
-14. ~~B31 · kennisbasis digitale transformatie en verandermanagement~~ (gebouwd 22/12); nog open: Duncan leest na
+14. ~~B31 · kennisbasis digitale transformatie en verandermanagement~~ (online 22/12, PR #88)
 15. ~~B37 · cyberveiligheid: de basis~~ (klaar 14/12); nog open: geven, feedback
 16. ~~B30 · AI-barometer~~ (gebouwd 14/12); nog open: Duncan keurt de drempels goed
 17. ~~B09 en B42~~ (klaar 14/12); B10 en B14 in januari
-18. B32 · collega's meenemen (voorrang, na B31)
+18. ~~B32 · collega's meenemen~~ (online 22/12, PR #89); nog open: geven, feedback
 19. ~~B38 · incidentkaart~~ (klaar 14/12); nog open: geven, feedback
 20. ~~B33 · organisatiescan~~ (online 22/12, PR #76)
 21. ~~B34 · van afspraken naar AI-beleid~~ (klaar 15/12); nog open: geven, feedback
@@ -1054,3 +1056,6 @@ aparte voorspellingen, en hij geeft zelf een kans op alle voorspellingen.
 | 21/12/2026 | B55 (welzijn) | Blok "Welzijn en sociale dienst" op /voor/lokale-overheden met nieuwe vraag "Mag een OCMW of sociale dienst AI gebruiken bij een aanvraag voor steun?"; /over verwijst voor lezingen alleen nog door (beslissing Duncan) | #86 |
 | 22/12/2026 | B33, B44, B27 | Organisatiescan goedgekeurd door Duncan en online; tegels op /voor/werk en /voor/lokale-overheden. Pagina /voorspellingen bewaard in het Internet Archive (22/12, link in het slot). Nieuwsbrief "Wat brengt 2027?" verschoven naar half januari | #76 |
 | 22/12/2026 | B31 | Stand "Digitale transformatie begint bij taken" op /digitale-transformatie, vijf vragen, vier jargontermen. Bronnen geopend: AI-Barometer 2025, SERV ondernemingsenquête 2025, KU Leuven (metaal en textiel), Oreg e.a. 2011, Stouten e.a. 2018, Hughes 2011, Gallup, MIT Sloan, BCG. Vaststelling: het cijfer "zeven op de tien niet betrokken" gaat over nieuwe technologie in het algemeen, niet over AI alleen; de cursusmodule zegt AI (gemeld aan Duncan) | #88 |
+| 22/12/2026 | B31 | Online op Duncans akkoord. Cijfer in de cursusmodule "AI in je organisatie" verbeterd (nieuwe technologie, niet AI alleen), met regel in de correcties | #88 |
+| 22/12/2026 | B32 | Pakket "Collega's meenemen" v1.0: werksessie van een halve dag, per organisatie een leidinggevende en iemand die het werk doet; vijf stille vragen, vier oefengesprekken, veranderplan van één A4 voor een proef van vier weken, terugkommoment. QR-codes nagekeken. Gelinkt vanuit de stand Digitale transformatie, de vraag over collega's en de lezing | #89 |
+| 22/12/2026 | B32 | Lezing "AI op je werk" van Duncan (AO-06, v0.9) online op /materiaal/ai-op-je-werk: 34 dia's, werkboekje, rolkaarten, handout, lesgeversdossier met 28 vragen. Naast de cursus en "Collega's meenemen" gelegd; drie zinnen in de lezing verbeterd (AI Act pas vanaf december 2027, Deens onderzoek gaat over gebruikers), in "Collega's meenemen" de proef van vier weken uitgelegd tegenover zes in de cursus, begrip digitaliseren uitgelegd in de stand | #89 |
