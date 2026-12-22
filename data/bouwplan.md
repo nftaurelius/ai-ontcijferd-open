@@ -499,7 +499,7 @@ start (voorstellen, KlasCement, LinkedIn).
 ### B15 · Verspreiding, stap 2 (uit het verspreidingsplan)
 - De Speurder, de Voorsteller, de maandelijkse samenvatting per doelgroep, de chatbot-test bij de chatbots zelf.
 
-### B28 · "Wat doet AI met mijn job?": de zoeker per job (22/12: methode goedgekeurd, 62 jobs klaar, wacht op publicatie)
+### B28 · "Wat doet AI met mijn job?": de zoeker per job ✓ (22/12: online met 62 jobs)
 - **Toegevoegd door Duncan op 29/11.** Bouwt verder op B12: de taakkaarten zijn de bouwstenen, de zoeker is de ingang.
 - **Voor wie:** werknemers, werkzoekenden, scholieren en studenten die een richting kiezen, HR. Dwarsvragen 8 en 6.
 - **Waarom:** "wat met mijn job?" is een van de acht vragen die overal terugkomen. De cijfers tonen dat de druk per
@@ -970,7 +970,6 @@ de eerste bevraging (B11) loopt.
 - "Mijn inschatting" voor het jaaroverzicht (B07): ingepland voor eind december.
 - Versturen van de bevragingen (B11) en de voorstellen: vanaf 4 januari.
 - B27: de nieuwsbrief half januari versturen, na de eerste verspreiding (beslist 22/12); de afrekening in december 2027 (Duncan herinnert er zelf aan).
-- B28: de zoeker met 62 jobs online zetten (PR #93).
 - B30: een stand "ontsporend" op meter 2 (naam en criteria beslist op 11/12); de drempels per indicator en de
   uitsluiting van oorlogsdaden nakijken (voorstel van 14/12).
 - B39: de bouwdag schrappen of houden, nu Instap N3 de AI-werkplaats is?
@@ -1025,7 +1024,7 @@ hier gewoon verder.
 19. ~~B38 · incidentkaart~~ (klaar 14/12); nog open: geven, feedback
 20. ~~B33 · organisatiescan~~ (online 22/12, PR #76)
 21. ~~B34 · van afspraken naar AI-beleid~~ (klaar 15/12); nog open: geven, feedback
-22. B28 · zoeker per job, na B12
+22. ~~B28 · zoeker per job~~ (online 22/12, PR #93); nog open: proeven herhalen in twee gratis tools, taken laten nalezen
 23. B46 en B48 · modeltest ronde 1 en nulmeting taakpanel (januari en februari, samen met de test van B12 in gratis
     tools)
 23a. B50 · Het lab (online 22/12); nog open: eerste ronde ijkproeven, eigen experimenten van Duncan
