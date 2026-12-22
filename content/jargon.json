@@ -308,5 +308,29 @@
     "term": "prebunken",
     "uitleg_leek": "Mensen vooraf trainen om nepberichten te herkennen, in plaats van ze achteraf te weerleggen.",
     "voorbeeld": "Een klas oefent met de AI Check voordat ze een nepfilmpje op sociale media tegenkomt."
+  },
+  {
+    "term": "Digitisering",
+    "uitleg_leek": "Iets van papier omzetten naar een digitale vorm. Het werk zelf verandert niet.",
+    "voorbeeld": "Een bibliotheek scant haar oude krantenknipsels. Je leest ze nu op een scherm.",
+    "verdieping": "In het onderzoek geldt dit als de eerste van drie fases, voor digitalisering en digitale transformatie. In gewone taal worden de drie vaak door elkaar gebruikt."
+  },
+  {
+    "term": "Digitalisering",
+    "uitleg_leek": "Een werkproces aanpassen met digitale middelen, zodat het anders en vaak vlotter loopt.",
+    "voorbeeld": "Je maakt online een afspraak bij de gemeente en die staat meteen in de agenda van de loketmedewerker.",
+    "verdieping": "Het verschil met digitisering: niet alleen de drager wordt digitaal, ook de stappen veranderen."
+  },
+  {
+    "term": "Digitale transformatie",
+    "uitleg_leek": "Opnieuw bekijken wie of wat welk werk doet, met digitale middelen, zodat de hele organisatie verandert.",
+    "voorbeeld": "Een kleine zaak schrapt het overtikken van bestellingen en geeft de vrijgekomen uren aan klantenbezoek.",
+    "verdieping": "Meer dan een nieuwe tool: ook rollen, afspraken en doelen veranderen. Zie onze stand op /digitale-transformatie."
+  },
+  {
+    "term": "Verandermanagement",
+    "uitleg_leek": "Mensen helpen om op een andere manier te gaan werken: uitleggen waarom, samen uitproberen en zorgen dat het blijft.",
+    "voorbeeld": "Voor een school een AI-tool invoert, kiest het team zelf voor welke taak ze hem een maand uitprobeert.",
+    "verdieping": "Bekende modellen zijn de acht stappen van Kotter en ADKAR. Ze steunen meer op ervaring dan op onderzoek; inspraak en vertrouwen in de leiding zijn beter onderbouwd."
   }
 ]

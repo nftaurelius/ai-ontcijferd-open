@@ -9,7 +9,7 @@ export const LINKEDIN = ""; // url van de LinkedIn-pagina van AI Ontcijferd, als
 // zeiden bezoekers niet wat erachter zit). Sinds 17/12 ook "Vragen" (de vragenbank) als eigen ingang in het menu.
 export const MENU = [
   { href: "/vragen", tekst: "Vragen", kort: "met een antwoord", uitleg: "Mag ik dit in een chatbot plakken? Is die video echt? Echte vragen met een kort, nagekeken antwoord en wat je doet.", ook: [] as string[] },
-  { href: "/volgen", tekst: "Volgen", kort: "nieuws en dagbrief", uitleg: "Wat gebeurt er? De Stand van AI, de dagbrief, dossiers en praktijkvoorbeelden.", ook: ["/edities", "/plus", "/wat-kan-ai", "/barometer", "/profielen", "/gemeenten-en-ai", "/terugblik"] },
+  { href: "/volgen", tekst: "Volgen", kort: "nieuws en dagbrief", uitleg: "Wat gebeurt er? De Stand van AI, de dagbrief, dossiers en praktijkvoorbeelden.", ook: ["/edities", "/plus", "/wat-kan-ai", "/barometer", "/profielen", "/gemeenten-en-ai", "/digitale-transformatie", "/terugblik"] },
   { href: "/leren", tekst: "Leren", kort: "uitleg, AI Act, cursus", uitleg: "Hoe werkt het? Begin hier, het AI Act-kompas, de cursus en de jargonfilter.", ook: ["/begin-hier", "/niveaucheck", "/leerpad", "/ai-act", "/jargon", "/naslag", "/wegwijzer", "/cursus"] },
   { href: "/doen", tekst: "Doen", kort: "tools en fiches", uitleg: "Wat kan ik ermee? De Plakcheck, de afsprakenkaart, bijsluiters van AI-tools, AI per job, prompts en fiches.", ook: ["/plakcheck", "/afsprakenkaart", "/organisatiescan", "/bijsluiters", "/werkwijzen", "/jobs", "/fiches", "/gratis"] },
   { href: "/lesgeven", tekst: "Lesgeven", kort: "zelf een sessie geven", uitleg: "Hoe geef ik het door? Open lespakketten om zelf een sessie te geven, en alles om over te nemen.", ook: ["/materiaal", "/overnemen"] },
@@ -31,6 +31,7 @@ export const INGANGEN: Record<string, { titel: string; vraag: string; lead: stri
       { href: "/barometer", tekst: "AI-barometer", uitleg: "Hoe ver staat AI op de werkvloer, en hoe staat de wereld ertegenover? Twee meters met vaste drempels en bronnen.", ritme: "Elke maand" },
       { href: "/profielen", tekst: "Nieuwe profielen", uitleg: "Welke rollen doet AI in organisaties ontstaan? Elf profielen, met waarom nu en of je iemand intern kunt laten doorgroeien.", ritme: "Elk kwartaal" },
       { href: "/gemeenten-en-ai", tekst: "Gemeenten en AI", uitleg: "Wat doen Vlaamse steden en gemeenten met AI, en wat bewust nog niet? Voorbeelden per thema, elk met bron.", ritme: "Elk kwartaal" },
+      { href: "/digitale-transformatie", tekst: "Digitale transformatie", uitleg: "Waarom je bij taken begint en niet bij een tool, en wat onderzoek zegt over mensen meenemen. Met hoe zeker we het weten.", ritme: "Elk kwartaal" },
       { href: "/terugblik", tekst: "Terugblik", uitleg: "Klopte onze hype-meter achteraf? Elk kwartaal kijken we terug." },
       { href: "/voorspellingen", tekst: "Voorspellingen", uitleg: "Wat verwachten we van AI in 2027? Elke voorspelling met een kans en een vooraf vastgelegd criterium, en eind 2027 de afrekening.", ritme: "Afrekening eind 2027" },
       { href: "/nieuwsbrief", tekst: "Nieuwsbrief", uitleg: "De Stand van AI elke vrijdag in je mailbox. Gratis." },
@@ -141,6 +142,7 @@ export const START_PER_DOELGROEP: Record<string, Tegelblok[]> = {
     {
       kop: "Als werkgever of HR",
       tegels: [
+        { href: "/digitale-transformatie", tekst: "AI invoeren: waar begin je?", uitleg: "Bij de taken, niet bij de tool. Vier stappen, en wat werkt om collega's mee te krijgen." },
         { href: "/fiches/artikel-4-na-de-omnibus", tekst: "Wat moet je nog doen?", uitleg: "Artikel 4 van de AI Act na de Omnibus, met een checklist in vijf stappen." },
         { href: "/organisatiescan", tekst: "Waar staat onze organisatie met AI?", uitleg: "Vijftien vragen: per onderdeel een fase en een volgende stap. Tien minuten." },
         { href: "/materiaal/ai-geletterdheid-in-een-doos", tekst: "Eén uur AI-geletterdheid voor je team", uitleg: "Draaiboek, slides, afsprakenkaart en aanwezigheidslijst, kant-en-klaar." },
@@ -158,6 +160,7 @@ export const START_PER_DOELGROEP: Record<string, Tegelblok[]> = {
         { href: "/materiaal/briefing-raadsleden", tekst: "Briefing voor raad en college", uitleg: "Een sessie van 45 minuten om zelf te geven, of een leesversie van één pagina." },
         { href: "/materiaal/van-afspraken-naar-ai-beleid", tekst: "Van afspraken naar AI-beleid", uitleg: "Een werksessie van een halve dag: je gaat naar huis met een beleidstekst." },
         { href: "/organisatiescan", tekst: "Waar staat onze organisatie met AI?", uitleg: "Vijftien vragen: per onderdeel een fase en een volgende stap. Tien minuten." },
+        { href: "/digitale-transformatie", tekst: "AI invoeren: waar begin je?", uitleg: "Bij de taken, niet bij de tool. Vier stappen, en wat werkt om collega's mee te krijgen." },
         { href: "/gemeenten-en-ai", tekst: "Wat doen andere gemeenten?", uitleg: "Chatbots, camera's, archief: Vlaamse voorbeelden met bron, ook wat bewust nog niet." },
       ],
     },

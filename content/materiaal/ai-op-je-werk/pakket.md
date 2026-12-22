@@ -9,3 +9,5 @@ publiek: [werk]
 deelnemers: "Iedereen die met anderen samenwerkt: zelfstandigen, medewerkers van kmo's, organisaties en diensten."
 licentie: "CC BY 4.0"
 ---
+
+Wil je nu al verder? De [stand over digitale transformatie](/digitale-transformatie) en de cursusmodule [AI in je organisatie](/cursus/m-organisatie) volgen dezelfde lijn.

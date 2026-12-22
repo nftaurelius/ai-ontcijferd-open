@@ -628,7 +628,7 @@ Vaste werkvormen die DEN goed doet en die we in deze pakketten meteen gebruiken:
 organisatie, een korte opdracht vooraf, een eigen casus, "je gaat naar huis met" een document, en een terugkommoment
 van een uur na vier weken (zie ook B42).
 
-### B31 · Kennisbasis digitale transformatie en verandermanagement
+### B31 · Kennisbasis digitale transformatie en verandermanagement (22/12: gebouwd; wacht op Duncans nazicht)
 - **Voor wie:** wie AI in een organisatie wil invoeren: leidinggevenden, kmo's, lokale besturen, scholen,
   bibliotheken, verenigingen. Dwarsvragen 6 en 8.
 - **Waarom:** de pakketten B32 tot B36 en Duncans lezing hebben een gedeeld, nagekeken fundament nodig. Wie AI in een
@@ -642,6 +642,12 @@ van een uur na vier weken (zie ook B42).
 - **Wie:** agents zoeken, controleren en schrijven. **Wacht op Duncan:** de lijn van zijn lezing; de stand volgt die,
   niet omgekeerd.
 - **Klaar als:** stand online met bronnen en datum, vijf vragen `gecontroleerd`, de lezing en B32 verwijzen ernaar.
+- **Stand 22/12:** `/digitale-transformatie` (gegevens in `content/transformatie/stand.yaml`, lib `transformatie.ts`): drie
+  begrippen, vier stappen en tien bevindingen, elk met een zekerheid (breed onderzocht, één meting, verband, theorie,
+  klopt niet), een beperking en bronnen; de bouw stopt als er een ontbreekt. De lijn komt uit Duncans cursusmodule "AI in
+  je organisatie", die de lezing al uitwerkt. Vijf vragen (waar beginnen, collega's willen niet mee, wat is het, gewonnen
+  tijd, personeel vooraf inlichten) en vier jargontermen. Gelinkt vanuit Volgen, /voor/werk en /voor/lokale-overheden.
+  Nog open: verwijzing vanuit B32.
 
 ### B32 · Pakket "Collega's meenemen: veranderen met AI"
 - **Voor wie:** wie AI in een team of dienst wil invoeren. Werk, Lokale overheden, Onderwijs, Bibliotheken,
@@ -947,7 +953,7 @@ de eerste bevraging (B11) loopt.
 - B28: methode en woordkeuze van de uitkomsten.
 - B30: een stand "ontsporend" op meter 2 (naam en criteria beslist op 11/12); de drempels per indicator en de
   uitsluiting van oorlogsdaden nakijken (voorstel van 14/12).
-- B31: de lijn van de lezing "AI op je werk"; de kennisbasis volgt die.
+- B31: de stand over digitale transformatie nalezen (volgt je cursusmodule "AI in je organisatie").
 - B39: wordt de bouwdag de vorm voor Instap 3?
 - B45: Zenodo-account voor DOI's (later).
 - B46: de vijftien taken van de modeltest.
@@ -988,7 +994,7 @@ aparte voorspellingen, en hij geeft zelf een kans op alle voorspellingen.
 11. ~~B12 · AI per job, eerste drie jobs~~ (gebouwd 11/12); nog open: test in twee gratis tools
 12. ~~B44 · voorspellingsregister~~ (online 16/12, kopie in het Internet Archive op 22/12)
 13. ~~B45 · onderzoekslat en `/onderzoek`~~ (klaar 16/12, PR #75)
-14. B31 · kennisbasis digitale transformatie en verandermanagement (voorrang; volgt de lijn van Duncans lezing)
+14. ~~B31 · kennisbasis digitale transformatie en verandermanagement~~ (gebouwd 22/12); nog open: Duncan leest na
 15. ~~B37 · cyberveiligheid: de basis~~ (klaar 14/12); nog open: geven, feedback
 16. ~~B30 · AI-barometer~~ (gebouwd 14/12); nog open: Duncan keurt de drempels goed
 17. ~~B09 en B42~~ (klaar 14/12); B10 en B14 in januari
@@ -1047,3 +1053,4 @@ aparte voorspellingen, en hij geeft zelf een kans op alle voorspellingen.
 | 21/12/2026 | B66 | Dossier "AI en auteursrecht" online met Mijn inschatting (op basis van het essay "Als het goed is, is het goed"), tegel op /voor/makers, essay in Verder denken, primaire IETF-bron voor de robots.txt-instructie | #83 |
 | 21/12/2026 | B55 (welzijn) | Blok "Welzijn en sociale dienst" op /voor/lokale-overheden met nieuwe vraag "Mag een OCMW of sociale dienst AI gebruiken bij een aanvraag voor steun?"; /over verwijst voor lezingen alleen nog door (beslissing Duncan) | #86 |
 | 22/12/2026 | B33, B44, B27 | Organisatiescan goedgekeurd door Duncan en online; tegels op /voor/werk en /voor/lokale-overheden. Pagina /voorspellingen bewaard in het Internet Archive (22/12, link in het slot). Nieuwsbrief "Wat brengt 2027?" verschoven naar half januari | #76 |
+| 22/12/2026 | B31 | Stand "Digitale transformatie begint bij taken" op /digitale-transformatie, vijf vragen, vier jargontermen. Bronnen geopend: AI-Barometer 2025, SERV ondernemingsenquête 2025, KU Leuven (metaal en textiel), Oreg e.a. 2011, Stouten e.a. 2018, Hughes 2011, Gallup, MIT Sloan, BCG. Vaststelling: het cijfer "zeven op de tien niet betrokken" gaat over nieuwe technologie in het algemeen, niet over AI alleen; de cursusmodule zegt AI (gemeld aan Duncan) | #88 |

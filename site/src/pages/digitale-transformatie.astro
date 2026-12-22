@@ -1,0 +1,138 @@
+---
+// Digitale transformatie begint bij taken (bouwplan B31): een "stand per thema" (formaat B20), elk kwartaal bijgewerkt.
+// Gegevens: content/transformatie/stand.yaml; lib: src/lib/transformatie.ts.
+import Basis from "../layouts/Basis.astro";
+import WerkteDit from "../components/WerkteDit.astro";
+import { datumLeesbaar } from "../lib/edities";
+import { SITE_URL, uitgever } from "../lib/seo";
+import { transformatie, ZEKERHEDEN } from "../lib/transformatie";
+
+const { stand, zekerheden, begrippen, begrippenBron, stappen, groepen } = transformatie();
+const url = `${SITE_URL}/digitale-transformatie`;
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": url,
+  url,
+  name: stand.titel,
+  description: stand.kort,
+  inLanguage: "nl-BE",
+  dateModified: stand.nagekeken,
+  publisher: { "@id": uitgever["@id"], "@type": "NewsMediaOrganization", name: uitgever.name },
+};
+const vragen = [
+  ["/vragen/waar-beginnen-met-ai-in-mijn-organisatie", "Waar begin ik met AI in mijn organisatie?"],
+  ["/vragen/collegas-willen-niet-mee-met-ai", "Mijn collega's willen niet mee met AI. Wat nu?"],
+  ["/vragen/wat-is-digitale-transformatie", "Wat is digitale transformatie?"],
+  ["/vragen/gewonnen-tijd-met-ai", "We winnen tijd met AI. Wat doen we ermee?"],
+  ["/vragen/personeel-vooraf-inlichten-over-ai", "Moet ik mijn personeel vooraf inlichten als we AI invoeren?"],
+];
+---
+
+<Basis titel={stand.titel} beschrijving={stand.kort} schema={schema} bron="content/transformatie/stand.yaml">
+  <section class="rij sectie">
+    <div class="kantlijn">
+      <p class="kantlijn-kop">Stand per thema</p>
+      <p>Versie {stand.versie}<br />Nagekeken op {datumLeesbaar(stand.nagekeken)}<br />Volgende stand: {datumLeesbaar(stand.volgende)}</p>
+    </div>
+    <div class="proza">
+      <h1 style="margin-top:0">{stand.titel}</h1>
+      <p class="lead">
+        Digitale transformatie is een groot woord voor een eenvoudige vraag: wie doet bij ons welk werk, en moet dat zo
+        blijven? Wie bij de tool begint, slaat die vraag over.
+      </p>
+      <p>
+        Deze pagina is voor wie AI wil invoeren in een team, zaak, school, gemeente of vereniging. Je vindt er de
+        begrippen, vier stappen en wat onderzoek zegt over veranderen. Bij elke bevinding staat hoe zeker we ze weten.
+      </p>
+    </div>
+  </section>
+
+  <section class="rij sectie" aria-labelledby="begrippen">
+    <div class="kantlijn"><p class="kantlijn-kop">Drie woorden</p></div>
+    <div>
+      <h2 id="begrippen" style="margin-top:0">Wat is het verschil?</h2>
+      <p>Het voorbeeld is telkens hetzelfde: een sportclub en haar inschrijvingen.</p>
+      <dl class="pf-feiten">
+        {begrippen.map((b) => <><dt>{b.naam}</dt><dd>{b.wat} <em>{b.voorbeeld}</em></dd></>)}
+      </dl>
+      <p class="meta">De indeling in drie komt uit <a href={begrippenBron.url} rel="noopener">{begrippenBron.naam}</a>. De omschrijvingen en het voorbeeld zijn van ons.</p>
+    </div>
+  </section>
+
+  <section class="rij sectie" aria-labelledby="stappen">
+    <div class="kantlijn"><p class="kantlijn-kop">De weg</p></div>
+    <div class="proza">
+      <h2 id="stappen" style="margin-top:0">Vier stappen, te beginnen bij de taken</h2>
+      <p>
+        Een organisatie bestaat uit taken. Ken je die niet, dan weet je ook niet waarvoor je een tool koopt. Bij elke stap
+        geldt: samen met wie het werk doet.
+      </p>
+      <ol>{stappen.map((s) => <li><strong>{s.naam}.</strong> {s.wat}</li>)}</ol>
+      <p>
+        Hoe je elke stap zet, met een leidraad voor het gesprek, een blad voor de inventaris en een plan voor honderd
+        dagen, staat in de cursusmodule <a href="/cursus/m-organisatie">AI in je organisatie</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="rij sectie" aria-labelledby="onderzoek">
+    <div class="kantlijn">
+      <p class="kantlijn-kop">Hoe zeker weten we het?</p>
+      <ul class="pf-legende">
+        {ZEKERHEDEN.map((z) => <li><span class:list={["bm-label", { "bm-label-aan": z === "breed" }]}>{zekerheden[z].naam}</span> {zekerheden[z].uitleg}</li>)}
+      </ul>
+    </div>
+    <div>
+      <h2 id="onderzoek" style="margin-top:0">Wat onderzoek zegt</h2>
+      {groepen.map((g) => (
+        <section class="gm-thema" id={g.slug} aria-labelledby={`${g.slug}-kop`}>
+          <h3 id={`${g.slug}-kop`}>{g.naam}</h3>
+          {g.bevindingen.map((b) => (
+            <article class="pf-profiel">
+              <p class="pf-kop"><span class:list={["bm-label", { "bm-label-aan": b.zekerheid === "breed" }]}>{zekerheden[b.zekerheid].naam}</span></p>
+              <h4>{b.kop}</h4>
+              <p>{b.wat}</p>
+              <p><strong>Wat je ermee doet:</strong> {b.dus}</p>
+              <p><strong>Let op:</strong> {b.beperking}</p>
+              <p class="meta">Bronnen: {b.bronnen.map((x, i) => <>{i > 0 && " · "}<a href={x.url} rel="noopener">{x.naam}</a></>)}</p>
+            </article>
+          ))}
+        </section>
+      ))}
+    </div>
+  </section>
+
+  <section class="rij sectie" aria-labelledby="verder">
+    <div class="kantlijn"><p class="kantlijn-kop">Zelf beginnen</p></div>
+    <div class="proza">
+      <h2 id="verder" style="margin-top:0">Wat je nu kunt doen</h2>
+      <ul>
+        <li><a href="/organisatiescan">Organisatiescan</a>: vijftien vragen, en per onderdeel een volgende stap.</li>
+        <li><a href="/plakcheck#urenrekening">Urenrekening</a>: levert een taak met AI na een jaar echt tijd op?</li>
+        <li><a href="/afsprakenkaart">Afsprakenkaart</a> en daarna <a href="/materiaal/van-afspraken-naar-ai-beleid">Van afspraken naar AI-beleid</a>.</li>
+        <li><a href="/profielen">Nieuwe profielen</a>: welke rollen je nodig hebt, en wie je intern kunt laten doorgroeien.</li>
+      </ul>
+      <h3>Vragen die vaak komen</h3>
+      <ul>{vragen.map(([h, t]) => <li><a href={h}>{t}</a></li>)}</ul>
+    </div>
+  </section>
+
+  <section class="rij sectie" aria-labelledby="hoe">
+    <div class="kantlijn"><p class="kantlijn-kop">Hoe we werken</p></div>
+    <div class="proza">
+      <h2 id="hoe" style="margin-top:0">Hoe deze stand gemaakt is</h2>
+      <p>
+        De vier stappen komen uit de AI-cursus van Duncan Panis en zijn een keuze, geen bewezen methode. De bevindingen
+        zocht een AI-model op en keek het na bij de bron. Van twee wetenschappelijke artikels (Hughes en Appelbaum) lazen we alleen de samenvatting.
+      </p>
+      <p>
+        <strong>Wat we niet vonden.</strong> Een Vlaamse meting van wat AI oplevert in gemeenten, scholen of verenigingen,
+        en een studie die een aanpak die bij taken begint vergelijkt met een aanpak die bij tools begint.
+      </p>
+      <h3>Wijzigingen</h3>
+      <ul>{stand.wijzigingen.map((w) => <li>{datumLeesbaar(w.datum)}: {w.wat}</li>)}</ul>
+      <WerkteDit titel={stand.titel} versie={stand.versie} pad="/digitale-transformatie" />
+    </div>
+  </section>
+</Basis>

@@ -24,6 +24,7 @@ const VAST: Deelbeeld[] = [
   { pad: "/barometer", soort: "AI-barometer", titel: "Hoe ver staat AI op de werkvloer, en hoe staat de wereld ertegenover?", onder: `Stand van ${datumBarometer()} · wereld: ${METER2_LABEL[huidigeStand().meter2].toLowerCase()}` },
   { pad: "/profielen", soort: "Stand per thema", titel: "Nieuwe profielen: welke rollen heb je nodig?", onder: "Elf rollen · waarom nu · doorgroeien vóór vervangen" },
   { pad: "/gemeenten-en-ai", soort: "Stand per thema", titel: "Wat doen Vlaamse gemeenten met AI?", onder: "Voorbeelden per thema · elk met bron · ook wat bewust nog niet" },
+  { pad: "/digitale-transformatie", soort: "Stand per thema", titel: "Digitale transformatie begint bij taken", onder: "Vier stappen · tien bevindingen · hoe zeker we het weten" },
   { pad: "/onderzoek", soort: "Onderzoek", titel: "Wat AI Ontcijferd zelf meet", onder: "Methode · grenzen · open data · citeerregel" },
   { pad: "/voorspellingen", soort: "Voorspellingen", titel: "Wat verwachten we van AI in 2027, en hadden we gelijk?", onder: "Met kansen, vooraf vastgelegde criteria en een eerlijke afrekening" },
   { pad: "/wegwijzer", soort: "Wegwijzer", titel: "Waar kun je elders terecht met vragen over AI?", onder: "Richtlijnen, lesmateriaal, opleidingen en hulp in Vlaanderen" },
