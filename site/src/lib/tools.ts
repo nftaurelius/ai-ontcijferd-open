@@ -52,6 +52,16 @@ const TOOLS: Basis[] = [
       "Vijftien vragen in vijf onderdelen: mensen, afspraken, data, tools en proeven. Per onderdeel een fase en een volgende stap, zonder totaalscore. Alles draait in je browser.",
     voor: ["Werk", "Lokale overheden", "Onderwijs", "Bibliotheken", "Zelfstandigen"],
   },
+  {
+    slug: "mijn-job",
+    naam: "Wat doet AI met mijn job?",
+    korteNaam: "Mijn job",
+    knop: "Zoek je job",
+    vraag: "Welke van mijn taken veranderen door AI?",
+    uitleg:
+      "Zoek je job en zie je taken in vijf zones, van \"Nu al\" tot \"Blijft van ons\". Met wat je kunt leren en wat onzeker is, zonder percentage. Alles draait in je browser.",
+    voor: ["Werk", "Burgers", "Onderwijs", "Zelfstandigen", "Lokale overheden"],
+  },
 ];
 
 export function leesConfig(slug: string): Record<string, any> | null {

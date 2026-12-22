@@ -1,0 +1,872 @@
+# Jobs voor "Wat doet AI met mijn job?" (B28). Uitleg: README.md in deze map.
+# Een taak: zone | taak | soort | wat AI doet | wat jij doet. Zones: n = Nu al, s = Samen, e = Met iets erbij,
+# o = Nog niet, b = Blijft van ons. Soort is leeg of een naam uit soorten.yaml; lege velden komen dan daaruit.
+versie: "1.0"
+nagekeken: 2026-12-22
+sectoren:
+  - id: kantoor
+    naam: Kantoor en administratie
+    leer: ["Een resultaat van AI nakijken: wat controleer je altijd?", "Je eigen taken in kaart brengen, voor iemand anders het doet", "Weten wat je nooit in een chatbot plakt"]
+    verder: [["AI in je organisatie: begin bij je taken", /cursus/m-organisatie], ["Mag dit in een chatbot?", /plakcheck], ["Nieuwe rollen waar je naartoe kunt groeien", /profielen]]
+  - id: onderwijs
+    naam: Onderwijs en opvang
+    leer: ["Opdrachten maken waarbij je het denken ziet", "Afspraken over AI maken met je groep en met ouders", "Uitleggen hoe AI werkt en waar het fout gaat"]
+    verder: [["Taakkaarten voor leraars", /jobs/leraar-secundair], ["Afsprakenkaart voor je klas", /afsprakenkaart], ["Lespakketten", "/materiaal?voor=onderwijs"]]
+  - id: zorg
+    naam: Zorg en welzijn
+    leer: ["Weten welke gegevens nooit in een chatbot mogen", "Een antwoord over gezondheid controleren bij een betrouwbare bron", "Praten met mensen die al een antwoord van AI meebrengen"]
+    verder: [["Beroepsgeheim en AI", /vragen/beroepsgeheim-en-ai], ["Mag dit in een chatbot?", /plakcheck], ["Een antwoord van AI controleren", /vragen/antwoord-van-ai-controleren]]
+  - id: overheid
+    naam: Overheid en veiligheid
+    leer: ["Klare taal schrijven met hulp van AI", "Weten wat de AI Act van een overheid vraagt", "Uitleggen aan burgers wat AI wel en niet beslist"]
+    verder: [["Taakkaarten voor de gemeente", /jobs/medewerker-gemeente], ["Wat doen gemeenten met AI?", /gemeenten-en-ai], ["AI Act-kompas", /ai-act]]
+  - id: creatief
+    naam: Communicatie, media en creatief
+    leer: ["Een eigen stem houden als AI meeschrijft", "Zeggen dat en hoe je AI gebruikte", "Nepbeelden en verzonnen feiten herkennen"]
+    verder: [["AI-beelden vermelden", /vragen/ai-beelden-vermelden], ["AI-training op je eigen werk", /vragen/ai-training-op-mijn-werk], ["Werkwijzen en prompts", /werkwijzen]]
+  - id: techniek
+    naam: Informatica, techniek en ontwerp
+    leer: ["Testen wat AI schreef, ook met wat niemand verwacht", "Een probleem scherp omschrijven", "Uitleggen aan niet-technici wat een systeem doet"]
+    verder: [["Werkwijzen, skills en agents", /werkwijzen], ["Nieuwe rollen waar je naartoe kunt groeien", /profielen], ["De AI-cursus", /cursus]]
+  - id: verkoop
+    naam: Verkoop en klanten
+    leer: ["Een eigen antwoord geven waar een chatbot blijft steken", "Verkoopteksten nakijken op beloftes", "Oplichting met valse facturen en mails herkennen"]
+    verder: [["Taakkaarten voor zelfstandigen", /jobs/zelfstandige], ["AI in mijn kleine zaak", /vragen/ai-in-mijn-kleine-zaak], ["Mag dit in een chatbot?", /plakcheck]]
+  - id: bouw
+    naam: Bouw en installatie
+    leer: ["Je papierwerk laten voorbereiden", "Oplichting met valse facturen herkennen", "Weten wanneer je een chatbot niet mag vertrouwen: gas, stroom, stabiliteit"]
+    verder: [["Taakkaarten voor zelfstandigen", /jobs/zelfstandige], ["AI-oplichting gericht op je zaak", /fiches/ai-oplichting-gericht-op-je-zaak], ["Mag dit in een chatbot?", /plakcheck]]
+  - id: logistiek
+    naam: Transport, productie en groen
+    leer: ["Vragen wat een nieuw systeem meet, en wat men ermee doet", "Een storing of fout helder melden", "Een handleiding doorzoeken met AI, en het antwoord nakijken"]
+    verder: [["AI die je werk beoordeelt", /vragen/werkgever-ai-beoordelen], ["Wat leer ik best bij?", /vragen/wat-leer-ik-best-bij], ["Wie betaalt mijn opleiding?", /vragen/wie-betaalt-mijn-ai-opleiding]]
+  - id: diensten
+    naam: Horeca, schoonmaak en diensten
+    leer: ["Berichten en vertalingen laten voorbereiden", "Vragen wat een nieuw systeem meet, en wat men ermee doet", "Weten wat je nooit in een chatbot plakt"]
+    verder: [["Nog nooit AI gebruikt: waar begin ik?", /vragen/nooit-ai-gebruikt-waar-beginnen], ["Wat leer ik best bij?", /vragen/wat-leer-ik-best-bij], ["AI in mijn kleine zaak", /vragen/ai-in-mijn-kleine-zaak]]
+  - id: leiding
+    naam: Leiding en advies
+    leer: ["Samen met je team beslissen welke taken AI krijgt", "Afspraken maken voor er iets misgaat", "Gewonnen tijd bewust besteden"]
+    verder: [["Organisatiescan", /organisatiescan], ["Collega's meenemen", /materiaal/collegas-meenemen], ["Digitale transformatie begint bij taken", /digitale-transformatie]]
+jobs:
+  - id: administratief-bediende
+    naam: Administratief bediende
+    sector: kantoor
+    isco: 4110
+    ook: [bediende, administratief medewerker, administratie, office assistant, kantoorbediende, polyvalent bediende]
+    taken: |
+      n||factuur
+      s||verslag
+      s|Een brief of mail herschrijven in klare taal|klaretaal
+      s||klacht
+      e|Een afspraak vinden voor vijf drukke mensen|agenda
+      e|Dossiers klasseren en terugvinden|zoeken
+      o|Een fout opmerken die niemand anders zag||Ziet soms wat afwijkt, maar mist wat bij jullie normaal is.|Je kent de klanten en de gewoontes van het huis.
+      b|Iemand geruststellen aan de telefoon||Kan een standaardvraag beantwoorden, geen zorg wegnemen.|Luisteren, en horen wat iemand niet zegt.
+  - id: management-assistant
+    naam: Management assistant
+    sector: kantoor
+    isco: 3343
+    ook: [secretaresse, secretaris, directiesecretaresse, directieassistent, executive assistant, personal assistant, secretariaatsmedewerker]
+    taken: |
+      s|Een verslag maken van een directievergadering|verslag
+      s|Een nota van tien bladzijden samenvatten|samenvatting
+      s|Mails vertalen naar het Frans of Engels|vertaling
+      s|Een lastige mail beantwoorden in naam van je baas|klacht
+      e|De agenda van je baas beheren|agenda
+      e|Een reis boeken met drie overstappen en twee wijzigingen||Kan opties zoeken als het op websites mag werken. Betalen laat je het niet doen.|Kiezen, betalen, en ingrijpen als er iets misloopt.
+      b|Weten wat er niet in de mail mag staan||Kent de gevoeligheden tussen mensen niet.|Je discretie. Daarom vertrouwt men je.
+  - id: onthaalmedewerker
+    naam: Onthaalmedewerker
+    sector: kantoor
+    isco: 4226
+    ook: [receptionist, receptioniste, onthaalbediende, balie, baliemedewerker, onthaal, telefonist, hotelreceptionist]
+    taken: |
+      s|Vaste vragen beantwoorden per mail|klantvraag
+      s|Een bezoeker of beller in een andere taal helpen|vertaling
+      s|Een bericht maken over gewijzigde openingsuren|bericht
+      e|Bezoekers aanmelden en een badge geven||Een zuil kan dat, met een apart systeem.|Zien wie verdwaald, gehaast of kwaad is.
+      e|Telefoons doorschakelen||Een spraaksysteem kan eenvoudige oproepen doorverbinden.|De oproepen die nergens bij passen.
+      b|Iemand welkom heten||Kan een begroeting afspelen.|Iemand aankijken en helpen.
+      b|Ingrijpen als een bezoeker agressief wordt||Kan dit niet.|Rustig blijven en hulp halen.
+  - id: boekhouder
+    naam: Boekhouder
+    sector: kantoor
+    isco: 2411
+    ook: [accountant, fiscalist, boekhouding, belastingadviseur, revisor, expert-boekhouder, controller]
+    taken: |
+      n|Facturen inlezen en totalen nakijken|factuur
+      s||verrichtingen
+      n|Een formule zoeken voor een rapport|formule
+      s|De cijfers van een klant uitleggen in gewone taal|cijfers
+      s|Een klant herinneren aan ontbrekende stukken|herinnering|Schrijft een beleefde herinnering.|Weten bij wie je beter even belt.
+      o|Een fiscale regel juist toepassen||Geeft vlotte antwoorden die verouderd of verzonnen kunnen zijn.|De wettekst en de recente rechtspraak kennen.
+      b|Een ondernemer zeggen dat het niet goed gaat||Kan de cijfers opsommen.|Het gesprek voeren, en samen een uitweg zoeken.
+      b|Tekenen en verantwoordelijk zijn||Kan geen verantwoordelijkheid dragen.|Jouw naam staat eronder.
+  - id: boekhoudkundig-bediende
+    naam: Boekhoudkundig bediende
+    sector: kantoor
+    isco: 4311
+    ook: [facturatiemedewerker, hulpboekhouder, facturatie, crediteurenbeheer, debiteurenbeheer, bediende boekhouding]
+    taken: |
+      n|Facturen inboeken|factuur|Leest de gegevens en rekent na. Boekhoudpakketten doen dit steeds meer zelf.|De uitzonderingen, en alles wat niet klopt.
+      s||verrichtingen
+      n||formule
+      s||herinnering
+      s||oplichting
+      o|Uitzoeken waarom een rekening niet klopt||Kan mogelijke oorzaken opsommen.|Weten hoe jullie werken, en bellen naar de juiste persoon.
+      b|Een betalingsplan afspreken met een klant in nood||Kan een voorstel uitschrijven.|Luisteren, en een plan maken dat haalbaar is.
+  - id: hr-medewerker
+    naam: HR-medewerker
+    sector: kantoor
+    isco: 2423
+    ook: [personeelsdienst, human resources, recruiter, rekruteerder, personeelsverantwoordelijke, hr, selectieconsulent, personeelsconsulent]
+    taken: |
+      s||vacature
+      s|Een moeilijk gesprek voorbereiden|gesprek
+      s|Het arbeidsreglement uitleggen aan een medewerker|reglement
+      s|Een onthaalplan maken voor een nieuwe collega|checklist
+      e|Vakantie en verlof bijhouden||Een personeelssysteem doet dit. Een chatbot hoort er niet bij.|De uitzonderingen, en de mens achter de aanvraag.
+      b|Kandidaten kiezen|@wet|Kan cv's sorteren, maar met vooroordelen die je niet ziet. Vanaf 2 december 2027 gelden daar strenge regels voor.|Zelf lezen, vragen stellen en je keuze uitleggen.|/ai-act
+      b|Een ruzie tussen twee collega's oplossen||Kan tips geven, kent de mensen niet.|Met allebei praten.
+  - id: loonadministratie
+    naam: Medewerker loonadministratie
+    sector: kantoor
+    isco: 4313
+    ook: [payroll, payroll officer, loonberekenaar, sociaal secretariaat, dossierbeheerder sociaal secretariaat]
+    taken: |
+      n|Een formule zoeken om uren op te tellen|formule
+      s|Een loonbrief uitleggen in gewone taal|klaretaal|Legt termen uit. Zonder de loonbrief zelf te plakken.|Nakijken of het voor deze persoon klopt.
+      s|Vragen van werknemers beantwoorden|klantvraag
+      s|Een nieuwe regel samenvatten voor klanten|samenvatting
+      e|Lonen berekenen||Dat doet een loonprogramma, niet een chatbot.|De uitzonderingen invoeren en het resultaat nakijken.
+      o|Een loonfout van maanden terug uitzoeken||Mist de geschiedenis van het dossier.|Terugzoeken, en uitleggen wat er misging.
+      b|Zwijgen over wat iemand verdient||Loongegevens horen nooit in een gewone chatbot.|Je discretie.
+  - id: klantendienst
+    naam: Medewerker klantendienst
+    sector: kantoor
+    isco: 4222
+    ook: [callcenter, callcentermedewerker, klantenservice, customer service, helpdesk klanten, contactcenter, klantenadviseur]
+    taken: |
+      s||klantvraag
+      s||klacht
+      s|Een klant in een andere taal antwoorden|vertaling
+      s|Een lang klantendossier samenvatten voor een collega|samenvatting
+      e|Eenvoudige oproepen afhandelen||Spraakrobots kunnen dit bij sommige bedrijven, met toegang tot het klantensysteem.|De gesprekken waar de robot vastloopt.
+      e|Een bestelling wijzigen||Kan het als het in het systeem mag werken.|Bewaken wat het mag, en wat niet.
+      o|Een klant helpen met drie problemen tegelijk||Pakt vaak één probleem en vergeet de rest.|Overzicht houden.
+      b|Iemand kalmeren die al vier keer belde||Kan beleefd zijn, geen verantwoordelijkheid nemen.|Zeggen: ik los dit op, en het ook doen.
+  - id: verzekeringsadviseur
+    naam: Verzekeringsadviseur
+    sector: kantoor
+    isco: 3321
+    ook: [verzekeringsmakelaar, verzekeringsagent, makelaar verzekeringen, schadebeheerder, bankbediende verzekeringen]
+    taken: |
+      s|Een polisvoorwaarde uitleggen|contract|Legt de clausule uit in gewone taal.|Zeggen wat dat voor deze klant betekent.
+      s|Een klant herinneren aan een vervaldag|herinnering
+      s|Vaste vragen over een polis beantwoorden|klantvraag
+      s|Het verloop van een schadegeval ordenen|overdracht|Zet notities op volgorde. Zonder namen of medische gegevens.|Aanvullen wat ontbreekt.
+      e|Premies vergelijken||Vraagt een programma met de tarieven van dit moment.|Uitleggen waarom de goedkoopste niet altijd past.
+      o|Beoordelen of schade gedekt is||Klinkt zeker, maar mist uitzonderingen.|Beslissen en het kunnen verantwoorden.
+      b|Bij een klant staan na een brand||Is er niet bij.|Er zijn, en regelen wat dringend is.
+  - id: jurist
+    naam: Advocaat of jurist
+    sector: kantoor
+    isco: 2611
+    ook: [advocaat, jurist, bedrijfsjurist, notaris, juridisch adviseur, juridisch medewerker, paralegal]
+    taken: |
+      s|Een clausule uitleggen aan een cliënt|contract|Schrijft een eerste uitleg in gewone taal.|Nagaan of de uitleg juridisch klopt.
+      s|Een lang vonnis samenvatten|samenvatting
+      s|Een brief in klare taal zetten|klaretaal
+      s|Een verslag van een overleg maken|verslag
+      e|Rechtspraak opzoeken||Alleen met een juridische databank. Een gewone chatbot verzint soms arresten.|Elk arrest zelf openen en lezen.
+      o|Een strategie voor een zaak kiezen||Somt mogelijkheden op zonder de rechter of de tegenpartij te kennen.|Je ervaring en je oordeel.
+      b|Pleiten en onderhandelen||Mag en kan dit niet.|Overtuigen, luisteren, bijsturen.
+      b|Het beroepsgeheim bewaren||Een dossier hoort niet in een gewone chatbot.|Beslissen waar gegevens naartoe gaan.|/vragen/beroepsgeheim-en-ai
+  - id: vertaler
+    naam: Vertaler of tolk
+    sector: kantoor
+    isco: 2643
+    ook: [tolk, vertaler, vertaler-tolk, sociaal tolk, ondertitelaar, taalkundige]
+    taken: |
+      s|Een zakelijke mail vertalen|vertaling
+      s|Een eerste versie van een lange tekst maken||Levert snel een ruwe vertaling.|Nalezen. Dat vraagt soms evenveel tijd als zelf vertalen.
+      s|Een tekst in klare taal herschrijven|klaretaal
+      e|Een vaste woordenlijst bewaken||Kan het beter in een vertaalprogramma met jullie eigen termen.|De termen kiezen.
+      o|Een woordgrap of gedicht vertalen||Vertaalt de woorden en mist vaak de grap.|Iets nieuws vinden dat hetzelfde doet.
+      b|Tolken in een ziekenhuis of rechtbank||Een fout kan hier iemand schaden.|Instaan voor elk woord, en zien of iemand het begrijpt.
+      b|Een vertaling voor echt verklaren||Kan dat niet.|Jouw handtekening en je eed.
+  - id: leraar-secundair
+    naam: Leraar in het secundair onderwijs
+    sector: onderwijs
+    isco: 2330
+    ook: [leerkracht, leraar, lerares, docent, leraar wiskunde, leraar nederlands, leraar geschiedenis, leerkracht middelbaar, leraar middelbaar]
+    taken: |
+      s||oefeningen
+      s||toets
+      s||feedback
+      s||ouderbrief
+      s||denken
+      b|Punten geven|@wet|Kan een voorstel doen, maar met fouten die je moeilijk ziet. Voor AI die leerlingen beoordeelt, gelden vanaf 2 december 2027 strenge regels.|Jij beslist en legt uit.|/ai-act
+      b|Een klas leiden||Is er niet bij.|Zien wie afhaakt, en waarom.
+      b|Een gesprek voeren met een leerling die het moeilijk heeft||Hoort dit niet te doen, en krijgt er niets over te horen.|Er zijn.
+  - id: leraar-lager
+    naam: Leraar in het lager onderwijs
+    sector: onderwijs
+    isco: 2341
+    ook: [leerkracht lager, leerkracht basisonderwijs, onderwijzer, onderwijzeres, juf, meester, leraar lager onderwijs, zorgleerkracht]
+    taken: |
+      s||oefeningen
+      s|Een brief voor een uitstap schrijven|ouderbrief
+      s|Een bewegingstussendoortje of knutselles bedenken|activiteit
+      s|Een oudergesprek voorbereiden|gesprek|Stelt vragen voor. Zonder naam of gegevens van het kind.|Het gesprek voeren.
+      s|Opmerkingen voor een rapport verwoorden|feedback
+      b|Een kind leren lezen||Een oefenprogramma kan helpen herhalen.|Horen waar het hapert, en moed geven.
+      b|Een ruzie op de speelplaats oplossen||Is er niet bij.|Beide kanten horen.
+      b|Merken dat er thuis iets niet klopt||Kan en mag dit niet inschatten.|Kijken, luisteren en hulp zoeken.
+  - id: kleuterleraar
+    naam: Kleuterleraar
+    sector: onderwijs
+    isco: 2342
+    ook: [kleuterleider, kleuterleidster, kleuterjuf, kleuterjuffrouw, leerkracht kleuter]
+    taken: |
+      s|Een activiteit rond een thema voorbereiden|activiteit
+      s|Een briefje voor de ouders schrijven|ouderbrief
+      s|Een lijst maken voor een uitstap|checklist
+      s|Notities ordenen voor een overleg|overdracht|Zet notities op volgorde. Zonder namen van kinderen.|Beslissen wat belangrijk is.
+      b|Een kleuter troosten||Kan dit niet.|Een schoot en tijd.
+      b|Een kring leiden met twintig kleuters||Is er niet bij.|Aandacht verdelen en het moment grijpen.
+      b|Zien wat een kind nog niet kan zeggen||Ziet alleen wat jij intikt.|Je blik, elke dag.
+  - id: praktijkleraar
+    naam: Praktijkleraar
+    sector: onderwijs
+    isco: 2320
+    ook: [leraar praktijk, praktijkleerkracht, technisch leraar, lesgever volwassenenonderwijs, instructeur, opleider, vdab-instructeur, trainer]
+    taken: |
+      s|Een stappenplan voor een machine opstellen|checklist|Maakt een eerste lijst.|Nakijken tegen de handleiding van het toestel. Bij gevaar telt alleen die.
+      s|Theorievragen maken|toets
+      s|Rekenoefeningen voor de werkplaats maken|oefeningen
+      s|Feedback op een werkstuk verwoorden|feedback
+      s|Een stagegesprek voorbereiden|gesprek
+      b|Een handeling voordoen||Kan een tekst of video tonen.|Voordoen, handen bijsturen, opnieuw.
+      b|Ingrijpen als het gevaarlijk wordt||Ziet het niet.|Je ogen in de werkplaats.
+  - id: kinderbegeleider
+    naam: Kinderbegeleider
+    sector: onderwijs
+    isco: 5311
+    ook: [onthaalouder, kinderverzorger, kinderverzorgster, kinderopvang, opvoeder, begeleider buitenschoolse opvang, monitor]
+    taken: |
+      s|Een activiteit voorbereiden|activiteit
+      s|Een bericht aan ouders schrijven|ouderbrief
+      s|Een weekrooster voor de ploeg maken|rooster
+      s|Een menu omrekenen voor de groep|recept|Rekent hoeveelheden om.|Bij een allergie het etiket lezen.
+      b|Een baby in slaap krijgen||Kan dit niet.|Rust, een ritme en een vertrouwd gezicht.
+      b|Toezicht houden terwijl zes kinderen spelen||Mag nooit de plaats van een volwassene innemen.|Kijken en er op tijd bij zijn.
+      b|Een ouder vertellen hoe de dag was||Kan een tekst maken.|Het echte verhaal aan de deur.
+  - id: verpleegkundige
+    naam: Verpleegkundige
+    sector: zorg
+    isco: 2221
+    ook: [verpleger, verpleegster, thuisverpleegkundige, thuisverpleger, hoofdverpleegkundige, ziekenhuisverpleegkundige]
+    taken: |
+      s||overdracht
+      s|Een folder in klare taal zetten|klaretaal|Maakt zinnen korter en legt termen uit.|Nakijken of het medisch nog klopt.
+      s|Een vergadering van de afdeling verslaan|verslag
+      e|Noteren tijdens de zorg||Kan met spraak, in een systeem dat je ziekenhuis goedkeurde.|Nalezen voor je bevestigt.
+      e|Waarden opvolgen en alarm slaan||Medische toestellen doen dit, geen chatbot.|Beoordelen of het alarm klopt.
+      b|Een infuus steken of een wonde verzorgen||Kan dit niet.|Je handen en je opleiding.
+      b|Zien dat iemand achteruitgaat, nog voor de cijfers het tonen||Ziet alleen wat gemeten wordt.|Je blik en je ervaring.
+      b|Naast iemand zitten na slecht nieuws||Hoort dit niet te doen.|Er zijn.
+  - id: zorgkundige
+    naam: Zorgkundige
+    sector: zorg
+    isco: 5321
+    ook: [zorgkundige rusthuis, verzorgende woonzorgcentrum, ziekenhulp, verpleeghulp, animator woonzorgcentrum, begeleider wonen en leven]
+    taken: |
+      s||overdracht
+      s|Een activiteit voor bewoners bedenken|activiteit
+      s|Een bericht aan de familie verwoorden|klaretaal|Helpt met de woorden. Zonder naam of gezondheidsgegevens.|Bepalen wat je zegt, en wat je beter belt.
+      e|Het zorgdossier invullen||Kan met spraak, in een goedgekeurd systeem.|Nalezen voor je bevestigt.
+      b|Iemand wassen met respect||Kan dit niet.|Je handen, je tempo en een praatje.
+      b|Helpen bij het eten||Kan dit niet.|Geduld, en letten op verslikken.
+      b|Merken dat iemand vandaag anders is||Kent de bewoner niet.|Jij kent hem of haar.
+  - id: thuisverzorgende
+    naam: Verzorgende in de thuiszorg
+    sector: zorg
+    isco: 5322
+    ook: [gezinshulp, thuiszorg, verzorgende, familiehulp, poetshulp thuiszorg, bejaardenhelper, mantelzorg]
+    taken: |
+      s|Een boodschappenlijst en een menu maken|recept|Rekent om en stelt voor.|Weten wat iemand lust en mag eten.
+      s|Een moeilijke brief uitleggen aan een cliënt|klaretaal|Legt uit in gewone taal. Zonder naam of dossiernummer.|Nakijken, en samen bellen als het nodig is.
+      s|Notities ordenen voor een collega|overdracht
+      e|Je route langs cliënten bepalen|route
+      b|Iemand helpen bij het opstaan||Een hulpmiddel kan tillen, niet aanmoedigen.|Veilig helpen, zonder over te nemen.
+      b|Gezelschap bieden||Kan praten, is geen gezelschap.|Een mens in huis.
+      b|Zien dat iemand het alleen niet meer redt||Ziet het huis niet.|Het melden, met zorg.
+  - id: maatschappelijk-werker
+    naam: Maatschappelijk werker
+    sector: zorg
+    isco: 2635
+    ook: [sociaal werker, maatschappelijk assistent, ocmw-medewerker, hulpverlener, trajectbegeleider, jobcoach, begeleider, straathoekwerker]
+    taken: |
+      s|Een officiële brief uitleggen|klaretaal|Legt uit in gewone taal. Zonder gegevens van de cliënt.|Nakijken welke termijn echt geldt.
+      s|Een steunreglement doorzoeken|reglement
+      s|Een gesprek voorbereiden|gesprek
+      s|Een verslag van een teamoverleg maken|verslag|Ordent je notities. Zonder namen of details over cliënten.|Bepalen wat in het dossier hoort.
+      s|Een brief in een andere taal voorbereiden|vertaling
+      b|Beslissen of iemand steun krijgt|@wet|Voor AI die hierover meebeslist, gelden vanaf 2 december 2027 strenge regels.|Het hele verhaal kennen, en je beslissing uitleggen.|/ai-act
+      b|Vertrouwen opbouwen met iemand die niemand meer vertrouwt||Kan dit niet.|Terugkomen, telkens weer.
+      b|Op huisbezoek gaan||Is er niet bij.|Zien hoe iemand leeft.
+  - id: huisarts
+    naam: Arts
+    sector: zorg
+    isco: 2211
+    ook: [huisarts, dokter, arts, specialist, geneesheer, tandarts]
+    taken: |
+      s|Een folder voor patiënten schrijven|klaretaal|Maakt een leesbare eerste versie.|Elke medische zin nakijken.
+      s|Een lang artikel samenvatten|samenvatting
+      s|Een praktijkbericht over verlof maken|bericht
+      e|Noteren tijdens de raadpleging||Kan met een medisch systeem en met akkoord van de patiënt.|Nalezen, elke keer.
+      e|Beelden laten voorsorteren||Medische software kan dit bij sommige onderzoeken. Een chatbot niet.|Zelf beoordelen en beslissen.
+      b|Een diagnose stellen||Kan meedenken, ook fout, en ziet de patiënt niet.|Onderzoeken, twijfelen, beslissen.
+      b|Slecht nieuws brengen||Hoort dit niet te doen.|Tijd nemen.
+  - id: apotheker
+    naam: Apotheker
+    sector: zorg
+    isco: 2262
+    ook: [apotheker, apothekersassistent, farmaceutisch assistent, farmaceutisch-technisch assistent, apotheek]
+    taken: |
+      s|Een bijsluiter uitleggen in gewone taal|klaretaal|Maakt de tekst korter.|Nakijken. Een weggelaten waarschuwing kan schaden.
+      s|Een bericht over de wachtdienst maken|bericht
+      s|Een bestellijst van leveranciers in een tabel zetten|factuur
+      e|Wisselwerking tussen geneesmiddelen nakijken||Dat doet de software van de apotheek. Een chatbot mag je hiervoor niet vertrouwen.|Het signaal beoordelen en de arts bellen.
+      e|Voorraad beheren||Een systeem met verkoopcijfers kan voorspellen.|Weten wat er deze week in de buurt rondgaat.
+      b|Raad geven aan de toog||Kent de klant en zijn andere medicatie niet.|De vraag achter de vraag horen.
+      b|Instaan voor wat iemand meekrijgt||Kan geen verantwoordelijkheid dragen.|De laatste controle.
+  - id: psycholoog
+    naam: Psycholoog
+    sector: zorg
+    isco: 2634
+    ook: [therapeut, psychotherapeut, counselor, clb-medewerker, psychiater, relatietherapeut]
+    taken: |
+      s|Uitleg voor een groepssessie schrijven|klaretaal
+      s|Een vakartikel samenvatten|samenvatting
+      s|Een groepsactiviteit voorbereiden|activiteit
+      e|Verslagen uitschrijven||Alleen in een systeem dat het beroepsgeheim respecteert.|Beslissen wat je noteert.|/vragen/beroepsgeheim-en-ai
+      e|Afspraken beheren|agenda
+      b|Therapie geven||Mensen praten met chatbots over hun zorgen. Dat is geen behandeling.|De band, en weten wat je doet.
+      b|Inschatten of iemand in gevaar is||Mag je hier nooit op laten vertrouwen.|Doorvragen en handelen.
+  - id: gemeentemedewerker
+    naam: Medewerker van een gemeente
+    sector: overheid
+    isco: 4229
+    ook: [loketbediende, loketmedewerker, ambtenaar, medewerker burgerzaken, dossierbehandelaar, gemeenteambtenaar, bestuursmedewerker]
+    taken: |
+      s||klaretaal
+      s||bericht
+      s||reglement
+      s||klacht
+      s|Een inwoner helpen die twijfelt aan een bericht|oplichting
+      e|Een aanvraag in het systeem zetten||Kan met een koppeling die je bestuur goedkeurde.|Nakijken voor je bevestigt.
+      b|Een uitzondering toestaan||Past regels toe, of verzint er.|Beslissen en motiveren.
+      b|Iemand helpen die de weg niet vindt||Kan een formulier uitleggen, niet meelopen.|Tijd nemen aan het loket.
+  - id: bibliothecaris
+    naam: Bibliotheekmedewerker
+    sector: overheid
+    isco: 2622
+    ook: [bibliothecaris, bibliotheekassistent, bibmedewerker, bib, archivaris, documentalist]
+    taken: |
+      s|Een activiteit voorbereiden|activiteit
+      s|Een aankondiging voor verschillende kanalen schrijven|bericht
+      s|Iemand helpen met een moeilijke brief|klaretaal|Legt uit in gewone taal. Zonder persoonsgegevens.|Er samen naar kijken.
+      s|Uitleenregels uitleggen|reglement
+      e|Boeken beschrijven en ordenen||Kan voorstellen doen, met toegang tot de catalogus.|Fouten zien, want verzonnen titels komen voor.
+      o|Een boek aanraden aan iemand die niet graag leest||Noemt vaak dezelfde bekende titels, soms een die niet bestaat.|Drie vragen stellen en naar het rek lopen.
+      b|Een plek zijn waar iedereen binnen mag||Kan dit niet.|De deur openhouden, voor iedereen.
+  - id: politie-inspecteur
+    naam: Politie-inspecteur
+    sector: overheid
+    isco: 5412
+    ook: [politieagent, agent, politie, wijkagent, inspecteur, gemeenschapswacht]
+    taken: |
+      s|Een bericht aan de buurt schrijven|bericht
+      s|Uitleggen hoe je oplichting herkent|oplichting
+      s|Een reglement opzoeken en uitleggen|reglement
+      e|Processen-verbaal voorbereiden||Alleen in een systeem dat de politie goedkeurde. Nooit in een gewone chatbot.|Instaan voor elk woord.
+      e|Camerabeelden doorzoeken|@wet|Kan met speciale software. Voor herkenning van gezichten gelden strenge regels.|Beoordelen, en weten wat mag.|/ai-act
+      b|Een ruzie in een woonkamer bedaren||Is er niet bij.|Praten, inschatten, beslissen.
+      b|Iemand aanhouden||Mag en kan dit niet.|Jouw bevoegdheid, en jouw verantwoordelijkheid.
+  - id: brandweer
+    naam: Brandweerman of -vrouw
+    sector: overheid
+    isco: 5411
+    ook: [brandweer, brandweerman, brandweervrouw, ambulancier, hulpverlener-ambulancier]
+    taken: |
+      s|Een oefening uitschrijven|checklist|Maakt een eerste lijst.|Nakijken tegen jullie eigen procedures.
+      s|Een les over brandveiligheid voorbereiden|activiteit
+      s|Een wachtrooster maken|rooster
+      e|Een brand in beeld brengen||Kan met een drone of warmtecamera.|Beslissen wat je met het beeld doet.
+      b|Iemand uit een huis halen||Kan dit niet.|Je lichaam, je ploeg en je training.
+      b|Ter plaatse beslissen||Kent de situatie niet.|Seconden, ervaring en vertrouwen.
+      b|Elkaar opvangen na een zware interventie||Hoort dit niet te doen.|De ploeg.
+  - id: communicatiemedewerker
+    naam: Communicatiemedewerker
+    sector: creatief
+    isco: 2432
+    ook: [communicatie, woordvoerder, pr, redacteur, communicatieverantwoordelijke, public relations, copywriter]
+    taken: |
+      s||bericht
+      s||webtekst
+      s||klaretaal
+      s|Een persbericht vertalen|vertaling
+      s|Reageren op kritiek|review|Schrijft een rustig antwoord.|Beslissen of je reageert, en wat je toegeeft.
+      e|Een beeld maken bij een bericht||Kan met een beeldgenerator. Vermeld dat het AI is.|Kiezen of een echte foto niet beter is.|/vragen/ai-beelden-vermelden
+      o|Een campagne bedenken die opvalt||Geeft vooral ideeën die al bestaan.|Weten wat jullie mensen raakt.
+      b|Woordvoerder zijn in een crisis||Kan zinnen aanreiken.|Eerlijk zijn, met je gezicht erbij.
+  - id: marketeer
+    naam: Marketeer
+    sector: creatief
+    isco: 2431
+    ook: [marketing, marketingmedewerker, digital marketeer, social media manager, contentmarketeer, productmanager, reclame]
+    taken: |
+      s|Teksten voor een campagne schrijven|webtekst
+      s|Eén boodschap aanpassen per kanaal|bericht
+      s|De cijfers van een campagne beschrijven|cijfers
+      n|Een formule zoeken voor een rapport|formule
+      e|Advertenties laten bijsturen||Advertentieplatformen doen dit zelf, met je budget.|Grenzen zetten, en nagaan wat het opbrengt.
+      e|Beelden en video maken||Kan met een beeldgenerator.|Bewaken wat bij je merk past.|/vragen/ai-beelden-vermelden
+      o|Begrijpen waarom klanten afhaken||Raadt redenen die goed klinken.|Met klanten praten.
+      b|Beslissen wat je niet belooft||Belooft graag te veel.|Eerlijk verkopen.
+  - id: journalist
+    naam: Journalist
+    sector: creatief
+    isco: 2642
+    ook: [verslaggever, redacteur krant, reporter, freelance journalist, eindredacteur, schrijver]
+    taken: |
+      s|Een lang rapport samenvatten|samenvatting
+      s|Een interview voorbereiden|gesprek
+      s|Cijfers in een zin gieten|cijfers
+      s|Een buitenlands stuk vertalen|vertaling
+      e|Een opname uitschrijven||Kan met spraakherkenning.|Citaten naluisteren.
+      o|Nagaan of iets waar is||Geeft bronnen die soms niet bestaan.|De bron openen en bellen.
+      b|Iemand overtuigen om te praten||Kan dit niet.|Vertrouwen, en je bron beschermen.
+      b|Beslissen wat nieuws is||Volgt wat al geschreven is.|Kiezen, en het uitleggen aan je lezers.
+  - id: grafisch-vormgever
+    naam: Grafisch vormgever
+    sector: creatief
+    isco: 2166
+    ook: [vormgever, designer, graficus, webdesigner, illustrator, animator, fotograaf, dtp, ux designer]
+    taken: |
+      s|Een offerte uitschrijven|offerte
+      s|Proefteksten schrijven voor een ontwerp|webtekst
+      s|Een klant herinneren aan een factuur|herinnering
+      e|Snelle schetsen maken om te tonen||Kan met een beeldgenerator.|Kiezen, en zeggen waarom.
+      e|Een achtergrond wegwerken||Zit in veel fotoprogramma's.|De randen nakijken.
+      o|Tien pagina's in één stijl houden||Wijkt per beeld een beetje af.|Het systeem achter het ontwerp maken.
+      b|Horen wat een klant echt wil||Neemt de vraag letterlijk.|Doorvragen, en soms nee zeggen.
+  - id: programmeur
+    naam: Programmeur
+    sector: techniek
+    isco: 2512
+    ook: [softwareontwikkelaar, developer, software engineer, informaticus, webontwikkelaar, webdeveloper, it'er, programmeren]
+    taken: |
+      s|Een kleine functie schrijven|code
+      s|Code laten uitleggen||Beschrijft wat code doet, meestal juist.|Nagaan met een test.
+      s|Documentatie schrijven|checklist|Maakt een stappenplan uit je notities.|Het één keer volgen als nieuweling.
+      e|Een hele taak laten uitvoeren||Kan met een programma dat in je code mag werken.|De opdracht afbakenen en elke wijziging nalezen.
+      o|Een fout vinden die maar soms optreedt||Zoekt vaak op de verkeerde plaats, met veel zelfvertrouwen.|Je kennis van het systeem.
+      b|Beslissen wat er niet gebouwd wordt||Bouwt wat je vraagt.|Vragen waarvoor het dient.
+      b|Instaan voor veiligheid en privacy||Maakt fouten die er goed uitzien.|Nakijken en tekenen.
+  - id: helpdeskmedewerker
+    naam: IT-helpdeskmedewerker
+    sector: techniek
+    isco: 3512
+    ook: [helpdesk, it-support, it-ondersteuning, systeembeheerder, netwerkbeheerder, servicedesk, ict-coördinator]
+    taken: |
+      s|Een handleiding voor collega's schrijven|checklist
+      s|Vaste vragen beantwoorden|klantvraag
+      s|Een verdachte mail beoordelen|oplichting
+      s|Een klein script schrijven|code
+      e|Wachtwoorden resetten||Kan automatisch, met een strenge controle van wie het vraagt.|Letten op oplichters die zich voordoen als collega.
+      o|Een storing vinden in een netwerk dat gegroeid is||Kent jullie netwerk niet.|Weten wat er vorig jaar veranderd is.
+      b|Een collega helpen die in paniek is||Geeft stappen.|Rust brengen, en er dan naartoe gaan.
+  - id: business-analist
+    naam: Business- of data-analist
+    sector: techniek
+    isco: 2511
+    ook: [data-analist, analist, business analist, data scientist, functioneel analist, systeemanalist, consultant it]
+    taken: |
+      n|Een formule zoeken|formule
+      s|Cijfers uitleggen in gewone taal|cijfers
+      s|Een script schrijven om gegevens op te kuisen|code
+      s|Een verslag maken van een werksessie|verslag
+      e|Een dashboard bouwen||Kan met toegang tot je gegevens en een apart programma.|Bepalen welke vraag het beantwoordt.
+      o|Zien dat de gegevens zelf fout zijn||Rekent netjes verder met foute cijfers.|Weten hoe ze verzameld zijn.
+      b|Mensen op één lijn krijgen over wat ze nodig hebben||Vat meningen samen.|Doorvragen tot het echte probleem op tafel ligt.
+  - id: ingenieur
+    naam: Ingenieur
+    sector: techniek
+    isco: 2141
+    ook: [industrieel ingenieur, burgerlijk ingenieur, productie-ingenieur, procesingenieur, werktuigkundige, projectingenieur]
+    taken: |
+      s|Een technische nota samenvatten|samenvatting
+      n|Een formule voor een rekenblad zoeken|formule
+      s|Een meetreeks beschrijven|cijfers
+      s|Een klein rekenscript schrijven|code
+      e|Een proces bijsturen op basis van metingen||Kan met een systeem dat aan de machines hangt.|Grenzen zetten en ingrijpen.
+      o|Een berekening maken waar een leven van afhangt||Maakt rekenfouten die er goed uitzien.|Zelf rekenen, laten nakijken, tekenen.
+      b|Op de werkvloer zien waarom het misloopt||Ziet het niet.|Kijken en praten met wie er werkt.
+  - id: architect
+    naam: Architect
+    sector: techniek
+    isco: 2161
+    ook: [binnenhuisarchitect, interieurarchitect, landschapsarchitect, stedenbouwkundige, bouwkundig tekenaar]
+    taken: |
+      s|Een beschrijvende nota schrijven|offerte|Maakt van je notities een leesbare tekst.|Hoeveelheden en materialen nakijken.
+      s|Bouwvoorschriften doorzoeken|reglement
+      s|Een werfverslag maken|verslag
+      s|Een brief aan de buren schrijven|klaretaal
+      e|Snelle sfeerbeelden maken||Kan met een beeldgenerator. Het beeld houdt geen rekening met wat staat.|Zeggen dat het een sfeerbeeld is.
+      o|Een plan tekenen dat klopt||Mist maten, voorschriften en zwaartekracht.|Je vak.
+      b|Luisteren hoe mensen willen wonen||Neemt woorden letterlijk.|Het gesprek, en de plek zelf.
+  - id: winkelbediende
+    naam: Winkelbediende
+    sector: verkoop
+    isco: 5223
+    ook: [verkoper, verkoopster, winkelmedewerker, verkoopmedewerker, verkoop, winkelhulp]
+    taken: |
+      s|Een vraag van een klant per mail beantwoorden|klantvraag
+      s|Een klant in een andere taal helpen|vertaling
+      s|Een bericht over solden maken|webtekst
+      e|Voorraad nakijken en bijbestellen||Kan met het kassasysteem.|Weten wat er volgende week gevraagd wordt.
+      b|Een klant eerlijk zeggen dat iets niet past||Zegt graag wat men wil horen.|Je oog en je eerlijkheid.
+      b|De winkel mooi houden||Kan een foto beoordelen, niets verplaatsen.|Je handen.
+      b|Zien wie hulp wil en wie met rust||Ziet het niet.|Je gevoel voor mensen.
+  - id: kassamedewerker
+    naam: Kassamedewerker
+    sector: verkoop
+    isco: 5230
+    ook: [kassier, kassierster, kassa, supermarktmedewerker, winkelbediende supermarkt, rekkenvuller, aanvuller]
+    taken: |
+      s|Een vraag over ruilen beantwoorden|klantvraag
+      s|Een weekrooster voorstellen|rooster
+      e|Producten scannen en afrekenen||Zelfscankassa's doen dit al. Dat is een toestel, geen chatbot.|Helpen als het vastloopt.
+      e|Rekken aanvullen op het juiste moment||Camera's en verkoopcijfers kunnen zeggen wat op is.|Het rek vullen, en oude producten vooraan zetten.
+      b|Een klant met een beperking helpen||Kan dit niet.|Tijd maken, ook als er een rij staat.
+      b|Een praatje slaan||Kan het nadoen.|Voor sommigen het enige gesprek van de dag.
+  - id: vertegenwoordiger
+    naam: Vertegenwoordiger
+    sector: verkoop
+    isco: 3322
+    ook: [accountmanager, sales, commercieel medewerker, verkoper b2b, handelsvertegenwoordiger, commercieel afgevaardigde]
+    taken: |
+      s||offerte
+      s|Een klantengesprek voorbereiden|gesprek
+      s|Een gesprek samenvatten voor je klantenbestand|verslag
+      s|Een mail in het Frans schrijven|vertaling
+      e|Je bezoeken plannen|route
+      e|Klanten zoeken die bij je passen||Kan met een klantenbestand. Let op de privacyregels.|Kiezen wie je belt, en waarom.
+      o|Weten wanneer je moet zwijgen||Kent de klant niet.|Je ervaring aan tafel.
+      b|Een relatie van jaren onderhouden||Kan een verjaardag onthouden.|Woord houden.
+  - id: vastgoedmakelaar
+    naam: Vastgoedmakelaar
+    sector: verkoop
+    isco: 3334
+    ook: [makelaar, immomakelaar, immo, syndicus, rentmeester, vastgoed]
+    taken: |
+      s|Een zoekertje schrijven|webtekst|Schrijft een vlotte tekst uit jouw feiten.|Schrappen wat niet klopt. Een fout in een zoekertje kan je geld kosten.
+      s|Een clausule uitleggen|contract
+      s|Vaste vragen over een pand beantwoorden|klantvraag
+      s|Een verslag van een vergadering van eigenaars maken|verslag
+      e|Bezoeken inplannen|agenda
+      o|De juiste prijs schatten||Kent gemiddelden, niet de vochtplek of de buren.|Het pand bekijken.
+      b|Onderhandelen tussen koper en verkoper||Kan een voorstel uitschrijven.|Beide partijen kennen en vertrouwen geven.
+  - id: winkelier
+    naam: Winkelier of zaakvoerder
+    sector: verkoop
+    isco: 5221
+    ook: [zelfstandige, ondernemer, zaakvoerder, handelaar, eenmanszaak, winkeluitbater, bakker, slager, bloemist]
+    taken: |
+      s||webtekst
+      s||review
+      s||herinnering
+      s||oplichting
+      n|Aankoopfacturen in een tabel zetten|factuur
+      s|Een weekrooster maken|rooster
+      o|Bepalen wat je volgend seizoen verkoopt||Kent algemene trends, niet jouw straat.|Je klanten kennen.
+      b|Beslissen waar je zaak naartoe gaat||Kan meedenken.|Het is jouw geld en jouw naam.
+  - id: loodgieter
+    naam: Loodgieter
+    sector: bouw
+    isco: 7126
+    ook: [sanitair installateur, installateur, verwarmingstechnieker, monteur sanitair, cv-installateur, koeltechnieker, hvac]
+    taken: |
+      s||offerte
+      s||herinnering
+      s||review
+      s|Een foutcode opzoeken in een handleiding||Zoekt snel in een handleiding die je zelf geeft.|Nakijken in de handleiding. Bij gas, elektriciteit of druk nooit op een chatbot vertrouwen.
+      e|Je planning maken voor de week|agenda
+      o|Een lek zoeken achter een muur||Kan meedenken, maar hoort, voelt en ruikt niets.|Je ervaring.
+      b|Een badkamer plaatsen||Kan het niet: dit is handwerk, elke keer op een andere plaats.|Je vak.
+      b|Een klant uitleggen wat er moet gebeuren||Kan een tekst maken, geen vertrouwen winnen.|Ter plaatse kijken en eerlijk zeggen wat het kost.
+  - id: elektricien
+    naam: Elektricien
+    sector: bouw
+    isco: 7411
+    ook: [elektrotechnieker, installateur elektriciteit, zonnepanelen installateur, laadpalen installateur, domotica]
+    taken: |
+      s||offerte
+      s||herinnering
+      s|Een materiaallijst van een leverancier in een tabel zetten|factuur
+      s|Een technische fiche samenvatten|samenvatting|Haalt de kern uit een fiche die je zelf geeft.|De waarden nakijken in het origineel.
+      o|Een schema controleren||Ziet fouten over het hoofd en verzint er andere.|Zelf nakijken. Daarna komt de keuring.
+      b|Een kast aansluiten||Kan het niet.|Je handen, en de veiligheidsregels.
+      b|Een storing zoeken in een oud huis||Kan mogelijke oorzaken noemen.|Meten, denken, opnieuw meten.
+  - id: schrijnwerker
+    naam: Schrijnwerker
+    sector: bouw
+    isco: 7115
+    ook: [timmerman, meubelmaker, dakwerker, keukenplaatser, interieurbouwer, plaatser ramen en deuren]
+    taken: |
+      s||offerte
+      s|Een bericht over een afgewerkt project|webtekst
+      s||herinnering
+      n|Een formule zoeken om hout te berekenen|formule|Schrijft de formule als jij de kolommen beschrijft.|Testen met een maat die je kent. En zaagverlies bijtellen.
+      e|Een zaagplan maken||Kan met een programma dat bij je machine hoort.|Kijken naar de nerf en de fouten in het hout.
+      b|Een trap op maat maken||Kan het niet.|Meten, passen, bijschaven.
+      b|Zien dat een muur niet recht is||Gelooft de tekening.|Je oog en je waterpas.
+  - id: schilder
+    naam: Schilder
+    sector: bouw
+    isco: 7131
+    ook: [schilder-decorateur, behanger, gevelschilder, stukadoor, pleisteraar, vloerder, tegelzetter]
+    taken: |
+      s||offerte
+      s||review
+      s||herinnering
+      s|Een tekst voor je website schrijven|webtekst
+      e|Een kleur tonen op een foto van de kamer||Kan met een app. Kleuren op een scherm kloppen nooit helemaal.|Een staal op de muur zetten.
+      b|Een oud plafond schilderen||Kan het niet.|Voorbereiden, plamuren, schuren.
+      b|Een klant helpen kiezen||Geeft de kleuren van het jaar.|Het licht in de kamer zien.
+  - id: metselaar
+    naam: Metselaar of bouwvakker
+    sector: bouw
+    isco: 7112
+    ook: [bouwvakker, bouwarbeider, aannemer, werfleider, bekister, ijzervlechter, kraanman, stratenmaker]
+    taken: |
+      s||offerte
+      s|De veiligheidsregels vertalen voor een collega|vertaling|Vertaalt vlot.|Laten nalezen door wie de taal spreekt. Een fout kan iemand kwetsen.
+      s|Een werfverslag maken|verslag
+      s|Een controlelijst voor de werf opstellen|checklist
+      e|Metselen met een machine||Er bestaan metselrobots, voor eenvoudige muren.|De hoeken, de aansluitingen, het vak.
+      b|Een gevel herstellen||Kan het niet.|Steen per steen.
+      b|Een werf veilig houden||Ziet niet wat er gebeurt.|Ingrijpen, ook als het haast heeft.
+  - id: vrachtwagenchauffeur
+    naam: Vrachtwagenchauffeur
+    sector: logistiek
+    isco: 8332
+    ook: [chauffeur, trucker, vrachtwagenbestuurder, internationaal chauffeur, camionchauffeur, vuilnisophaler]
+    taken: |
+      s|Een bericht aan een buitenlandse klant vertalen|vertaling
+      s|Een vrachtdocument in een tabel zetten|factuur
+      e||route
+      e|Rijden op de snelweg||Hulpsystemen houden afstand en rijstrook. In België blijft een bestuurder verantwoordelijk.|Opletten, altijd.
+      o|Achteruit inparkeren aan een krap laadperron||Proeven bestaan, vooral op afgesloten terreinen.|Je spiegels en je gevoel.
+      b|De lading vastzetten en nakijken||Kan het niet.|Jij vertrekt ermee.
+      b|Een probleem onderweg oplossen||Kan een nummer opzoeken.|Rustig blijven en regelen.
+  - id: buschauffeur
+    naam: Buschauffeur
+    sector: logistiek
+    isco: 8331
+    ook: [busbestuurder, trambestuurder, lijnbus, autocarchauffeur, treinbestuurder, schoolbus]
+    taken: |
+      s|Een reiziger in een andere taal antwoorden|vertaling
+      s|Een voorval helder melden|overdracht|Zet je notities op volgorde. Zonder namen van reizigers.|Schrijven wat je zag, niet wat je denkt.
+      e|De dienstregeling bijsturen||Kan met een systeem dat het verkeer volgt.|Weten waar het elke dag vastloopt.
+      e|Zelfrijdende shuttles||Er lopen proeven op vaste trajecten.|Ingrijpen, en het gewone verkeer aankunnen.
+      b|Rijden in druk stadsverkeer||In gewone lijndienst doet een mens dit.|Je ervaring.
+      b|Een reiziger kalmeren||Kan dit niet.|Je stem en je geduld.
+      b|Wachten op wie moeilijk stapt||Volgt het schema.|Zien dat er nog iemand komt.
+  - id: koerier
+    naam: Koerier of taxichauffeur
+    sector: logistiek
+    isco: 8322
+    ook: [pakjesbezorger, bezorger, taxichauffeur, postbode, fietskoerier, besteller, chauffeur bestelwagen]
+    taken: |
+      s|Een klant een bericht sturen in zijn taal|vertaling
+      s|Een klacht over een levering beantwoorden|klacht
+      e||route
+      e|Je planning laten bepalen door een app||Dat gebeurt al bij veel bedrijven. De app is dan je baas.|Vragen hoe ze beslist, en wat ze meet.|/vragen/werkgever-ai-beoordelen
+      o|Het juiste belletje vinden in een groot gebouw||Kent het gebouw niet.|Je geheugen voor deuren.
+      b|Een zwaar pak veilig afgeven||Kan het niet.|Je rug en je verstand.
+      b|Merken dat de brievenbus al dagen vol zit||Ziet het niet.|Even aanbellen.
+  - id: magazijnier
+    naam: Magazijnier
+    sector: logistiek
+    isco: 4321
+    ook: [magazijnmedewerker, stockbeheerder, voorraadbeheerder, logistiek medewerker, heftruckchauffeur, reachtruckchauffeur]
+    taken: |
+      n|Leverbonnen in een tabel zetten|factuur
+      n|Een formule zoeken om voorraad te tellen|formule
+      s|Een werkwijze uitschrijven voor een nieuwe collega|checklist
+      s|Een weekrooster maken|rooster
+      e|Voorraad voorspellen||Kan met een systeem dat de verkoop kent.|Weten dat er volgende week een feestdag is.
+      e|Rekken laten bedienen door een robot||Kan in grote, aangepaste magazijnen.|Ingrijpen als er iets vastzit.
+      b|Zien dat een lading slecht gestapeld is||Ziet het niet zonder camera.|Je oog, voor het valt.
+  - id: orderpicker
+    naam: Orderpicker of laad- en losser
+    sector: logistiek
+    isco: 9333
+    ook: [picker, inpakker, verpakker, lader, losser, havenarbeider, dokwerker, verhuizer]
+    taken: |
+      s|Instructies vertalen voor een collega|vertaling
+      s|Een voorval helder melden|overdracht|Zet je notities op volgorde.|Schrijven wat je zag.
+      e|De volgorde van je ronde bepalen|route|Vindt een korte ronde. In een magazijn doet het systeem dat.|Zeggen waar het in de praktijk niet klopt.
+      e|Dozen nemen en stapelen||Robots kunnen dit met gelijke dozen.|Alles wat zwaar, zacht, nat of vreemd van vorm is.
+      e|Je tempo laten meten||Dat gebeurt in sommige magazijnen.|Vragen wat ermee gebeurt. Je hebt rechten.|/vragen/werkgever-ai-beoordelen
+      b|Een container lossen waar alles verschoven is||Kan het niet.|Overleg, kracht en voorzichtigheid.
+      b|Een collega helpen||Kan het niet.|De ploeg.
+  - id: productiearbeider
+    naam: Productiearbeider
+    sector: logistiek
+    isco: 8160
+    ook: [arbeider, operator, fabrieksarbeider, machineoperator, procesoperator, lijnoperator, bandwerker, voedingsindustrie]
+    taken: |
+      s||overdracht
+      s|Een werkinstructie herschrijven|checklist|Maakt een korte lijst.|Nakijken tegen de veiligheidsregels.
+      s|Een instructie vertalen|vertaling
+      e|Fouten zien op de band||Kan met camera's die daarvoor ingesteld zijn.|De twijfelgevallen, en de fout die nieuw is.
+      e|Voorspellen wanneer een machine stukgaat||Kan met metingen op de machine.|Horen dat ze anders klinkt.
+      b|Een vastgelopen lijn weer op gang brengen||Kan stappen opzoeken.|Je kennis van net die machine.
+      b|De lijn stilleggen als het niet veilig is||Mag je daar niet op laten vertrouwen.|Durven stoppen.
+  - id: automecanicien
+    naam: Automecanicien
+    sector: logistiek
+    isco: 7231
+    ook: [mecanicien, garagist, automonteur, fietsenmaker, fietshersteller, carrossier, onderhoudstechnieker]
+    taken: |
+      s|Een herstelling uitleggen aan een klant|offerte
+      s||herinnering
+      s||review
+      s|Een storingscode opzoeken||Zoekt in een handleiding die je zelf geeft.|Nakijken in de gegevens van de fabrikant.
+      e|Een wagen laten uitlezen||Kan met een diagnosetoestel.|Begrijpen wat de code niet zegt.
+      o|Een geluid herkennen||Kan raden.|Je oor en een proefrit.
+      b|Remmen vervangen||Kan het niet.|Je handen. En jouw naam als het misgaat.
+  - id: tuinier
+    naam: Tuinier of groenarbeider
+    sector: logistiek
+    isco: 6113
+    ook: [tuinman, tuinaanlegger, groenarbeider, hovenier, groendienst, groenmedewerker, boomverzorger, bloemkweker]
+    taken: |
+      s||offerte
+      s|Een onderhoudskalender opstellen|checklist
+      s|Een bericht aan de buurt over snoeiwerk|bericht
+      e|Gazon maaien||Een maairobot kan dat, op een eenvoudig gazon.|De randen, de hellingen en de egels.
+      o|Een plantenziekte herkennen op een foto||Zit vaak goed, soms helemaal fout.|De plant, de bodem en het weer bekijken.
+      b|Een oude boom snoeien||Kan het niet.|Weten waar je zaagt, en veilig klimmen.
+      b|Een tuin aanleggen die over tien jaar nog klopt||Tekent iets moois voor vandaag.|Weten hoe planten groeien.
+  - id: landbouwer
+    naam: Landbouwer
+    sector: logistiek
+    isco: 6111
+    ook: [boer, boerin, akkerbouwer, groenteteler, fruitteler, veehouder, melkveehouder, tuinbouwer]
+    taken: |
+      s|Een subsidieregel uitleggen|reglement
+      n|Een formule zoeken voor je teeltplan|formule
+      s|Een tekst voor je hoevewinkel schrijven|webtekst
+      n|Leveringsbonnen in een tabel zetten|factuur
+      e|Bemesten of spuiten per plek||Kan met sensoren en een aangepaste machine.|Beslissen, en je eigen grond kennen.
+      e|Dieren opvolgen||Kan met sensoren en een melkrobot.|Zien dat een dier zich niet goed voelt.
+      o|Voorspellen wat de oogst opbrengt||Kent het weer van volgende maand ook niet.|Je ervaring, en een plan B.
+      b|Beslissen wat je zaait||Kan rekenen.|Het is jouw grond en jouw risico.
+  - id: kok
+    naam: Kok
+    sector: diensten
+    isco: 5120
+    ook: [chef-kok, keukenhulp, souschef, grootkeukenkok, keukenmedewerker, pizzabakker, traiteur, cateraar]
+    taken: |
+      n||recept
+      s|Een afsluitlijst voor de keuken maken|checklist
+      s|Een weekrooster maken|rooster
+      s|Een menukaart vertalen|vertaling|Vertaalt vlot.|Laten nalezen, want gerechten krijgen soms rare namen.
+      o|Een nieuw gerecht bedenken||Combineert wat al bestaat en proeft niet.|Proeven, aanpassen, opnieuw.
+      b|Koken in volle dienst||Kan het niet.|Tempo, warmte, samenwerken.
+      b|Instaan voor een gast met een allergie||Mag je daar nooit op laten vertrouwen.|Etiketten lezen en apart werken.
+  - id: kelner
+    naam: Kelner
+    sector: diensten
+    isco: 5131
+    ook: [ober, serveerster, zaalmedewerker, barman, barvrouw, horecamedewerker, barista, cafébaas]
+    taken: |
+      s|De kaart uitleggen in een andere taal|vertaling
+      s|Antwoorden op een slechte review|review
+      s|Een bericht over een feestmenu|webtekst
+      e|Bestellingen opnemen||Kan met een QR-code of tablet.|Raad geven, en zien wie nog dorst heeft.
+      e|Reservaties beheren||Kan met een reservatiesysteem.|Een plaatsje vinden als het vol is.
+      b|Een tafel een mooie avond geven||Kan dit niet.|Aandacht op het juiste moment.
+      b|Een gast die te veel dronk opvangen||Kan dit niet.|Kordaat en vriendelijk zijn.
+  - id: kapper
+    naam: Kapper
+    sector: diensten
+    isco: 5141
+    ook: [kapster, haarstylist, barbier, schoonheidsspecialist, schoonheidsspecialiste, nagelstylist, pedicure, masseur]
+    taken: |
+      s|Een bericht voor Instagram schrijven|webtekst
+      s||review
+      s|Een sms over een gemiste afspraak|herinnering|Schrijft een beleefd bericht.|Weten bij wie je mild bent.
+      e|Afspraken laten boeken||Kan met een boekingssysteem.|De vaste klant die toch nog binnenkan.
+      e|Een kapsel tonen op een foto||Kan met een app. Het echte haar doet iets anders.|Zeggen wat haalbaar is.
+      b|Knippen en kleuren||Kan het niet.|Je handen en je oog.
+      b|Luisteren||Kan praten.|Wat in de stoel gezegd wordt, blijft daar.
+  - id: schoonmaker
+    naam: Schoonmaker
+    sector: diensten
+    isco: 9112
+    ook: [poetsvrouw, poetsman, poetshulp, huishoudhulp, kuisvrouw, schoonmaakster, dienstencheques, kamermeisje, glazenwasser]
+    taken: |
+      s|Een poetsplan opstellen|checklist
+      s|Een bericht aan een klant vertalen|vertaling
+      s|Een weekplanning maken|rooster
+      e|Grote vloeren poetsen||Een poetsrobot kan dat, in lege en vlakke ruimtes.|De trappen, de hoeken en de tafels.
+      o|Weten welk product op welk materiaal mag||Zit vaak goed, maar kan gevaarlijke mengsels missen.|Het etiket lezen. Meng nooit producten.
+      b|Een badkamer grondig poetsen||Kan het niet.|Je handen en je oog voor detail.
+      b|Vertrouwen krijgen in iemands huis||Kan dit niet.|De sleutel krijg je niet zomaar.
+  - id: concierge
+    naam: Conciërge of klusjesman
+    sector: diensten
+    isco: 5153
+    ook: [concierge, klusjesman, huisbewaarder, zaalwachter, onderhoudsmedewerker, facility medewerker, technisch medewerker]
+    taken: |
+      s|Een onderhoudslijst maken|checklist
+      s|Een bericht aan de bewoners schrijven|bericht
+      s|Een handleiding doorzoeken||Zoekt in een tekst die je zelf geeft.|Nakijken in de handleiding.
+      s|Een defect helder melden aan de hersteller|overdracht|Zet je notities op volgorde.|Een foto en de juiste plaats meegeven.
+      e|Verwarming en licht regelen||Kan met een gebouwsysteem.|Weten dat de zaal vanavond toch gebruikt wordt.
+      b|Een kraan herstellen||Kan het niet.|Je gereedschap.
+      b|Het gezicht van het gebouw zijn||Kan dit niet.|Iedereen kent je.
+  - id: bewakingsagent
+    naam: Bewakingsagent
+    sector: diensten
+    isco: 5414
+    ook: [security, beveiligingsagent, winkeldetective, bewaker, portier, parkeerwachter]
+    taken: |
+      s|Een voorval helder verslaan|overdracht|Zet je notities op volgorde. Zonder namen.|Schrijven wat je zag, niet wat je denkt.
+      s|Bezoekers in een andere taal helpen|vertaling
+      s|Een wachtrooster maken|rooster
+      e|Camera's in het oog houden|@wet|Kan met software die beweging meldt. Voor herkenning van mensen gelden strenge regels.|Beoordelen wat er echt gebeurt.|/ai-act
+      b|Een ronde lopen||Een drone of robot kan rondkijken, op vlak terrein.|Ruiken, horen, een deur voelen.
+      b|Een ruzie kalmeren||Kan dit niet.|Je houding en je woorden.
+  - id: teamleider
+    naam: Teamleider of projectleider
+    sector: leiding
+    isco: 1219
+    ook: [manager, leidinggevende, ploegbaas, projectmanager, afdelingshoofd, diensthoofd, directeur, coördinator, teamcoach, supervisor]
+    taken: |
+      s||verslag
+      s|Een moeilijk gesprek voorbereiden|gesprek
+      s|Een rooster maken|rooster
+      s|Cijfers uitleggen aan je team|cijfers
+      s|Een lang rapport samenvatten voor een beslissing|samenvatting
+      e|Opvolgen wie waarmee bezig is||Kan met een programma voor taken. Mensen meten met AI vraagt strenge regels.|Vragen hoe het gaat.|/vragen/werkgever-ai-beoordelen
+      o|Inschatten of een project echt op schema zit||Gelooft wat in het verslag staat.|Horen wat er niet gezegd wordt.
+      b|Beslissen en het uitleggen||Kan voor- en nadelen opsommen.|Jij staat ervoor in.

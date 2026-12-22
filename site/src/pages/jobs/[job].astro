@@ -2,6 +2,7 @@
 // Eén job met zijn taakkaarten (bouwplan B12).
 import Basis from "../../layouts/Basis.astro";
 import { alleJobs, type Job } from "../../lib/jobs";
+import { BIJ_JOBPAGINA } from "../../lib/mijnjob";
 import { datumLeesbaar } from "../../lib/edities";
 
 export function getStaticPaths() {
@@ -27,6 +28,8 @@ const { j } = Astro.props as { j: Job };
       <h1 style="margin-top:0">{j.titel}</h1>
       <p class="lead">{j.wie}</p>
       <Fragment set:html={j.html} />
+
+      {BIJ_JOBPAGINA[j.slug] && <p><a href={`/mijn-job/${BIJ_JOBPAGINA[j.slug]}`}>Wat doet AI met deze job? Bekijk de taken in vijf zones</a></p>}
 
       <h2>Taakkaarten</h2>
       <ol class="taaklijst">

@@ -1,0 +1,42 @@
+---
+// De proeven achter "Wat doet AI met mijn job?" (bouwplan B28), met invoer en uitvoer.
+import Basis from "../../layouts/Basis.astro";
+import { proeven, JOBS, NAGEKEKEN } from "../../lib/mijnjob";
+import { datumLeesbaar } from "../../lib/edities";
+const { model, lijst } = proeven();
+const aantal = (id: string) => JOBS.filter((j) => j.taken.some((t) => t.link === `/mijn-job/proeven#${id}`)).length;
+---
+
+<Basis titel="Proeven: wat kan AI bij een gewone taak?" beschrijving={`${lijst.length} taken die in veel jobs voorkomen, uitgevoerd met verzonnen gegevens. Met de opdracht, wat erin ging, wat eruit kwam en wat er misliep.`} bron="content/mijn-job/proeven.yaml">
+  <section class="rij sectie">
+    <div class="kantlijn">
+      <p class="kantlijn-kop"><a href="/mijn-job">Wat doet AI met mijn job?</a></p>
+      <p>{lijst.length} proeven<br />{datumLeesbaar(NAGEKEKEN)}<br />Licentie: CC BY 4.0</p>
+    </div>
+    <div class="proza">
+      <h1 style="margin-top:0">Proeven</h1>
+      <p class="lead">Taken die in veel jobs voorkomen, één keer uitgevoerd met verzonnen gegevens.</p>
+      <p>
+        <strong>Wat dit niet is.</strong> Elke proef is één keer uitgevoerd, in één model: {model}. Hetzelfde model bedacht ook de
+        voorbeelden, dus die zijn wellicht makkelijker dan jouw werk. Berekeningen en code keken we na met een script. Ze zijn nog niet
+        herhaald in de gratis versies van ChatGPT, Gemini of Copilot, en niet getest door mensen die de job doen.
+      </p>
+      <ul>{lijst.map((p) => <li><a href={`#${p.id}`}>{p.titel}</a></li>)}</ul>
+      {lijst.map((p) => (
+        <section id={p.id}>
+          <h2>{p.titel}</h2>
+          <p class="meta">{p.uitslag === "klopt" ? "Klopte na nakijken" : "Een mens moest nog iets kiezen of verbeteren"} · gebruikt bij {aantal(p.id)} jobs</p>
+          <p><strong>Opdracht:</strong> {p.opdracht}</p>
+          <p><strong>Wat erin ging</strong></p>
+          <pre class="proef">{p.invoer}</pre>
+          <p><strong>Wat eruit kwam</strong></p>
+          <pre class="proef">{p.uitvoer}</pre>
+          <p><strong>Nagekeken:</strong> {p.nagekeken}</p>
+          <p><strong>Wat werkte:</strong> {p.werkte}</p>
+          <p><strong>Wat niet:</strong> {p.niet} {p.link && <a href={p.link.url} rel="noopener">{p.link.naam}</a>}</p>
+        </section>
+      ))}
+    </div>
+  </section>
+</Basis>
+<style>.proef{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.9rem;padding:.8rem;border:1px solid var(--lijn,#d3d5cd)}</style>

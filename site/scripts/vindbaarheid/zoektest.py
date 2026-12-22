@@ -3,7 +3,7 @@ from playwright.async_api import async_playwright
 TESTS=[("ledenlijst",["plakcheck","persoonsgegevens-in-chatbot"]),("eindtermen",["zesde-leerjaar"]),("GDPR",["werkgegevens-in-chatgpt","plakcheck","persoonsgegevens"]),
 ("artikel 4",["artikel-4"]),("deepfake",["nepvideo","is-dit-echt","nepnaaktbeeld"]),("nepnaaktbeeld",["nepnaaktbeeld"]),("nagemaakte stem",["stem-van-familielid"]),
 ("raadsleden",["briefing-raadsleden","raadsleden","tien-vragen"]),("AI Act",["ai-act"]),("phishing",["phishing"]),("afspraken school",["ai-afspraken-op-school"]),
-("ouderavond",["ai-thuis"]),("mijn job",["wat-doet-ai-met-je-job","neemt-ai-mijn-job-over","/jobs"]),("Copilot",["bijsluiters","plakcheck","werkgegevens"]),("loopbaancheque",["wat-doet-ai-met-je-job"]),
+("ouderavond",["ai-thuis"]),("kapper",["mijn-job/kapper"]),("boekhouder",["mijn-job/boekhouder"]),("wat doet AI met mijn job",["/mijn-job"]),("mijn job",["/mijn-job","wat-doet-ai-met-je-job","neemt-ai-mijn-job-over","/jobs"]),("Copilot",["bijsluiters","plakcheck","werkgegevens"]),("loopbaancheque",["wat-doet-ai-met-je-job"]),
 ("cyberveiligheid",["cyberveilig","cyberveiligheid","veilig-digitaal-werken"]),("valse factuur",["nieuw-rekeningnummer","oplichting-gericht-op-je-zaak","verdachte-factuur"]),("prompt schrijven",["goede-prompt"]),
 ("niveau",["niveaucheck"]),("barometer",["barometer"]),("les volgen",["waar-les-volgen","wegwijzer"]),("lespakket",["materiaal"])]
 async def main():

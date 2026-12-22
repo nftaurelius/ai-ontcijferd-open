@@ -11,7 +11,7 @@ export const MENU = [
   { href: "/vragen", tekst: "Vragen", kort: "met een antwoord", uitleg: "Mag ik dit in een chatbot plakken? Is die video echt? Echte vragen met een kort, nagekeken antwoord en wat je doet.", ook: [] as string[] },
   { href: "/volgen", tekst: "Volgen", kort: "nieuws en dagbrief", uitleg: "Wat gebeurt er? De Stand van AI, de dagbrief, dossiers en praktijkvoorbeelden.", ook: ["/edities", "/plus", "/wat-kan-ai", "/barometer", "/profielen", "/gemeenten-en-ai", "/digitale-transformatie", "/terugblik"] },
   { href: "/leren", tekst: "Leren", kort: "uitleg, AI Act, cursus", uitleg: "Hoe werkt het? Begin hier, het AI Act-kompas, de cursus en de jargonfilter.", ook: ["/begin-hier", "/niveaucheck", "/leerpad", "/ai-act", "/jargon", "/naslag", "/wegwijzer", "/cursus"] },
-  { href: "/doen", tekst: "Doen", kort: "tools en fiches", uitleg: "Wat kan ik ermee? De Plakcheck, de afsprakenkaart, bijsluiters van AI-tools, AI per job, prompts en fiches.", ook: ["/plakcheck", "/afsprakenkaart", "/organisatiescan", "/bijsluiters", "/werkwijzen", "/jobs", "/fiches", "/gratis"] },
+  { href: "/doen", tekst: "Doen", kort: "tools en fiches", uitleg: "Wat kan ik ermee? De Plakcheck, de afsprakenkaart, bijsluiters van AI-tools, AI per job, prompts en fiches.", ook: ["/plakcheck", "/afsprakenkaart", "/organisatiescan", "/mijn-job", "/bijsluiters", "/werkwijzen", "/jobs", "/fiches", "/gratis"] },
   { href: "/lesgeven", tekst: "Lesgeven", kort: "zelf een sessie geven", uitleg: "Hoe geef ik het door? Open lespakketten om zelf een sessie te geven, en alles om over te nemen.", ook: ["/materiaal", "/overnemen"] },
   { href: "/onderzoek", tekst: "Onderzoek", kort: "cijfers en metingen", uitleg: "Wat meten we zelf? Het voorspellingsregister, de bevragingen en de AI-barometer, met methode, open data en citeerregel.", ook: ["/voorspellingen", "/bevraging"] },
   { href: "/voor", tekst: "Voor wie?", kort: "per doelgroep", uitleg: "Kies wie je bent: onderwijs, werk, gemeente en OCMW, zelfstandige, bibliotheek of burger.", ook: [] as string[] },
@@ -63,6 +63,7 @@ export const INGANGEN: Record<string, { titel: string; vraag: string; lead: stri
       { href: "/afsprakenkaart", tekst: "Afspraken op één A4 (Afsprakenkaart)", uitleg: "Eén pagina met jullie afspraken over AI, voor de klas, het werk, de gemeente, de vereniging of thuis." },
       { href: "/organisatiescan", tekst: "Waar staan wij met AI? (Organisatiescan)", uitleg: "Waar staat je organisatie met AI? Vijftien vragen, per onderdeel een fase en een volgende stap." },
       { href: "/bijsluiters", tekst: "Bijsluiters van AI-tools", uitleg: "Wat ChatGPT, Claude, Gemini, Copilot en Mistral met je invoer doen, en wat ze kosten." },
+      { href: "/mijn-job", tekst: "Wat doet AI met mijn job?", uitleg: "Zoek je job en zie je taken in vijf zones, van \"Nu al\" tot \"Blijft van ons\". Zonder percentage." },
       { href: "/jobs", tekst: "AI per job", uitleg: "Taakkaarten voor je job: wat AI wel en niet kan bij een concrete taak, met een prompt en wat je er nooit in zet." },
       { href: "/werkwijzen", tekst: "Werkwijzen", uitleg: "Prompts, skills en agents om AI verstandig te gebruiken, met wat je zelf nakijkt." },
       { href: "/fiches", tekst: "Fiches", uitleg: "Praktische checklists om af te drukken." },
@@ -134,7 +135,7 @@ export const START_PER_DOELGROEP: Record<string, Tegelblok[]> = {
     {
       kop: "Als werknemer",
       tegels: [
-        { href: "/plus/dossiers/2026-12-07-wat-doet-ai-met-je-job", tekst: "Wat doet AI met mijn job?", uitleg: "Kijk naar je taken, niet naar je functietitel. Met wat je nu kunt doen." },
+        { href: "/mijn-job", tekst: "Wat doet AI met mijn job?", uitleg: "Zoek je job en zie je taken in vijf zones. Met wat je nu kunt doen." },
         { href: "/jobs", tekst: "AI per job", uitleg: "Taakkaarten: wat AI wel en niet kan bij een concrete taak, met een prompt." },
         { href: "/vragen/wat-leer-ik-best-bij", tekst: "Wat leer ik best bij?", uitleg: "Welke vaardigheden blijven tellen, en waar je gratis begint." },
         { href: "/vragen/werkgegevens-in-chatgpt", tekst: "Mag ik werkgegevens in ChatGPT plakken?", uitleg: "Wat wel en niet mag, en wat je eerst aan je werkgever vraagt." },

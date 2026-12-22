@@ -8,6 +8,8 @@ doelgroepen:
 dwarsvraag: 8
 niveau: N0
 verder:
+- tekst: 'Tool: zoek je job en zie je taken in vijf zones'
+  href: /mijn-job
 - tekst: 'Dossier: Wat doet AI met je job?'
   href: /plus/dossiers/2026-12-07-wat-doet-ai-met-je-job
 - tekst: 'AI per job: taakkaarten'
@@ -19,8 +21,8 @@ verder:
 bronnen:
 - naam: 'VRT NWS: Jongeren dreigen eerste slachtoffers van AI op de werkvloer te worden (Hoge Raad voor de Werkgelegenheid, 11 februari 2026)'
   url: https://www.vrt.be/vrtnws/nl/2026/02/11/jongeren-dreigen-eerste-slachtoffers-van-ai-op-werkvloer-te-word/
-nagekeken: '2026-12-17'
-versie: '1.1'
+nagekeken: '2026-12-22'
+versie: '1.2'
 status: gecontroleerd
 getest: Antwoord nagekeken door de redactie; nog geen feedback van gebruikers.
 ---

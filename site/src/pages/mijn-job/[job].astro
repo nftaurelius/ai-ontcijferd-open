@@ -1,0 +1,60 @@
+---
+// Eén job uit "Wat doet AI met mijn job?" als gewone pagina: de taken in de vijf zones (bouwplan B28).
+import Basis from "../../layouts/Basis.astro";
+import { JOBS, FEIT, BEWIJS, NAGEKEKEN, VERSIE, sectorVan, perZone, linkTekst, type MijnJob } from "../../lib/mijnjob";
+import { datumLeesbaar } from "../../lib/edities";
+
+export function getStaticPaths() {
+  return JOBS.map((j) => ({ params: { job: j.id }, props: { j } }));
+}
+const { j } = Astro.props as { j: MijnJob };
+const s = sectorVan(j);
+const buren = JOBS.filter((x) => x.sector === j.sector && x.id !== j.id);
+---
+
+<Basis titel={`Wat doet AI met mijn job? ${j.naam}`} beschrijving={`${j.naam}: ${j.taken.length} taken in vijf zones, van "Nu al" tot "Blijft van ons". Met wat AI doet, wat jij doet en wat je kunt leren. Zonder percentage.`} bron="content/mijn-job/jobs.yaml">
+  <article class="rij sectie">
+    <div class="kantlijn">
+      <p class="kantlijn-kop"><a href="/mijn-job">Wat doet AI met mijn job?</a></p>
+      <p>{s.naam}<br />{j.taken.length} taken<br />Nagekeken op {datumLeesbaar(NAGEKEKEN)}<br />Versie {VERSIE}<br />Licentie: CC BY 4.0</p>
+    </div>
+    <div class="proza">
+      <p class="meta" style="margin-top:0"><a href="/mijn-job">Wat doet AI met mijn job?</a></p>
+      <h1 style="margin-top:0">{j.naam}</h1>
+      <p class="lead">Taken die vaak in deze job voorkomen, in vijf zones. Jouw job is anders: in de tool verschuif je taken zelf.</p>
+      <p><a class="knop" href={`/mijn-job#j=${j.id}`}>Pas aan voor jouw job</a></p>
+      {perZone(j).map((z) => (
+        <>
+          <h2>{z.naam}</h2>
+          <p class="meta">{z.uitleg}</p>
+          <ul class="jobtaken" data-pagefind-weight="0.5">
+            {z.taken.map((t) => (
+              <li>
+                <strong>{t.taak}</strong><br />
+                AI: {t.ai}<br />
+                Jij: {t.jij}<br />
+                <span class="meta">{BEWIJS[t.bewijs]}{t.link && <> · <a href={t.link}>{linkTekst(t.link)}</a></>}</span>
+              </li>
+            ))}
+          </ul>
+        </>
+      ))}
+      <h2>Wat is er gemeten?</h2>
+      {j.groep === "hoog"
+        ? <p>{FEIT.starters.starter} Bij ervaren werknemers in dezelfde beroepen zien ze dat niet. {FEIT.starters.grens} <a href={FEIT.starters.bron} rel="noopener">{FEIT.starters.naam}</a></p>
+        : <p>{FEIT.starters.laag}</p>}
+      <p>{j.ilo} <a href={FEIT.ilo.bron} rel="noopener">{FEIT.ilo.naam}</a>. {FEIT.ilo.grens}</p>
+      <h2>Wat kun je doen?</h2>
+      <ol>{s.leer.map((x) => <li>{x}</li>)}</ol>
+      <ul>
+        {s.verder.map(([t, h]) => <li><a href={h}>{t}</a></li>)}
+        <li><a href="/wegwijzer?voor=werk">Loopbaanbegeleiding en opleiding in Vlaanderen</a></li>
+      </ul>
+      <h2>Wat we niet weten</h2>
+      <p>Hoe snel dit gaat, wat jouw werkgever beslist en of er minder mensen nodig zijn. Niemand kan je zeggen of jouw job blijft. Wij ook niet.</p>
+      <p class="meta" data-pagefind-weight="2">Ook gezocht als: {j.ook.join(", ")}.</p>
+      <p class="meta">In dezelfde sector: {buren.map((b, i) => <>{i > 0 && " · "}<a href={`/mijn-job/${b.id}`}>{b.naam}</a></>)}</p>
+    </div>
+  </article>
+</Basis>
+<style>.jobtaken{list-style:none;padding:0}.jobtaken li{border-top:1px solid var(--lijn,#d3d5cd);padding:.7rem 0;margin:0}</style>

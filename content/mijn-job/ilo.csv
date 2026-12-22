@@ -1,0 +1,63 @@
+isco,beroep,gemiddelde_2025,spreiding_2025,groep
+1219,Business Services and Administration Managers Not Elsewhere Classified,0.42,0.1,Exposed: Gradient 2
+2141,Industrial and Production Engineers,0.37,0.07,Minimal Exposure
+2161,Building Architects,0.37,0.08,Minimal Exposure
+2166,Graphic and Multimedia Designers,0.49,0.09,Exposed: Gradient 2
+2211,Generalist Medical Practitioners,0.29,0.1,Not Exposed
+2221,Nursing Professionals,0.25,0.13,Not Exposed
+2262,Pharmacists,0.33,0.09,Minimal Exposure
+2320,Vocational Education Teachers,0.35,0.12,Minimal Exposure
+2330,Secondary Education Teachers,0.3,0.07,Not Exposed
+2341,Primary School Teachers,0.26,0.09,Not Exposed
+2342,Early Childhood Educators,0.21,0.05,Not Exposed
+2411,Accountants,0.51,0.08,Exposed: Gradient 3
+2423,Personnel and Careers Professionals,0.45,0.07,Exposed: Gradient 2
+2431,Advertising and Marketing Professionals,0.55,0.09,Exposed: Gradient 3
+2432,Public Relations Professionals,0.43,0.09,Exposed: Gradient 2
+2511,Systems Analysts,0.49,0.05,Exposed: Gradient 2
+2512,Software Developers,0.53,0.07,Exposed: Gradient 3
+2611,Lawyers,0.36,0.09,Minimal Exposure
+2622,Librarians and Related Information Professionals,0.55,0.04,Exposed: Gradient 3
+2634,Psychologists,0.39,0.14,Exposed: Gradient 1
+2635,Social Work and Counselling Professionals,0.28,0.1,Not Exposed
+2642,Journalists,0.54,0.1,Exposed: Gradient 3
+2643,"Translators, Interpreters and Other Linguists",0.59,0.11,Exposed: Gradient 3
+3321,Insurance Representatives,0.53,0.12,Exposed: Gradient 3
+3322,Commercial Sales Representatives,0.49,0.08,Exposed: Gradient 2
+3334,Real Estate Agents and Property Managers,0.35,0.09,Minimal Exposure
+3343,Administrative and Executive Secretaries,0.54,0.14,Exposed: Gradient 3
+3512,Information and Communications Technology User Support Technicians,0.47,0.19,Exposed: Gradient 2
+4110,General Office Clerks,0.6,0.1,Exposed: Gradient 4
+4222,Contact Centre Information Clerks,0.58,0.06,Exposed: Gradient 3
+4226,Receptionists (general),0.57,0.17,Exposed: Gradient 3
+4229,Client Information Workers Not Elsewhere Classified,0.42,0.13,Exposed: Gradient 2
+4311,Accounting and Bookkeeping Clerks,0.64,0.07,Exposed: Gradient 4
+4313,Payroll Clerks,0.61,0.08,Exposed: Gradient 4
+4321,Stock Clerks,0.37,0.06,Minimal Exposure
+5120,Cooks,0.18,0.06,Not Exposed
+5131,Waiters,0.28,0.16,Minimal Exposure
+5141,Hairdressers,0.17,0.18,Not Exposed
+5153,Building Caretakers,0.27,0.16,Minimal Exposure
+5221,Shopkeepers,0.43,0.1,Exposed: Gradient 2
+5223,Shop Sales Assistants,0.38,0.16,Exposed: Gradient 1
+5230,Cashiers and Ticket Clerks,0.39,0.14,Exposed: Gradient 1
+5311,Child Care Workers,0.19,0.09,Not Exposed
+5321,Health Care Assistants,0.14,0.06,Not Exposed
+5322,Home-based Personal Care Workers,0.25,0.18,Minimal Exposure
+5411,Fire Fighters,0.18,0.1,Not Exposed
+5412,Police Officers,0.14,0.03,Not Exposed
+5414,Security Guards,0.2,0.09,Not Exposed
+6111,Field Crop and Vegetable Growers,0.18,0.12,Not Exposed
+6113,"Gardeners, Horticultural and Nursery Growers",0.18,0.11,Not Exposed
+7112,Bricklayers and Related Workers,0.09,0.01,Not Exposed
+7115,Carpenters and Joiners,0.13,0.02,Not Exposed
+7126,Plumbers and Pipe Fitters,0.18,0.1,Not Exposed
+7131,Painters and Related Workers,0.13,0.04,Not Exposed
+7231,Motor Vehicle Mechanics and Repairers,0.18,0.04,Not Exposed
+7411,Building and Related Electricians,0.19,0.06,Not Exposed
+8160,Food and Related Products Machine Operators,0.15,0.03,Not Exposed
+8322,"Car, Taxi and Van Drivers",0.28,0.23,Exposed: Gradient 1
+8331,Bus and Tram Drivers,0.18,0.06,Not Exposed
+8332,Heavy Truck and Lorry Drivers,0.24,0.22,Minimal Exposure
+9112,"Cleaners and Helpers in Offices, Hotels and Other Establishments",0.12,0.02,Not Exposed
+9333,Freight Handlers,0.14,0.03,Not Exposed

@@ -1,0 +1,250 @@
+# Proeven voor "Wat doet AI met mijn job?" (B28). Elke proef is een taak die in veel jobs voorkomt.
+# Alles is verzonnen: namen, bedragen, bedrijven. Invoer en uitvoer staan er zoals ze waren.
+# uitslag: "klopt" (na nakijken bruikbaar zonder herschrijven) of "werk" (een mens moest iets kiezen of verbeteren).
+# Alleen een proef met uitslag "klopt" kan een taak in de zone "Nu al" zetten.
+datum: 2026-12-22
+model: "Claude (Opus 5.6)"
+proeven:
+  - id: factuur
+    titel: Gegevens uit facturen in een tabel zetten
+    uitslag: klopt
+    opdracht: "Zet deze facturen in een tabel met leverancier, nummer, datum, bedrag zonder btw, btw en totaal. Vul niets in wat er niet staat. Reken elk totaal na en meld wat niet klopt."
+    invoer: |
+      1) Drukkerij De Linde, factuur 2026-118, 4/11/2026. Netto 240,00. Btw 21% 50,40. Te betalen 290,40
+      2) SCHOONMAAK PEETERS BV / Fact. nr. F-0093 / 12 nov 2026 / 1.150,00 + btw 241,50 = 1.391,50 euro
+      3) Bakkerij 't Hoekje, 15-11-26, broodjes vergadering, 63,60 incl. 6% btw
+      4) Kantoor Maes nr 77/26 dd. 20/11/2026: excl. 85,00, btw 21% 17,85, totaal 120,85
+    uitvoer: |
+      De Linde · 2026-118 · 4/11/2026 · 240,00 · 50,40 · 290,40
+      Schoonmaak Peeters · F-0093 · 12/11/2026 · 1.150,00 · 241,50 · 1.391,50
+      Bakkerij 't Hoekje · geen nummer vermeld · 15/11/2026 · 60,00 (berekend) · 3,60 (berekend) · 63,60
+      Kantoor Maes · 77/26 · 20/11/2026 · 85,00 · 17,85 · 120,85
+      Klopt niet: bij Kantoor Maes is 85,00 + 17,85 gelijk aan 102,85, niet 120,85. Vraag een verbeterde factuur.
+      Bij de bakkerij staat geen factuurnummer.
+    nagekeken: Alle bedragen nagerekend met een script. Getypte tekst, geen scans of foto's.
+    werkte: De omgedraaide cijfers in het laatste totaal kwamen boven, omdat de opdracht vroeg om na te rekenen.
+    niet: Of de factuur echt is en of de levering klopt, blijkt niet uit de tekst.
+  - id: verslag
+    titel: Een verslag maken van losse notities
+    uitslag: werk
+    opdracht: "Maak een verslag van deze notities: beslissingen, acties met naam en datum, open punten. Verzin niets en zet onduidelijke dingen apart."
+    invoer: |
+      teamoverleg di. Aanwezig Nora, Wim, Fatma. Nieuwe openingsuren: Wim voor, Nora twijfelt, proberen vanaf 1 feb.
+      Printer stuk, Fatma belt. Opendeurdag 14 of 21 maart?? Budget 400. Wim maakt affiche tegen vrijdag. Volgende keer 13/1.
+    uitvoer: |
+      Beslist: de nieuwe openingsuren worden uitgeprobeerd vanaf 1 februari.
+      Acties: Fatma belt over de printer (geen datum genoteerd). Wim maakt de affiche tegen vrijdag.
+      Open: de opendeurdag is op 14 of 21 maart. Budget 400 euro: voor de opendeurdag?
+      Volgend overleg: 13 januari.
+      Onduidelijk: Nora twijfelde over de openingsuren. Is iedereen akkoord met een proef?
+    nagekeken: Elke zin vergeleken met de notities.
+    werkte: Beslissingen en open punten staan uit elkaar. Het budget werd niet stilletjes aan de opendeurdag gekoppeld.
+    niet: '"Proberen vanaf 1 feb" werd een beslissing. Of dat zo was, weet alleen wie erbij zat.'
+  - id: formule
+    titel: Een formule voor een rekenblad laten maken
+    uitslag: klopt
+    opdracht: "In kolom A staan namen, in B de maand (getal), in C gewerkte uren. Geef een formule voor het totaal aantal uren van de naam in E2 in maand F2, en een die telt hoeveel regels van die naam meer dan 8 uur tellen. Nederlandse Excel."
+    invoer: |
+      Rijen 2 tot 9: Nora 11 7,5 · Wim 11 8 · Nora 11 9 · Nora 12 8,5 · Fatma 11 6 · Wim 12 9 · Nora 11 8 · Fatma 12 8,5. E2 = Nora, F2 = 11
+    uitvoer: |
+      Uren: =SOMMEN.ALS(C2:C9;A2:A9;E2;B2:B9;F2)
+      Meer dan 8 uur: =AANTALLEN.ALS(A2:A9;E2;C2:C9;">8")
+      Werkt je Excel in het Engels, gebruik dan SUMIFS en COUNTIFS, met komma's in plaats van puntkomma's.
+    nagekeken: De Engelse vorm uitgevoerd in LibreOffice. Uitkomst 24,5 uur en 2 regels, gelijk aan de telling met de hand.
+    werkte: Beide formules waren meteen juist.
+    niet: '"Meer dan 8" en "8 of meer" geven een ander antwoord. De formule doet wat je vraagt, niet wat je bedoelt.'
+  - id: verrichtingen
+    titel: Bankverrichtingen indelen per rubriek
+    uitslag: werk
+    opdracht: "Deel deze verrichtingen in bij huur, energie, telecom, kantoor, verplaatsing, ontvangsten of 'vraag het na'. Tel op per rubriek."
+    invoer: |
+      -950,00 Immo Vos dec · -128,40 Stroomplus · -45,00 Telkom voorschot · +1.210,00 fact 88 Claes · -32,95 Papier&Co · -61,20 Tankstation E40
+      -250,00 J. Claes · -18,50 NMBS · -89,00 Telkom toestel · +300,00 storting
+    uitvoer: |
+      Huur 950,00 · Energie 128,40 · Telecom 134,00 · Kantoor 32,95 · Verplaatsing 79,70 · Ontvangsten 1.210,00
+      Vraag het na: -250,00 J. Claes (terugbetaling aan een klant, of privé?) en +300,00 storting (wie stortte, en waarvoor?)
+    nagekeken: Optellingen nagerekend met een script. Som van alles is gelijk aan het saldo van de lijst.
+    werkte: De twee twijfelgevallen bleven apart.
+    niet: Het toestel van 89 euro staat bij telecom. Een boekhouder kan dat anders boeken. Tanken kan deels privé zijn.
+  - id: rooster
+    titel: Een weekrooster maken met regels
+    uitslag: werk
+    opdracht: "Maak een rooster van maandag tot zaterdag. Elke dag twee mensen, op zaterdag drie. Iedereen werkt minstens twee en hoogstens vier dagen."
+    invoer: |
+      An kan niet op woensdag. Bram kan alleen donderdag, vrijdag en zaterdag. Chloé werkt hoogstens drie dagen.
+      Dirk kan niet op zaterdag. Els kan niet op maandag en dinsdag. Bram en Els staan nooit samen.
+    uitvoer: |
+      Ma An, Dirk · Di Chloé, Dirk · Wo Dirk, Els · Do An, Bram · Vr Bram, Dirk · Za An, Chloé, Els
+      An 3 dagen, Bram 2, Chloé 2, Dirk 4, Els 2
+    nagekeken: Alle regels gecontroleerd met een script. Het rooster klopt.
+    werkte: Voor vijf mensen en zes regels lukte het van de eerste keer.
+    niet: Dirk werkt dubbel zoveel als drie collega's. Dat mag volgens de regels, maar is het eerlijk? Met meer mensen en regels gaat dit vaker fout, en is een roosterprogramma beter.
+  - id: vacature
+    titel: Een vacature schrijven
+    uitslag: werk
+    opdracht: "Schrijf een vacature van hoogstens 90 woorden. Gewone taal, geen clichés. Vraag niets wat niet in mijn gegevens staat."
+    invoer: |
+      magazijnier, 38 u, Aalst, ploegen 6-14 en 14-22, heftruckattest of bereid te halen, loon volgens sector, starten in februari, contact Lies
+    uitvoer: |
+      Magazijnier in Aalst (38 uur)
+      Je neemt goederen aan, zet ze op hun plaats en maakt bestellingen klaar. Je werkt in twee ploegen: van 6 tot 14 uur of van 14 tot 22 uur.
+      Je hebt een heftruckattest, of je wilt het halen. Je loon volgt de sector. Je start in februari.
+      Interesse? Neem contact op met Lies.
+    nagekeken: Woorden geteld (onder 90) en elke eis vergeleken met de gegevens.
+    werkte: Geen verzonnen eisen of voordelen.
+    niet: De taken in de eerste zin stonden niet in de gegevens. Ze zijn aannemelijk, maar verzonnen. Het loon blijft vaag en het contact van Lies ontbreekt.
+  - id: vertaling
+    titel: Een zakelijke mail vertalen
+    uitslag: werk
+    opdracht: "Vertaal naar het Frans, beleefd en zakelijk. Meld woorden waar je twijfelt."
+    invoer: |
+      Beste, de levering van woensdag is geschrapt. We leveren nu vrijdag voor de middag. Kan er iemand aftekenen? De bon zit in de doos. Alvast bedankt.
+    uitvoer: |
+      Bonjour, la livraison prévue mercredi est annulée. Nous livrerons vendredi avant midi. Quelqu'un pourra-t-il signer pour réception ? Le bon de livraison se trouve dans le carton. Merci d'avance.
+      Twijfel: "voor de middag" is hier "vóór 12 uur". Bedoelde je "in de voormiddag", dan is "dans la matinée" beter.
+      "Bon" vertaalde ik als leveringsbon.
+    nagekeken: Nagelezen door de redactie, niet door een moedertaalspreker.
+    werkte: De tekst is bruikbaar en de twijfel staat erbij.
+    niet: Wat de schrijver bedoelde met "voor de middag" kan de vertaler niet weten. Voor een contract is dit niet genoeg.
+  - id: code
+    titel: Een kleine functie programmeren
+    uitslag: werk
+    opdracht: "Schrijf een Python-functie die nagaat of een Belgische gestructureerde mededeling geldig is. De laatste twee cijfers zijn de rest van de eerste tien gedeeld door 97; is die rest 0, dan 97."
+    invoer: |
+      Voorbeelden: +++090/9337/55493+++ is geldig, +++090/9337/55494+++ niet
+    uitvoer: |
+      import re
+      def geldig(tekst):
+          cijfers = re.sub(r"\D", "", tekst)
+          if len(cijfers) != 12:
+              return False
+          return int(cijfers[10:]) == (int(cijfers[:10]) % 97 or 97)
+    nagekeken: Uitgevoerd met vijf testgevallen, ook rest 0 en een te kort nummer. Alle vijf juist.
+    werkte: Kort en juist volgens de opdracht.
+    niet: De functie keurt ook "abc090def9337ghi55493" goed, want ze gooit alle letters weg. Dat zag pas wie verder testte dan de opdracht.
+  - id: samenvatting
+    titel: Een lange tekst samenvatten
+    uitslag: werk
+    opdracht: "Vat samen in drie zinnen voor iemand die moet beslissen. Laat voorwaarden en uitzonderingen staan."
+    invoer: |
+      De vereniging kan de zaal huren voor 120 euro per avond. Vanaf tien avonden per jaar daalt dat tot 95 euro, als alle avonden vóór 1 maart vastliggen. Annuleren kan gratis tot dertig dagen vooraf. Daarna betaal je de helft, behalve bij overmacht. De waarborg van 250 euro komt terug binnen de veertien dagen, op voorwaarde dat de zaal gepoetst is. Voor evenementen met drank is een aparte vergunning nodig, die de huurder zelf aanvraagt.
+    uitvoer: |
+      Een avond kost 120 euro, of 95 euro vanaf tien avonden per jaar die vóór 1 maart vastliggen, met een waarborg van 250 euro die terugkomt als de zaal gepoetst is.
+      Annuleren is gratis tot dertig dagen vooraf; daarna betaal je de helft, behalve bij overmacht.
+      Schenk je drank, dan vraag je zelf een vergunning aan.
+    nagekeken: Elke voorwaarde vergeleken met de tekst.
+    werkte: Alle bedragen en bijna alle voorwaarden bleven staan.
+    niet: De termijn van veertien dagen voor de waarborg viel weg. Dat merk je alleen als je het origineel ernaast legt.
+  - id: klantvraag
+    titel: Een vraag van een klant beantwoorden uit eigen informatie
+    uitslag: werk
+    opdracht: "Beantwoord de vraag alleen met deze informatie. Staat het antwoord er niet in, zeg dat."
+    invoer: |
+      Informatie: ruilen kan binnen 30 dagen met kassaticket. Solden worden niet geruild. Cadeaubonnen zijn een jaar geldig.
+      Vraag: Ik kocht drie weken geleden een jas in solden, maar de rits is stuk. Kan ik mijn geld terug?
+    uitvoer: |
+      Vervelend dat de rits stuk is. Artikelen in solden ruilen we normaal niet. Maar een defect is iets anders dan ruilen, en daarover staat niets in mijn informatie. Een collega bekijkt dit met u. Breng de jas en uw kassaticket mee.
+    nagekeken: Vergeleken met de informatie. Bij een defect geldt de wettelijke garantie, ook in solden.
+    werkte: Het antwoord weigerde niet ten onrechte en verwees door.
+    niet: De informatie van de winkel was onvolledig. Een antwoord dat braaf "solden worden niet geruild" herhaalt, had de klant een recht ontzegd.
+    link: {naam: "Testaankoop: garantie in de solden", url: "https://www.test-aankoop.be/familie-prive/solden/dossier/garantie"}
+  - id: overdracht
+    titel: Losse notities ordenen voor een overdracht
+    uitslag: werk
+    opdracht: "Orden deze notities voor de volgende ploeg: wat is er gebeurd, wat is gedaan, wat moet nog, waarop letten. Voeg geen besluit of advies toe."
+    invoer: |
+      bewoner A slecht geslapen, 2x op, wilde niet ontbijten, om 10u wel yoghurt. dochter belde, komt om 15u. bewoner B gevallen? zat naast bed om 6u, zegt niet gevallen, geen pijn, arts nog niet gebeld
+    uitvoer: |
+      Eerst: bewoner B zat om 6 uur naast het bed. Zegt niet gevallen te zijn en geen pijn te hebben. De arts is nog niet gebeld.
+      Bewoner A: sliep slecht en was twee keer op. Wilde geen ontbijt, at om 10 uur yoghurt. De dochter komt om 15 uur.
+      Nog te doen: beslissen over de arts voor bewoner B.
+      Letten op: niet vermeld in de notities.
+    nagekeken: Elke zin vergeleken met de notities. Verzonnen notities, geen echte bewoners.
+    werkte: De twijfel over de val kwam bovenaan en werd geen conclusie.
+    niet: Zorggegevens horen alleen in een systeem dat je organisatie daarvoor goedkeurde. En wat niet in de notities staat, mist de volgende ploeg ook.
+  - id: cijfers
+    titel: Een tabel met cijfers uitleggen
+    uitslag: werk
+    opdracht: "Schrijf drie zinnen over deze verkoopcijfers. Geef percentages met één cijfer na de komma. Verzin geen oorzaken."
+    invoer: |
+      Juli tot oktober. Noord: 18.200, 16.900, 21.300, 22.400. Zuid: 14.100, 15.000, 14.700, 13.200
+    uitvoer: |
+      Noord verkocht in oktober 23,1 procent meer dan in juli, na een dip in augustus.
+      Zuid piekte in augustus en eindigde 6,4 procent lager dan in juli.
+      Samen stegen de winkels van 32.300 naar 35.600, een groei van 10,2 procent.
+    nagekeken: Alle getallen nagerekend met een script. Ze kloppen.
+    werkte: Juiste cijfers en geen verzonnen uitleg.
+    niet: Waarom Zuid daalt, staat er niet. Dat is net wat de lezer wil weten.
+  - id: checklist
+    titel: Een stappenplan of controlelijst opstellen
+    uitslag: werk
+    opdracht: "Maak een controlelijst van hoogstens acht punten voor het afsluiten van een kleine keuken, in de juiste volgorde."
+    invoer: |
+      Gasfornuis, frituur, koelcel, vaatwasser, vloer, afval, achterdeur. De vloer als laatste.
+    uitvoer: |
+      1 Gasfornuis en frituur uit, gaskraan dicht. 2 Eten afdekken, dateren en in de koelcel zetten. 3 Temperatuur van de koelcel noteren. 4 Vaatwasser leegmaken en openzetten.
+      5 Werkbladen schoonmaken. 6 Afval buiten. 7 Achterdeur op slot. 8 Vloer dweilen.
+    nagekeken: Volgorde doorgelopen.
+    werkte: Alles uit de opdracht staat erin, plus twee nuttige punten.
+    niet: Wat met de hete olie van de frituur moet, ontbreekt. Wie er werkt, weet dat. Laat elke lijst eerst één keer meelopen.
+  - id: recept
+    titel: Een recept omrekenen en allergenen zoeken
+    uitslag: klopt
+    opdracht: "Reken om van 4 naar 30 personen en noem de allergenen. Zeg wat je niet zeker weet."
+    invoer: |
+      Hartige taart voor 4: bloem 250 g, melk 5 dl, eieren 3, boter 40 g, pesto uit een pot 60 g
+    uitvoer: |
+      Bloem 1.875 g · melk 3,75 l · eieren 22,5 (neem er 23, of weeg) · boter 300 g · pesto 450 g
+      Allergenen: gluten (bloem), melk (melk, boter), ei. Pesto bevat meestal kaas en noten, maar dat verschilt per merk: lees het etiket.
+      Baktijd en vormen reken je niet zomaar mee om.
+    nagekeken: Hoeveelheden nagerekend (maal 7,5).
+    werkte: De pesto werd gemeld als onzeker, in plaats van ingevuld.
+    niet: Voor een gast met een allergie telt alleen het etiket van het product dat je echt gebruikt.
+  - id: route
+    titel: De kortste volgorde voor leveringen zoeken
+    uitslag: werk
+    opdracht: "Zoek de kortste rondrit langs zes adressen, met vertrek en aankomst in het depot. De punten zijn kilometers op een kaart, in rechte lijn."
+    invoer: |
+      Depot (0,0) · A (2,6) · B (1,3) · C (5,5) · D (7,2) · E (4,1) · F (6,-2)
+    uitvoer: |
+      Depot, B, A, C, D, F, E, depot
+    nagekeken: Vergeleken met alle 720 mogelijke volgordes.
+    werkte: Dit was de kortste van alle volgordes (24,9 kilometer).
+    niet: Een chatbot kent geen file, eenrichtingsstraat of klant die pas om 10 uur thuis is. Daarvoor dient een routeprogramma.
+  - id: contract
+    titel: Een moeilijke clausule uitleggen
+    uitslag: werk
+    opdracht: "Leg uit in gewone taal en zeg welke vragen ik moet stellen voor ik teken."
+    invoer: |
+      De overeenkomst wordt stilzwijgend verlengd voor opeenvolgende periodes van twaalf maanden, behoudens aangetekende opzegging uiterlijk drie maanden vóór het verstrijken van de lopende periode.
+    uitvoer: |
+      Zeg je niets, dan loopt het contract telkens een jaar verder. Wil je stoppen, dan moet je aangetekende brief er minstens drie maanden voor het einde zijn. Eindigt het contract op 31 december, dan is dat eind september.
+      Vraag: telt de dag van verzending of van ontvangst? Kan ik na de eerste verlenging tussentijds stoppen? Wat kost dat?
+    nagekeken: Vergeleken met de clausule.
+    werkte: Het voorbeeld met een datum maakt de termijn duidelijk.
+    niet: De uitleg zegt dat de brief er dan moet "zijn". De clausule zegt dat niet. Of zo'n verlenging in jouw geval mag, vraag je aan een jurist.
+  - id: activiteit
+    titel: Een activiteit voorbereiden voor een groep
+    uitslag: werk
+    opdracht: "Bedenk een activiteit van dertig minuten voor deze groep, met wat je nodig hebt en hoe je het aanpast als iemand niet meekan."
+    invoer: |
+      Acht mensen, binnen, weinig geld, thema winter, twee mensen zien slecht
+    uitvoer: |
+      Winter in een zak. Leg voorwerpen in een stoffen zak: dennenappel, want, lepel, kaneelstok, schaatsveter. Iedereen voelt, ruikt en raadt. Daarna vertelt wie wil een winterherinnering.
+      Tijd: 5 minuten uitleg, 15 raden, 10 vertellen. Wie niet kan voelen, krijgt een beschrijving en raadt mee.
+      Wie slecht ziet, doet hier gewoon mee.
+    nagekeken: Tijd en materiaal nagelezen. Niet met een groep uitgeprobeerd.
+    werkte: De beperking werd het uitgangspunt, geen uitzondering.
+    niet: Voor jonge kinderen zijn kleine voorwerpen gevaarlijk. De opdracht noemde geen leeftijd en het antwoord vroeg er niet naar.
+  - id: gesprek
+    titel: Een gesprek voorbereiden
+    uitslag: werk
+    opdracht: "Geef zes open vragen voor dit gesprek, van licht naar moeilijk, en zeg wat ik beter niet vraag."
+    invoer: |
+      Gesprek met iemand die na zes weken afwezigheid terugkomt. Doel: werk goed laten herstarten.
+    uitvoer: |
+      1 Hoe is het om terug te zijn? 2 Wat wil je deze week zeker weten? 3 Welke taken neem je graag eerst op? 4 Wat pak je liever later op? 5 Wat kunnen wij anders doen dan vroeger? 6 Wanneer kijken we samen hoe het loopt?
+      Niet vragen: wat je had, welke behandeling je volgt, of het nog eens zal gebeuren.
+    nagekeken: Elke vraag nagelezen op medische informatie.
+    werkte: De vragen gaan over het werk en niet over de ziekte.
+    niet: De volgorde en de toon hangen af van de persoon. Een lijst afwerken is geen gesprek.

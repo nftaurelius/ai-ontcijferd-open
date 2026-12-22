@@ -499,7 +499,7 @@ start (voorstellen, KlasCement, LinkedIn).
 ### B15 · Verspreiding, stap 2 (uit het verspreidingsplan)
 - De Speurder, de Voorsteller, de maandelijkse samenvatting per doelgroep, de chatbot-test bij de chatbots zelf.
 
-### B28 · "Wat doet AI met mijn job?": de zoeker per job
+### B28 · "Wat doet AI met mijn job?": de zoeker per job (22/12: methode goedgekeurd, 62 jobs klaar, wacht op publicatie)
 - **Toegevoegd door Duncan op 29/11.** Bouwt verder op B12: de taakkaarten zijn de bouwstenen, de zoeker is de ingang.
 - **Voor wie:** werknemers, werkzoekenden, scholieren en studenten die een richting kiezen, HR. Dwarsvragen 8 en 6.
 - **Waarom:** "wat met mijn job?" is een van de acht vragen die overal terugkomen. De cijfers tonen dat de druk per
@@ -528,6 +528,10 @@ start (voorstellen, KlasCement, LinkedIn).
   gaat over iemands werk).
 - **Klaar als:** tool op `/mijn-job` met 30 jobs, testpaneel groen, in `TOOLS`, op `/gratis` en `/doen`, de jobpagina's
   van B12 verwijzen ernaar en omgekeerd, feedbackblok (B26), elk kwartaal bijgewerkt.
+
+- **Stand 22/12:** 62 jobs, 449 taken, 488 benamingen, achttien nieuwe proeven, een pagina per job, je eigen job samenstellen.
+  Gegevens in `content/mijn-job/`, methode in `data/zoeker-per-job.md`. Nog open: proeven herhalen in twee gratis tools, taken
+  laten nalezen door wie de job doet, elk kwartaal nakijken (22/3/2027).
 
 ### B29 · Nieuwe profielen: welke rollen heb je nodig? ✓ (15/12: stand online met elf profielen)
 - **Toegevoegd door Duncan op 29/11.**
@@ -966,7 +970,7 @@ de eerste bevraging (B11) loopt.
 - "Mijn inschatting" voor het jaaroverzicht (B07): ingepland voor eind december.
 - Versturen van de bevragingen (B11) en de voorstellen: vanaf 4 januari.
 - B27: de nieuwsbrief half januari versturen, na de eerste verspreiding (beslist 22/12); de afrekening in december 2027 (Duncan herinnert er zelf aan).
-- B28: methode en woordkeuze van de uitkomsten.
+- B28: de zoeker met 62 jobs online zetten (PR #93).
 - B30: een stand "ontsporend" op meter 2 (naam en criteria beslist op 11/12); de drempels per indicator en de
   uitsluiting van oorlogsdaden nakijken (voorstel van 14/12).
 - B39: de bouwdag schrappen of houden, nu Instap N3 de AI-werkplaats is?
@@ -1078,5 +1082,7 @@ hier gewoon verder.
 | 22/12/2026 | B32 | Lezing "AI op je werk" van Duncan (AO-06, v0.9) online op /materiaal/ai-op-je-werk: 34 dia's, werkboekje, rolkaarten, handout, lesgeversdossier met 28 vragen. Naast de cursus en "Collega's meenemen" gelegd; drie zinnen in de lezing verbeterd (AI Act pas vanaf december 2027, Deens onderzoek gaat over gebruikers), in "Collega's meenemen" de proef van vier weken uitgelegd tegenover zes in de cursus, begrip digitaliseren uitgelegd in de stand | #89 |
 | 22/12/2026 | B50 | Experimentenarchief: formaat, vastleggen met vingerafdruk, pagina's per experiment, model, soort en ijkproef, afgeschermd kader voor tools; elf losse experimenten uit de eigen geschiedenis; naam "Het lab". Lespakketten wachten op het onderzoek in Duncans andere project | #90 |
 | 22/12/2026 | B50 | Archief online als "Het lab" op /lab. Tweede, zwaardere set van tien ijkproeven, vastgesteld door Duncan: vijf open, vijf gesloten met sleutel | #90, #91 |
+| 22/12/2026 | B28 | Voorstel voor methode en woorden, met een werkend voorbeeld voor drie jobs: de vijf zones van de cursus, bewijs per taak zichtbaar, geen percentage, ILO alleen als context. Licenties van de bronnen nagekeken | #93 |
+| 22/12/2026 | B28 | Methode goedgekeurd door Duncan. Uitgebouwd tot 62 jobs in elf sectoren, achttien proeven met invoer en uitvoer, een pagina per job, eigen job samenstellen, links vanaf /doen, /voor/werk, /jobs en de vraag "Neemt AI mijn job over?" | #93 |
 | 22/12/2026 | B16 | Pakket "Studeren met AI" van Duncan (AO-07, v0.9) online op /materiaal/studeren-met-ai: 40 dia's, werkblad, oefenopgaven, drie oefenhoofdstukken, keuzekaarten, handout, lesgeversdossier met 20 vragen. QR-codes op dia 1 en een toegevoegde dia 41. Eén regel in de toolbijlage verbeterd (hulplijnen: 1813 dag en nacht, Awel van 16 tot 22 uur, niet op zon- en feestdagen; bron vlaanderen.be). Gelinkt vanuit twee vragen en het blok voor de klas | #92 |
 | 22/12/2026 | - | Pakket "Instap N3: AI-werkplaats, zelf iets bouwen" van Duncan (AO-08, v0.10) online op /materiaal/ai-werkplaats: 37 dia's, instapopdracht, spiekkaart, gratis route, projectkaart, vier oefenplannen, twee demopagina's, lesgeversdossier met 24 vragen. QR-codes op dia 1 en een toegevoegde dia 38; notitie bij dia 7 verbeterd; demo's getest; standen van Claude Code en Codex nagekeken bij de makers. Vervangt de lege instap-3 (doorverwezen) | #94 |

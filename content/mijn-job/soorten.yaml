@@ -1,0 +1,40 @@
+# Soorten taken die in veel jobs terugkomen. "proef" verwijst naar proeven.yaml, "kaart" naar een taakkaart in content/jobs.
+# De tekst bij "ai" en "jij" geldt als een taak in jobs.yaml zelf niets zegt.
+factuur: {proef: factuur, eigen: "Gegevens uit facturen of formulieren overtikken", zone: n, ai: "Zet getypte gegevens in een tabel en rekent totalen na.", jij: "Steekproeven nakijken, en alles waar geld aan hangt."}
+verslag: {proef: verslag, eigen: "Een verslag maken van een overleg", zone: s, ai: "Maakt van je notities een verslag met acties en open punten.", jij: "Weten wat er echt beslist is."}
+formule: {proef: formule, eigen: "Een formule zoeken voor een rekenblad", zone: n, ai: "Schrijft de formule als jij de kolommen beschrijft.", jij: "Testen met een rij waarvan je de uitkomst kent."}
+verrichtingen: {proef: verrichtingen, eigen: "Verrichtingen indelen per rubriek", zone: s, ai: "Deelt een lijst in en zet twijfelgevallen apart.", jij: "De twijfelgevallen beslissen."}
+rooster: {proef: rooster, eigen: "Een weekrooster maken", zone: s, ai: "Maakt een voorstel voor een kleine ploeg met een paar regels.", jij: "Zien of het eerlijk is, en wie wat aankan."}
+vacature: {proef: vacature, eigen: "Een vacature schrijven", zone: s, ai: "Maakt van je gegevens een korte, gewone tekst.", jij: "Verzonnen taken schrappen en het loon duidelijk maken."}
+vertaling: {proef: vertaling, eigen: "Een mail vertalen", zone: s, ai: "Vertaalt vlot en meldt twijfel als je dat vraagt.", jij: "Weten wat er bedoeld is, zeker bij uren en afspraken."}
+code: {proef: code, eigen: "Een klein stukje code schrijven", zone: s, ai: "Schrijft kleine stukken die meestal meteen werken.", jij: "Testen met wat niemand verwacht."}
+samenvatting: {proef: samenvatting, eigen: "Een lange tekst samenvatten", zone: s, ai: "Brengt een lange tekst terug tot een paar zinnen.", jij: "Nagaan welke voorwaarde of termijn wegviel."}
+klantvraag: {proef: klantvraag, eigen: "Vaste vragen van klanten beantwoorden", zone: s, ai: "Antwoordt vanuit de informatie die jij geeft.", jij: "Zorgen dat die informatie volledig en juist is."}
+overdracht: {proef: overdracht, eigen: "Notities ordenen voor een overdracht", zone: s, ai: "Zet losse notities op volgorde, met het dringende eerst.", jij: "Alleen in een goedgekeurd systeem werken, en aanvullen wat ontbreekt."}
+cijfers: {proef: cijfers, eigen: "Cijfers uitleggen in gewone taal", zone: s, ai: "Beschrijft wat stijgt en daalt, met percentages.", jij: "Zeggen waarom, en wat er nu moet gebeuren."}
+checklist: {proef: checklist, eigen: "Een stappenplan of controlelijst maken", zone: s, ai: "Maakt een lijst in een logische volgorde.", jij: "Ze één keer meelopen en aanvullen."}
+recept: {proef: recept, eigen: "Een recept omrekenen", zone: n, ai: "Rekent hoeveelheden om en noemt de allergenen die het ziet.", jij: "Het etiket lezen. Bij een allergie telt alleen dat."}
+route: {proef: route, eigen: "De volgorde van een rit bepalen", zone: e, ai: "Vindt een korte rondrit op een kaart met punten. Verkeer en uren vragen een routeprogramma.", jij: "Weten waar je kunt lossen en wie wanneer thuis is."}
+contract: {proef: contract, eigen: "Een moeilijke clausule begrijpen", zone: s, ai: "Legt uit in gewone taal en geeft vragen om te stellen.", jij: "Een jurist vragen voor je tekent."}
+activiteit: {proef: activiteit, eigen: "Een activiteit voorbereiden", zone: s, ai: "Geeft een idee met tijd, materiaal en aanpassingen.", jij: "Weten wat bij deze groep past en veilig is."}
+gesprek: {proef: gesprek, eigen: "Een gesprek voorbereiden", zone: s, ai: "Stelt open vragen voor en zegt wat je beter niet vraagt.", jij: "Het gesprek voeren."}
+klaretaal: {kaart: medewerker-gemeente/brief-in-klare-taal, eigen: "Een brief in klare taal zetten", zone: s, ai: "Maakt zinnen korter en legt vaktaal uit.", jij: "Bewaken dat bedragen, termijnen en rechten gelijk blijven."}
+bericht: {kaart: medewerker-gemeente/bericht-over-wegenwerken, eigen: "Eén bericht schrijven voor meerdere kanalen", zone: s, ai: "Maakt van één lijst feiten een tekst per kanaal.", jij: "De feiten geven, en nakijken of er niets bij kwam."}
+reglement: {kaart: medewerker-gemeente/reglement-uitleggen, eigen: "Een reglement uitleggen", zone: s, ai: "Vat samen met het artikelnummer erbij.", jij: "De artikels nalezen voor je iemand antwoord geeft."}
+klacht: {kaart: medewerker-gemeente/boze-mail-beantwoorden, eigen: "Antwoorden op een klacht", zone: s, ai: "Schrijft een rustige eerste versie met jouw feiten.", jij: "Bepalen wat je toegeeft en wat je belooft."}
+offerte: {kaart: zelfstandige/offerte-helder-verwoorden, eigen: "Een offerte verstaanbaar opschrijven", zone: s, ai: "Maakt van je werkbeschrijving een tekst die een klant begrijpt.", jij: "Hoeveelheden en prijs bepalen, en alles nalezen."}
+webtekst: {kaart: zelfstandige/tekst-voor-website-of-sociale-media, eigen: "Een tekst voor website of sociale media", zone: s, ai: "Schrijft een korte tekst uit jouw feiten.", jij: "Beloftes schrappen die je niet waarmaakt."}
+review: {kaart: zelfstandige/online-review-beantwoorden, eigen: "Antwoorden op een slechte review", zone: s, ai: "Schrijft een rustig antwoord.", jij: "Beslissen of je iets vergoedt."}
+herinnering: {kaart: zelfstandige/betalingsherinnering, eigen: "Een klant herinneren aan een factuur", zone: s, ai: "Schrijft een beleefde herinnering.", jij: "De juiste termijn en de wettelijke vermeldingen."}
+oplichting: {kaart: zelfstandige/verdachte-factuur-laten-uitleggen, eigen: "Een verdachte factuur of mail beoordelen", zone: s, ai: "Somt op wat op oplichting wijst.", jij: "Bellen naar een nummer dat je al kent. Of iets echt is, weet AI niet."}
+oefeningen: {kaart: leraar-secundair/oefeningen-op-drie-niveaus, eigen: "Oefeningen maken op verschillende niveaus", zone: s, ai: "Maakt snel veel oefeningen, met oplossingen.", jij: "Elke oplossing narekenen en het niveau inschatten."}
+toets: {kaart: leraar-secundair/toets-met-verbetersleutel, eigen: "Een toets met verbetersleutel opstellen", zone: s, ai: "Schrijft vragen binnen jouw leerstof, met punten.", jij: "Kiezen wat je echt wilt weten. De meeste vragen worden weetvragen."}
+denken: {kaart: leraar-secundair/opdracht-waarin-het-denken-zichtbaar-wordt, eigen: "Een opdracht bedenken waarbij leerlingen zelf denken", zone: s, ai: "Geeft ideeën en verdeelt ze over de lestijden.", jij: "Weten wat in jouw klas werkt."}
+feedback: {kaart: leraar-secundair/feedback-zonder-leerlinggegevens, eigen: "Feedback schrijven op een taak", zone: s, ai: "Maakt van jouw observaties een duidelijke tekst.", jij: "Zelf lezen en zien. Zonder naam erbij."}
+ouderbrief: {kaart: leraar-secundair/brief-aan-ouders-over-ai, eigen: "Een brief aan ouders schrijven", zone: s, ai: "Schrijft een heldere eerste versie.", jij: "De afspraken bepalen, en de toon."}
+agenda: {eigen: "Afspraken inplannen", zone: e, ai: "Kan voorstellen doen als het in de agenda mag kijken.", jij: "Weten wie niet kan wachten.", link: /vragen/ai-assistent-toegang-mail-bestanden}
+zoeken: {eigen: "Documenten klasseren en terugvinden", zone: e, ai: "Kan zoeken in gewone taal, als je documenten in een goedgekeurd systeem staan.", jij: "Beslissen wie wat mag zien."}
+geruststellen: {eigen: "Iemand geruststellen of helpen die het moeilijk heeft", zone: b, ai: "Kan een standaardvraag beantwoorden, geen zorg wegnemen.", jij: "Luisteren, en zien wat iemand niet zegt."}
+handen: {eigen: "Werken met je handen", zone: b, ai: "Kan het niet: elke plek en elk stuk is anders.", jij: "Je vak."}
+beslissen: {eigen: "Beslissen en het kunnen uitleggen", zone: b, ai: "Kan voor- en nadelen opsommen.", jij: "Jouw naam staat eronder."}
+toezicht: {eigen: "Zien dat er iets niet klopt", zone: o, ai: "Ziet soms wat afwijkt, maar kent jullie gewoontes niet.", jij: "Je ervaring op deze plek."}
