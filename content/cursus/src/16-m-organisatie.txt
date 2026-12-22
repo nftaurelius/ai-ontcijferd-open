@@ -283,7 +283,7 @@ Tel twee dingen op: de uren dat iemand eraan werkte, en de dagen dat iemand erop
 
 Alles hiervoor is het makkelijke deel. Techniek doet wat je vraagt. Mensen niet, en gelukkig maar.
 
-In een onderzoek van de KU Leuven bij werknemers in de industrie zei zeven op de tien dat ze zelden of nooit betrokken worden als er AI wordt ingevoerd. Wie wel betrokken wordt, ervaart minder werkdruk en stress [5]. Dat is het hele hoofdstuk in één zin. De rest is hoe je het doet.
+In een onderzoek van de KU Leuven bij werknemers in de industrie zei zeven op de tien dat ze zelden of nooit betrokken worden als er nieuwe technologie wordt ingevoerd. Wie wel betrokken wordt, ervaart minder werkdruk en stress [5]. Dat is het hele hoofdstuk in één zin. De rest is hoe je het doet.
 
 ## De vijf vragen die niemand hardop stelt
 
@@ -443,7 +443,7 @@ Bijna elke hand gaat omhoog. Dat is het moment waarop een zaal begrijpt dat het 
 - Bijna **twee op de drie** Vlaamse bedrijven noemt als drempel dat moeilijk in te schatten is waarvoor AI kan dienen [1].
 - Bij **bijna de helft** van de bedrijven die AI gebruiken, kwam het initiatief van individuele werknemers [1].
 - Van de Europeanen die geen generatieve AI gebruiken, zegt **64 procent** er geen nood aan te hebben; 14 procent weet niet hoe het moet [9].
-- **Zeven op de tien** werknemers in de industrie worden zelden of nooit betrokken bij de invoering van AI [5].
+- **Zeven op de tien** werknemers in de metaal- en textielindustrie worden zelden of nooit betrokken bij de invoering van nieuwe technologie [5].
 - **13 procent** van de Vlaamse werknemers volgde in 2025 een AI-opleiding; 6 procent via de werkgever [5].
 - **Twee op de drie** medewerkers wereldwijd krijgen weinig of geen richting over wat ze met gewonnen tijd moeten doen [2].
 - Met een steunende chef is **48 procent** betrokken bij het werk, zonder 30 procent [6]. Amerikaanse cijfers; een verband, geen bewijs van oorzaak.
@@ -568,7 +568,7 @@ Vaak gekozen: *we liegen er nooit over. Beeld dat echt lijkt, krijgt “gemaakt 
 - **[2]** Boston Consulting Group, *AI at Work 2026*, bijna 12.000 medewerkers, managers en leiders wereldwijd. [bcg.com](https://www.bcg.com/publications/2026/ai-at-work-why-strategy-matters-more-than-tools)
 - **[3]** Agentschap Binnenlands Bestuur, Open Proces Huis. [vlaanderen.be](https://www.vlaanderen.be/lokaal-bestuur/digitale-transformatie/open-proces-huis)
 - **[4]** MIT Sloan, *How AI is reshaping workflows and redefining jobs*, over onderzoek van MIT, Yale en Microsoft. [mitsloan.mit.edu](https://mitsloan.mit.edu/ideas-made-to-matter/how-ai-reshaping-workflows-and-redefining-jobs)
-- **[5]** ACV, *Laat AI ook voor werknemers werken*, oktober 2026, met verwijzing naar onderzoek van KU Leuven (betrokkenheid) en UGent (opleiding). [hetacv.be](https://www.hetacv.be/actualiteit/nieuwsbrief/laat-ai-ook-voor-werknemers-werken)
+- **[5]** ACV, *Laat AI ook voor werknemers werken*, oktober 2026, met verwijzing naar onderzoek van KU Leuven (betrokkenheid) en UGent (opleiding). [hetacv.be](https://www.hetacv.be/actualiteit/nieuwsbrief/laat-ai-ook-voor-werknemers-werken) Het onderzoek van KU Leuven ging over nieuwe technologie in het algemeen, bij ruim 2.800 leden van ACV-CSC METEA. [hetacv.be](https://www.hetacv.be/acv-csc-metea/actualiteit/2026/10/03/ku-leuven-onderzoek)
 - **[6]** Gallup, juli 2026, bevraging bij ruim 43.000 Amerikaanse werknemers. [gallup.com](https://www.gallup.com/workplace/712433/employee-engagement-remains-flat-adoption-accelerates.aspx)
 - **[7]** M. Hughes, *Do 70 Per Cent of All Organizational Change Initiatives Really Fail?*, Journal of Change Management, 2011. [research.brighton.ac.uk](https://research.brighton.ac.uk/en/publications/52865456-eeda-4c83-8171-8540a25e4e2c)
 - **[8]** LegalNews, *AI@Work: informatie- en consultatieplicht*, over cao nr. 39. [legalnews.be](https://legalnews.be/arbeid-sociale-zekerheid/aiwork-informatie-en-consultatieplicht-commit/)

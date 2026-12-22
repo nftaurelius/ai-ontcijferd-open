@@ -10,7 +10,7 @@ deelnemers: "Iedereen die met AI wil leren werken: thuis, op het werk of in een 
 niveau: "N0–N4 · de delen klimmen van Nieuwsgierig tot Bouwer"
 duur: "Deel 1 in een namiddag; de hele cursus in eigen tempo"
 versie: "2027"
-bijgewerkt: 2026-12-08
+bijgewerkt: 2026-12-22
 licentie: "CC BY 4.0"
 maker: "Duncan Panis"
 bestanden:
