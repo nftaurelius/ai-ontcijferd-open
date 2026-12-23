@@ -1,0 +1,107 @@
+# Wat weten we echt over AI en werk? (bouwplan B20, 23/12/2026)
+# Een "stand per thema" (formaat B20). Pagina: /ai-en-werk, lib: site/src/lib/werk.ts.
+#
+# Regels
+# - Gaat over wat gemeten is, niet over wat iemand voorspelt. Voorspellingen horen in /voorspellingen.
+# - Studies die elkaar tegenspreken, staan er allebei in.
+# - Elke bevinding krijgt een label voor de soort bewijs, een beperking, een gevolg en een bron.
+# - Persoonlijk advies en rechten staan in het dossier en in /mijn-job: hier niet herhalen, wel verwijzen.
+# - De cijfers van Stanford, Challenger en Statbel staan ook in de AI-barometer: hou ze gelijk.
+# - Elk kwartaal nakijken: `versie`, `nagekeken`, `volgende` en `wijzigingen` bijwerken.
+
+stand:
+  titel: "Wat weten we echt over AI en werk?"
+  versie: "1.0"
+  nagekeken: 2026-12-23
+  volgende: 2027-03-23
+  kort: "We vonden geen bewijs dat AI massaal jobs schrapt. Starters hebben het in sommige beroepen wel moeilijker, maar hoeveel daarvan door AI komt, is niet beslist. Negen bevindingen, met hoe sterk het bewijs is."
+  wijzigingen:
+    - datum: 2026-12-23
+      wat: "Eerste stand: negen bevindingen, met studies die elkaar tegenspreken naast elkaar, en wat niemand meet."
+
+labels:
+  proef: { naam: "Gemeten verschil", uitleg: "Onderzoekers vergeleken mensen met en zonder AI in hetzelfde bedrijf. Het sterkste bewijs dat AI het verschil maakt." }
+  verband: { naam: "Verband", uitleg: "Loon- of personeelsgegevens tonen een patroon. Andere oorzaken zijn moeilijk uit te sluiten." }
+  bevraging: { naam: "Bevraging", uitleg: "Werkgevers of werknemers vertelden het zelf." }
+  mythe: { naam: "Klopt zo niet", uitleg: "Je hoort het vaak, maar het bewijs zegt minder." }
+
+groepen:
+  - slug: jobs
+    naam: "Verdwijnen er jobs?"
+    bevindingen:
+      - kop: "In België is er geen duidelijk effect op het totale aantal jobs"
+        wat: "Dat besluit de Hoge Raad voor de Werkgelegenheid. De Raad ziet wel verschillen tussen groepen: jongeren in beroepen dicht bij AI lijken minder kansen te krijgen, en vrouwen werken vaker in administratieve jobs waar AI taken kan overnemen."
+        label: verband
+        beperking: "Het rapport is van februari 2026. AI ging sindsdien verder, en gegevens over werk komen altijd later."
+        dus: "Wie zegt dat AI hier al massaal jobs kost, heeft daar geen Belgische cijfers voor. Wie zegt dat er niets verandert, ook niet."
+        bronnen:
+          - { naam: "Hoge Raad voor de Werkgelegenheid, februari 2026", url: "https://hrw.belgie.be/nl/home/verslagen-adviezen/verslagen-2026/artificiele-intelligentie-op-de-belgische-arbeidsmarkt-februari-2026" }
+      - kop: "Bij 1 op de 100 werkgevers met AI speelde AI een grote rol bij minder personeel"
+        wat: "De OESO bevroeg ruim 8.000 werkgevers. Van wie AI gebruikt, kromp 11% in een jaar, tegenover 12% van wie geen AI gebruikt. 39% van de gebruikers groeide. Waar AI wel meespeelde, ging het vaker om een aanwervingsstop dan om ontslagen."
+        label: bevraging
+        beperking: "Werkgevers beoordelen zelf of AI de reden was. We lazen de samenvatting van de OESO en een nieuwsbericht. We weten niet of België meedeed."
+        dus: "Kijk niet alleen naar ontslagen. Vacatures die er niet komen, haalt het nieuws zelden."
+        bronnen:
+          - { naam: "OESO, The employment impact of AI, 1 december 2026", url: "https://www.oecd.org/en/publications/the-employment-impact-of-ai_2d7de510-en.html" }
+          - { naam: "HRM Asia over de OESO-bevraging", url: "https://hrmasia.com/ai-a-major-factor-in-job-cuts-at-just-1-of-adopting-employers-oecd-finds/" }
+      - kop: "\"43% van de jobs is bedreigd\""
+        wat: "Dat cijfer bestaat, maar het betekent iets anders. 43% van de Belgische werknemers heeft een beroep dat sterk blootstaat aan AI. Bij ongeveer de helft van hen vult AI het werk eerder aan dan dat het dat vervangt."
+        label: mythe
+        beperking: "De methode is van 2021, van voor ChatGPT, en de cijfers gaan over 2024."
+        dus: "Vraag bij elk percentage: gaat dit over taken, over blootstelling of over jobs die echt weg zijn?"
+        bronnen:
+          - { naam: "Hoge Raad voor de Werkgelegenheid, volledig verslag", url: "https://hrw.belgie.be/sites/default/files/content/download/files/2026_hrw_ai_verslag.pdf" }
+
+  - slug: starters
+    naam: "Hebben starters het moeilijker?"
+    bevindingen:
+      - kop: "Ja: in de VS ligt hun werk 19% lager in beroepen dicht bij AI"
+        wat: "Het gaat om 22- tot 25-jarigen, vergeleken met leeftijdsgenoten in beroepen waar AI weinig kan. Een jaar eerder was het verschil 15%. Ervaren werknemers hebben die achterstand niet. Bedrijven ontslaan niet meer mensen, ze werven minder starters aan."
+        label: verband
+        beperking: "De onderzoekers zeggen zelf dat ze nog niet weten of AI de oorzaak is. Hou je rekening met diploma, dan wordt het verschil kleiner."
+        dus: "Begeleid je jongeren naar werk? Bereid ze voor op minder instapplaatsen in deze beroepen, zonder te zeggen dat het hopeloos is."
+        bronnen:
+          - { naam: "Stanford Digital Economy Lab, 12 augustus 2026", url: "https://digitaleconomy.stanford.edu/news/canariesaug26/" }
+      - kop: "Misschien niet door AI: de daling begon voor ChatGPT"
+        wat: "Andere Amerikaanse onderzoekers zagen het risico op werkloosheid in deze beroepen al begin 2022 stijgen, maanden voor ChatGPT er was. Zij denken eerder aan de hogere rente en aan techbedrijven die na corona te veel mensen hadden."
+        label: verband
+        beperking: "Ook dit is geen bewijs van oorzaak. De gegevens lopen tot 2025, en wie nooit werk vond, zit er niet in. Bij ons weten nog niet door vakgenoten beoordeeld."
+        dus: "Twee ernstige studies, twee verklaringen. Wie er maar één noemt, vertelt het halve verhaal."
+        bronnen:
+          - { naam: "Frank e.a., AI-exposed jobs deteriorated before ChatGPT, arXiv, 2026", url: "https://arxiv.org/pdf/2601.02554" }
+      - kop: "In Denemarken krimpen vooral kleine bedrijven die met AI begonnen"
+        wat: "Bedrijven met minder dan 100 voltijdse werknemers die in 2023 AI invoerden, hadden eind 2025 zo'n 15% minder personeel dan hun eigen groei liet verwachten. Ook hier door minder aan te werven. Grote bedrijven weken niet af. Op het hele land gaat het om minder dan 0,3% van de jobs."
+        label: verband
+        beperking: "Bedrijven kozen zelf of ze met AI begonnen, dus er kan ook iets anders spelen."
+        dus: "Voor een regio met veel kmo's is dit het cijfer om te volgen. Een Vlaamse versie bestaat niet."
+        bronnen:
+          - { naam: "Danmarks Nationalbank, AI Adoption and Firm Size, 2026", url: "https://www.nationalbanken.dk/media/m2rn4owp/ai-adoption-and-firm-size-employment-effects-in-monthly-administrative-data.pdf" }
+
+  - slug: winst
+    naam: "Werken mensen beter, en verdienen ze er iets aan?"
+    bevindingen:
+      - kop: "Beginners winnen het meest bij een taak"
+        wat: "Ruim 5.000 medewerkers van een klantendienst kregen een AI die antwoorden voorstelde. Ze losten gemiddeld 15% meer vragen per uur op. Vooral wie weinig ervaring had, ging vooruit. De beste medewerkers werden nauwelijks sneller en leverden zelfs iets minder kwaliteit."
+        label: proef
+        beperking: "Eén bedrijf en één soort werk, met een ouder model. Beoordeeld door vakgenoten."
+        dus: "Geef starters AI én een ervaren collega ernaast. Dan leren ze, in plaats van dat hun plaats verdwijnt."
+        bronnen:
+          - { naam: "Brynjolfsson, Li en Raymond, Quarterly Journal of Economics, 2025", url: "https://doi.org/10.1093/qje/qjae044" }
+      - kop: "Op het loonbriefje is er nog niets van te zien"
+        wat: "Onderzoekers koppelden antwoorden van 25.000 Deense werknemers aan hun loongegevens. Wie een chatbot gebruikte, verdiende niet meer en werkte niet minder uren. Verschillen van meer dan 2% sluiten ze uit. De meesten vulden de gewonnen tijd met andere taken."
+        label: verband
+        beperking: "Elf beroepen, in Denemarken, tot eind 2024. Het effect kan later komen."
+        dus: "Spreek vooraf af waar gewonnen tijd naartoe gaat. Vanzelf wordt het geen loon en geen vrije tijd."
+        bronnen:
+          - { naam: "Humlum en Vestergaard, via Brookings, 2026", url: "https://www.brookings.edu/articles/still-waters-rapid-currents-early-labor-market-transformation-under-generative-ai/" }
+
+  - slug: vlaanderen
+    naam: "En in Vlaanderen?"
+    bevindingen:
+      - kop: "Meer hooggeschoolde starters zoeken werk, maar AI is niet als oorzaak bewezen"
+        wat: "Eind 2025 telde VDAB ruim 30% meer hooggeschoolde starters zonder werk dan een jaar eerder. Er waren ook minder vacatures: 9% minder in 2025, het derde jaar op rij. De hele arbeidsmarkt koelde dus af."
+        label: verband
+        beperking: "VDAB telt werkzoekenden en vacatures, niet wat AI doet. Niemand koppelde die twee in Vlaanderen."
+        dus: "Een signaal om ernstig te nemen, geen bewijs. De volgende lijst van VDAB verwachten we begin 2027."
+        bronnen:
+          - { naam: "VDAB, Knelpuntberoepen 2026", url: "https://www.vdab.be/sites/default/files/media/files/Knelpuntberoepen2026.pdf" }

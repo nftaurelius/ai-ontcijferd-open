@@ -898,9 +898,11 @@ de eerste bevraging (B11) loopt.
   "Zo geef je dit"; de claimcheck; de proef van de AI-week.
 - **Poort fase 3:** drie andere bibliotheken gaven een pakket.
 
-### B20 · Stand per thema
+### B20 · Stand per thema ✓ (23/12: vier thema's, elk kwartaal bijwerken)
 - Blijvende pagina's die we bijwerken in plaats van nieuwe artikels: werk en jobs, onderwijs, de AI Act, digitale
   soevereiniteit. Voedt vraag 8 en de zoeklaag. De nieuwe profielen (B29) zijn de eerste stand in dit formaat.
+- **Stand 23/12:** alle vier de thema's hebben hun pagina: werk en jobs (`/ai-en-werk`, `content/werk/stand.yaml`),
+  onderwijs (`/leren-met-ai`), de AI Act (`/ai-act`) en digitale soevereiniteit. Volgende stand 23/3/2027.
 
 ### B21 · AI voor je vereniging
 - Pas na de bevraging (B11): pakket en afsprakenkaart voor verenigingsbesturen.
@@ -1127,3 +1129,4 @@ hier gewoon verder.
 | 23/12/2026 | B18 | AI in gewone taal op /gewone-taal: vijf bladen van één A4, voorleesknop, taalcontrole in de bouw; tegels bij Burgers en Bibliotheken; cijfer over digitale kwetsbaarheid bijgewerkt | #99 |
 | 23/12/2026 | B49 | Deel (a): stand "Wat weten we echt over leren met AI?" op /leren-met-ai; vraag over leren met AI aangescherpt | #100 |
 | 23/12/2026 | B14 | Prompts en skills op elke doelgroeppagina; nieuwe werkwijze "Laat AI je overhoren" | #101 |
+| 23/12/2026 | B20 | Stand "Wat weten we echt over AI en werk?" op /ai-en-werk: negen bevindingen, tegenstrijdige studies naast elkaar | #102 |

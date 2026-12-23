@@ -31,6 +31,7 @@ const VAST: Deelbeeld[] = [
   { pad: "/digitale-transformatie", soort: "Stand per thema", titel: "Digitale transformatie begint bij taken", onder: "Vier stappen · tien bevindingen · hoe zeker we het weten" },
   { pad: "/digitale-soevereiniteit", soort: "Stand per thema", titel: "Digitale soevereiniteit: kun je nog weg?", onder: "Zes vragen · tien bevindingen · een eerste stap" },
   { pad: "/leren-met-ai", soort: "Stand per thema", titel: "Wat weten we echt over leren met AI?", onder: "Tien bevindingen · vier vuistregels · hoe sterk het bewijs is" },
+  { pad: "/ai-en-werk", soort: "Stand per thema", titel: "Wat weten we echt over AI en werk?", onder: "Negen bevindingen · ook waar studies elkaar tegenspreken" },
   { pad: "/onderzoek", soort: "Onderzoek", titel: "Wat AI Ontcijferd zelf meet", onder: "Methode · grenzen · open data · citeerregel" },
   { pad: "/lab", soort: "Het lab", titel: "Wat konden modellen, en wanneer?", onder: "De opdracht · de uitkomst zoals ze was · wat niet werkte" },
   { pad: "/modeltest", soort: "Onderzoek", titel: "Hoe goed zijn gratis AI-tools bij gewone Vlaamse taken?", onder: "Vijf tools · vijftien taken · geen winnaar" },

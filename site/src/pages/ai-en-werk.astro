@@ -1,0 +1,105 @@
+---
+// Wat weten we echt over AI en werk? (bouwplan B20): een "stand per thema" (formaat B20), elk kwartaal bijgewerkt.
+// Gegevens: content/werk/stand.yaml; lib: src/lib/werk.ts.
+import Basis from "../layouts/Basis.astro";
+import WerkteDit from "../components/WerkteDit.astro";
+import { datumLeesbaar } from "../lib/edities";
+import { SITE_URL, uitgever } from "../lib/seo";
+import { LABELS, werkStand } from "../lib/werk";
+
+const { stand, labels, groepen } = werkStand();
+const url = `${SITE_URL}/ai-en-werk`;
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": url,
+  url,
+  name: stand.titel,
+  description: stand.kort,
+  inLanguage: "nl-BE",
+  dateModified: stand.nagekeken,
+  publisher: { "@id": uitgever["@id"], "@type": "NewsMediaOrganization", name: uitgever.name },
+};
+---
+
+<Basis titel={stand.titel} beschrijving={stand.kort} schema={schema} bron="content/werk/stand.yaml">
+  <section class="rij sectie">
+    <div class="kantlijn">
+      <p class="kantlijn-kop">Stand per thema</p>
+      <p>Versie {stand.versie}<br />Nagekeken op {datumLeesbaar(stand.nagekeken)}<br />Volgende stand: {datumLeesbaar(stand.volgende)}</p>
+    </div>
+    <div class="proza">
+      <h1 style="margin-top:0">{stand.titel}</h1>
+      <p class="lead">
+        We vonden geen bewijs dat AI vandaag massaal jobs schrapt. Wel komen er in sommige beroepen minder plaatsen voor
+        starters, en over de oorzaak zijn onderzoekers het niet eens.
+      </p>
+      <p>
+        Deze pagina verzamelt wat gemeten is, ook als studies elkaar tegenspreken. Voorspellingen staan er niet in: die houden
+        we bij in het <a href="/voorspellingen">voorspellingsregister</a>. Wil je weten wat dit voor jou betekent? Zoek dan{" "}
+        <a href="/mijn-job">je eigen job</a> op, of lees het dossier <a href="/plus/dossiers/2026-12-07-wat-doet-ai-met-je-job">Wat doet AI met je job?</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="rij sectie" aria-labelledby="stand">
+    <div class="kantlijn">
+      <p class="kantlijn-kop">Hoe sterk is het bewijs?</p>
+      <ul class="pf-legende">
+        {LABELS.map((l) => <li><span class:list={["bm-label", { "bm-label-aan": l === "proef" }]}>{labels[l].naam}</span> {labels[l].uitleg}</li>)}
+      </ul>
+    </div>
+    <div>
+      <h2 id="stand" style="margin-top:0">Negen bevindingen</h2>
+      {groepen.map((g) => (
+        <section class="gm-thema" id={g.slug} aria-labelledby={`${g.slug}-kop`}>
+          <h3 id={`${g.slug}-kop`}>{g.naam}</h3>
+          {g.bevindingen.map((b) => (
+            <article class="pf-profiel">
+              <p class="pf-kop"><span class:list={["bm-label", { "bm-label-aan": b.label === "proef" }]}>{labels[b.label].naam}</span></p>
+              <h4>{b.kop}</h4>
+              <p>{b.wat}</p>
+              <p><strong>Wat je ermee doet:</strong> {b.dus}</p>
+              <p><strong>Let op:</strong> {b.beperking}</p>
+              <p class="meta">Bronnen: {b.bronnen.map((x, i) => <>{i > 0 && " · "}<a href={x.url} rel="noopener">{x.naam}</a></>)}</p>
+            </article>
+          ))}
+        </section>
+      ))}
+    </div>
+  </section>
+
+  <section class="rij sectie" aria-labelledby="verder">
+    <div class="kantlijn"><p class="kantlijn-kop">Zelf aan de slag</p></div>
+    <div class="proza">
+      <h2 id="verder" style="margin-top:0">Wat je nu kunt doen</h2>
+      <ul>
+        <li><a href="/mijn-job">Wat doet AI met mijn job?</a> Zoek je job en zie je taken in vijf zones.</li>
+        <li><a href="/vragen/wat-leer-ik-best-bij">Wat leer ik best bij?</a></li>
+        <li><a href="/vragen/gewonnen-tijd-met-ai">We winnen tijd met AI. Wat doen we ermee?</a> Voor teams en leidinggevenden.</li>
+        <li><a href="/vragen/personeel-vooraf-inlichten-over-ai">Moet ik mijn personeel vooraf inlichten over AI?</a></li>
+        <li><a href="/barometer">AI-barometer</a>: zes indicatoren over de werkvloer, elke maand bijgewerkt.</li>
+        <li><a href="/profielen">Nieuwe profielen</a>: welke rollen organisaties erbij zoeken.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="rij sectie" aria-labelledby="hoe">
+    <div class="kantlijn"><p class="kantlijn-kop">Hoe we werken</p></div>
+    <div class="proza">
+      <h2 id="hoe" style="margin-top:0">Hoe deze stand gemaakt is</h2>
+      <p>
+        Een AI-model, Claude van Anthropic, zocht de studies op en vatte ze samen. Anthropic heeft belang bij dit onderwerp.
+        Daarom staan er geen cijfers van AI-bedrijven in. Van verschillende studies lazen we de samenvatting of een stuk van
+        de auteurs, niet het volledige artikel.
+      </p>
+      <p>
+        <strong>Wat niemand meet.</strong> We vonden geen Vlaamse studie die nagaat of bedrijven met AI minder mensen aanwerven.
+        We vonden ook weinig over kleine zaken, over interim-werk en over wat er gebeurt met wie zijn eerste job niet vindt.
+      </p>
+      <h3>Wijzigingen</h3>
+      <ul>{stand.wijzigingen.map((w) => <li>{datumLeesbaar(w.datum)}: {w.wat}</li>)}</ul>
+      <WerkteDit titel={stand.titel} versie={stand.versie} pad="/ai-en-werk" />
+    </div>
+  </section>
+</Basis>
