@@ -768,7 +768,7 @@ van een uur na vier weken (zie ook B42).
 - **Stand 22/12:** taken en vier oordelen goedgekeurd door Duncan. Opdrachten, sleutels en 137 beoordelingspunten vastgelegd,
   niet publiek tot de ronde gesloten is; methodepagina `/modeltest` en vingerafdrukken klaar. Antwoorden verzamelen gebeurt
   met de hand (voorwaarden van OpenAI, Anthropic en Microsoft verbieden bots; Google en Mistral beperken het), met een
-  invulblad. Antwoorden van ChatGPT en Gemini volledig (22/12). **Nog open:** pagina online, antwoorden van
+  invulblad. Antwoorden van ChatGPT en Gemini volledig (22/12). Pagina online op 23/12 (PR #95). **Nog open:** antwoorden van
   Copilot, Claude en Mistral Vibe (Duncan), dan alles samen blind beoordelen in een nieuw gesprek.
 - **Klaar als:** ronde 1 online met takenset, schalen, ruwe antwoorden en beoordelingen; opgenomen op `/onderzoek`
   (B45); bijsluiters en B40 verwijzen ernaar; elk kwartaal een nieuwe ronde als geplande taak.
@@ -857,13 +857,18 @@ de eerste bevraging (B11) loopt.
 
 ### B17 · Digitale soevereiniteit
 - **Voor wie:** gemeenten, scholen, kmo's, verenigingen. Rol: wegwijzer en gereedschap, geen implementatiepartner.
-- **Waarom:** 72% van de Belgische gemeenten draait e-mail op Microsoft; de VVSG vraagt collectieve regie.
+- **Waarom:** bijna 98% van de Vlaamse gemeenten draait e-mail op Microsoft (Apache, maart 2026; een meting uit 2025 gaf
+  72% voor heel België); de VVSG vraagt collectieve regie.
   Koplopers (Schleswig-Holstein, LaSuite, openDesk) doen het samen, en het duurt jaren.
 - **Vorm, in deze volgorde:** (a) dossier "Digitale soevereiniteit" met stand per thema; (b) afhankelijkheidsscan als
   tool (per functie: e-mail, documenten, identiteit, data, AI), met versie voor raadsleden; (c) bijsluiters voor open
   alternatieven (Nextcloud, LibreOffice, openDesk, lokale taalmodellen) in het bestaande formaat; (d) werkwijze
   "Zelf bouwen met AI: wanneer wel, wanneer niet"; (e) sessie van een uur voor besturen.
 - **Grens:** geen uitvoering voor organisaties. Komt er ooit betaalde hulp, dan apart en vermeld op `/over`.
+- **Stand 23/12:** (a) gebouwd: `/digitale-soevereiniteit`, gegevens in `content/soevereiniteit/stand.yaml`, lib
+  `site/src/lib/soevereiniteit.ts`. Tien bevindingen met label (staat vast, gemeten, volgens de maker, betwist,
+  voorstel), zes vragen, een eerste stap per soort organisatie, en de vraag `moeten-we-weg-van-microsoft-of-google`.
+  Volgende stand 23/3/2027. **Nog open:** (b), (c) en (d); (e) is een lespakket en wordt hier niet gebouwd.
 
 ### B18 · AI in gewone taal
 - **Voor wie:** laaggeletterden, senioren, wie digitaal kwetsbaar is (meer dan 70% van de laagopgeleiden).
@@ -1093,3 +1098,5 @@ hier gewoon verder.
 | 22/12/2026 | - | Pakket "Instap N3: AI-werkplaats, zelf iets bouwen" van Duncan (AO-08, v0.10) online op /materiaal/ai-werkplaats: 37 dia's, instapopdracht, spiekkaart, gratis route, projectkaart, vier oefenplannen, twee demopagina's, lesgeversdossier met 24 vragen. QR-codes op dia 1 en een toegevoegde dia 38; notitie bij dia 7 verbeterd; demo's getest; standen van Claude Code en Codex nagekeken bij de makers. Vervangt de lege instap-3 (doorverwezen) | #94 |
 | 22/12/2026 | B46 | Voorstel voor de vijftien taken van ronde 1, met een vast oordeel in vier standen; andere benchmarks nagekeken. Wacht op Duncans keuze | - |
 | 22/12/2026 | B46 | Ronde 1 klaargezet: vijftien taken met sleutel uit officiële bronnen, vastgelegd met vingerafdruk; script voor vastleggen, verzamelen en blinderen; invulblad; pagina /modeltest en vierde meting op /onderzoek | #95 |
+| 23/12/2026 | B46 | Pagina /modeltest online; antwoorden van ChatGPT en Gemini bewaard | #95 |
+| 23/12/2026 | B17 | Deel (a): stand "Digitale soevereiniteit: kun je nog weg?" met tien bevindingen, zes vragen en een eerste stap per soort organisatie; nieuwe vraag over Microsoft en Google; links vanaf Volgen, het portaal Lokale overheden en Nieuwe profielen. Cijfer over mail bij gemeenten verbeterd | #96 |

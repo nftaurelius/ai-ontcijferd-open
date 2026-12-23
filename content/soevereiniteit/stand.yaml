@@ -1,0 +1,146 @@
+# Digitale soevereiniteit: wat als je leverancier wegvalt? (bouwplan B17 a, 23/12/2026)
+# Een "stand per thema" (formaat B20, zoals /digitale-transformatie en /gemeenten-en-ai).
+# Pagina: /digitale-soevereiniteit (site/src/pages/digitale-soevereiniteit.astro), lib: site/src/lib/soevereiniteit.ts.
+#
+# Regels
+# - Wegwijzer en gereedschap: we raden geen leverancier aan of af, en we voeren niets uit voor organisaties.
+# - Elke bevinding krijgt een label, een beperking, een gevolg ("dus") en minstens één bron die we zelf openden.
+# - Is iets betwist, dan staan beide lezingen erbij. Een voorstel is geen wet: zeg het.
+# - Cijfers van een overheid over haar eigen project zijn "volgens de maker" tot iemand anders ze nakijkt.
+# - Elk kwartaal nakijken: `versie`, `nagekeken`, `volgende` en `wijzigingen` bijwerken.
+
+stand:
+  titel: "Digitale soevereiniteit: kun je nog weg?"
+  versie: "1.0"
+  nagekeken: 2026-12-23
+  volgende: 2027-03-23
+  kort: "Hoe afhankelijk Vlaamse gemeenten zijn van enkele grote leveranciers, wat er kan misgaan, wat een overstap elders kostte en wat je zelf kunt doen. Met bron en wat we niet weten."
+  wijzigingen:
+    - datum: 2026-12-23
+      wat: "Eerste stand: tien bevindingen, zes vragen en een eerste stap per soort organisatie."
+
+labels:
+  meting: { naam: "Gemeten", uitleg: "Iemand telde of mat het, en zegt hoe." }
+  vast: { naam: "Staat vast", uitleg: "Een wet, een verklaring onder ede of iets wat de betrokkenen zelf bevestigen." }
+  maker: { naam: "Volgens de maker", uitleg: "De overheid of het bedrijf achter het project zegt het zelf." }
+  betwist: { naam: "Betwist", uitleg: "De betrokkenen vertellen het anders. Beide lezingen staan erbij." }
+  voorstel: { naam: "Voorstel", uitleg: "Nog geen wet. De tekst kan veranderen." }
+
+groepen:
+  - slug: hoe-afhankelijk
+    naam: "Hoe afhankelijk zijn we?"
+    bevindingen:
+      - kop: "Bijna elke Vlaamse gemeente mailt via Microsoft"
+        wat: "Van de 285 Vlaamse gemeenten gebruiken er zes geen mailservers van Microsoft. De meeste van die zes zitten bij Google. Alleen Veurne heeft geen Amerikaanse mailserver: die stad koos een aanbieder uit Gent. In Wallonië gaat het om 71% van de gemeenten, bij de federale overheid om bijna 85%."
+        label: meting
+        beperking: "Het gaat alleen over e-mail, en over wie de post ontvangt. We lazen het overzicht bij Computable; het onderzoek van Apache zelf zit achter een betaalmuur. Een meting uit 2025 kwam voor heel België uit op 72%."
+        dus: "Je bent geen uitzondering. Dat maakt samen iets doen makkelijker dan alleen."
+        bronnen:
+          - { naam: "Computable.be, op basis van onderzoek van Apache (6 maart 2026)", url: "https://www.computable.be/2026/03/06/bijna-elke-vlaamse-gemeente-hangt-vast-aan-microsoft/" }
+          - { naam: "Dutch Cloud Community, over de meting van de Digital Freedom Foundation (april 2025)", url: "https://dutchcloudcommunity.nl/nieuws/mailservers-vs-of-europees-grote-verschillen-tussen-europese-landen/" }
+      - kop: "In andere landen ligt het anders"
+        wat: "Dezelfde meting uit 2025 vond Microsoft bij 77% van de Finse en 60% van de Nederlandse gemeenten, maar bij 4% van de Duitse lokale overheden en 3% van de Hongaarse."
+        label: meting
+        beperking: "Alleen e-mail, begin 2025. Wie zijn post bij een lokale aanbieder heeft, kan voor documenten toch van Microsoft afhangen. De meting komt van een stichting die voor vrije software opkomt."
+        dus: "Afhankelijkheid is een keuze die ooit gemaakt is, geen natuurwet."
+        bronnen:
+          - { naam: "Dutch Cloud Community, over de meting van de Digital Freedom Foundation (april 2025)", url: "https://dutchcloudcommunity.nl/nieuws/mailservers-vs-of-europees-grote-verschillen-tussen-europese-landen/" }
+
+  - slug: wat-kan-er-misgaan
+    naam: "Wat kan er misgaan?"
+    bevindingen:
+      - kop: "Een storing legt iedereen tegelijk plat"
+        wat: "Op 12 en 13 november 2026 vielen Outlook en Teams uit. Heel wat Vlaamse steden en gemeenten konden nauwelijks mailen of vergaderen, en ook hun koepel VVSG niet."
+        label: vast
+        beperking: "Elke aanbieder heeft storingen, ook een kleine of een eigen server. Hoeveel gemeenten getroffen waren, is niet geteld."
+        dus: "Zorg voor een tweede weg: een lijst met telefoonnummers op papier en een afspraak over hoe je elkaar bereikt."
+        bronnen:
+          - { naam: "VVSG, Grote Microsoft-storing treft ook VVSG en lokale besturen (13 november 2026)", url: "https://www.vvsg.be/nieuwsoverzicht/grote-microsoft-storing-treft-ook-vvsg-en-lokale-besturen" }
+      - kop: "Data in Europa is niet hetzelfde als data onder Europees recht"
+        wat: "In juni 2025 vroeg de Franse Senaat aan Microsoft Frankrijk of het kon garanderen dat gegevens nooit zonder Frans akkoord naar de Amerikaanse overheid gaan. Het antwoord onder ede was nee. Het bedrijf zei erbij dat het nog nooit gebeurd was."
+        label: vast
+        beperking: "Het gaat om wat juridisch kan, niet om wat vaak gebeurt. Hetzelfde geldt voor andere Amerikaanse aanbieders."
+        dus: "Vraag niet alleen waar je gegevens staan. Vraag ook onder welk recht de leverancier valt."
+        bronnen:
+          - { naam: "heise online, verslag van de hoorzitting van 10 juni 2025", url: "https://www.heise.de/-10494789" }
+      - kop: "Het Strafhof, en wie de knop omdraaide"
+        wat: "Na Amerikaanse sancties verloor de hoofdaanklager van het Internationaal Strafhof in 2025 zijn mail bij Microsoft. Microsoft zegt dat het zijn diensten aan het hof nooit stopzette. Volgens Nederlandse berichten moest het hof hem zelf afsluiten, omdat anders de mail van het hele hof zou stoppen. In 2026 nam Microsoft een verklaring aan het Britse parlement terug dat het hof dat alleen besliste."
+        label: betwist
+        beperking: "Het gaat om één persoon op een sanctielijst. Een gemeente of school loopt dat risico niet op die manier."
+        dus: "Het hof koos daarna openDesk, een open pakket uit Duitsland. Voor jou is de les kleiner: weet wat je doet als één account morgen dicht is."
+        bronnen:
+          - { naam: "The Register, over de rechtzetting van Microsoft (18 februari 2026)", url: "https://www.theregister.com/2026/02/18/microsoft_asks_uk_parliament_to_correct_record/" }
+
+  - slug: wie-stapt-over
+    naam: "Wat leert wie overstapte?"
+    bevindingen:
+      - kop: "Schleswig-Holstein: het kan, en het duurt jaren"
+        wat: "De Duitse deelstaat werkt op bijna 80% van zijn werkplekken met LibreOffice; de belastingdienst telt niet mee. De mail is sinds oktober 2025 volledig overgezet. De regering zegt meer dan 15 miljoen euro aan licenties uit te sparen, tegenover 9 miljoen aan eenmalige investeringen in 2026."
+        label: maker
+        beperking: "De 15 miljoen is geen nettowinst. Volgens een analyse van de parlementaire stukken kostte alleen de mailoverstap in 2024 en 2025 al ruim 15 miljoen euro, en is er geen nagekeken totaalrekening."
+        dus: "Reken een overstap uit over vijf jaar, met opleiding en ondersteuning erbij. Vergelijk niet alleen de licenties."
+        bronnen:
+          - { naam: "Deelstaatregering Schleswig-Holstein, persmededeling (4 december 2025)", url: "https://www.schleswig-holstein.de/DE/landesregierung/ministerien-behoerden/I/Presse/PI/2025/cds/251204_cds_open-source" }
+          - { naam: "l0g.fr, analyse van de kosten in de parlementaire stukken (2026)", url: "https://l0g.fr/en/analysis/leaving-microsoft-5-transition-costs/" }
+      - kop: "De mensen voelen het eerst"
+        wat: "In september 2025 waarschuwden de gerechtsvoorzitters en het parket van Schleswig-Holstein voor zware hinder door de nieuwe mail. De minister verontschuldigde zich bij het personeel. Hij zei later dat hij eerder had moeten uitleggen dat schermen en knoppen er anders uitzien."
+        label: vast
+        beperking: "Eén project. Zulke hinder zie je ook bij een overstap tussen twee betalende pakketten."
+        dus: "Een overstap is eerst verandering en dan pas techniek. Begin met een kleine groep en luister."
+        bronnen:
+          - { naam: "eGovernment.de en dpa (5 januari 2026)", url: "https://www.egovernment.de/schroedter-sieht-herausforderungen-bei-open-source-umstellung-a-20c8f0279751e96bf4f3f7184819f5ee/" }
+      - kop: "München keerde terug, en niet om één reden"
+        wat: "De stad zette ongeveer vier vijfde van haar 15.000 werkplekken op een eigen Linux en besliste in 2017 terug te keren naar Windows. Adviseurs noemden twee oorzaken: twee systemen naast elkaar, en een eigen versie die meer dan tien ontwikkelaars vroeg. Critici wezen op te weinig ondersteuning en verouderde toestellen."
+        label: betwist
+        beperking: "Voor- en tegenstanders lezen het verhaal nog altijd anders. Dezelfde adviseurs noemden de Franse gendarmerie als voorbeeld waar het wel lukte, met een bijna standaard systeem."
+        dus: "Bouw geen eigen versie. Wie iets zelf maakt, hangt af van wie het onderhoudt."
+        bronnen:
+          - { naam: "c't, over LiMux (nummer 19, 2020)", url: "https://hhoegl.informatik.hs-augsburg.de/oss/ct.2020.19.078_079.limux.pdf" }
+
+  - slug: wat-verandert
+    naam: "Wat verandert er in de regels?"
+    bevindingen:
+      - kop: "Vanaf 12 januari 2027 mag een cloudaanbieder geen overstapkosten meer vragen"
+        wat: "De Europese dataverordening verbiedt dan kosten om over te stappen, ook voor het ophalen van je gegevens. Je hebt nu al recht op een opzegtermijn van hoogstens twee maanden. Een softwaredienst moet je gegevens geven in een gangbaar formaat."
+        label: vast
+        beperking: "De gewone prijs tot het einde van je contract en een redelijke vergoeding bij vroeg opzeggen mogen nog. Het werk om te verhuizen blijft voor jou."
+        dus: "Kijk bij je volgende verlenging of je contract een overstap regelt."
+        bronnen:
+          - { naam: "Europese Commissie, Data Act explained", url: "https://digital-strategy.ec.europa.eu/en/factpages/data-act-explained" }
+          - { naam: "DLA Piper, Cloud exit under the EU Data Act (juli 2026)", url: "https://www.dlapiper.com/en/insights/publications/law-in-tech/2026/cloud-exit-under-the-eu-data-act" }
+      - kop: "Europa wil vier niveaus voor clouddiensten van de overheid"
+        wat: "Op 3 juni 2026 stelde de Europese Commissie een wet voor over cloud en AI. Overheden zouden minstens niveau 1 moeten kopen. Voor taken als veiligheid en politie zou een hoger niveau gelden. Een gemeente moet vandaag niet voor een Europese leverancier kiezen, en de regels voor overheidsopdrachten blijven gelden."
+        label: voorstel
+        beperking: "Het Europees Parlement en de lidstaten moeten nog beslissen. Er is geen stemdatum bekend, en de tekst kan nog veranderen."
+        dus: "Wacht niet op de wet, maar bouw er ook niets op. De vragen hieronder kun je nu al stellen."
+        bronnen:
+          - { naam: "Europees Parlement, Legislative Train: Cloud and AI Development Act", url: "https://www.europarl.europa.eu/legislative-train/package-tech-sovereignty-package/file-cloud-and-ai-development-act" }
+          - { naam: "VVSG, Europese technologische autonomie (30 september 2026)", url: "https://www.vvsg.be/nieuwsoverzicht/europese-technologische-autonomie-wat-betekent-dat-voor-je-lokaal-bestuur" }
+
+vragen:
+  - vraag: "Wat valt stil als deze dienst morgen weg is?"
+    waarom: "Begin bij het werk, niet bij de leverancier. Mail die een dag uitvalt is hinderlijk. Loonadministratie op de laatste werkdag is erger."
+  - vraag: "Krijgen we onze gegevens eruit, in een formaat dat een ander kan lezen?"
+    waarom: "Vraag het niet alleen, probeer het. Exporteer één map of één lijst en open ze in een ander programma."
+  - vraag: "Onder welk recht valt de leverancier?"
+    waarom: "Een datacenter in Europa beantwoordt die vraag niet. Kijk wie het bedrijf bezit."
+  - vraag: "Wie heeft de sleutels?"
+    waarom: "Wie kan inloggen als beheerder, en staat het domein op naam van de organisatie? In kleine verenigingen is dat vaak één persoon."
+  - vraag: "Wat kost weggaan, in geld en in uren?"
+    waarom: "Tel de sjablonen, de koppelingen en de opleiding mee. Daar zit meestal het meeste werk."
+  - vraag: "Met wie kunnen we dit samen doen?"
+    waarom: "Een buurgemeente, scholengroep of koepel zit met dezelfde vraag. Samen heb je meer kennis en een sterkere stem."
+vragen_noot:
+  tekst: "De VVSG geeft lokale besturen vijf eigen vragen voor elke digitale aankoop. De onze zijn breder bedoeld, ook voor scholen, zaken en verenigingen."
+  naam: "De vijf vragen van de VVSG"
+  url: "https://www.vvsg.be/nieuwsoverzicht/europese-technologische-autonomie-wat-betekent-dat-voor-je-lokaal-bestuur"
+
+eerste_stap:
+  - voor: "Gemeente of OCMW"
+    stap: "Zet bij elke nieuwe aankoop en elke verlenging de zes vragen op tafel, en leg het antwoord vast in het dossier. Vraag in je regio wie hetzelfde contract heeft."
+  - voor: "School"
+    stap: "Schrijf in je ICT-plan welke lessen en taken op één platform steunen. Laat leerlingen minstens één keer hun werk meenemen naar een ander programma."
+  - voor: "Kleine zaak"
+    stap: "Exporteer vandaag je klantenlijst en je facturen, en bewaar een kopie buiten de dienst. Kijk na op wiens naam je domein staat."
+  - voor: "Vereniging"
+    stap: "Zorg dat minstens twee mensen bij de mail, de ledenlijst en de website kunnen. Dat lost meer op dan een andere leverancier."

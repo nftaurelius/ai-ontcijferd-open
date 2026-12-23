@@ -184,7 +184,7 @@ profielen:
         url: "https://vng.nl/artikelen/raadgever-digitale-autonomie-en-cloud"
       - naam: "Waar AI Ontcijferd zelf van afhangt (AI Ontcijferd)"
         url: "/zo-werken-we#afhankelijkheden"
-    bij_ons: ["/zo-werken-we#afhankelijkheden"]
+    bij_ons: ["/digitale-soevereiniteit", "/zo-werken-we#afhankelijkheden"]
 
   - slug: digitale-coach
     naam: "Digitale coach voor burgers, leerlingen of klanten"
