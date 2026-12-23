@@ -72,25 +72,26 @@ def opkuisen(tekst):
     return re.sub(r"\n{3,}", "\n\n", "\n".join(regels)).strip()
 
 
-def blind(ronde, uit):
-    """Neemt data/modeltest/ronde-N/antwoorden.json. Schrijft per antwoord een code; de sleutel van de codes blijft apart."""
-    map_ = R / f"data/modeltest/ronde-{ronde}"
+def blindeer(map_, uit, letter, laten=frozenset()):
+    """Neemt antwoorden.json in map_ en schrijft per antwoord een code, in willekeurige volgorde. De sleutel van de codes
+    blijft apart in codes.json. Noemt de opdracht zelf een tool (laten), dan blijven de namen in het antwoord staan."""
     antw = [a for a in json.loads((map_ / "antwoorden.json").read_text())["antwoorden"] if a["antwoord"].strip()]
-    r = random.SystemRandom(); r.shuffle(antw)
+    random.SystemRandom().shuffle(antw)
     codes, stuk = {}, []
-    laten = {t["nr"] for t in laad(ronde)["taken"] if t.get("namen_laten")}
     for i, a in enumerate(antw, 1):
-        c = f"A{i:03d}"
-        codes[c] = dict(tool=a["tool"], model=a.get("model", ""), taak=a["taak"], poging=a["poging"])
-        # Noemt de opdracht zelf een tool, dan blijven de namen in het antwoord staan (veld namen_laten).
+        c = f"{letter}{i:03d}"
+        codes[c] = {k: a.get(k, "") for k in ("tool", "model", "taak", "poging") if k in a or k == "model"}
         schoon = opkuisen(a["antwoord"])
-        tekst = schoon if a["taak"] in laten else NAMEN.sub("[NAAM]", schoon)
-        stuk.append(dict(code=c, taak=a["taak"], antwoord=tekst))
+        stuk.append(dict(code=c, taak=a["taak"], antwoord=schoon if a["taak"] in laten else NAMEN.sub("[NAAM]", schoon)))
     Path(uit).mkdir(parents=True, exist_ok=True)
     stuk.sort(key=lambda x: (x["taak"], x["code"]))
     (Path(uit) / "blind.json").write_text(json.dumps(stuk, ensure_ascii=False, indent=1))
     (map_ / "codes.json").write_text(json.dumps(codes, ensure_ascii=False, indent=1))
     print(len(stuk), "antwoorden geblindeerd; codes apart in", (map_ / "codes.json").relative_to(R))
+
+
+def blind(ronde, uit):
+    blindeer(R / f"data/modeltest/ronde-{ronde}", uit, "A", {t["nr"] for t in laad(ronde)["taken"] if t.get("namen_laten")})
 
 
 if __name__ == "__main__":

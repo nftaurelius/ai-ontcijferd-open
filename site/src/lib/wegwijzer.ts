@@ -1,9 +1,7 @@
 // Wegwijzer: wat anderen in Vlaanderen al goed aanbieden over AI (content/wegwijzer.yaml).
 // "Zelf maken wat ontbreekt, verwijzen naar wat goed is" (data/visie.md). Alleen gecontroleerde items komen op de site.
-import fs from "node:fs";
-import path from "node:path";
-import yaml from "js-yaml";
-import { DOELGROEPEN } from "./doelgroepen";
+import { slugsVan } from "./doelgroepen";
+import { eenmaal, iso, leesYaml, tekst, type Link } from "./inhoud";
 
 export type Ingang = "volgen" | "leren" | "doen" | "lesgeven";
 
@@ -24,9 +22,8 @@ export type Wegwijs = {
   taal: string;
   verwijsAls: string;
   aanvragen?: string;
-  bijOns?: { tekst: string; href: string };
+  bijOns?: Link;
   laatstGecontroleerd: string;
-  status: string;
 };
 
 export const INGANG_LABELS: Record<Ingang, { titel: string; vraag: string }> = {
@@ -53,58 +50,40 @@ export const SOORT_LABELS: Record<string, string> = {
 
 export const TAAL_LABELS: Record<string, string> = { nl: "Nederlands", en: "Engels", "nl en en": "Nederlands en Engels" };
 
-function datumTekst(d: unknown): string {
-  return d instanceof Date ? d.toISOString().slice(0, 10) : String(d ?? "");
-}
-
-let cache: Wegwijs[] | null = null;
-
 /** Alle gecontroleerde items, in de volgorde van het bestand. */
-export function alleWegwijzers(): Wegwijs[] {
-  if (cache) return cache;
-  const bestand = path.resolve(process.cwd(), "../content/wegwijzer.yaml");
-  if (!fs.existsSync(bestand)) return (cache = []);
-  const data = yaml.load(fs.readFileSync(bestand, "utf-8")) as { wegwijzer?: Record<string, any>[] } | null;
+export const alleWegwijzers = eenmaal((): Wegwijs[] => {
   const slugs = new Set<string>();
-  cache = (data?.wegwijzer ?? [])
-    .filter((w) => String(w.status) === "gecontroleerd")
+  return (leesYaml("wegwijzer.yaml").wegwijzer as any[])
+    .filter((w) => w.status === "gecontroleerd")
     .map((w) => {
-      const slug = String(w.slug);
-      if (slugs.has(slug)) throw new Error(`wegwijzer.yaml: dubbele slug ${slug}`);
-      slugs.add(slug);
-      const doelgroepen = (w.doelgroepen ?? []) as string[];
-      const doelgroepSlugs = doelgroepen.map((d) => {
-        const g = DOELGROEPEN.find((x) => x.label.toLowerCase() === d.toLowerCase());
-        if (!g) throw new Error(`wegwijzer.yaml: onbekende doelgroep "${d}" bij ${slug}`);
-        return g.slug;
-      });
-      if (!SOORT_LABELS[String(w.soort)]) throw new Error(`wegwijzer.yaml: onbekende soort "${w.soort}" bij ${slug}`);
-      if (String(w.soort) === "steun" && !w.aanvragen) throw new Error(`wegwijzer.yaml: steunmaatregel ${slug} zonder aanvragen`);
-      if (!INGANG_LABELS[w.ingang as Ingang]) throw new Error(`wegwijzer.yaml: onbekende ingang "${w.ingang}" bij ${slug}`);
+      const fout = (m: string) => { throw new Error(`wegwijzer.yaml: ${m} bij ${w.slug}`); };
+      if (slugs.has(w.slug)) fout("dubbele slug");
+      slugs.add(w.slug);
+      if (!SOORT_LABELS[w.soort]) fout(`onbekende soort "${w.soort}"`);
+      if (w.soort === "steun" && !w.aanvragen) fout('steunmaatregel zonder "aanvragen"');
+      if (!INGANG_LABELS[w.ingang as Ingang]) fout(`onbekende ingang "${w.ingang}"`);
       return {
-        slug,
-        naam: String(w.naam),
-        aanbieder: String(w.aanbieder),
-        url: String(w.url),
-        soort: String(w.soort),
-        wat: String(w.wat).trim(),
-        doelgroepen,
-        doelgroepSlugs,
-        ingang: w.ingang as Ingang,
-        niveau: String(w.niveau ?? ""),
+        slug: w.slug,
+        naam: w.naam,
+        aanbieder: w.aanbieder,
+        url: w.url,
+        soort: w.soort,
+        wat: tekst(w.wat).trim(),
+        doelgroepen: w.doelgroepen ?? [],
+        doelgroepSlugs: slugsVan(w.doelgroepen, `wegwijzer.yaml, ${w.slug}`),
+        ingang: w.ingang,
+        niveau: tekst(w.niveau),
         prijs: w.prijs,
-        prijsTekst: w.prijs_tekst ? String(w.prijs_tekst) : undefined,
-        licentie: String(w.licentie ?? "niet vermeld"),
-        taal: String(w.taal ?? "nl"),
-        verwijsAls: String(w.verwijs_als ?? ""),
-        aanvragen: w.aanvragen ? String(w.aanvragen).trim() : undefined,
-        bijOns: w.bij_ons ? { tekst: String(w.bij_ons.tekst), href: String(w.bij_ons.href) } : undefined,
-        laatstGecontroleerd: datumTekst(w.laatstGecontroleerd),
-        status: String(w.status),
-      } as Wegwijs;
+        prijsTekst: w.prijs_tekst,
+        licentie: tekst(w.licentie, "niet vermeld"),
+        taal: tekst(w.taal, "nl"),
+        verwijsAls: tekst(w.verwijs_als),
+        aanvragen: w.aanvragen?.trim(),
+        bijOns: w.bij_ons,
+        laatstGecontroleerd: iso(w.laatstGecontroleerd),
+      };
     });
-  return cache;
-}
+});
 
 export function wegwijzersVoor(doelgroepSlug: string): Wegwijs[] {
   // Wat in de eerste plaats voor deze doelgroep is, komt eerst (de eerste doelgroep in het bestand is de belangrijkste).

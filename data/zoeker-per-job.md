@@ -26,7 +26,7 @@ Stand: 22 december 2026. Methode en woorden goedgekeurd door Duncan op 22/12/202
 Twijfel tussen twee zones: kies de voorzichtigste. Per job is minstens de helft van de taken in "Nu al" en "Samen" getest,
 zelf of met een vergelijkbare taak. (In het voorstel stond "de helft van alle taken, behalve bij handwerk". Een taak die van ons
 blijft, valt niet te testen; daarom telt nu alleen waar AI iets doet. De regel geldt nu wel voor elke job.)
-"Nu al" vraagt altijd een proef die klopte. `pipeline/mijn_job.py` controleert dat bij elke wijziging.
+"Nu al" vraagt altijd een proef die klopte. De bouw van de site controleert dat (`site/src/lib/mijnjob.ts`).
 
 **Wat nog zwak is:** elke proef is één keer uitgevoerd, door het model dat ook het voorbeeld bedacht. Nog te doen: herhalen in
 twee gratis tools (samen met B12), en de taken per job laten nalezen door wie de job doet.

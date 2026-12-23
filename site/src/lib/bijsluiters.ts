@@ -1,6 +1,7 @@
 // Bijsluiters van AI-tools: wat een aanbieder met je invoer doet en wat het kost.
-// Alle gegevens komen uit het configuratieblok van de Plakcheck (public/plakcheck/app/index.html),
+// Alle gegevens komen uit de configuratie van de Plakcheck (src/tools/plakcheck/config.json),
 // zodat ze maar op één plek nagekeken en bijgewerkt worden. Hier staat alleen de indeling per tool.
+import { eenmaal } from "./inhoud";
 import { leesConfig } from "./tools";
 
 export type Gegeven = {
@@ -40,23 +41,17 @@ const INDELING = [
 
 const DAG = 24 * 60 * 60 * 1000;
 
-function isVerouderd(datum: string, dagen: number, nu: Date): boolean {
-  const d = new Date(datum);
-  return Number.isNaN(d.getTime()) || nu.getTime() - d.getTime() > dagen * DAG;
-}
+const isVerouderd = (datum: string, dagen: number, nu: Date) => !(nu.getTime() - new Date(datum).getTime() <= dagen * DAG);
 
-let cache: { bijsluiters: Bijsluiter[]; versie: string; bijgewerkt: string; nagekekenOp: string | null } | null = null;
-
-export function bijsluiters() {
-  if (cache) return cache;
-  const cfg = leesConfig("plakcheck") ?? {};
-  const houdbaar = cfg.meta?.houdbaarheidDagen ?? { prijzen: 60, aanbieders: 90 };
+export const bijsluiters = eenmaal(() => {
+  const cfg = leesConfig("plakcheck");
+  const houdbaar = cfg.meta.houdbaarheidDagen;
   const nu = new Date();
   const lijst = INDELING.map((f) => {
-    const invoer: Gegeven[] = (cfg.aanbieders ?? [])
+    const invoer: Gegeven[] = cfg.aanbieders
       .filter((a: any) => f.aanbieders.some((p) => a.id.startsWith(p)))
       .map((a: any) => ({ ...a, tekst: a.bewering, verouderd: isVerouderd(a.laatstGecontroleerd, houdbaar.aanbieders, nu) }));
-    const prijzen: Prijs[] = (cfg.prijzen ?? [])
+    const prijzen: Prijs[] = cfg.prijzen
       .filter((p: any) => f.prijzen.some((v) => p.id.startsWith(v)))
       .map((p: any) => ({ ...p, tekst: "", verouderd: isVerouderd(p.laatstGecontroleerd, houdbaar.prijzen, nu) }));
     const alles = [...invoer, ...prijzen];
@@ -72,14 +67,8 @@ export function bijsluiters() {
       laatstGecontroleerd: alles.map((g) => g.laatstGecontroleerd).sort().at(-1) ?? "",
     };
   });
-  cache = {
-    bijsluiters: lijst,
-    versie: String(cfg.meta?.versie ?? ""),
-    bijgewerkt: String(cfg.meta?.configBijgewerktOp ?? ""),
-    nagekekenOp: cfg.redactie?.nagekekenDoorEindredacteurOp ?? null,
-  };
-  return cache;
-}
+  return { bijsluiters: lijst, versie: cfg.meta.versie as string, bijgewerkt: cfg.meta.configBijgewerktOp as string, nagekekenOp: cfg.redactie.nagekekenDoorEindredacteurOp as string | null };
+});
 
 export function bedrag(p: Prijs): string {
   const getal = p.bedrag.toLocaleString("nl-BE", { minimumFractionDigits: Number.isInteger(p.bedrag) ? 0 : 2, maximumFractionDigits: 2 });

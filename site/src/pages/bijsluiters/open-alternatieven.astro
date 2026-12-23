@@ -1,27 +1,21 @@
 ---
 // Bijsluiters van open alternatieven (bouwplan B17 c). Gegevens: content/alternatieven/bijsluiters.yaml.
 import Basis from "../../layouts/Basis.astro";
+import Bronnen from "../../components/Bronnen.astro";
 import WerkteDit from "../../components/WerkteDit.astro";
 import { alternatieven, VELDEN } from "../../lib/alternatieven";
 import { datumLeesbaar } from "../../lib/edities";
-import { LICENTIE_URL, SITE_URL, uitgever } from "../../lib/seo";
+import { LICENTIE_URL, paginaSchema } from "../../lib/seo";
 
 const { stand, middelen } = alternatieven();
-const url = `${SITE_URL}/bijsluiters/open-alternatieven`;
 const titel = "Bijsluiters van open alternatieven";
 const beschrijving = "LibreOffice, Nextcloud, openDesk en AI op je eigen computer: wat ze met je gegevens doen, wat ze kosten, wat ze van je vragen en voor wie ze niet passen. Met bron en datum.";
-const schema = {
-  "@context": "https://schema.org",
-  "@type": "WebPage",
-  "@id": url,
-  url,
+const schema = paginaSchema("WebPage", "/bijsluiters/open-alternatieven", {
   name: titel,
   description: beschrijving,
-  inLanguage: "nl-BE",
   dateModified: stand.nagekeken,
   license: LICENTIE_URL,
-  publisher: { "@id": uitgever["@id"], "@type": "NewsMediaOrganization", name: uitgever.name },
-};
+});
 ---
 
 <Basis titel={titel} beschrijving={beschrijving} schema={schema} bron="content/alternatieven/bijsluiters.yaml">
@@ -58,7 +52,7 @@ const schema = {
         <table class="bijsluiter">
           <tbody>{VELDEN.map(([v, naam]) => <tr><th scope="row">{naam}</th><td>{m[v]}</td></tr>)}</tbody>
         </table>
-        <p class="meta">Bronnen: {m.bronnen.map((b, i) => <>{i > 0 && " · "}<a href={b.url} rel="noopener">{b.naam}</a></>)}</p>
+        <p class="meta">Bronnen: <Bronnen bronnen={m.bronnen} /></p>
       </div>
     </section>
   ))}

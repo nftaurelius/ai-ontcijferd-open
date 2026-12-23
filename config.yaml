@@ -70,7 +70,7 @@ triage:
   dagen_terug: 7                  # venster voor de weekeditie
 
 plus:
-  dagbrief_items: 8               # hoogstens zoveel onderwerpen in een dagbrief
+  dagbrief_items: 5               # hoogstens zoveel onderwerpen in een dagbrief
   radar_items: 5                  # hoogstens zoveel onbevestigde signalen onderaan
   uren_terug: 30                  # venster: items opgehaald in de laatste N uur
   min_relevantie: 3

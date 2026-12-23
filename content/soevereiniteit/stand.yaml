@@ -1,6 +1,6 @@
 # Digitale soevereiniteit: wat als je leverancier wegvalt? (bouwplan B17 a, 23/12/2026)
 # Een "stand per thema" (formaat B20, zoals /digitale-transformatie en /gemeenten-en-ai).
-# Pagina: /digitale-soevereiniteit (site/src/pages/digitale-soevereiniteit.astro), lib: site/src/lib/soevereiniteit.ts.
+# Pagina: /digitale-soevereiniteit (site/src/pages/digitale-soevereiniteit.astro), lib: site/src/lib/stand.ts.
 #
 # Regels
 # - Wegwijzer en gereedschap: we raden geen leverancier aan of af, en we voeren niets uit voor organisaties.
@@ -20,8 +20,8 @@ stand:
       wat: "Eerste stand: tien bevindingen, zes vragen en een eerste stap per soort organisatie."
 
 labels:
-  meting: { naam: "Gemeten", uitleg: "Iemand telde of mat het, en zegt hoe." }
   vast: { naam: "Staat vast", uitleg: "Een wet, een verklaring onder ede of iets wat de betrokkenen zelf bevestigen." }
+  meting: { naam: "Gemeten", uitleg: "Iemand telde of mat het, en zegt hoe." }
   maker: { naam: "Volgens de maker", uitleg: "De overheid of het bedrijf achter het project zegt het zelf." }
   betwist: { naam: "Betwist", uitleg: "De betrokkenen vertellen het anders. Beide lezingen staan erbij." }
   voorstel: { naam: "Voorstel", uitleg: "Nog geen wet. De tekst kan veranderen." }

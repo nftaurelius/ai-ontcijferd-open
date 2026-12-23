@@ -2,7 +2,7 @@
 // Citeerregel en datum van laatste wijziging onderaan een artikel (bouwplan B59).
 import { citeerArtikel } from "../lib/citeren";
 import { datumLeesbaar } from "../lib/edities";
-interface Props { titel: string; soort: string; datum: string; pad: string; sleutels: string[] }
+interface Props { titel: string; soort: string; datum: string; pad: string }
 const p = Astro.props;
 const { regel, gewijzigd } = citeerArtikel(p);
 ---

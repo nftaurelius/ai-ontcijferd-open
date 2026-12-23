@@ -1,13 +1,14 @@
 ---
-import fs from "node:fs";
-import path from "node:path";
 import Basis from "../layouts/Basis.astro";
+import { correcties, correctiePad } from "../lib/citeren";
 import { CONTACT_EMAIL } from "../lib/site";
 
-type Correctie = { datum: string; editie: string; was: string; is: string };
-const pad = path.resolve(process.cwd(), "../content/correcties.json");
-const correcties: Correctie[] = fs.existsSync(pad) ? JSON.parse(fs.readFileSync(pad, "utf-8")) : [];
-correcties.sort((a, b) => b.datum.localeCompare(a.datum));
+const lijst = correcties();
+// `editie` is een week (2026-w47), een meting (onderzoek/<slug>) of het pad van een andere pagina.
+const NAMEN: Record<string, string> = { "cursus/m-organisatie": "AI-cursus: AI in je organisatie" };
+const waar = (e: string) =>
+  e.startsWith("onderzoek/") ? { href: `/onderzoek#${e.slice(10)}`, naam: `Meting: ${e.slice(10)}` }
+  : { href: correctiePad(e), naam: NAMEN[e] ?? e.replace(/^plus\/dag\//, "Plus-dagbrief ") };
 ---
 
 <Basis titel="Correcties" beschrijving="Alle correcties op AI Ontcijferd, met wat er stond en wat er nu staat.">
@@ -23,15 +24,15 @@ correcties.sort((a, b) => b.datum.localeCompare(a.datum));
   </section>
 
   <section class="rij sectie">
-    <div class="kantlijn"><p>{correcties.length === 0 ? "Nog geen correcties" : `${correcties.length} ${correcties.length === 1 ? "correctie" : "correcties"}`}</p></div>
+    <div class="kantlijn"><p>{lijst.length === 0 ? "Nog geen correcties" : `${lijst.length} ${lijst.length === 1 ? "correctie" : "correcties"}`}</p></div>
     <div class="proza">
-      {correcties.length === 0 ? (
+      {lijst.length === 0 ? (
         <p>Er zijn nog geen correcties. Als we ons vergissen, staat het hier.</p>
       ) : (
         <ul class="editielijst">
-          {correcties.map((c) => (
+          {lijst.map((c) => (
             <li>
-              <p class="meta" style="margin:0">{c.datum}, <a href={c.editie.startsWith("onderzoek/") ? `/onderzoek#${c.editie.slice(10)}` : c.editie.startsWith("plus/") || c.editie.startsWith("cursus/") ? `/${c.editie}` : `/edities/${c.editie}`}>{c.editie.startsWith("onderzoek/") ? `Meting: ${c.editie.slice(10)}` : c.editie.startsWith("plus/dag/") ? `Plus-dagbrief ${c.editie.slice(9)}` : c.editie === "cursus/m-organisatie" ? "AI-cursus: AI in je organisatie" : c.editie}</a></p>
+              <p class="meta" style="margin:0">{c.datum}, <a href={waar(c.editie).href}>{waar(c.editie).naam}</a></p>
               <p style="margin:0.3rem 0 0">Er stond: {c.was}</p>
               <p style="margin:0.2rem 0 0">Nu: {c.is}</p>
             </li>

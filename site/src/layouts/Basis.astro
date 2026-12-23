@@ -13,6 +13,7 @@ interface Props {
   schema?: Record<string, unknown> | Record<string, unknown>[];
   gepubliceerd?: string;
   bron?: string; // pad van het bronbestand in de repo; zonder: de .astro-pagina zelf, als die bestaat
+  noindex?: boolean; // niet in zoekmachines: foutpagina en bevestigingen
   zoekbaar?: boolean; // false: niet in de zoekfunctie (bouwplan B56), bv. /zoeken zelf of een bevestigingspagina
 }
 
@@ -23,6 +24,7 @@ const {
   schema,
   gepubliceerd,
   bron,
+  noindex = false,
   zoekbaar = true,
 } = Astro.props;
 const volledigeTitel = titel ? `${titel} · AI Ontcijferd` : "AI Ontcijferd — AI zonder hype";
@@ -60,7 +62,7 @@ const schemas = [websiteSchema(), ...(schema ? (Array.isArray(schema) ? schema :
     <link rel="apple-touch-icon" href="/logo.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="alternate" type="application/rss+xml" title="AI Ontcijferd" href="/rss.xml" />
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="robots" content={noindex ? "noindex, follow" : "index, follow, max-image-preview:large, max-snippet:-1"} />
     <meta property="og:site_name" content="AI Ontcijferd" />
     <meta property="og:title" content={volledigeTitel} />
     <meta property="og:description" content={beschrijving} />
@@ -72,7 +74,7 @@ const schemas = [websiteSchema(), ...(schema ? (Array.isArray(schema) ? schema :
     <meta property="og:image:height" content="630" />
     {gepubliceerd && <meta property="article:published_time" content={gepubliceerd} />}
     <meta name="twitter:card" content="summary_large_image" />
-    {schemas.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+    {schemas.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s).replace(/</g, "\\u003c")} />)}
     <script defer src="/_vercel/insights/script.js"></script>
   </head>
   <body>
@@ -84,13 +86,13 @@ const schemas = [websiteSchema(), ...(schema ? (Array.isArray(schema) ? schema :
           {MENU.map((m) => (
             <a href={m.href} aria-current={actief(m) ? "page" : undefined}><span class="menu-label">{m.tekst}</span><span class="menu-kort">{m.kort}</span></a>
           ))}
-          <form class="kop-zoek" action="/zoeken" method="get" role="search" data-kop-zoek><input type="search" name="q" placeholder="Zoeken" aria-label="Zoek op de site" /></form>
-          <a class="kop-knop" href="/nieuwsbrief" aria-current={pad === "/nieuwsbrief" ? "page" : undefined}>Gratis nieuwsbrief</a>
         </nav>
+        <form class="kop-zoek" action="/zoeken" method="get" role="search" data-kop-zoek><input type="search" name="q" placeholder="Zoeken" aria-label="Zoek op de site" /></form>
+        <a class="kop-knop" href="/nieuwsbrief" aria-current={pad === "/nieuwsbrief" ? "page" : undefined}>Gratis nieuwsbrief</a>
         <a class="kop-zoek-gsm" href="/zoeken" aria-label="Zoeken"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5L21 21" /></svg></a>
         <a class="kop-mail" href="/nieuwsbrief" aria-label="Gratis nieuwsbrief"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" /><path d="M3 6l9 7 9-7" /></svg></a>
         <details class="gsm-menu">
-          <summary aria-label="Menu"><span class="gsm-menu-nu">{MENU.find(actief)?.tekst ?? (pad === "/" ? "Start" : "Menu")}</span><span class="gsm-menu-knop" aria-hidden="true">Menu</span></summary>
+          <summary aria-label="Menu"><span class="gsm-menu-knop" aria-hidden="true">Menu</span></summary>
           <nav aria-label="Hoofdmenu (gsm)">
             <ul>
               <li><a href="/" aria-current={pad === "/" ? "page" : undefined}><strong>Start</strong><span>Het nieuwste van deze week en vandaag.</span></a></li>
@@ -119,7 +121,7 @@ const schemas = [websiteSchema(), ...(schema ? (Array.isArray(schema) ? schema :
             AI Ontcijferd en een link. <a href="/overnemen">Zo neem je het over</a>.
           </p>
           <p class="voetlinks">
-            <a href="/nieuwsbrief">Nieuwsbrief</a><a href="/over">Over</a><a href={`mailto:${CONTACT_EMAIL}`}>Contact</a><a href="/zo-werken-we">Zo werken we</a><a href="/vragen">Vragen en antwoorden</a><a href="/naslag">Naslag: AI Act, jargon, fiches</a><a href="/onderzoek">Onderzoek</a><a href="/correcties">Correcties</a><a href="/overnemen">Overnemen</a><a href="/pers">Pers</a><a href="/meedoen">Meedoen</a><a href="/merk">Logo en huisstijl</a><a href="/privacy">Privacy</a><a href="/rss.xml">RSS</a>
+            <a href="/nieuwsbrief">Nieuwsbrief</a><a href="/over">Over</a><a href={`mailto:${CONTACT_EMAIL}`}>Contact</a><a href="/zo-werken-we">Zo werken we</a><a href="/vragen">Vragen en antwoorden</a><a href="/ai-act">AI Act</a><a href="/jargon">Jargon</a><a href="/fiches">Fiches</a><a href="/onderzoek">Onderzoek</a><a href="/correcties">Correcties</a><a href="/overnemen">Overnemen</a><a href="/pers">Pers</a><a href="/meedoen">Meedoen</a><a href="/merk">Logo en huisstijl</a><a href="/privacy">Privacy</a><a href="/rss.xml">RSS</a>
           </p>
           {bronPad && (
             <p class="voet-bron">

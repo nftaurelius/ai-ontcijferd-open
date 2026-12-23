@@ -28,6 +28,6 @@ export const GET: APIRoute = ({ props }) => {
   ].join("\r\n");
   // Claude verwacht de map van de skill als enige bovenste map in de zip; de LEESMIJ gaat er dus in.
   map["LEESMIJ.txt"] = [strToU8(leesmij), { mtime }];
-  const zip = zipSync({ [w.slug]: map }, { level: 6 });
+  const zip = zipSync({ [w.slug]: map }, { level: 6, mtime });
   return new Response(zip, { headers: { "Content-Type": "application/zip" } });
 };

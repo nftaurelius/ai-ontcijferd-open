@@ -2,6 +2,7 @@
 // Eén vragenlijst (bouwplan B11). De browser zet de antwoorden in een mail; de site slaat niets op.
 // Voor de opening testen kan met #test achter het adres (het onderwerp van de mail begint dan met TEST).
 import Basis from "../../layouts/Basis.astro";
+import Bronnen from "../../components/Bronnen.astro";
 import BevragingPrivacy from "../../components/BevragingPrivacy.astro";
 import { alleBevragingen, stand, SOORT_UITLEG, MAX_OPEN, type Bevraging } from "../../lib/bevragingen";
 import { datumLeesbaar } from "../../lib/edities";
@@ -42,7 +43,7 @@ const config = {
       <h1 style="margin-top:0">{b.titel}</h1>
       <p class="lead"><span class="markeer">{b.kort}</span></p>
       <p>{b.waarom}</p>
-      {b.bronnen.length > 0 && <p class="meta">Bronnen: {b.bronnen.map((x, i) => <>{i > 0 && " · "}<a href={x.url} rel="noopener">{x.naam}</a></>)}</p>}
+      {b.bronnen.length > 0 && <p class="meta">Bronnen: <Bronnen bronnen={b.bronnen} /></p>}
 
       <div class="bevraging-stand" data-stand={nu} id="stand" role="status">
         <p data-als="binnenkort">Deze bevraging opent op <strong>{datumLeesbaar(b.openVan)}</strong>. Je kunt de vragen nu al lezen; versturen kan vanaf dan.</p>
@@ -58,7 +59,7 @@ const config = {
             <p class="meta bvraag-hint">{v.hint ? `${v.hint} ` : ""}{v.soort !== "open" && SOORT_UITLEG[v.soort]}</p>
             {v.soort === "open" ? (
               <>
-                <label class="verborgen" for={`v-${v.id}`}>{v.tekst}</label>
+                <label class="visueel-verborgen" for={`v-${v.id}`}>{v.tekst}</label>
                 <textarea id={`v-${v.id}`} name={v.id} rows="3" maxlength={MAX_OPEN}></textarea>
                 <p class="meta"><span data-teller={v.id}>0</span> van {MAX_OPEN} tekens</p>
               </>

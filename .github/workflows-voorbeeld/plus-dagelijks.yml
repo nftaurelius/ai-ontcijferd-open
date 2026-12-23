@@ -51,15 +51,22 @@ jobs:
           AIO_KOSTEN_PAD: data/plus/kosten.csv
         run: python -m pipeline.dagbrief
 
+      - name: Vangnet (dagbrief en werkbestanden 30 dagen als bijlage bij deze run)
+        if: always() && steps.al.outputs.klaar != 'ja'
+        uses: actions/upload-artifact@v4
+        with:
+          name: dagbrief-${{ steps.dag.outputs.datum }}
+          path: |
+            content/plus/dag/${{ steps.dag.outputs.datum }}.md
+            data/plus/${{ steps.dag.outputs.datum }}
+          retention-days: 30
+          if-no-files-found: ignore
+
       - name: Werkbestanden bewaren op main (gebruikte items, kosten, bronmateriaal)
         if: always() && steps.al.outputs.klaar != 'ja'
+        continue-on-error: true
         run: |
-          git config user.name "ai-ontcijferd-bot"
-          git config user.email "actions@users.noreply.github.com"
-          git add data/plus data/fouten || true
-          git diff --cached --quiet || git commit -m "Plus: werkbestanden dagbrief ${{ steps.dag.outputs.datum }}"
-          git pull --rebase --autostash origin main
-          git push
+          sh .github/bewaar.sh "Plus: werkbestanden dagbrief ${{ steps.dag.outputs.datum }}" data/plus data/fouten
 
       - name: Mag de dagbrief automatisch online?
         id: vrij
@@ -67,17 +74,14 @@ jobs:
         run: echo "ja=$(cat data/plus/${{ steps.dag.outputs.datum }}/vrijgeven.txt 2>/dev/null || echo nee)" >> "$GITHUB_OUTPUT"
 
       - name: Publiceren (rechtstreeks op main, als Duncan zodat Vercel bouwt)
+        id: online
+        continue-on-error: true
         if: steps.vrij.outputs.ja == 'ja' && hashFiles(format('content/plus/dag/{0}.md', steps.dag.outputs.datum)) != ''
         run: |
-          git config user.name "nftaurelius"
-          git config user.email "129065880+nftaurelius@users.noreply.github.com"
-          git add content/plus/dag/${{ steps.dag.outputs.datum }}.md
-          git commit -m "Plus dagbrief ${{ steps.dag.outputs.datum }} (automatisch gepubliceerd)"
-          git pull --rebase --autostash origin main
-          git push
+          sh .github/bewaar.sh --vercel "Plus dagbrief ${{ steps.dag.outputs.datum }} (automatisch gepubliceerd)" content/plus/dag/${{ steps.dag.outputs.datum }}.md
 
       - name: Pull request (wacht op Duncan; samenvoegen = publiceren)
-        if: steps.vrij.outputs.ja != 'ja' && steps.al.outputs.klaar != 'ja' && hashFiles(format('content/plus/dag/{0}.md', steps.dag.outputs.datum)) != ''
+        if: (steps.vrij.outputs.ja != 'ja' || steps.online.outcome == 'failure') && steps.al.outputs.klaar != 'ja' && hashFiles(format('content/plus/dag/{0}.md', steps.dag.outputs.datum)) != ''
         uses: peter-evans/create-pull-request@v7
         with:
           branch: dagbrief/${{ steps.dag.outputs.datum }}

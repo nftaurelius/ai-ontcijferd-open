@@ -7,8 +7,7 @@
 const FORMULIER_ACTIE =
   "https://ea44266d.sibforms.com/serve/MUIFAOU2Yg8lC_6FDTGlsZ-WS8E0vGu0t38wjLM4cmc9pzeXokmd1kVuX8JL0SBNWZDtB5xh-K1KgW2XIlsQOz3cZcJ_7u09U-QKSGhvRyuCT5mno0OY4bhJmjgA1TP32MWtpEz-EodDYVTFNeqVU9jx62WtIT7WkYJHkyfvpY-v8iEgaaVhd4yGtq26hcil7NrQno_QOuPjRkU3pw==";
 // FORMULIER_MATERIAAL: tweede Brevo-formulier, voor de lijst "Nieuw gratis materiaal" (af en toe een mail
-// als er een nieuw lespakket, een tool, een prompt of een cursusdeel bijkomt). Zolang dit leeg is, toont de
-// site die keuze niet. Brevo → Forms → "Inschrijven nieuw gratis materiaal" (lijst #4) → Share → Simple HTML → action-url.
+// als er een nieuw lespakket, een tool, een prompt of een cursusdeel bijkomt).  Brevo → Forms → "Inschrijven nieuw gratis materiaal" (lijst #4) → Share → Simple HTML → action-url.
 // Na de bevestiging komt de lezer op /ingeschreven/materiaal.
 const FORMULIER_MATERIAAL =
   "https://ea44266d.sibforms.com/serve/MUIFAATaeVhm1KiMrigeVwqSIMNhy-zMu3ClHB8yesNaYElRgvQ4HjlOdv2qCRE32wRB5bJlzlwF8koDMXdveV48eOcVViySOicv3h2UJR-OBd4SmKAyswcTrwhV0n9sOTwqPVAnfpTs7Ad1_2E0FuH9bD0U7vUeXh5e4_FAUytjxIWmPWRrBGjOxzsHRwLEMfiSGXY0FxbE9XDJQg==";
@@ -20,13 +19,10 @@ interface Props {
   /** week: de Stand van AI (standaard). materiaal: alleen nieuw gratis materiaal (voor lesgevers). */
   lijst?: "week" | "materiaal";
 }
-const { variant = "groot", lijst: gevraagd = "week" } = Astro.props;
-const metMateriaal = FORMULIER_MATERIAAL !== "";
-// Zonder materiaalformulier valt een materiaal-inschrijving terug op de weekeditie.
-const lijst = gevraagd === "materiaal" && metMateriaal ? "materiaal" : "week";
+const { variant = "groot", lijst = "week" } = Astro.props;
 const actie = lijst === "materiaal" ? FORMULIER_MATERIAAL : FORMULIER_ACTIE;
 const laatste = alleEdities()[0];
-const id = `inschrijven-${Math.random().toString(36).slice(2, 8)}`;
+const id = `inschrijven-${variant}-${lijst}`;
 ---
 
 {variant === "kort" ? (
@@ -59,14 +55,12 @@ const id = `inschrijven-${Math.random().toString(36).slice(2, 8)}`;
       <li>Wat ze betekenen voor Vlaanderen, met een hype-meter per onderwerp</li>
       <li>Gratis, en uitschrijven kan met één klik</li>
     </ul>
-    <form class="inschrijfformulier" action={FORMULIER_ACTIE} method="post" target={`${id}-doel`} data-materiaal={metMateriaal ? FORMULIER_MATERIAAL : undefined}>
-      {metMateriaal && (
-        <fieldset class="inschrijf-keuze">
-          <legend class="meta">Wat wil je krijgen?</legend>
-          <label><input type="checkbox" data-keuze="week" checked /> <span><strong>Stand van AI</strong>: elke vrijdag de week in AI</span></label>
-          <label><input type="checkbox" data-keuze="materiaal" /> <span><strong>Nieuw gratis materiaal</strong>: een mail als er een lespakket, tool of prompt bijkomt</span></label>
-        </fieldset>
-      )}
+    <form class="inschrijfformulier" action={FORMULIER_ACTIE} method="post" target={`${id}-doel`} data-materiaal={FORMULIER_MATERIAAL}>
+      <fieldset class="inschrijf-keuze">
+        <legend class="meta">Wat wil je krijgen?</legend>
+        <label><input type="checkbox" data-keuze="week" checked /> <span><strong>Stand van AI</strong>: elke vrijdag de week in AI</span></label>
+        <label><input type="checkbox" data-keuze="materiaal" /> <span><strong>Nieuw gratis materiaal</strong>: een mail als er een lespakket, tool of prompt bijkomt</span></label>
+      </fieldset>
       <label class="meta" for={`${id}-email`} style="flex-basis:100%">Je e-mailadres</label>
       <input id={`${id}-email`} type="email" name="EMAIL" required autocomplete="email" placeholder="jij@voorbeeld.be" />
       <input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none" />
@@ -86,16 +80,14 @@ const id = `inschrijven-${Math.random().toString(36).slice(2, 8)}`;
 
 <script>
   document.querySelectorAll<HTMLFormElement>(".inschrijfformulier").forEach((form) => {
+    // Niets aangevinkt: zeg dat, in plaats van stil niets te doen.
+    const keuzes = [...form.querySelectorAll<HTMLInputElement>("input[data-keuze]")];
+    keuzes.forEach((k) => k.addEventListener("change", () => keuzes[0].setCustomValidity(keuzes.some((x) => x.checked) ? "" : "Kies minstens één van de twee.")));
     form.addEventListener("submit", (e) => {
       // Keuze tussen twee lijsten: elk Brevo-formulier krijgt zijn eigen verzoek.
       const materiaal = form.dataset.materiaal;
       if (materiaal) {
-        const week = form.querySelector<HTMLInputElement>('input[data-keuze="week"]')?.checked ?? true;
-        const mat = form.querySelector<HTMLInputElement>('input[data-keuze="materiaal"]')?.checked ?? false;
-        if (!week && !mat) {
-          e.preventDefault();
-          return;
-        }
+        const [week, mat] = keuzes.map((x) => x.checked);
         if (mat) {
           const kopie = form.cloneNode(true) as HTMLFormElement;
           kopie.removeAttribute("data-materiaal");

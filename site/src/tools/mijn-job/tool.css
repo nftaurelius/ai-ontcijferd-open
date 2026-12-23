@@ -1,0 +1,13 @@
+label.zoek{font-family:var(--sans);font-weight:700;display:block;margin-bottom:.3rem}
+#job{font:inherit;font-family:var(--sans);font-size:1.1rem;width:100%;padding:.7rem;border:1px solid var(--inkt);border-radius:0;background:var(--blad);color:var(--inkt)}
+.treffers{list-style:none;padding:0;margin:.5rem 0;display:grid;gap:.4rem}.treffers li{margin:0}
+.taak{background:var(--blad);border:1px solid var(--lijn);padding:1rem;margin:0 0 .7rem}.taak h4{font-size:1.1rem;margin:0 0 .4rem}.taak p{margin:0 0 .4rem;font-family:var(--sans);font-size:.97rem;line-height:1.45}
+.taak select{font:inherit;font-family:var(--sans);padding:.35rem;border:1px solid var(--inkt);border-radius:0;background:var(--blad);color:var(--inkt);max-width:100%}
+.zonekop{font-size:1.25rem;margin:1.6rem 0 .1rem}.zonekop + .klein{margin:0 0 .6rem}
+.label{display:inline-block;font-family:var(--sans);font-size:.8rem;font-weight:700;padding:.05rem .45rem;border:1px solid var(--inkt);margin-right:.4rem}.label.vol{background:var(--inkt);color:#fff}
+.kort{background:var(--vlak);padding:1rem;font-size:1.15rem}.starter{font-family:var(--sans);display:flex;gap:1.2rem;flex-wrap:wrap;margin:1rem 0}
+.voet{padding:2rem 1rem 3rem}details{border-top:1px solid var(--lijn);font-family:var(--sans)}details:last-of-type{border-bottom:1px solid var(--lijn)}summary{cursor:pointer;padding:.6rem 0;font-weight:700}
+.knoppen{display:flex;flex-wrap:wrap;gap:.4rem;padding:0 0 .9rem}.knoppen .knop{font-size:.95rem}.keuzes label{display:block;padding:.25rem 0;font-family:var(--sans)}
+body.in .merk,body.in h1,body.in .lede{display:none}.deel{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin:1.2rem 0}
+@media print{#zoekdeel,.deel,.taak select,.taak .bij,.privacy{display:none!important}.taak{break-inside:avoid}}
+#uitslag:focus{outline:none}

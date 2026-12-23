@@ -1,7 +1,7 @@
 ---
 import Basis from "../../layouts/Basis.astro";
 import { cursusDelen, downloads, groepNaam, type CursusDeel } from "../../lib/cursus";
-import { LICENTIE_URL, SITE_URL, uitgever } from "../../lib/seo";
+import { LICENTIE_URL, SITE_URL, paginaSchema } from "../../lib/seo";
 
 export function getStaticPaths() {
   const delen = cursusDelen();
@@ -14,21 +14,14 @@ export function getStaticPaths() {
     } }));
 }
 const { d, vorige, volgende } = Astro.props as { d: CursusDeel; vorige: CursusDeel | null; volgende: CursusDeel | null };
-const url = `${SITE_URL}/cursus/${d.id}`;
 const versie = d.versie.replace(/^Versie /, "");
-const schema = {
-  "@context": "https://schema.org",
-  "@type": "LearningResource",
-  "@id": url,
-  url,
+const schema = paginaSchema("LearningResource", `/cursus/${d.id}`, {
   name: d.titel,
   description: d.tagline,
-  inLanguage: "nl-BE",
   isAccessibleForFree: true,
   license: LICENTIE_URL,
   isPartOf: { "@type": "Course", "@id": `${SITE_URL}/cursus`, name: "De AI-cursus" },
-  publisher: { "@id": uitgever["@id"], "@type": "NewsMediaOrganization", name: uitgever.name },
-};
+});
 ---
 
 <Basis titel={`${d.titel}: ${d.ondertitel || "AI-cursus"}`} beschrijving={d.tagline} schema={schema} bron="content/cursus/src">
@@ -56,7 +49,7 @@ const schema = {
       {d.hoofdstukken.length > 1 && (
         <nav aria-label="In dit deel">
           <ol class="cursus-inhoud">
-            {d.hoofdstukken.map((h, i) => <li><span class="blokje blokje-inkt">{h.nr ?? "·"}</span><a href={`#${h.id}`}>{h.titel}</a></li>)}
+            {d.hoofdstukken.map((h) => <li><span class="blokje blokje-inkt">{h.nr ?? "·"}</span><a href={`#${h.id}`}>{h.titel}</a></li>)}
           </ol>
         </nav>
       )}

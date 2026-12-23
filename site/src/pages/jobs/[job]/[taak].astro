@@ -1,8 +1,10 @@
 ---
 // Eén taakkaart (bouwplan B12): wat AI wel en niet kan, werkwijze met prompt, wat er nooit in gaat, regels, uitgeprobeerd.
 import Basis from "../../../layouts/Basis.astro";
+import Bronnen from "../../../components/Bronnen.astro";
 import WerkteDit from "../../../components/WerkteDit.astro";
-import { alleJobs, inline, type Job, type Taak } from "../../../lib/jobs";
+import { alleJobs, type Job, type Taak } from "../../../lib/jobs";
+import { mdRegel } from "../../../lib/inhoud";
 import { datumLeesbaar } from "../../../lib/edities";
 
 export function getStaticPaths() {
@@ -13,7 +15,7 @@ const pad = `/jobs/${j.slug}/${t.slug}`;
 const andere = j.taken.filter((x) => x.slug !== t.slug);
 ---
 
-<Basis titel={`${t.taak} · ${j.titel}`} beschrijving={t.kort} bron={`content/jobs/${j.slug}/${String(t.nr).padStart(2, "0")}-${t.slug}.md`}>
+<Basis titel={`${t.taak} · ${j.titel}`} beschrijving={t.kort} bron={`content/jobs/${j.slug}/${t.bestand}`}>
   <article class="rij sectie">
     <div class="kantlijn">
       <p class="kantlijn-kop">Taakkaart</p>
@@ -29,13 +31,13 @@ const andere = j.taken.filter((x) => x.slug !== t.slug);
     </div>
     <div class="proza">
       <p class="meta" style="margin-top:0"><a href="/jobs">AI per job</a> · <a href={`/jobs/${j.slug}`}>{j.titel}</a></p>
-      <h1 class="taaktitel" style="margin-top:0">{t.taak}</h1>
+      <h1 style="margin-top:0">{t.taak}</h1>
       <p class="lead">{t.kort}</p>
 
       <div class="taakblokken">
-        <div><h2>Wat AI hier goed doet</h2><ul>{t.kan.map((x) => <li set:html={inline(x)} />)}</ul></div>
-        <div><h2>Wat AI niet kan</h2><ul>{t.kanNiet.map((x) => <li set:html={inline(x)} />)}</ul></div>
-        <div class="taakblok-nooit"><h2>Wat er nooit in gaat</h2><ul>{t.nietPlakken.map((x) => <li set:html={inline(x)} />)}</ul></div>
+        <div><h2>Wat AI hier goed doet</h2><ul>{t.kan.map((x) => <li set:html={mdRegel(x)} />)}</ul></div>
+        <div><h2>Wat AI niet kan</h2><ul>{t.kanNiet.map((x) => <li set:html={mdRegel(x)} />)}</ul></div>
+        <div class="taakblok-nooit"><h2>Wat er nooit in gaat</h2><ul>{t.nietPlakken.map((x) => <li set:html={mdRegel(x)} />)}</ul></div>
       </div>
 
       <div class="taakkaart-tekst"><Fragment set:html={t.html} /></div>
@@ -43,11 +45,11 @@ const andere = j.taken.filter((x) => x.slug !== t.slug);
       {t.regels.length > 0 && (
         <>
           <h2>Regels en afspraken</h2>
-          <ul>{t.regels.map((x) => <li set:html={inline(x)} />)}</ul>
+          <ul>{t.regels.map((x) => <li set:html={mdRegel(x)} />)}</ul>
           <p class="meta">Dit is geen juridisch advies.</p>
         </>
       )}
-      {t.bronnen.length > 0 && <p class="meta">Bronnen: {t.bronnen.map((b, i) => <>{i > 0 && " · "}<a href={b.url} rel="noopener">{b.naam}</a></>)}</p>}
+      {t.bronnen.length > 0 && <p class="meta">Bronnen: <Bronnen bronnen={t.bronnen} /></p>}
 
       <WerkteDit titel={`Taakkaart: ${t.taak}`} versie={t.versie} pad={pad} />
 

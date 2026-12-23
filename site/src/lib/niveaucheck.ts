@@ -2,11 +2,9 @@
 // de uitslagteksten rechtstreeks uit content/materiaal/niveaucheck/bestanden/AO-00-niveaucheck.md.
 // Pas je daar iets aan, dan volgt de pagina bij de volgende bouw. Blijft de opbouw van dat bestand gelijk
 // (tabel in deel 1, vragen als "**1. ...**", uitslagen als "### N0 · Naam"), dan werkt de lezer.
-import fs from "node:fs";
-import path from "node:path";
-import { marked } from "marked";
+import { eenmaal, leesTekst, md as naarHtml, pad, type Link } from "./inhoud";
 
-const BESTAND = path.resolve(process.cwd(), "../content/materiaal/niveaucheck/bestanden/AO-00-niveaucheck.md");
+const BESTAND = pad("materiaal", "niveaucheck", "bestanden", "AO-00-niveaucheck.md");
 
 export type Niveau = {
   code: string; // "N0"
@@ -20,7 +18,7 @@ export type Vraag = { nr: number; tekst: string; uitlegHtml: string; neeGeeft: s
 
 // Waar je verder kunt per niveau: de delen van de cursus op deze site en één ander stuk. Redactionele keuze;
 // de cursuskolom in AO-00 is de basis.
-export const VERDER: Record<string, { href: string; tekst: string }[]> = {
+export const VERDER: Record<string, Link[]> = {
   N0: [
     { href: "/begin-hier", tekst: "Begin hier: AI in tien minuten" },
     { href: "/cursus/m-omjeheen", tekst: "Cursus: AI om je heen" },
@@ -44,8 +42,7 @@ export const VERDER: Record<string, { href: string; tekst: string }[]> = {
   ],
 };
 
-const md = (s: string) => marked.parse(s.trim(), { async: false }) as string;
-const zonderMd = (s: string) => s.replace(/\*\*?([^*]+)\*\*?/g, "$1").trim();
+const md = (s: string) => naarHtml(s.trim());
 
 function deel(tekst: string, kop: RegExp): string {
   const start = tekst.search(kop);
@@ -55,11 +52,8 @@ function deel(tekst: string, kop: RegExp): string {
   return volgende === -1 ? rest : rest.slice(0, volgende + 3);
 }
 
-let cache: { niveaus: Niveau[]; vragen: Vraag[]; onderElke: string; versie: string; nagekeken: string; inleiding: string; chatbot: string } | null = null;
-
-export function niveaucheck() {
-  if (cache) return cache;
-  const ruw = fs.readFileSync(BESTAND, "utf-8").replace(/\r\n/g, "\n");
+export const niveaucheck = eenmaal(() => {
+  const ruw = leesTekst(BESTAND).replace(/\r\n/g, "\n");
   const versie = ruw.match(/^versie:\s*(.+)$/m)?.[1].trim() ?? "";
   const nagekeken = ruw.match(/^nagekeken:\s*(.+)$/m)?.[1].trim() ?? "";
   const tekst = ruw.replace(/^---\n[\s\S]*?\n---\n/, "");
@@ -74,7 +68,6 @@ export function niveaucheck() {
   // Deel 2: de vragen
   const d2 = deel(tekst, /\n## 2\. /);
   const chatbot = d2.match(/\n(Een \*\*chatbot\*\*[^\n]+)/)?.[1] ?? "";
-  const inleiding = d2.match(/\*\*Op welk niveau sta je met AI\?\*\*\n\n([^\n]+)/)?.[1] ?? "";
   const vragen: Vraag[] = [];
   const blokken = d2.split(/\n(?=\*\*\d\. )/).slice(1);
   for (const b of blokken) {
@@ -100,6 +93,5 @@ export function niveaucheck() {
   const niveaus = basis.map((n) => ({ ...n, uitslagHtml: uitslagen[n.code] ?? "" }));
   if (niveaus.length !== 5 || vragen.length !== 5 || niveaus.some((n) => !n.uitslagHtml))
     throw new Error(`Niveaucheck: verwacht 5 niveaus, 5 vragen en 5 uitslagen, kreeg ${niveaus.length}, ${vragen.length}, ${Object.keys(uitslagen).length}`);
-  cache = { niveaus, vragen, onderElke, versie, nagekeken, inleiding: zonderMd(inleiding), chatbot: md(chatbot) };
-  return cache;
-}
+  return { niveaus, vragen, onderElke, versie, nagekeken, chatbot: md(chatbot) };
+});

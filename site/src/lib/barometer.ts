@@ -3,11 +3,8 @@
 // Meter 2: hoe staat de wereld tegenover AI (rustig · gespannen · ontsporend, met vaste criteria).
 // De stand van meter 2 wordt hier berekend uit de signalen. "Ontsporend" vraagt het akkoord van de eindredacteur:
 // zonder `akkoordDuncan` weigert de bouw.
-import fs from "node:fs";
-import path from "node:path";
-import yaml from "js-yaml";
+import { eenmaal, iso, leesYaml, type Bron } from "./inhoud";
 
-export type Bron = { naam: string; url: string };
 export type SchaalStand = { stand: number; naam: string; uitleg: string };
 export type Indicator = { id: string; naam: string; meet: string; hoogst: number; drempels: string[]; kanttekening: string };
 export type Meting = { id: string; stand: number; waarde: string; uitleg: string; datum: string; bronnen: Bron[]; indicator: Indicator };
@@ -32,14 +29,8 @@ export type Barometer = {
   standen: Stand[];
 };
 
-const iso = (d: unknown): string => (d instanceof Date ? d.toISOString().slice(0, 10) : String(d));
-
-let cache: Barometer | null = null;
-
-export function barometer(): Barometer {
-  if (cache) return cache;
-  const bestand = path.resolve(process.cwd(), "../content/barometer/barometer.yaml");
-  const data = yaml.load(fs.readFileSync(bestand, "utf8")) as any;
+export const barometer = eenmaal((): Barometer => {
+  const data = leesYaml("barometer", "barometer.yaml");
   const schaal = data.schaal as SchaalStand[];
   const indicatoren = data.indicatoren as Indicator[];
   const signaalVragen = data.signalen as { id: string; vraag: string }[];
@@ -77,9 +68,8 @@ export function barometer(): Barometer {
     };
   });
   standen.sort((a, b) => b.datum.localeCompare(a.datum));
-  cache = { schaal, meter2Standen: data.meter2Standen, indicatoren, signaalVragen, standen };
-  return cache;
-}
+  return { schaal, meter2Standen: data.meter2Standen, indicatoren, signaalVragen, standen };
+});
 
 export const huidigeStand = (): Stand => barometer().standen[0];
 

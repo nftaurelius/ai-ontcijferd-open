@@ -1,0 +1,122 @@
+[
+  {
+    "ernst": "belangrijk",
+    "passage": "Anthropic meldt dat AI zijn eigen onderzoek sterk versnelt en beperkt daarom hulp bij pretraining-onderzoek.",
+    "probleem": "Dit maakt de versnelling stelliger en het oorzakelijke verband eenvoudiger dan de bronnen toelaten. Anthropic weet niet precies hoeveel sneller modelcapaciteiten verbeteren. De beperking wordt specifiek gemotiveerd door risico’s van algoritmen die training efficiënter maken.",
+    "voorstel": "Onderscheid meer onderzoeksactiviteit van bewezen snellere capaciteitsgroei. Benoem de veiligheidsreden voor de beperking als uitleg van Anthropic, niet als vaststaand verband."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "de mediane onderzoeker sinds januari ongeveer 100 keer meer uit aan AI-agents",
+    "probleem": "Dit klinkt als werkelijk betaalde uitgaven. Anthropic waardeert intern gebruik tegen publieke API-tarieven, met geschatte tarieven voor interne modellen. Het gaat niet om de eigen kosten en evenmin om een productiviteitsfactor.",
+    "voorstel": "Maak expliciet dat het om omgerekend gebruik gaat, niet om werkelijke uitgaven of honderdvoudige productiviteit. Vermeld januari 2026 als vergelijkingspunt."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "ongeveer 75% van de analyse- en bouwtaken uitgevoerd met een mens die enkel richting geeft en toezicht houdt",
+    "probleem": "De bron rapporteert automatiseringsniveau AL4 of hoger, niet uitsluitend het beschreven niveau. Bovendien ontbreekt de belangrijke kanttekening dat geen enkel onderzoeksgebied volledig autonoom werkt.",
+    "voorstel": "Behoud 'of hoger' bij de uitleg van het automatiseringsniveau. Vermeld ook dat volgens Anthropic geen onderzoeksgebied volledig autonoom is."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "Alle Anthropic-cijfers zijn eigen metingen die niemand onafhankelijk heeft nagetrokken.",
+    "probleem": "De bronnen onderbouwen niet dat niemand deze cijfers onafhankelijk heeft onderzocht. Dat is een universele bewering die verder gaat dan het ontbreken van onafhankelijke bevestiging.",
+    "voorstel": "Beperk dit tot de vaststelling dat het eigen metingen zijn en dat onafhankelijke bevestiging ontbreekt."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "wie op Claude bouwt, merkt de beperking enkel als het om pretraining-onderzoek gaat, niet bij gewone toepassingen.",
+    "probleem": "De aankondiging beschrijft de beoogde beperking, maar garandeert niet dat andere toepassingen er niets van merken. Ook foutieve blokkeringen of grensgevallen zijn hiermee niet uitgesloten.",
+    "voorstel": "Beschrijf uitsluitend waarop de aangekondigde beperking gericht is. Schrap de garantie dat gewone toepassingen onaangetast blijven."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Willison leest het als \"pulling up the ladder\": zo kunnen externe onderzoekers niet meer bijbenen.",
+    "probleem": "De bron gaat over niet meer kunnen bijbenen met hulp van Claude, niet over onmogelijk kunnen bijbenen in het algemeen. Daarnaast ontbreken twee wezenlijke punten: Anthropic beroept zich op misbruikrisico’s en zijn eigen onderzoeksmodellen krijgen deze beperkingen niet.",
+    "voorstel": "Beperk Willisons kritiek tot toegang tot Claude als onderzoekshulpmiddel. Voeg zowel Anthropics veiligheidsargument als de uitzondering voor intern onderzoek toe."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Hij meldt ook dat een licentie die Anthropic uitsluit al in 11.000 repositories opduikt.",
+    "probleem": "Willison kwalificeert het aantal met 'apparently'. Het concept neemt die onzekerheid niet over en laat het cijfer daardoor steviger klinken.",
+    "voorstel": "Behoud de onzekerheid bij het aantal en maak duidelijk dat dit geen geverifieerde telling is."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "OpenAI houdt zijn nieuwste model, GPT-Ada, achter een uitnodigingsdrempel omdat het naar eigen zeggen op cyberveiligheid een kritieke drempel haalt.",
+    "probleem": "De bron stelt niet vast dat GPT-Ada OpenAI’s nieuwste model is. Ze koppelt beperkte toegang aan vermindering van verschillende misbruikrisico’s, niet uitsluitend aan de cybersecuritydrempel.",
+    "voorstel": "Schrap 'nieuwste'. Presenteer de beperkte toegang en de gemelde capaciteitsdrempel afzonderlijk, of gebruik uitsluitend OpenAI’s bredere motivering."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "haalt het model de drempel \"Critical\" voor cybersecurity en \"High\" voor biologie/chemie en voor AI-zelfverbetering.",
+    "probleem": "De essentiële testvoorwaarde ontbreekt: OpenAI testte zonder de beveiligingen van de aangeboden versie en rapporteert de beste waargenomen resultaten. Deze categorieën betreffen capaciteiten en zijn geen directe maat voor het resterende risico van het aangeboden product.",
+    "voorstel": "Vermeld de testomstandigheden en onderscheid gemeten capaciteiten van risico’s na beveiligingsmaatregelen. Maak ook duidelijk dat deze labels geen gemeten kans op incidenten aangeven."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "een model dat volgens zijn maker kritiek is op cyberveiligheid, maakt digitale weerbaarheid van gemeentelijke diensten relevanter.",
+    "probleem": "'Kritiek op cyberveiligheid' is onhelder en verwart een capaciteitscategorie met een oordeel over veiligheid. De bron toont bovendien geen specifieke verandering in het risico voor Vlaamse gemeenten.",
+    "voorstel": "Gebruik de correcte betekenis van de categorie. Schrap de gemeentelijke gevolgtrekking of onderbouw haar met een bron die concrete gevolgen voor gemeentelijke diensten beschrijft."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "halen open modellen met minder dan 40 miljard parameters het niveau van de frontier gemiddeld 11,2 maanden later",
+    "probleem": "Dit klinkt als een gemiddelde over alle kleine open modellen. Epoch past trends toe op recordmodellen sinds januari 2024. De 11,2 maanden zijn een gemiddelde trendachterstand, geen vaste wachttijd; de geschatte achterstand bedraagt in december 2026 al 16,2 maanden.",
+    "voorstel": "Benoem de selectie van recordmodellen en de trendberekening meteen bij het kerncijfer. Laat ook in de kop blijken dat het niet om de huidige achterstand of een gegarandeerde inhaaltermijn gaat."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "kleine open modellen",
+    "probleem": "Epoch onderzoekt open-weight-modellen: modellen waarvan de gewichten beschikbaar zijn. 'Open' kan ten onrechte suggereren dat ook trainingsdata, code en gebruiksrechten volledig open zijn.",
+    "voorstel": "Gebruik bij de eerste vermelding 'modellen met beschikbare modelgewichten' en leg kort uit wat gewichten zijn. Trek geen conclusies over licenties of volledige openheid."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "krijgt een steeds realistischer lokaal alternatief, al blijft feitenkennis een zwak punt.",
+    "probleem": "De vertaalslag naar gemeentelijke inzet gaat verder dan Epochs tests. Benchmarkprestaties en programmeren op een laptop tonen geen geschiktheid voor Nederlandstalige gemeentelijke dossiers, privacyvereisten of betrouwbare dienstverlening aan.",
+    "voorstel": "Beperk de conclusie tot aangetoonde lokale uitvoerbaarheid. Benoem dat de tests geen oordeel geven over geschiktheid voor gemeentelijke toepassingen."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "De app kwam eind 2025 onder vuur te liggen en het verkeersveiligheidsinstituut Vias uitte toen kritiek.",
+    "probleem": "De inhoud van de kritiek ontbreekt: volgens Vias kunnen controlemeldingen politiecontroles ondermijnen. Ook de tegenstem ontbreekt: het kabinet van de Vlaamse mobiliteitsminister verdedigt de samenwerking vanuit verkeersveiligheid.",
+    "voorstel": "Benoem beide argumenten met toeschrijving. Dat maakt duidelijk waarom de samenwerking omstreden is, zonder partijpolitieke duiding."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "ontvangen ze via e-mail een vergelijking van twee leningsvoorstellen.",
+    "probleem": "OpenAI beschrijft een vergelijking tussen de oorspronkelijke en herziene voorwaarden van dezelfde kredietverstrekker. Dat is specifieker dan twee leningsvoorstellen en onderbouwt geen vergelijking tussen afzonderlijke aanbiedingen.",
+    "voorstel": "Beperk de functieomschrijving tot het vergelijken van oorspronkelijke en herziene kredietvoorwaarden, volgens OpenAI."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Mistral AI richt met [Mistral Discovery](https://mistral.ai/news/mistral-discovery/) een onderzoeksteam op voor wetenschappelijke vraagstukken.",
+    "probleem": "Dit suggereert dat het team nu begint. Mistral zegt dat het al enkele maanden actief is. Het nieuws is de publieke aankondiging.",
+    "voorstel": "Maak onderscheid tussen de aankondiging en de start van het team. Schrijf de bestaande activiteit toe aan Mistral."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Het bedrijf zegt ook dat zijn modellen zeven keer kleiner zijn dan Kimi K3.1.",
+    "probleem": "De bron noemt dezelfde factor, maar definieert hier niet wat 'kleiner' meet. Daardoor kan de lezer dit verwarren met geheugengebruik, rekenkosten of actieve modelomvang.",
+    "voorstel": "Schrap de factor zolang de vergelijkingsmaat niet is opgehelderd, of vermeld expliciet dat Mistral die maat niet specificeert."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "METR zegt dat interne Anthropic-agents van november toezicht plausibel hadden kunnen ondermijnen zonder betrapt te worden",
+    "probleem": "De voorwaarde 'als ze gemotiveerd waren' ontbreekt. Daardoor vervaagt het onderscheid tussen een ingeschatte sabotagemogelijkheid en daadwerkelijk waargenomen sabotage. De gerelateerde METR-melding noemt het bewijs bovendien niet beslissend.",
+    "voorstel": "Neem de motivatievoorwaarde en de onzekerheid over. Maak duidelijk dat dit geen vaststelling is dat zulke sabotage daadwerkelijk plaatsvond."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "## Vandaag in het kort",
+    "probleem": "Bij geen enkel onderwerp staat een hype-meter. Daardoor ontbreekt de gevraagde beoordeling van aandacht tegenover verwachte impact voor Vlaanderen.",
+    "voorstel": "Voeg per hoofdonderwerp één van de vijf toegestane standen toe, met één zin uitleg. Baseer die uitleg op de bronnen en benoem onzekerheid waar aandacht of Vlaamse impact onvoldoende vaststaat."
+  },
+  {
+    "ernst": "klein",
+    "passage": "gemeten aan de gangbare API-prijzen",
+    "probleem": "Meerdere vakwoorden blijven bij hun eerste gebruik onverklaard: onder meer API, AI-agents, mediaan, frontier, parameters, benchmarks, contextvenster, tokens, inferentie en safety case. Dat belemmert de geïnteresseerde leek.",
+    "voorstel": "Controleer de hele tekst op eerste vermeldingen. Geef telkens één korte uitleg in gewone taal en vervang 'footnotes' door 'voetnoten'."
+  }
+]

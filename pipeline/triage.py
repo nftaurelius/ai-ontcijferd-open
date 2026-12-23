@@ -25,7 +25,7 @@ def _schoon(score: dict) -> dict:
     return {
         "relevantie": getal(score.get("relevantie")),
         "hype": getal(score.get("hype")),
-        "labels": [l for l in score.get("labels", []) if l in LABELS],
+        "labels": [l for l in score.get("labels") or [] if l in LABELS],
         "onderwerp": str(score.get("onderwerp", ""))[:80],
         "waarom": str(score.get("waarom", ""))[:300],
     }
@@ -55,7 +55,7 @@ def main(dag: str | None = None) -> None:
             antwoord = vraag("triage", systeem, json.dumps(invoer, ensure_ascii=False, indent=1))
             geldige_ids = {i["id"] for i in partij}
             for s in haal_json(antwoord):
-                if isinstance(s, dict) and s.get("id") in geldige_ids:
+                if s.get("id") in geldige_ids:
                     scores[s["id"]] = _schoon(s)
         except Noodrem:
             raise
@@ -69,7 +69,9 @@ def main(dag: str | None = None) -> None:
     log(f"Triage {dag}: {gescoord}/{len(te_doen)} items gescoord, {behouden} boven de drempel")
     if fouten:
         rapporteer_fouten(f"triage-{dag}", fouten)
-        sys.exit(1)
+        # Een halve triage volstaat voor een dagbrief; wat ontbreekt, wordt de volgende keer gescoord
+        if gescoord * 2 < len(te_doen):
+            sys.exit(1)
 
 
 if __name__ == "__main__":

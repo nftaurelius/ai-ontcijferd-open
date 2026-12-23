@@ -85,7 +85,8 @@ npm run build                  # bouwt de statische site in site/dist
 - **Hosting:** Vercel, met `site` als *Root Directory*. Een wijziging in `site/` of `content/` bouwt de site opnieuw.
 - **Nieuwsbrief:** de site maakt per editie een mail op `/mail/<week>.html` (sjabloon `site/src/lib/mail.ts`). De
   eindredacteur verstuurt ze zelf via Brevo.
-- **Tools** zoals de Plakcheck zijn één zelfstandig HTML-bestand in `site/public/<slug>/app/`, zonder netwerkverkeer.
+- **Tools** zoals de Plakcheck zijn één zelfstandig HTML-bestand op `/<slug>/app/`, zonder netwerkverkeer. De
+  bron staat in `site/src/tools/`; zie de README daar.
 - **Lespakketten:** een map per pakket in `content/materiaal/`; zie `content/materiaal/README.md`.
 
 ## Mappen

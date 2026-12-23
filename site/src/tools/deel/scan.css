@@ -1,0 +1,52 @@
+/* Gedeeld door de Organisatiescan en de Afhankelijkheidsscan: onderdelen, uitslag en de papierversie. */
+.onderdeel{margin-top:2.5rem}
+.onderdeel > h3{font-size:1.5rem;display:flex;gap:.6rem;align-items:baseline;margin-bottom:.3rem}
+.onderdeel .waarom{font-family:var(--sans);font-size:.95rem;color:var(--inkt-zacht);margin:0 0 .5rem}
+.vraag{margin-top:1.4rem}
+.vraag > legend{font-size:1.15rem}
+.voortgang{font-family:var(--sans);font-size:.95rem;margin:1rem 0 0}
+.uitslag{background:var(--blad);border:1px solid var(--lijn);padding:1.6rem 1.6rem 1rem;max-width:46rem;margin-top:1rem}
+.uitslag h3{font-size:clamp(1.5rem,4.5vw,2rem);margin:0 0 .3rem}
+.uitslag .sub{font-family:var(--sans);font-size:.95rem;color:var(--inkt-zacht);margin:0 0 1rem}
+.uitslag .begin{background:var(--vlak);padding:.8rem 1rem;margin:0 0 1.2rem;font-family:var(--sans)}
+.rij-onderdeel{display:grid;grid-template-columns:1fr;gap:.3rem;border-top:1px solid var(--lijn);padding:.9rem 0}
+.rij-onderdeel h4{font-size:1.1rem;margin:0}
+.fasebalk{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;max-width:22rem;margin:.2rem 0}
+.fasebalk span{height:.9rem;background:var(--vlak);border:1px solid var(--lijn)}
+.fasebalk span.aan{background:var(--inkt);border-color:var(--inkt)}
+.fasenaam{font-family:var(--sans);font-weight:700;margin:0}
+.stap{margin:.2rem 0 .1rem}
+.links{font-family:var(--sans);font-size:.93rem;margin:0}
+.links a{margin-right:.9rem;white-space:nowrap}
+.weetniet{font-family:var(--sans);font-size:.9rem;color:var(--inkt-zacht);margin:.2rem 0 0}
+.fasetabel{width:100%;border-collapse:collapse;font-family:var(--sans);font-size:.95rem;margin:0 0 1rem}
+.fasetabel th,.fasetabel td{text-align:left;border-top:1px solid var(--lijn);padding:.45rem .5rem .45rem 0;vertical-align:top}
+.uitslag .voetregel{font-family:var(--sans);font-size:.78rem;color:var(--inkt-zacht);margin:1rem 0 0;padding-top:.6rem;border-top:1px solid var(--lijn)}
+.papierkop{display:none}
+
+@media print{
+  /* Uitslag afdrukken: alleen de uitslag */
+  body:not(.papier):not(.raad) main > section:not(#uitslag-deel),body:not(.papier):not(.raad) #uitslag-deel > *:not(.uitslag){display:none !important}
+  .uitslag{border:0;padding:0;max-width:none;margin:0}
+  .uitslag h3{font-size:16pt}
+  .rij-onderdeel{padding:2mm 0;break-inside:avoid}
+  .rij-onderdeel h4{font-size:10.5pt}
+  .stap{font-size:9.5pt;margin:0}
+  .links{font-size:8.5pt}
+  .fasebalk span{height:3mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .uitslag .begin{padding:2mm 3mm;margin-bottom:3mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  /* Lege vragenlijst afdrukken */
+  body.papier main > section:not(#vragen-deel){display:none !important}
+  body.papier #vragen-deel > .intro,body.papier .voortgang,body.papier .knoppen{display:none !important}
+  body.papier .papierkop{display:block}
+  body.papier .onderdeel{margin-top:4mm;break-inside:avoid}
+  body.papier .onderdeel > h3{font-size:12pt}
+  body.papier .waarom{display:none}
+  body.papier .vraag{margin-top:1.5mm}
+  body.papier .vraag > legend{font-size:9.5pt;margin-bottom:.5mm}
+  body.papier .hint{display:none}
+  body.papier .keuzes{grid-template-columns:repeat(5,1fr);gap:1mm}
+  body.papier .keuze{padding:.6mm 1mm;font-size:8.5pt;line-height:1.25;border-color:#999;background:#fff;box-shadow:none}
+  body.papier .keuze input{width:3mm;height:3mm}
+  body.papier .nr{width:5mm;height:5mm;font-size:8pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}

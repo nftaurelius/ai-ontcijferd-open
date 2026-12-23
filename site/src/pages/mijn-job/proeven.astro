@@ -1,9 +1,9 @@
 ---
 // De proeven achter "Wat doet AI met mijn job?" (bouwplan B28), met invoer en uitvoer.
 import Basis from "../../layouts/Basis.astro";
-import { proeven, JOBS, NAGEKEKEN } from "../../lib/mijnjob";
+import { PROEVEN, JOBS, NAGEKEKEN } from "../../lib/mijnjob";
 import { datumLeesbaar } from "../../lib/edities";
-const { model, lijst } = proeven();
+const { model, proeven: lijst } = PROEVEN;
 const aantal = (id: string) => JOBS.filter((j) => j.taken.some((t) => t.link === `/mijn-job/proeven#${id}`)).length;
 ---
 
@@ -39,4 +39,4 @@ const aantal = (id: string) => JOBS.filter((j) => j.taken.some((t) => t.link ===
     </div>
   </section>
 </Basis>
-<style>.proef{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.9rem;padding:.8rem;border:1px solid var(--lijn,#d3d5cd)}</style>
+<style>.proef{white-space:pre-wrap;overflow-wrap:anywhere;font-size:var(--m-ui);padding:.8rem;border:1px solid var(--lijn,#d3d5cd)}</style>

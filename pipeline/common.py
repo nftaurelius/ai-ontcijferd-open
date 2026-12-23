@@ -10,6 +10,7 @@ import re
 import sys
 import time
 from pathlib import Path
+from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
 
 import yaml
@@ -18,6 +19,9 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 PROMPTS = ROOT / "prompts"
 CONTENT = ROOT / "content"
+
+# Radar, nooit bron: posts en video's wijzen naar nieuws, maar zijn het zelf niet
+RADAR_DOMEINEN = ("youtube.com", "youtu.be", "x.com", "twitter.com")
 
 DROOG = os.environ.get("AIO_DROOG") == "1"  # proefdraai zonder echte modellen
 
@@ -59,17 +63,24 @@ def schrijf_json(pad: Path, data) -> None:
     pad.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
-def haal_json(tekst: str):
-    """Haal de eerste geldige JSON-array of -object uit een modelantwoord."""
+def op_domein(url: str, domeinen) -> bool:
+    """Staat deze url op een van de domeinen, of op een subdomein ervan? (x.com is niet roblox.com)"""
+    host = urlsplit(url).netloc.lower().removeprefix("www.")
+    return any(host == d or host.endswith("." + d) for d in domeinen)
+
+
+def haal_json(tekst: str) -> list[dict]:
+    """Haal de eerste geldige lijst van objecten uit een modelantwoord; "[1]" of "[bron]" in de tekst telt niet."""
     tekst = re.sub(r"```(?:json)?", "", tekst)
     decoder = json.JSONDecoder()
     for pos, teken in enumerate(tekst):
-        if teken in "[{":
+        if teken == "[":
             try:
                 waarde, _ = decoder.raw_decode(tekst, pos)
-                return waarde
             except json.JSONDecodeError:
                 continue
+            if all(isinstance(x, dict) for x in waarde):
+                return waarde
     raise ValueError("Geen geldige JSON in modelantwoord (begin: " + tekst[:300].replace("\n", " ") + ")")
 
 
@@ -82,6 +93,41 @@ def rapporteer_fouten(naam: str, fouten: list[str]) -> None:
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
             f.write(f"### Fouten ({naam})\n" + "\n".join(f"- {x}" for x in fouten) + "\n")
+
+
+# ---------------------------------------------------------------- een stuk schrijven
+
+def splits(antwoord: str, marker: str) -> tuple[str, list]:
+    """Tekst en de JSON-lijst na de marker."""
+    tekst, _, rest = antwoord.partition(marker)
+    try:
+        return tekst.strip(), haal_json(rest) if rest else []
+    except ValueError:
+        return tekst.strip(), []
+
+
+def reviseer(rol: str, concept: str, bevindingen: list[dict], materiaal: str) -> tuple[str, list]:
+    """De schrijver verwerkt de bevindingen van de tegenspreker. Geeft de tekst en de verantwoording terug."""
+    return splits(vraag(rol, systeemprompt("revisie"),
+                        f"CONCEPT:\n\n{concept}\n\n=====\nBEVINDINGEN:\n\n{json.dumps(bevindingen, ensure_ascii=False, indent=1)}"
+                        f"\n\n=====\nBRONMATERIAAL:\n\n{materiaal}"), "---VERANTWOORDING---")
+
+
+def voor_de_bronnen(tekst: str, extra: str) -> str:
+    """Zet vaste secties net voor de bronnenlijst, die altijd achteraan staat."""
+    kern, kop, bronlijst = tekst.partition("## Bronnen")
+    return f"{kern.rstrip()}\n\n{extra}" + (f"\n{kop}{bronlijst}" if kop else "")
+
+
+def bewaar_stuk(uit: Path, kop: dict, tekst: str) -> None:
+    """Markdown met frontmatter; elke waarde als JSON, dat is ook geldige YAML."""
+    uit.parent.mkdir(parents=True, exist_ok=True)
+    regels = [f"{k}: {v if k in ('datum', 'week', 'status') else json.dumps(v, ensure_ascii=False)}" for k, v in kop.items()]
+    uit.write_text("---\n" + "\n".join(regels) + "\n---\n\n" + tekst.strip() + "\n", encoding="utf-8")
+
+
+def pr_lijst(kop: str, items: list[dict], veld: str) -> list[str]:
+    return ["", f"### {kop}", *(f"- *{b.get('passage', '')[:120]}* — {b.get(veld, '')}" for b in items)] if items else []
 
 
 # ---------------------------------------------------------------- modellen
@@ -153,7 +199,7 @@ def _anthropic(m: dict, systeem: str, gebruiker: str):
     r = _opnieuw(oproep)
     tekst = "".join(b.text for b in r.content if b.type == "text")
     if r.stop_reason == "refusal":
-        raise ModelFout(f"model weigerde (stop_reason refusal)")
+        raise ModelFout("model weigerde (stop_reason refusal)")
     if r.stop_reason == "max_tokens":
         raise ModelFout(f"antwoord afgekapt op max_tokens={m['max_tokens']} "
                         f"(tekst: {len(tekst)} tekens); verhoog max_tokens of verlaag effort")

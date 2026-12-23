@@ -20,7 +20,7 @@ Daarna per onderwerp:
 
 ## <Titel van het onderwerp>
 **Labels:** <labels, gescheiden door komma>
-**Hype-meter:** <stand> — <één zin waarom>
+**Hype-meter:** <stand> — <één zin: de grootste claim, en waarom ze wel of niet standhoudt>
 
 **Wat gebeurde er?** Twee à drie zinnen, met link naar de primaire bron.
 

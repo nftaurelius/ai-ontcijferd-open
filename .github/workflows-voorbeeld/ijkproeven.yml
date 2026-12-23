@@ -49,11 +49,4 @@ jobs:
       - name: Bewaren
         if: always()
         run: |
-          [ -d data/ijkronden ] || exit 0
-          git config user.name "ai-ontcijferd-bot"
-          git config user.email "actions@users.noreply.github.com"
-          git add data/ijkronden
-          git diff --cached --quiet && exit 0
-          git commit -m "IJkproeven: uitvoer $(date +%F)"
-          git pull --rebase --autostash origin main
-          git push
+          sh .github/bewaar.sh "IJkproeven: uitvoer $(date +%F)" data/ijkronden

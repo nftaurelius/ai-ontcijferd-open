@@ -1,0 +1,25 @@
+---
+// De tegels van een ingang, per groep (INGANGEN in lib/site.ts).
+import type { IngangGroep } from "../lib/site";
+interface Props { groepen: IngangGroep[]; kop?: string }
+const { groepen, kop } = Astro.props;
+const id = (tekst: string) => `groep-${tekst.toLowerCase().replace(/[^a-z]+/g, "-").replace(/^-|-$/g, "")}`;
+---
+
+{groepen.map((g) => (
+  <section class="rij sectie" id={g.kop && id(g.kop)}>
+    <div class="kantlijn">
+      {g.kop ? <h2 class="kantlijn-kop">{g.kop}</h2> : kop && <p class="kantlijn-kop">{kop}</p>}
+      {g.onder && <p>{g.onder}</p>}
+    </div>
+    <ul class="tegels">
+      {g.items.map((n) => (
+        <li>
+          {n.ritme && <p class="meta" style="margin:0 0 0.2rem">{n.ritme}</p>}
+          <a href={n.href}>{n.tekst}</a>
+          <p>{n.uitleg}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+))}

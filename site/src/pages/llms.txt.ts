@@ -28,7 +28,6 @@ export function GET() {
     "- [Onderzoek](https://aiontcijferd.be/onderzoek): wat AI Ontcijferd zelf meet (AI-barometer, voorspellingsregister, bevragingen), met methode, grenzen, open data (CSV, YAML) en citeerregel per meting",
     "- [Het lab](https://aiontcijferd.be/lab): archief van echte experimenten met AI-modellen, met model, datum, opdracht, de uitvoer zoals ze was en wat niet werkte. Geen ranglijst.",
     "- [Voorspellingen](https://aiontcijferd.be/voorspellingen): voorspellingsregister over AI voor 2027, met kansen, vooraf vastgelegde criteria, Brier-score en kalibratie, plus een register van uitspraken van anderen",
-    "- [Gratis](https://aiontcijferd.be/gratis): gratis tools en open lesmateriaal (Creative Commons) over AI",
     "- [Open lesmateriaal](https://aiontcijferd.be/materiaal): lespakketten, lezingen en een AI-cursus om te downloaden en met AI aan te passen; handleiding op /materiaal/gebruiken",
     "- [Zo werken we](https://aiontcijferd.be/zo-werken-we): werkwijze, bronregels en redactiestatuut",
     "- [De AI-cursus](https://aiontcijferd.be/cursus): een volledige, tool-onafhankelijke cursus om met AI te leren werken, online en als PDF",

@@ -1,18 +1,17 @@
 ---
-import fs from "node:fs";
-import path from "node:path";
 import Basis from "../layouts/Basis.astro";
 import HypeMeter from "../components/HypeMeter.astro";
 import { alleEdities, datumLeesbaar } from "../lib/edities";
+import { leesJson } from "../lib/inhoud";
 
 // Terugblikken staan in content/terugblik.json: [{ "week": "2026-w43", "onderwerp": "<slug>",
-//   "oordeel": "klopte" | "te streng" | "te mild" | "nog open", "toelichting": "...", "datum": "2027-01-15" }]
-type Terugblik = { week: string; onderwerp: string; oordeel: string; toelichting: string; datum: string };
-const pad = path.resolve(process.cwd(), "../content/terugblik.json");
-const terugblikken: Terugblik[] = fs.existsSync(pad) ? JSON.parse(fs.readFileSync(pad, "utf-8")) : [];
+//   "oordeel": "klopte" | "te streng" | "te mild" | "nog open", "toelichting": "...", "bronnen": ["https://..."], "datum": "2027-01-15" }]
+type Terugblik = { week: string; onderwerp: string; oordeel: string; toelichting: string; datum: string; bronnen?: string[] };
+const terugblikken: Terugblik[] = leesJson("terugblik.json");
 const zoek = (week: string, slug: string) => terugblikken.find((t) => t.week === week && t.onderwerp === slug);
 
 const rijen = alleEdities().flatMap((e) => e.onderwerpen.filter((o) => o.hype).map((o) => ({ e, o, t: zoek(e.week, o.slug) })));
+rijen.sort((a, b) => Number(!!b.t) - Number(!!a.t)); // wat we al nakeken, staat bovenaan
 const beoordeeld = rijen.filter((r) => r.t && r.t.oordeel !== "nog open");
 const klopte = beoordeeld.filter((r) => r.t!.oordeel === "klopte").length;
 ---
@@ -26,8 +25,9 @@ const klopte = beoordeeld.filter((r) => r.t!.oordeel === "klopte").length;
         <span class="markeer">Een bullshitfilter moet zelf ook afgerekend kunnen worden.</span> Hier staat elk oordeel van onze hype-meter.
         Elk kwartaal kijken we terug: klopte het, waren we te streng, of te mild?
       </p>
+      <p>"Te streng" betekent dat iets meer aandacht verdiende dan we zeiden, "te mild" dat we een claim te veel krediet gaven. "Nog open" betekent dat er te weinig bekend is om te oordelen. Sinds 23 december 2026 geldt een <a href="/zo-werken-we#hype-meter">strengere regel</a> voor nieuwe oordelen.</p>
       {beoordeeld.length > 0 ? (
-        <p>Tot nu toe beoordeeld: {beoordeeld.length} oordelen, waarvan {klopte} klopten.</p>
+        <p>Tot nu toe beoordeeld: {beoordeeld.length} oordelen, waarvan {klopte} klopten. Daarnaast blijven er {rijen.filter((r) => r.t?.oordeel === "nog open").length} open.</p>
       ) : (
         <p>De eerste terugblik volgt na drie maanden. Tot dan staan hier de oordelen zoals we ze gaven.</p>
       )}
@@ -48,7 +48,7 @@ const klopte = beoordeeld.filter((r) => r.t!.oordeel === "klopte").length;
             <a href={`/edities/${e.week}#${o.slug}`}>{o.titel}</a>
             <p class="meta" style="margin:0.2rem 0 0">{datumLeesbaar(e.datum)}</p>
             {t ? (
-              <p style="margin:0.35rem 0 0"><strong>Terugblik ({datumLeesbaar(t.datum)}): {t.oordeel}.</strong> {t.toelichting}</p>
+              <p style="margin:0.35rem 0 0"><strong>Terugblik ({datumLeesbaar(t.datum)}): {t.oordeel}.</strong> {t.toelichting}{(t.bronnen ?? []).map((b, i, a) => <> <a href={b}>{a.length > 1 ? `Bron ${i + 1}` : "Bron"}</a></>)}</p>
             ) : (
               <p class="meta" style="margin:0.35rem 0 0">Terugblik volgt.</p>
             )}

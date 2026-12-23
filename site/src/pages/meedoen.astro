@@ -1,9 +1,8 @@
 ---
 import Basis from "../layouts/Basis.astro";
-import { SITE_URL, uitgever } from "../lib/seo";
+import { paginaSchema } from "../lib/seo";
 
 const REPO = "https://github.com/nftaurelius/ai-ontcijferd-open";
-const url = `${SITE_URL}/meedoen`;
 
 const manieren = [
   {
@@ -62,15 +61,9 @@ const manieren = [
   },
 ];
 
-const schema = {
-  "@context": "https://schema.org",
-  "@type": "WebPage",
-  "@id": url,
-  url,
+const schema = paginaSchema("WebPage", "/meedoen", {
   name: "Meedoen met AI Ontcijferd",
-  inLanguage: "nl-BE",
-  publisher: { "@id": uitgever["@id"], "@type": "NewsMediaOrganization", name: uitgever.name },
-};
+});
 ---
 
 <Basis

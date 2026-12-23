@@ -4,7 +4,7 @@ import Basis from "../layouts/Basis.astro";
 import WerkteDit from "../components/WerkteDit.astro";
 import { vlaanderen } from "../lib/vlaanderen";
 import { datumLeesbaar } from "../lib/edities";
-import { SITE_URL, uitgever, LICENTIE_URL } from "../lib/seo";
+import { LICENTIE_URL, SITE_URL, UITGEVER } from "../lib/seo";
 
 const { stand, domeinen, niet_gemeten } = vlaanderen();
 const GELEZEN = { volledig: "we lazen de bron volledig", samenvatting: "we lazen de samenvatting", pers: "gelezen via een persbericht of fragmenten" };
@@ -17,7 +17,7 @@ const schema = {
   license: LICENTIE_URL,
   inLanguage: "nl-BE",
   dateModified: stand.nagekeken,
-  creator: { "@id": uitgever["@id"], "@type": "NewsMediaOrganization", name: uitgever.name },
+  creator: UITGEVER,
   distribution: [{ "@type": "DataDownload", encodingFormat: "text/csv", contentUrl: `${SITE_URL}/onderzoek/data/ai-in-vlaanderen.csv` }],
 };
 ---
@@ -47,7 +47,7 @@ const schema = {
           <ul class="kerncijfers" style="margin-top:0">
             {d.cijfers.map((c) => (
               <li>
-                <p style="margin:0"><strong style="font-size:1.5rem;font-family:var(--tekst)">{c.cijfer}</strong> {c.wat}</p>
+                <p style="margin:0"><strong style="font-size:var(--m-kop);font-family:var(--tekst)">{c.cijfer}</strong> {c.wat}</p>
                 <p class="meta" style="margin:0.3rem 0 0">{c.gebied}, {c.jaar} · <a href={c.url} rel="noopener">{c.bron}</a> ({GELEZEN[c.gelezen]})<br />Let op: {c.grens}</p>
               </li>
             ))}

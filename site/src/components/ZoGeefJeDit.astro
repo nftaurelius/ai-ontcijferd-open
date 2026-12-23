@@ -64,7 +64,7 @@ const promptId = `lokaal-${p.slug}`;
             <>
               <h4>Een voorbeeld van dichtbij</h4>
               <p>Een voorbeeld uit je eigen gemeente of sector raakt meer dan een voorbeeld uit het buitenland. Zoek er een met deze prompt, en kijk de bron zelf na voor je het toont.</p>
-              <textarea id={promptId} class="prompt" readonly rows="5">{lokaalVoorbeeldPrompt(o.lokaalOnderwerp)}</textarea>
+              <textarea id={promptId} class="prompt" aria-label="Prompt om te kopiëren" readonly rows="5">{lokaalVoorbeeldPrompt(o.lokaalOnderwerp)}</textarea>
               <p><button type="button" class="knop" data-kopieer={promptId}>Kopieer de prompt</button></p>
             </>
           )}

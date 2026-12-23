@@ -1,18 +1,16 @@
 ---
-// Nieuwe profielen (bouwplan B29): de eerste "stand per thema" (formaat B20), elk kwartaal bijgewerkt.
+// Nieuwe profielen (bouwplan B29): een "stand per thema" (formaat B20), elk kwartaal bijgewerkt.
 // Gegevens: content/profielen/profielen.yaml; lib: src/lib/profielen.ts.
-import Basis from "../layouts/Basis.astro";
-import WerkteDit from "../components/WerkteDit.astro";
-import { datumLeesbaar } from "../lib/edities";
-import { SITE_URL, uitgever } from "../lib/seo";
-import { profielen, telPerLabel, VOOR_NAAM, type Label } from "../lib/profielen";
+import StandPagina from "../components/StandPagina.astro";
+import StandLabel from "../components/StandLabel.astro";
+import StandLegende from "../components/StandLegende.astro";
+import Bronnen from "../components/Bronnen.astro";
+import { aantal } from "../lib/tekst";
+import { profielen } from "../lib/profielen";
 
-const { stand, labels, profielen: lijst } = profielen();
-const tel = telPerLabel();
-const url = `${SITE_URL}/profielen`;
-const ww = (n: number, een: string, meer: string) => `${n} ${n === 1 ? een : meer}`;
-const standZin = `Dit is een stand: we werken deze pagina elk kwartaal bij in plaats van er nieuwe artikels over te schrijven. Van de ${lijst.length} rollen ${tel["bestaat-al"] === 1 ? "bestaat er" : "bestaan er"} ${tel["bestaat-al"]} al in België, ${ww(tel["komt-op"], "komt", "komen")} op en ${ww(tel.speculatief, "is", "zijn")} nog speculatief.`;
-const VOLGORDE: Label[] = ["bestaat-al", "komt-op", "speculatief"];
+const { stand, labels, lijst } = profielen();
+const tel = (label: string) => lijst.filter((p) => p.label === label).length;
+const standZin = `Dit is een stand: we werken deze pagina elk kwartaal bij in plaats van er nieuwe artikels over te schrijven. Van de ${lijst.length} rollen ${tel("bestaat-al") === 1 ? "bestaat er" : "bestaan er"} ${tel("bestaat-al")} al in België, ${aantal(tel("komt-op"), "komt", "komen")} op en ${aantal(tel("speculatief"), "is", "zijn")} nog speculatief.`;
 const TITELS: Record<string, string> = {
   "/materiaal/ai-geletterdheid-in-een-doos": "AI-geletterdheid in een doos",
   "/materiaal/van-afspraken-naar-ai-beleid": "Van afspraken naar AI-beleid",
@@ -36,41 +34,23 @@ const titel = (h: string) => {
   if (!TITELS[h]) throw new Error(`profielen: geen titel voor interne link ${h}`);
   return TITELS[h];
 };
-const schema = {
-  "@context": "https://schema.org",
-  "@type": "WebPage",
-  "@id": url,
-  url,
-  name: stand.titel,
-  description: stand.kort,
-  inLanguage: "nl-BE",
-  dateModified: stand.nagekeken,
-  publisher: { "@id": uitgever["@id"], "@type": "NewsMediaOrganization", name: uitgever.name },
-};
 ---
 
-<Basis titel="Nieuwe profielen: welke rollen heb je nodig?" beschrijving={stand.kort} schema={schema} bron="content/profielen/profielen.yaml">
-  <section class="rij sectie">
-    <div class="kantlijn">
-      <p class="kantlijn-kop">Stand per thema</p>
-      <p>Versie {stand.versie}<br />Nagekeken op {datumLeesbaar(stand.nagekeken)}<br />Volgende stand: {datumLeesbaar(stand.volgende)}</p>
-    </div>
-    <div class="proza">
-      <h1 style="margin-top:0">Nieuwe profielen: welke rollen heb je nodig?</h1>
-      <p class="lead">
-        Werkgevers vragen welke profielen ze de komende jaren nodig hebben. Hier staan {lijst.length} rollen die AI in organisaties doet
-        ontstaan of groeien, met per rol waarom nu, voor wie, en of de rol in België al bestaat.
-      </p>
-      <p>
-        <strong>Doorgroeien vóór vervangen.</strong> Bij elke rol staat of je iemand uit je eigen organisatie kunt laten
-        doorgroeien, en met welke vorming. Meestal kan dat. We schrijven welke taken verschuiven, niet welke mensen
-        "niet meer nodig" zijn.
-      </p>
-      <p>
-        {standZin}
-      </p>
-    </div>
-  </section>
+<StandPagina stand={stand} pad="/profielen" bron="content/profielen/profielen.yaml" titel="Nieuwe profielen: welke rollen heb je nodig?" naam="Nieuwe profielen">
+  <Fragment slot="lead">
+    <p class="lead">
+      Werkgevers vragen welke profielen ze de komende jaren nodig hebben. Hier staan {lijst.length} rollen die AI in organisaties doet
+      ontstaan of groeien, met per rol waarom nu, voor wie, en of de rol in België al bestaat.
+    </p>
+    <p>
+      <strong>Doorgroeien vóór vervangen.</strong> Bij elke rol staat of je iemand uit je eigen organisatie kunt laten
+      doorgroeien, en met welke vorming. Meestal kan dat. We schrijven welke taken verschuiven, niet welke mensen
+      "niet meer nodig" zijn.
+    </p>
+    <p>
+      {standZin}
+    </p>
+  </Fragment>
 
   <section class="rij sectie" aria-labelledby="cijfers">
     <div class="kantlijn"><p class="kantlijn-kop">Wat er verschuift</p></div>
@@ -105,21 +85,18 @@ const schema = {
 
   <section class="rij sectie" aria-labelledby="rollen">
     <div class="kantlijn">
-      <p class="kantlijn-kop">De rollen</p>
-      <ul class="pf-legende">
-        {VOLGORDE.map((l) => <li><span class:list={["bm-label", { "bm-label-aan": l === "bestaat-al" }]}>{labels[l].naam}</span> {labels[l].uitleg}</li>)}
-      </ul>
+      <StandLegende kop="De rollen" labels={labels} />
     </div>
     <div>
       <h2 id="rollen" style="margin-top:0">{lijst.length} rollen</h2>
       <ol class="pf-inhoud">
-        {lijst.map((p) => <li><a href={`#${p.slug}`}>{p.naam}</a> <span class="meta">· {labels[p.label].naam}</span></li>)}
+        {lijst.map((p) => <li><a href={`#${p.slug}`}>{p.naam}</a> <span class="meta">· {labels.find((l) => l.id === p.label)?.naam}</span></li>)}
       </ol>
       {lijst.map((p) => (
         <article class="pf-profiel" id={p.slug}>
           <p class="pf-kop">
-            <span class:list={["bm-label", { "bm-label-aan": p.label === "bestaat-al" }]}>{labels[p.label].naam}</span>
-            <span class="meta">Voor: {p.voor.map((v) => VOOR_NAAM[v]).join(" · ")}</span>
+            <StandLabel labels={labels} id={p.label} />
+            <span class="meta">Voor: {p.voor.join(" · ")}</span>
           </p>
           <h3>{p.naam}</h3>
           <p>{p.wat}</p>
@@ -140,7 +117,7 @@ const schema = {
             </dd>
           </dl>
           {p.bronnen.length > 0 && (
-            <p class="meta">Bronnen: {p.bronnen.map((b, i) => <>{i > 0 && " · "}<a href={b.url}>{b.naam}</a></>)}</p>
+            <p class="meta">Bronnen: <Bronnen bronnen={p.bronnen} /></p>
           )}
           {p.bij_ons.length > 0 && (
             <p class="meta">Bij ons: {p.bij_ons.map((h, i) => <>{i > 0 && " · "}<a href={h}>{titel(h)}</a></>)}</p>
@@ -150,27 +127,20 @@ const schema = {
     </div>
   </section>
 
-  <section class="rij sectie" aria-labelledby="hoe">
-    <div class="kantlijn"><p class="kantlijn-kop">Hoe we werken</p></div>
-    <div class="proza">
-      <h2 id="hoe" style="margin-top:0">Hoe deze stand gemaakt is</h2>
-      <p>
-        <strong>Waarom nu</strong> steunt telkens op een bron met datum. <strong>Bestaat de rol in België?</strong> steunt op
-        vacatures die we vonden, met de datum waarop we ze zagen. Vacatures verdwijnen snel: een link die niet meer werkt,
-        wil niet zeggen dat de rol weg is. Vonden we geen vacature, dan zeggen we dat.
-      </p>
-      <p>
-        <strong>Wat we niet doen.</strong> We voorspellen geen aantallen jobs en geven geen loopbaanadvies op maat. Of een
-        rol bij jouw organisatie past, hangt af van wat jullie met AI doen. Begin met de afspraken: wie aanspreekpunt wordt,
-        volgt daar vaak vanzelf uit.
-      </p>
-      <p>
-        <strong>Elk kwartaal</strong> kijken we elke rol opnieuw na: zijn er nieuwe vacatures, klopt het label nog, komt er
-        een rol bij of valt er een weg. Wat veranderde, staat hieronder.
-      </p>
-      <h3>Wijzigingen</h3>
-      <ul>{stand.wijzigingen.map((w) => <li>{datumLeesbaar(w.datum)}: {w.wat}</li>)}</ul>
-      <WerkteDit titel="Nieuwe profielen" versie={stand.versie} pad="/profielen" />
-    </div>
-  </section>
-</Basis>
+  <Fragment slot="hoe">
+    <p>
+      <strong>Waarom nu</strong> steunt telkens op een bron met datum. <strong>Bestaat de rol in België?</strong> steunt op
+      vacatures die we vonden, met de datum waarop we ze zagen. Vacatures verdwijnen snel: een link die niet meer werkt,
+      wil niet zeggen dat de rol weg is. Vonden we geen vacature, dan zeggen we dat.
+    </p>
+    <p>
+      <strong>Wat we niet doen.</strong> We voorspellen geen aantallen jobs en geven geen loopbaanadvies op maat. Of een
+      rol bij jouw organisatie past, hangt af van wat jullie met AI doen. Begin met de afspraken: wie aanspreekpunt wordt,
+      volgt daar vaak vanzelf uit.
+    </p>
+    <p>
+      <strong>Elk kwartaal</strong> kijken we elke rol opnieuw na: zijn er nieuwe vacatures, klopt het label nog, komt er
+      een rol bij of valt er een weg. Wat veranderde, staat hieronder.
+    </p>
+  </Fragment>
+</StandPagina>

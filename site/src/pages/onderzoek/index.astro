@@ -1,24 +1,20 @@
 ---
-// Onderzoek: wat AI Ontcijferd zelf meet, met de onderzoekslat, methode, grenzen, data en citeerregel (bouwplan B45).
+// Onderzoek: eerst alle standen per thema en eigen metingen (INGANGEN in lib/site.ts), dan de eigen metingen met de onderzoekslat, methode, grenzen, data en citeerregel (bouwplan B45).
 // Gegevens: content/onderzoek/metingen.yaml; lib: src/lib/onderzoek.ts; lat voor agents: prompts/onderzoek.md.
 import Basis from "../../layouts/Basis.astro";
 import WerkteDit from "../../components/WerkteDit.astro";
+import TegelGroepen from "../../components/TegelGroepen.astro";
+import { INGANGEN } from "../../lib/site";
 import { datumLeesbaar } from "../../lib/edities";
-import { SITE_URL, uitgever } from "../../lib/seo";
+import { SITE_URL, paginaSchema, uitgever } from "../../lib/seo";
 import { metingen, citeerregel, LAT, REPO } from "../../lib/onderzoek";
 
 const lijst = metingen();
 const STATUS = { lopend: "Loopt", "in-voorbereiding": "In voorbereiding" } as const;
 const url = `${SITE_URL}/onderzoek`;
-const schema = {
-  "@context": "https://schema.org",
-  "@type": "WebPage",
-  "@id": url,
-  url,
+const schema = paginaSchema("WebPage", url, {
   name: "Onderzoek: wat AI Ontcijferd zelf meet",
   description: "Methode, grenzen, open data en citeerregel van elke meting van AI Ontcijferd, met de zeven regels die ze moeten halen.",
-  inLanguage: "nl-BE",
-  publisher: { "@id": uitgever["@id"], "@type": "NewsMediaOrganization", name: uitgever.name },
   hasPart: lijst.map((m) => ({
     "@type": "Dataset",
     name: m.titel,
@@ -30,25 +26,34 @@ const schema = {
     version: m.versie,
     distribution: m.data.filter((d) => d.href.startsWith("/onderzoek/data/")).map((d) => ({ "@type": "DataDownload", encodingFormat: d.formaat, contentUrl: `${SITE_URL}${d.href}` })),
   })),
-};
+});
 ---
 
 <Basis
-  titel="Onderzoek"
-  beschrijving="Wat AI Ontcijferd zelf meet: de AI-barometer, het voorspellingsregister, de bevragingen en de modeltest. Per meting de vraag, de methode, de grenzen, open data en een citeerregel."
+  titel="Onderzoek: wat weten we echt over AI?"
+  beschrijving="Wat onderzoek zegt over AI en werk, leren, gemeenten en soevereiniteit, met hoe zeker het is. En wat AI Ontcijferd zelf meet, met methode, open data en citeerregel."
   schema={schema}
   bron="content/onderzoek/metingen.yaml"
 >
   <section class="rij sectie">
     <div class="kantlijn">
-      <p>{lijst.length} metingen<br />Data onder CC BY 4.0<br />Scripts onder MIT</p>
+      <p class="kantlijn-kop">Onderzoek</p>
     </div>
     <div class="proza">
-      <h1 style="margin-top:0">Onderzoek</h1>
+      <h1 style="margin-top:0">Wat weten we echt?</h1>
       <p class="lead">
-        <span class="markeer">Wat we zelf meten, leggen we open.</span> Per meting vind je hier de vraag, hoe we meten, wat de
-        meting niet zegt, de ruwe data en hoe je ons citeert.
+        <span class="markeer">Wat onderzoek zegt over AI, met hoe zeker het is.</span> En wat we zelf meten, met de methode,
+        de grenzen, de ruwe data en een citeerregel.
       </p>
+    </div>
+  </section>
+
+  <TegelGroepen groepen={INGANGEN.onderzoek.groepen} />
+
+  <section class="rij sectie" aria-labelledby="metingen">
+    <div class="kantlijn"><p class="kantlijn-kop">Onze metingen</p><p>{lijst.length} metingen<br />Data onder CC BY 4.0<br />Scripts onder MIT</p></div>
+    <div class="proza">
+      <h2 id="metingen" style="margin-top:0">Zo meten we</h2>
       <p>
         Het meeste wat je op AI Ontcijferd leest, is duiding van wat anderen vonden. Op een paar plaatsen meten we zelf: waar
         niemand meet, of waar we onszelf willen laten afrekenen. Die metingen halen allemaal dezelfde lat, met zeven regels.

@@ -16,7 +16,7 @@ Geef je antwoord in deze zes delen, met deze koppen:
 2. **Wie het zegt.** Is het de maker zelf (een bedrijf over zijn eigen product: schrijf "volgens de maker"), een onafhankelijke bron, of één bron? Staan er bronnen in het bericht?
 3. **Vakwoorden.** Leg elk vakwoord uit het bericht uit in één zin.
 4. **Wat het bericht niet zegt.** De drie tot vijf vragen die je moet stellen: wat meet de test echt, ten opzichte van wat, sinds wanneer, wie betaalde het onderzoek, is het al beschikbaar, voor wie.
-5. **Hype-meter.** Kies precies één van deze vijf standen: Sterk overroepen · Overroepen · Terecht · Onderschat · Sterk onderschat. De stand vergelijkt de aandacht die het onderwerp krijgt met de verwachte impact voor de lezer. Geef één zin uitleg. Twijfel hoort in die zin, niet in de stand.
+5. **Hype-meter.** Kies precies één van deze vijf standen: Sterk overroepen · Overroepen · Terecht · Onderschat · Sterk onderschat. De stand oordeelt over de grootste claim in het bericht: houdt ze stand tegenover het bewijs, en past de aandacht bij wat ze voor de lezer betekent? "Terecht" is geen middenstand: kies ze alleen als de claim onafhankelijk bevestigd is. Staaft alleen de maker de claim, dan is ze overroepen. Geef één zin uitleg die de claim noemt.
 6. **Wat betekent het voor jou?** Zegt de lezer wie hij is (leraar, ondernemer, gemeente, burger), maak het dan concreet voor die rol. Anders: twee zinnen voor een gewone lezer in Vlaanderen.
 
 ## Regels

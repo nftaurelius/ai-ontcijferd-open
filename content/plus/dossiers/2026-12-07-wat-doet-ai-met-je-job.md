@@ -102,7 +102,7 @@ Zo ziet dat eruit voor een administratief medewerker in een kleine zaak:
 
 Het typwerk in deze job krimpt, de rest blijft mensenwerk. Wie vooral overtypt, heeft reden om nu bij te leren. Wie vooral klanten helpt en knopen doorhakt, staat sterker.
 
-De vier vragen zijn een vuistregel van de redactie, geen meting. We geven bewust geen 'kans dat je job verdwijnt': zo'n percentage maakt bang en zegt niet wat je kunt doen. Intussen staan er al taakkaarten voor drie jobs op [AI per job](/jobs); in 2027 komt er een gratis tool bij waarin je je eigen job opzoekt.
+De vier vragen zijn een vuistregel van de redactie, geen meting. We geven bewust geen 'kans dat je job verdwijnt': zo'n percentage maakt bang en zegt niet wat je kunt doen. Intussen staan er al taakkaarten voor drie jobs op [AI per job](/jobs), en in de gratis tool [Wat doet AI met mijn job?](/mijn-job) zoek je je eigen job op.
 
 ## Wat betekent dit voor jou?
 

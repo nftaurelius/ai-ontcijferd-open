@@ -1,0 +1,61 @@
+<!-- titel: Plakcheck en Urenrekening | AI Ontcijferd
+     beschrijving: Mag dit in een chatbot, en loont het dan nog? Een gratis check van AI Ontcijferd die volledig in je browser draait en niets verstuurt. -->
+<a class="skip" href="#start">Naar de eerste vraag</a>
+
+<header class="kop smal">
+  <p class="merk"><a href="https://aiontcijferd.be/" target="_top" rel="noopener">AI Ontcijferd</a></p>
+  <h1>Mag dit in een chatbot? En loont het dan nog?</h1>
+  <p class="lede">De Plakcheck zegt of je gegevens in een AI-tool horen. De Urenrekening rekent na of het je nog tijd oplevert als je het veilig doet.</p>
+  <p class="privacy"><strong>Deze tool leest niets en verstuurt niets.</strong> Je kiest alleen categorieën en cijfers. Alles wordt in je eigen browser berekend en niets wordt bewaard. Plak dus ook hier geen gegevens.</p>
+  <p class="stand" id="stand"></p>
+</header>
+
+<main id="start">
+  <noscript>
+    <p class="smal"><strong>Deze tool heeft JavaScript nodig.</strong> Alles wordt in je browser berekend; zonder JavaScript kan dat niet.</p>
+  </noscript>
+
+  <section id="plakcheck" class="smal" aria-labelledby="h-plakcheck">
+    <h2 id="h-plakcheck">Deel 1. De Plakcheck</h2>
+    <p class="intro">Vier vragen over wat je wilt invoeren en waar. Je krijgt een kleur, de redenen en wat je eerst moet regelen.</p>
+    <form id="f-plak" novalidate></form>
+    <div id="oordeel" class="oordeel leeg"></div>
+    <p class="alleen-lezer" role="status" aria-live="polite" id="oordeel-live"></p>
+  </section>
+
+  <section id="urenrekening" class="breed" aria-labelledby="h-reken">
+    <h2 id="h-reken">Deel 2. De Urenrekening</h2>
+    <p class="intro">Veilig werken kost soms extra minuten of een duurder account. Vul één soort taak in die je vaak doet en kijk wat er na een jaar overblijft.</p>
+    <div id="koppel" class="koppel"></div>
+    <div class="reken-raster">
+      <form id="f-reken" class="reken-in" novalidate></form>
+      <div class="reken-uit" id="reken-uit"></div>
+    </div>
+  </section>
+
+  <section id="samenvatting" class="smal" aria-labelledby="h-fiche">
+    <h2 id="h-fiche">Je samenvatting</h2>
+    <p class="intro geen-print">Om af te drukken, te bewaren als pdf of door te sturen naar wie beslist.</p>
+    <div class="knoppen geen-print">
+      <button type="button" class="knop" id="k-print">Afdrukken of bewaren als pdf</button>
+      <button type="button" class="knop licht" id="k-link">Maak een link met deze instellingen</button>
+      <button type="button" class="knop licht" id="k-tekst">Kopieer als tekst</button>
+    </div>
+    <p class="klein geen-print">De link bevat alleen je keuzes en cijfers, in het stuk na het hekje, dat je browser niet naar een server stuurt. Hij wordt pas gemaakt als je op de knop drukt.</p>
+    <div class="uitvoer geen-print" id="uitvoer" hidden></div>
+    <p class="alleen-lezer" role="status" aria-live="polite" id="kopie-live"></p>
+    <div class="fiche" id="fiche"></div>
+  </section>
+
+  <section id="bronnen" class="smal" aria-labelledby="h-bronnen">
+    <h2 id="h-bronnen">Feiten en bronnen</h2>
+    <p class="intro" id="bron-intro"></p>
+    <div id="bron-inhoud"></div>
+  </section>
+
+  <section id="transparantie-blok" class="smal" aria-labelledby="h-trans">
+    <div class="transparantie" id="transparantie">
+      <h2 id="h-trans">Wie maakte dit, en hoe</h2>
+      <div id="trans-inhoud"></div>
+    </div>
+  </section>

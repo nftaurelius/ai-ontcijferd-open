@@ -33,7 +33,10 @@
     "term": "Hallucinatie",
     "uitleg_leek": "Wanneer een AI-model iets verzint en het overtuigend brengt als feit: een niet-bestaand boek, een fout cijfer, een verzonnen bron.",
     "voorbeeld": "Je vraagt om drie wetenschappelijke artikels over een onderwerp, en één ervan blijkt niet te bestaan.",
-    "verdieping": "Taalmodellen voorspellen waarschijnlijke tekst; ze controleren niet vanzelf of iets klopt. Nieuwere modellen hallucineren minder, maar nooit nul. Controleer daarom altijd bronnen bij belangrijke beslissingen."
+    "verdieping": "Taalmodellen voorspellen waarschijnlijke tekst; ze controleren niet vanzelf of iets klopt. Nieuwere modellen hallucineren minder, maar nooit nul. Controleer daarom altijd bronnen bij belangrijke beslissingen.",
+    "ook": [
+      "hallucineren"
+    ]
   },
   {
     "term": "Open gewichten",
@@ -55,9 +58,12 @@
   },
   {
     "term": "Token",
-    "uitleg_leek": "Het stukje tekst waarin een AI-model rekent: vaak een woord of een deel van een woord. Prijzen en limieten van AI-diensten worden in tokens uitgedrukt.",
+    "uitleg_leek": "Een klein stukje tekst waarin een AI-model rekent: vaak een woord of een deel van een woord. Aanbieders rekenen hun prijs meestal per miljoen tokens aan.",
     "voorbeeld": "Het woord 'bibliotheek' kan voor een model uit twee of drie tokens bestaan.",
-    "verdieping": "Nederlandse tekst gebruikt doorgaans meer tokens dan dezelfde Engelse tekst, waardoor hetzelfde werk in het Nederlands iets duurder kan uitvallen."
+    "verdieping": "Nederlandse tekst gebruikt doorgaans meer tokens dan dezelfde Engelse tekst, waardoor hetzelfde werk in het Nederlands iets duurder kan uitvallen.",
+    "ook": [
+      "Tokens"
+    ]
   },
   {
     "term": "Kwetsbaarheid",
@@ -88,11 +94,6 @@
     "term": "Artificial Analysis Intelligence Index",
     "uitleg_leek": "Een ranglijst van het onafhankelijke bureau Artificial Analysis die AI-modellen vergelijkt met één gecombineerde score over negen tests.",
     "voorbeeld": "Eind oktober 2026 stond Gemini 4 Carbon bovenaan met 59 punten, net voor Claude Opus 5.5 met 58."
-  },
-  {
-    "term": "Tokens",
-    "uitleg_leek": "Kleine stukjes tekst waarin een AI-model woorden opdeelt. Aanbieders rekenen hun prijs vaak per miljoen tokens aan.",
-    "voorbeeld": "Carbon kost 2 dollar per miljoen invoertokens, dus per miljoen tekststukjes die je het model geeft."
   },
   {
     "term": "Scrapen",
@@ -131,8 +132,11 @@
   },
   {
     "term": "SynthID",
-    "uitleg_leek": "Een onzichtbaar watermerk dat Google in AI-gemaakte beelden stopt, zodat ze later als AI-beeld herkend kunnen worden.",
-    "voorbeeld": "Een AI-reclamespot draagt een verborgen merkteken dat met een tool uitgelezen kan worden."
+    "uitleg_leek": "Een onzichtbaar watermerk van Google voor AI-gemaakte beelden, video en audio. Een detector kan het later terugvinden.",
+    "voorbeeld": "Een leerkracht laat een verdacht beeld controleren. Zonder watermerk blijft de detector leeg, ook als het beeld door AI is gemaakt.",
+    "ook": [
+      "watermerk (SynthID)"
+    ]
   },
   {
     "term": "Pink slime",
@@ -180,27 +184,27 @@
     "voorbeeld": "Meer dan 200 pogingen richtten zich op echte FrontierMath-logbestanden."
   },
   {
-    "term": "chatbot",
+    "term": "Chatbot",
     "uitleg_leek": "Een computerprogramma waarmee je in gewone taal kunt praten of schrijven en dat antwoord geeft. Bekende voorbeelden zijn ChatGPT, Gemini en Mistral.",
     "voorbeeld": "UGent verzamelt zinnen van chatbots die niet klinken als Vlaams Nederlands."
   },
   {
-    "term": "prompt",
+    "term": "Prompt",
     "uitleg_leek": "De vraag of opdracht die je aan een AI-chatbot geeft. Hoe je die formuleert, bepaalt voor een groot deel het antwoord.",
     "voorbeeld": "'Schrijf een mail aan de gemeente' is een prompt."
   },
   {
-    "term": "versleuteld",
+    "term": "Versleuteld",
     "uitleg_leek": "Gegevens zijn omgezet in onleesbare code die alleen met een sleutel weer leesbaar wordt. Bij een hack zijn versleutelde gegevens veel minder bruikbaar voor de dader.",
     "voorbeeld": "Volgens Secutec waren de gegevens van de recyclageparken niet versleuteld."
   },
   {
-    "term": "darkweb",
+    "term": "Darkweb",
     "uitleg_leek": "Een verborgen deel van het internet dat je niet via gewone zoekmachines vindt. Er wordt onder meer illegaal gehandeld, bijvoorbeeld in gestolen gegevens.",
     "voorbeeld": "Een deel van de gestolen data staat volgens Secutec al te koop op het darkweb."
   },
   {
-    "term": "opt-in",
+    "term": "Opt-in",
     "uitleg_leek": "Een functie staat standaard uit en gaat pas aan als jij er bewust voor kiest.",
     "voorbeeld": "Je moet zelf kiezen om Google Wallet aan AI Mode te koppelen."
   },
@@ -250,34 +254,24 @@
     "voorbeeld": "Een webwinkel die via een API een AI-model laat antwoorden op klantvragen."
   },
   {
-    "term": "post-quantumversleuteling",
+    "term": "Post-quantumversleuteling",
     "uitleg_leek": "Versleuteling die ontworpen is om ook te blijven werken als er krachtige quantumcomputers bestaan. Zulke computers rekenen op een andere manier dan gewone computers.",
     "voorbeeld": "Een gemeente die inwonersgegevens bewaart, vraagt haar IT-leverancier of die al een plan heeft voor post-quantumversleuteling."
   },
   {
-    "term": "peer review",
+    "term": "Peer review",
     "uitleg_leek": "Beoordeling van een onderzoek door vakgenoten voordat het officieel verschijnt. Ze controleren of de methode en de conclusies standhouden.",
     "voorbeeld": "Voor de cv-studie is geen peer review bekend, dus houd je best een slag om de arm."
   },
   {
-    "term": "mediaan",
+    "term": "Mediaan",
     "uitleg_leek": "De middelste waarde als je alles op volgorde zet: de helft zit eronder, de helft erboven. Uitschieters wegen minder zwaar door dan bij een gemiddelde.",
     "voorbeeld": "De mediane loonstijging in Belgische tech is 0,12 procent: de helft van de bedrijven zit daaronder."
   },
   {
-    "term": "pretraining",
+    "term": "Pretraining",
     "uitleg_leek": "De eerste en grootste trainingsfase van een AI-model, waarin het uit enorme hoeveelheden tekst leert. Daarna volgen nog verfijningen.",
     "voorbeeld": "OpenAI telt de pretraining niet mee in het verbruik per vraag, maar geeft er wel een schatting voor."
-  },
-  {
-    "term": "watermerk (SynthID)",
-    "uitleg_leek": "Een onzichtbare markering die bij het maken van een AI-beeld, -video of -audio in het bestand wordt aangebracht. Een detector kan ze later terugvinden.",
-    "voorbeeld": "Een leerkracht laat een verdacht beeld controleren. Zonder watermerk blijft de detector leeg, ook als het beeld door AI is gemaakt."
-  },
-  {
-    "term": "hallucineren",
-    "uitleg_leek": "Een chatbot die informatie verzint die geloofwaardig klinkt maar niet klopt.",
-    "voorbeeld": "Een chatbot van een gemeente noemt openingsuren die nergens op de website staan."
   },
   {
     "term": "arXiv",
@@ -285,17 +279,17 @@
     "voorbeeld": "De studie over AI-screening van sollicitanten staat op arXiv."
   },
   {
-    "term": "proxy",
+    "term": "Proxy",
     "uitleg_leek": "Een vervangende maatstaf die je gebruikt omdat je het eigenlijke doel niet direct kunt meten.",
     "voorbeeld": "Een screeningtool leert van eerdere keuzes van recruiters in plaats van van de echte geschiktheid van kandidaten."
   },
   {
-    "term": "ankerbias",
+    "term": "Ankerbias",
     "uitleg_leek": "De neiging om latere oordelen te laten sturen door de eerste indruk of het eerste getal.",
     "voorbeeld": "Een recruiter die een kandidaat bovenaan de AI-lijst ziet, beoordeelt die positiever."
   },
   {
-    "term": "kappa (κ)",
+    "term": "Kappa (κ)",
     "uitleg_leek": "Een maat voor hoeveel twee beoordelaars overeenkomen, na correctie voor toeval. Rond 0,5 is matig.",
     "voorbeeld": "Twee leerkrachten die dezelfde AI-feedback beoordelen, scoorden κ = 0,48."
   },
@@ -305,7 +299,7 @@
     "voorbeeld": "Een tekst overschrijven vraagt minder denkwerk dan zelf een voorbeeld bedenken."
   },
   {
-    "term": "prebunken",
+    "term": "Prebunken",
     "uitleg_leek": "Mensen vooraf trainen om nepberichten te herkennen, in plaats van ze achteraf te weerleggen.",
     "voorbeeld": "Een klas oefent met de AI Check voordat ze een nepfilmpje op sociale media tegenkomt."
   },

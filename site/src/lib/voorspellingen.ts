@@ -4,11 +4,9 @@
 // De rekenregel voor de vingerafdruk (canon + VAST) moet gelijk blijven aan die in het Python-script; de zelftest
 // hieronder bevat een testvector die door het script berekend is.
 import fs from "node:fs";
-import path from "node:path";
 import crypto from "node:crypto";
-import yaml from "js-yaml";
+import { eenmaal, iso as isoTekst, leesJson, leesYaml, pad, type Bron } from "./inhoud";
 
-export type Bron = { naam: string; url: string };
 export type Status = "open" | "waar" | "niet-waar" | "niet-te-beoordelen";
 export type Oordeel = { datum: string; toelichting: string; bron?: Bron };
 export type Deelnemer = { id: string; naam: string; uitleg: string };
@@ -44,16 +42,16 @@ export type Uitspraak = {
 };
 
 // Alles behalve status en oordeel ligt vast na vastlegging. Gelijk houden met VAST in pipeline/voorspellingen.py.
-export const VAST = ["id", "thema", "herkomst", "uitspraak", "criterium", "bron", "beslisdatum", "stand", "stand_bronnen", "kansen", "toelichtingen", "vastgelegd"];
-export const VAGE_WOORDEN = ["waarschijnlijk", "aanzienlijk", "binnenkort", "ongeveer", "mogelijk", "grotendeels", "veel", "snel", "flink", "sterk"];
+const VAST = ["id", "thema", "herkomst", "uitspraak", "criterium", "bron", "beslisdatum", "stand", "stand_bronnen", "kansen", "toelichtingen", "vastgelegd"];
+const VAGE_WOORDEN = ["waarschijnlijk", "aanzienlijk", "binnenkort", "ongeveer", "mogelijk", "grotendeels", "veel", "snel", "flink", "sterk"];
 export const KANS_MIN = 5;
 export const KANS_MAX = 95;
 export const MIN_BEOORDEELD = 5; // pas vanaf zoveel beoordeelde voorspellingen tonen we een score
 export const STATUS_LABEL: Record<Status, string> = { open: "Open", waar: "Waar", "niet-waar": "Niet waar", "niet-te-beoordelen": "Niet te beoordelen" };
 export const UITSPRAAK_LABEL: Record<UitspraakStatus, string> = { open: "Open", uitgekomen: "Uitgekomen", "niet-uitgekomen": "Niet uitgekomen", "niet-te-beoordelen": "Niet te beoordelen" };
 
-const iso = (d: unknown): any => (d instanceof Date ? d.toISOString().slice(0, 10) : d);
-const CONTENT = path.resolve(process.cwd(), "../content");
+// Alleen datums omzetten: null en getallen blijven wat ze zijn, anders klopt de vingerafdruk niet.
+const iso = (d: unknown): any => (d instanceof Date ? isoTekst(d) : d);
 
 /** Canonieke JSON: sleutels gesorteerd, geen spaties, datums als JJJJ-MM-DD (gelijk aan json.dumps in het script). */
 export function canon(w: unknown): string {
@@ -66,18 +64,18 @@ export function canon(w: unknown): string {
   return JSON.stringify(x);
 }
 
-export function vingerafdruk(v: Record<string, unknown>): string {
+function vingerafdruk(v: Record<string, unknown>): string {
   const vast: Record<string, unknown> = {};
   for (const k of VAST) vast[k] = v[k] ?? null;
   return crypto.createHash("sha256").update(canon(vast), "utf8").digest("hex");
 }
 
-export function vageWoorden(tekst: string): string[] {
+function vageWoorden(tekst: string): string[] {
   const t = tekst.toLowerCase();
   return VAGE_WOORDEN.filter((w) => new RegExp(`(^|[^\\p{L}])${w}([^\\p{L}]|$)`, "u").test(t));
 }
 
-export const geldigeKans = (k: unknown): boolean => Number.isInteger(k) && (k as number) >= KANS_MIN && (k as number) <= KANS_MAX;
+const geldigeKans = (k: unknown): boolean => Number.isInteger(k) && (k as number) >= KANS_MIN && (k as number) <= KANS_MAX;
 
 // ---------------------------------------------------------------- rekenregels
 
@@ -89,7 +87,7 @@ export function brier(rijen: Uitkomst[]): number | null {
   return rijen.reduce((s, r) => s + (r.p - r.o) ** 2, 0) / rijen.length;
 }
 
-export const BAKKEN = [
+const BAKKEN = [
   { van: 5, tot: 20 },
   { van: 21, tot: 40 },
   { van: 41, tot: 60 },
@@ -147,9 +145,8 @@ const caches = new Map<number, Register>();
 export function register(jaar = 2027): Register {
   if (caches.has(jaar)) return caches.get(jaar)!;
   const bestand = `content/voorspellingen/${jaar}.yaml`;
-  const data = yaml.load(fs.readFileSync(path.join(CONTENT, "voorspellingen", `${jaar}.yaml`), "utf8")) as any;
-  const slotPad = path.join(CONTENT, "voorspellingen", `${jaar}.slot.json`);
-  const slot = fs.existsSync(slotPad) ? JSON.parse(fs.readFileSync(slotPad, "utf8")) : { vastleggingen: [], voorspellingen: {} };
+  const data = leesYaml("voorspellingen", `${jaar}.yaml`);
+  const slot = fs.existsSync(pad("voorspellingen", `${jaar}.slot.json`)) ? leesJson("voorspellingen", `${jaar}.slot.json`) : { vastleggingen: [], voorspellingen: {} };
   const deelnemers = (data.deelnemers as Deelnemer[]).map((d) => d.id);
   const ids = new Set<string>();
   const alle: Voorspelling[] = (data.voorspellingen as any[]).map((v) => {
@@ -189,12 +186,9 @@ export function uitkomsten(lijst: Voorspelling[], deelnemer: string): Uitkomst[]
     .map((v) => ({ p: (v.kansen[deelnemer] as number) / 100, o: v.status === "waar" ? 1 : 0 }));
 }
 
-let uitsprakenCache: Uitspraak[] | null = null;
-export function uitspraken(): Uitspraak[] {
-  if (uitsprakenCache) return uitsprakenCache;
+export const uitspraken = eenmaal((): Uitspraak[] => {
   const bestand = "content/uitspraken.yaml";
-  const data = yaml.load(fs.readFileSync(path.join(CONTENT, "uitspraken.yaml"), "utf8")) as any;
-  uitsprakenCache = (data.uitspraken as any[]).map((u) => {
+  return (leesYaml("uitspraken.yaml").uitspraken as any[]).map((u) => {
     for (const veld of ["id", "wie", "datum", "gezegd", "nakijken", "beslisdatum", "bron", "status"]) if (!u[veld]) fout(bestand, `${u.id}: veld ${veld} ontbreekt`);
     if (!u.bron.url) fout(bestand, `${u.id}: bron zonder url`);
     if (!UITSPRAAK_LABEL[u.status as UitspraakStatus]) fout(bestand, `${u.id}: onbekende status ${u.status}`);
@@ -202,8 +196,7 @@ export function uitspraken(): Uitspraak[] {
     if (u.status !== "open" && (!u.oordeel?.datum || !u.oordeel?.toelichting || !u.oordeel?.bron?.url)) fout(bestand, `${u.id}: oordeel zonder datum, toelichting of bron`);
     return { ...u, datum: iso(u.datum), beslisdatum: iso(u.beslisdatum), oordeel: u.oordeel ? { ...u.oordeel, datum: iso(u.oordeel.datum) } : undefined };
   });
-  return uitsprakenCache;
-}
+});
 
 // ---------------------------------------------------------------- zelftest
 

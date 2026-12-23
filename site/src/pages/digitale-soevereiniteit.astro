@@ -1,46 +1,25 @@
 ---
 // Digitale soevereiniteit (bouwplan B17 a): een "stand per thema" (formaat B20), elk kwartaal bijgewerkt.
-// Gegevens: content/soevereiniteit/stand.yaml; lib: src/lib/soevereiniteit.ts.
-import Basis from "../layouts/Basis.astro";
-import WerkteDit from "../components/WerkteDit.astro";
-import { datumLeesbaar } from "../lib/edities";
-import { SITE_URL, uitgever } from "../lib/seo";
-import { LABELS, soevereiniteit } from "../lib/soevereiniteit";
+// Gegevens: content/soevereiniteit/stand.yaml; lib: src/lib/stand.ts.
+import StandPagina from "../components/StandPagina.astro";
+import Bevindingen from "../components/Bevindingen.astro";
+import { soevereiniteitStand } from "../lib/stand";
 
-const { stand, labels, groepen, vragen, vragenNoot, eersteStap } = soevereiniteit();
-const url = `${SITE_URL}/digitale-soevereiniteit`;
-const schema = {
-  "@context": "https://schema.org",
-  "@type": "WebPage",
-  "@id": url,
-  url,
-  name: stand.titel,
-  description: stand.kort,
-  inLanguage: "nl-BE",
-  dateModified: stand.nagekeken,
-  publisher: { "@id": uitgever["@id"], "@type": "NewsMediaOrganization", name: uitgever.name },
-};
+const { stand, labels, groepen, rest: { vragen, vragen_noot: vragenNoot, eerste_stap: eersteStap } } = soevereiniteitStand();
 ---
 
-<Basis titel={stand.titel} beschrijving={stand.kort} schema={schema} bron="content/soevereiniteit/stand.yaml">
-  <section class="rij sectie">
-    <div class="kantlijn">
-      <p class="kantlijn-kop">Stand per thema</p>
-      <p>Versie {stand.versie}<br />Nagekeken op {datumLeesbaar(stand.nagekeken)}<br />Volgende stand: {datumLeesbaar(stand.volgende)}</p>
-    </div>
-    <div class="proza">
-      <h1 style="margin-top:0">{stand.titel}</h1>
-      <p class="lead">
-        Digitale soevereiniteit betekent dat je zelf kunt kiezen welke technologie je gebruikt, en dat je ook weer weg
-        kunt. Niet dat je alles zelf bouwt, en niet dat alles Europees moet zijn.
-      </p>
-      <p>
-        Deze pagina is voor gemeenten, scholen, kleine zaken en verenigingen. Volledige onafhankelijkheid haalt
-        niemand. De vraag is of je de goede kant op gaat. Meer grip kan ook minder gemak of een hogere prijs
-        betekenen, schrijft het <a href="https://data-en-maatschappij.ai/uploads/Visiepaper-Digitale-Soevereiniteit-Kenniscentrum-Data-en-Maatschappij-2026.pdf" rel="noopener">Kenniscentrum Data &amp; Maatschappij</a> (september 2026).
-      </p>
-    </div>
-  </section>
+<StandPagina stand={stand} pad="/digitale-soevereiniteit" bron="content/soevereiniteit/stand.yaml">
+  <Fragment slot="lead">
+    <p class="lead">
+      Digitale soevereiniteit betekent dat je zelf kunt kiezen welke technologie je gebruikt, en dat je ook weer weg
+      kunt. Niet dat je alles zelf bouwt, en niet dat alles Europees moet zijn.
+    </p>
+    <p>
+      Deze pagina is voor gemeenten, scholen, kleine zaken en verenigingen. Volledige onafhankelijkheid haalt
+      niemand. De vraag is of je de goede kant op gaat. Meer grip kan ook minder gemak of een hogere prijs
+      betekenen, schrijft het <a href="https://data-en-maatschappij.ai/uploads/Visiepaper-Digitale-Soevereiniteit-Kenniscentrum-Data-en-Maatschappij-2026.pdf" rel="noopener">Kenniscentrum Data &amp; Maatschappij</a> (september 2026).
+    </p>
+  </Fragment>
 
   <section class="rij sectie" aria-labelledby="vragen">
     <div class="kantlijn"><p class="kantlijn-kop">Begin hier</p></div>
@@ -54,32 +33,7 @@ const schema = {
     </div>
   </section>
 
-  <section class="rij sectie" aria-labelledby="stand">
-    <div class="kantlijn">
-      <p class="kantlijn-kop">Wat betekent het label?</p>
-      <ul class="pf-legende">
-        {LABELS.map((l) => <li><span class:list={["bm-label", { "bm-label-aan": l === "vast" }]}>{labels[l].naam}</span> {labels[l].uitleg}</li>)}
-      </ul>
-    </div>
-    <div>
-      <h2 id="stand" style="margin-top:0">De stand vandaag</h2>
-      {groepen.map((g) => (
-        <section class="gm-thema" id={g.slug} aria-labelledby={`${g.slug}-kop`}>
-          <h3 id={`${g.slug}-kop`}>{g.naam}</h3>
-          {g.bevindingen.map((b) => (
-            <article class="pf-profiel">
-              <p class="pf-kop"><span class:list={["bm-label", { "bm-label-aan": b.label === "vast" }]}>{labels[b.label].naam}</span></p>
-              <h4>{b.kop}</h4>
-              <p>{b.wat}</p>
-              <p><strong>Wat je ermee doet:</strong> {b.dus}</p>
-              <p><strong>Let op:</strong> {b.beperking}</p>
-              <p class="meta">Bronnen: {b.bronnen.map((x, i) => <>{i > 0 && " · "}<a href={x.url} rel="noopener">{x.naam}</a></>)}</p>
-            </article>
-          ))}
-        </section>
-      ))}
-    </div>
-  </section>
+  <Bevindingen labels={labels} groepen={groepen} kop="De stand vandaag" legende="Wat betekent het label?" />
 
   <section class="rij sectie" aria-labelledby="ai">
     <div class="kantlijn"><p class="kantlijn-kop">En AI?</p></div>
@@ -105,24 +59,17 @@ const schema = {
     </div>
   </section>
 
-  <section class="rij sectie" aria-labelledby="hoe">
-    <div class="kantlijn"><p class="kantlijn-kop">Hoe we werken</p></div>
-    <div class="proza">
-      <h2 id="hoe" style="margin-top:0">Hoe deze stand gemaakt is</h2>
-      <p>
-        Een AI-model zocht de bevindingen op en keek ze na bij de bron. Dat model komt zelf van een Amerikaans bedrijf.
-        De zes vragen en de eerste stappen zijn keuzes van de redactie. We raden geen leverancier aan of af, en we
-        voeren niets uit voor organisaties.
-      </p>
-      <p>
-        <strong>Wat we niet vonden.</strong> Een telling voor Vlaamse scholen, kleine zaken of verenigingen, een meting
-        die verder gaat dan e-mail, en een onafhankelijk nagekeken rekening van een volledige overstap. De
-        parlementaire stukken uit Schleswig-Holstein konden we niet zelf openen; voor de kosten steunen we op een
-        analyse ervan.
-      </p>
-      <h3>Wijzigingen</h3>
-      <ul>{stand.wijzigingen.map((w) => <li>{datumLeesbaar(w.datum)}: {w.wat}</li>)}</ul>
-      <WerkteDit titel={stand.titel} versie={stand.versie} pad="/digitale-soevereiniteit" />
-    </div>
-  </section>
-</Basis>
+  <Fragment slot="hoe">
+    <p>
+      Een AI-model zocht de bevindingen op en keek ze na bij de bron. Dat model komt zelf van een Amerikaans bedrijf.
+      De zes vragen en de eerste stappen zijn keuzes van de redactie. We raden geen leverancier aan of af, en we
+      voeren niets uit voor organisaties.
+    </p>
+    <p>
+      <strong>Wat we niet vonden.</strong> Een telling voor Vlaamse scholen, kleine zaken of verenigingen, een meting
+      die verder gaat dan e-mail, en een onafhankelijk nagekeken rekening van een volledige overstap. De
+      parlementaire stukken uit Schleswig-Holstein konden we niet zelf openen; voor de kosten steunen we op een
+      analyse ervan.
+    </p>
+  </Fragment>
+</StandPagina>

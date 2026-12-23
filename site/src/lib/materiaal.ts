@@ -4,8 +4,7 @@
 // Zie content/materiaal/README.md voor hoe je een pakket toevoegt.
 import fs from "node:fs";
 import path from "node:path";
-import matter from "gray-matter";
-import { marked } from "marked";
+import { alleBestanden, eenmaal, iso, leesMd, md, pad, tekst } from "./inhoud";
 import { SITE_URL } from "./seo";
 
 export const SOORTEN = {
@@ -128,15 +127,9 @@ const FORMATEN: Record<string, string> = {
   csv: "Tabel (CSV)",
 };
 
-function datum(x: unknown): string {
-  if (x instanceof Date) return x.toISOString().slice(0, 10);
-  return x ? String(x) : "";
-}
-
 /** Bestandsnaam zonder extensie: "01-draaiboek/AO-01-draaiboek.pdf" -> "01-draaiboek/AO-01-draaiboek". */
-export function stam(naam: string): string {
-  return naam.replace(/\.[^./]+$/, "");
-}
+const stam = (naam: string) => naam.replace(/\.[^./]+$/, "");
+const extensie = (naam: string) => naam.split(".").pop()?.toLowerCase() ?? "";
 
 // Volgorde van de formaten binnen één document: eerst om te printen, dan om aan te passen, dan de bron.
 const FORMAAT_VOLGORDE = ["pdf", "pptx", "docx", "xlsx", "odt", "odp", "ods", "md", "txt"];
@@ -156,9 +149,8 @@ export function groepen(p: Pakket): Groep[] {
     g.bestanden.push(b);
     if (!g.omschrijving && b.omschrijving) g.omschrijving = b.omschrijving;
   }
-  const ext = (b: Bestand) => b.naam.split(".").pop()?.toLowerCase() ?? "";
   const rang = (b: Bestand) => {
-    const i = FORMAAT_VOLGORDE.indexOf(ext(b));
+    const i = FORMAAT_VOLGORDE.indexOf(extensie(b.naam));
     return i === -1 ? 99 : i;
   };
   for (const g of uit) g.bestanden.sort((a, b) => rang(a) - rang(b));
@@ -166,7 +158,7 @@ export function groepen(p: Pakket): Groep[] {
 }
 
 /** "N0–N2 · ..." -> ["N0","N1","N2"]; "N1 · Starter" -> ["N1"]; "N0 tot N4" -> alle vijf. */
-export function niveausUit(tekst: string): string[] {
+function niveausUit(tekst: string): string[] {
   const m = tekst.match(/N(\d)\s*(?:[–-]|tot)\s*N?(\d)/) ?? tekst.match(/N(\d)/);
   if (!m) return [];
   const van = Number(m[1]), tot = Number(m[2] ?? m[1]);
@@ -179,96 +171,71 @@ export function niveauKort(p: { niveaus: string[] }): string {
   return n.length === 0 ? "" : n.length === 1 ? n[0] : `${n[0]}–${n[n.length - 1]}`;
 }
 
-let cache: Pakket[] | null = null;
-
-export function allePakketten(): Pakket[] {
-  if (cache) return cache;
-  const map = path.resolve(process.cwd(), "../content/materiaal");
-  if (!fs.existsSync(map)) return (cache = []);
-  cache = fs
-    .readdirSync(map, { withFileTypes: true })
-    .filter((d) => d.isDirectory() && fs.existsSync(path.join(map, d.name, "pakket.md")))
-    .map((d) => {
-      const slug = d.name;
-      const { data, content } = matter(fs.readFileSync(path.join(map, slug, "pakket.md"), "utf-8"));
-      const meta: Record<string, string> = {};
-      for (const b of Array.isArray(data.bestanden) ? data.bestanden : []) {
-        if (b?.bestand) meta[String(b.bestand)] = String(b.omschrijving ?? "");
-      }
-      const bestandenMap = path.join(map, slug, "bestanden");
-      // Submappen mogen (bv. 01-draaiboek/); de naam is dan het relatieve pad met "/".
-      const lijst = (dir: string, voor = ""): string[] =>
-        fs.readdirSync(dir, { withFileTypes: true }).filter((f) => !f.name.startsWith(".")).flatMap((f) =>
-          f.isDirectory() ? lijst(path.join(dir, f.name), `${voor}${f.name}/`) : f.isFile() ? [`${voor}${f.name}`] : []);
-      const volgorde = Object.keys(meta);
-      const plaats = (naam: string) => {
-        const i = volgorde.findIndex((k) => k === naam || k === stam(naam));
-        return i === -1 ? 999 : i;
+/** De bestanden van een pakket: eerst in de volgorde van de frontmatter, daarna alfabetisch. */
+function bestandenVan(slug: string, ruw: { bestand: string; omschrijving?: string }[] = []): Bestand[] {
+  const map = pad("materiaal", slug, "bestanden");
+  const past = (naam: string) => (b: { bestand: string }) => b.bestand === naam || b.bestand === stam(naam);
+  const plaats = (naam: string) => { const i = ruw.findIndex(past(naam)); return i === -1 ? 999 : i; };
+  return alleBestanden(map)
+    .map((naam) => {
+      const ext = extensie(naam);
+      return {
+        naam,
+        omschrijving: ruw.find(past(naam))?.omschrijving ?? "",
+        formaat: FORMATEN[ext] ?? ext.toUpperCase(),
+        bytes: fs.statSync(path.join(map, naam)).size,
+        pad: path.join(map, naam),
+        url: `/materiaal/${slug}/bestanden/${naam.split("/").map(encodeURIComponent).join("/")}`,
       };
-      const bestanden: Bestand[] = fs.existsSync(bestandenMap)
-        ? lijst(bestandenMap)
-            .map((naam) => {
-              const pad = path.join(bestandenMap, ...naam.split("/"));
-              const ext = naam.split(".").pop()?.toLowerCase() ?? "";
-              return {
-                naam,
-                omschrijving: meta[naam] ?? meta[stam(naam)] ?? "",
-                formaat: FORMATEN[ext] ?? ext.toUpperCase(),
-                bytes: fs.statSync(pad).size,
-                pad,
-                url: `/materiaal/${slug}/bestanden/${naam.split("/").map(encodeURIComponent).join("/")}`,
-              };
-            })
-            // volgorde uit de frontmatter eerst, daarna alfabetisch
-            .sort((a, b) => plaats(a.naam) - plaats(b.naam) || a.naam.localeCompare(b.naam, "nl"))
-        : [];
-      const soort = (String(data.soort ?? "workshop") as Soort) in SOORTEN ? (String(data.soort) as Soort) : "workshop";
-      const versie = String(data.versie ?? "1.0");
-      // Een pakket is pas beschikbaar als het dat zegt én er iets te downloaden valt.
-      const status = data.status === "beschikbaar" && bestanden.length ? "beschikbaar" : "in-voorbereiding";
+    })
+    .sort((a, b) => plaats(a.naam) - plaats(b.naam) || a.naam.localeCompare(b.naam, "nl"));
+}
+
+export const allePakketten = eenmaal((): Pakket[] =>
+  fs.readdirSync(pad("materiaal"))
+    .filter((slug) => fs.existsSync(pad("materiaal", slug, "pakket.md")))
+    .map((slug) => {
+      const { data, content } = leesMd("materiaal", slug, "pakket.md");
+      const bestanden = bestandenVan(slug, data.bestanden);
+      const versie = tekst(data.versie, "1.0");
+      const o = data.organisatie;
       return {
         slug,
-        titel: String(data.titel ?? slug),
-        samenvatting: String(data.samenvatting ?? ""),
-        soort,
-        status,
-        voor: Array.isArray(data.voor) ? data.voor.map(String) : [],
+        titel: tekst(data.titel, slug),
+        samenvatting: tekst(data.samenvatting),
+        soort: data.soort in SOORTEN ? (data.soort as Soort) : "workshop",
+        // Een pakket is pas beschikbaar als het dat zegt én er iets te downloaden valt.
+        status: data.status === "beschikbaar" && bestanden.length ? ("beschikbaar" as const) : ("in-voorbereiding" as const),
+        voor: data.voor ?? [],
         publiek: publiekUit(slug, data.publiek),
-        deelnemers: String(data.deelnemers ?? ""),
-        niveau: String(data.niveau ?? ""),
-        niveaus: niveausUit(String(data.niveau ?? "")),
-        duur: String(data.duur ?? ""),
+        deelnemers: tekst(data.deelnemers),
+        niveau: tekst(data.niveau),
+        niveaus: niveausUit(tekst(data.niveau)),
+        duur: tekst(data.duur),
         versie,
-        bijgewerkt: datum(data.bijgewerkt),
-        licentie: LICENTIES[String(data.licentie)] ? String(data.licentie) : "CC BY 4.0",
-        maker: String(data.maker ?? "Duncan Panis"),
-        getest: String(data.getest ?? ""),
-        praktijk: (Array.isArray(data.praktijk) ? data.praktijk : []).map((x: any) => {
+        bijgewerkt: iso(data.bijgewerkt),
+        licentie: LICENTIES[data.licentie] ? data.licentie : "CC BY 4.0",
+        maker: tekst(data.maker, "Duncan Panis"),
+        getest: tekst(data.getest),
+        praktijk: (data.praktijk ?? []).map((x: any) => {
           if (!x?.datum || !x?.plaats || !Number(x?.deelnemers)) throw new Error(`pakket ${slug}: een sessie onder "praktijk" mist datum, plaats of deelnemers`);
-          return { datum: datum(x.datum), plaats: String(x.plaats), deelnemers: Number(x.deelnemers), noot: String(x.noot ?? "") };
+          return { datum: iso(x.datum), plaats: tekst(x.plaats), deelnemers: Number(x.deelnemers), noot: tekst(x.noot) };
         }),
-        zoGeefJeDitRuw: data.zo_geef_je_dit && typeof data.zo_geef_je_dit === "object" ? (data.zo_geef_je_dit as Record<string, unknown>) : null,
-        organisatie: data.organisatie && typeof data.organisatie === "object"
-          ? {
-              naarHuisMet: String((data.organisatie as any).naar_huis_met ?? ""),
-              perTwee: String((data.organisatie as any).per_twee ?? ""),
-              vooraf: String((data.organisatie as any).vooraf ?? ""),
-              terugkommoment: String((data.organisatie as any).terugkommoment ?? ""),
-              lokaalOnderwerp: String((data.organisatie as any).lokaal_onderwerp ?? ""),
-            }
+        zoGeefJeDitRuw: data.zo_geef_je_dit ?? null,
+        organisatie: o
+          ? { naarHuisMet: tekst(o.naar_huis_met), perTwee: tekst(o.per_twee), vooraf: tekst(o.vooraf), terugkommoment: tekst(o.terugkommoment), lokaalOnderwerp: tekst(o.lokaal_onderwerp) }
           : null,
-        map: path.join(map, slug),
+        map: pad("materiaal", slug),
         volgorde: Number(data.volgorde ?? 100),
-        personaliseren: String(data.personaliseren ?? "").trim(),
-        html: content.trim() ? (marked.parse(content, { async: false, gfm: true }) as string) : "",
+        personaliseren: tekst(data.personaliseren).trim(),
+        html: content.trim() ? md(content) : "",
         bestanden,
         zipUrl: `/materiaal/${slug}.zip`,
         zipNaam: `${slug}-v${versie}.zip`,
-      } satisfies Pakket;
+      };
     })
-    .sort((a, b) => a.volgorde - b.volgorde || a.titel.localeCompare(b.titel, "nl"));
-  return cache;
-}
+    .sort((a, b) => a.volgorde - b.volgorde || a.titel.localeCompare(b.titel, "nl")),
+);
 
 export function beschikbarePakketten(): Pakket[] {
   return allePakketten().filter((p) => p.status === "beschikbaar");
@@ -389,7 +356,7 @@ export function minutenLeesbaar(m: number): string {
 const FORMAAT_NAAM: Record<string, string> = { pdf: "pdf", pptx: "PowerPoint", docx: "Word", xlsx: "Excel", md: "Markdown", odt: "OpenDocument", odp: "OpenDocument" };
 /** De formaten in een pakket, bv. ["pdf", "PowerPoint", "Word", "Markdown"]. */
 export function formaten(p: Pakket): string[] {
-  const exts = new Set(p.bestanden.map((b) => b.naam.split(".").pop()?.toLowerCase() ?? ""));
+  const exts = new Set(p.bestanden.map((b) => extensie(b.naam)));
   return FORMAAT_VOLGORDE.filter((e) => exts.has(e)).map((e) => FORMAAT_NAAM[e] ?? e);
 }
 

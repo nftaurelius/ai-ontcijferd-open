@@ -1,0 +1,6 @@
+---
+// Links naar bronnen op één regel: a · b · c.
+import type { Bron } from "../lib/inhoud";
+const { bronnen } = Astro.props as { bronnen: Bron[] };
+---
+{bronnen.map((b, i) => <>{i > 0 && " · "}<a href={b.url} rel={b.url.startsWith("http") ? "noopener" : undefined}>{b.naam}</a></>)}

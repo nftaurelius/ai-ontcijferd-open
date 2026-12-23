@@ -2,9 +2,8 @@
 import MagIk from "../../components/MagIk.astro";
 import Basis from "../../layouts/Basis.astro";
 import { LICENTIES, personalisatiePrompt } from "../../lib/materiaal";
-import { SITE_URL, uitgever } from "../../lib/seo";
+import { paginaSchema } from "../../lib/seo";
 
-const url = `${SITE_URL}/materiaal/gebruiken`;
 const by = LICENTIES["CC BY 4.0"];
 const stappen = [
   "Kies een pakket en download de zip",
@@ -14,16 +13,10 @@ const stappen = [
   "Kijk het resultaat na",
   "Laat de naamsvermelding staan",
 ];
-const schema = {
-  "@context": "https://schema.org",
-  "@type": "HowTo",
-  "@id": url,
-  url,
+const schema = paginaSchema("HowTo", "/materiaal/gebruiken", {
   name: "Een open lespakket van AI Ontcijferd aanpassen met AI",
-  inLanguage: "nl-BE",
-  publisher: { "@id": uitgever["@id"], "@type": "NewsMediaOrganization", name: uitgever.name },
   step: stappen.map((s, i) => ({ "@type": "HowToStep", position: i + 1, name: s })),
-};
+});
 ---
 
 <Basis titel="Zo gebruik je een open lespakket" beschrijving="Een lespakket van AI Ontcijferd downloaden, met AI aanpassen aan je eigen organisatie en publiek, en correct vermelden. Uitleg in zes stappen, met de prompt." schema={schema}>
@@ -74,7 +67,7 @@ const schema = {
         Sleep de bestanden in het gesprek, of gebruik de knop om bestanden toe te voegen. Plak daarna de prompt en vul de stukken tussen [haakjes] in.
         Op de pagina van elk pakket staat een versie waarin de titel, de versie en wat specifiek is voor dat pakket al ingevuld zijn. Dit is de algemene versie:
       </p>
-      <textarea id="prompt" class="prompt" readonly rows="18">{personalisatiePrompt()}</textarea>
+      <textarea id="prompt" class="prompt" aria-label="Prompt om te kopiëren" readonly rows="18">{personalisatiePrompt()}</textarea>
       <p><button type="button" class="knop" data-kopieer="prompt">Kopieer de prompt</button></p>
       <p class="meta">
         Is het pakket groot, of neemt je assistent niet alle bestanden tegelijk aan? Begin dan met het draaiboek, en doe de presentatie en de werkbladen daarna,

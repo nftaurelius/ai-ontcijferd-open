@@ -1,31 +1,25 @@
 ---
 // AI-barometer (bouwplan B30). Gegevens en criteria: content/barometer/barometer.yaml; lib: src/lib/barometer.ts.
 import Basis from "../layouts/Basis.astro";
+import Bronnen from "../components/Bronnen.astro";
 import WerkteDit from "../components/WerkteDit.astro";
 import { datumLeesbaar } from "../lib/edities";
-import { SITE_URL, uitgever } from "../lib/seo";
+import { paginaSchema } from "../lib/seo";
 import { barometer, huidigeStand, meter1InWoorden, METER2_LABEL } from "../lib/barometer";
 
 const b = barometer();
 const s = huidigeStand();
-const url = `${SITE_URL}/barometer`;
 const volgende = (() => {
   const d = new Date(s.datum);
   const v = new Date(d.getFullYear(), d.getMonth() + 1, 1);
   return v.toLocaleDateString("nl-BE", { month: "long", year: "numeric" });
 })();
 const naamStand = (n: number) => b.schaal.find((x) => x.stand === n)!.naam;
-const schema = {
-  "@context": "https://schema.org",
-  "@type": "WebPage",
-  "@id": url,
-  url,
+const schema = paginaSchema("WebPage", "/barometer", {
   name: "AI-barometer: hoe ver staat AI op de werkvloer, en hoe staat de wereld ertegenover?",
   description: "Twee meters, elke maand bijgewerkt, met vooraf vastgelegde drempels en bronnen.",
-  inLanguage: "nl-BE",
   dateModified: s.datum,
-  publisher: { "@id": uitgever["@id"], "@type": "NewsMediaOrganization", name: uitgever.name },
-};
+});
 import { metingVan, citeerregel } from "../lib/onderzoek";
 const meting = metingVan("barometer");
 ---
@@ -92,7 +86,7 @@ const meting = metingVan("barometer");
             </div>
             <p class="bm-waarde"><strong>{m.waarde}</strong> · {m.uitleg}</p>
             <p class="meta">
-              Stand van {datumLeesbaar(m.datum)} · {m.bronnen.map((br, i) => <>{i > 0 && " · "}<a href={br.url}>{br.naam}</a></>)}
+              Stand van {datumLeesbaar(m.datum)} · <Bronnen bronnen={m.bronnen} />
             </p>
             <details class="bm-details">
               <summary>Wat dit meet en waar je op let</summary>
@@ -124,17 +118,17 @@ const meting = metingVan("barometer");
           <li>
             <p><span class:list={["bm-label", { "bm-label-aan": x.speelt }]}>{x.speelt ? "Speelt" : "Speelt niet"}</span> <strong>{x.vraag}</strong></p>
             <p>{x.uitleg}</p>
-            <p class="meta">{x.bronnen.map((br, i) => <>{i > 0 && " · "}<a href={br.url}>{br.naam}</a></>)}</p>
+            <p class="meta"><Bronnen bronnen={x.bronnen} /></p>
           </li>
         ))}
       </ul>
       <h3>Ontsporend?</h3>
       <p><strong>{s.ontsporend.vastgesteld ? "Ja." : "Nee."}</strong> {s.ontsporend.uitleg}</p>
-      {s.ontsporend.bronnen.length > 0 && <p class="meta">{s.ontsporend.bronnen.map((br, i) => <>{i > 0 && " · "}<a href={br.url}>{br.naam}</a></>)}</p>}
+      {s.ontsporend.bronnen.length > 0 && <p class="meta"><Bronnen bronnen={s.ontsporend.bronnen} /></p>}
       <div class="bm-bij-ons">
         <h3 style="margin-top:0">En bij ons?</h3>
         <p>{s.bijOns.tekst}</p>
-        <p class="meta">{s.bijOns.bronnen.map((br, i) => <>{i > 0 && " · "}<a href={br.url}>{br.naam}</a></>)}</p>
+        <p class="meta"><Bronnen bronnen={s.bijOns.bronnen} /></p>
       </div>
     </div>
   </section>

@@ -1,5 +1,5 @@
 ---
-// Kort blok met de stand van de AI-barometer (B30): startpagina, /volgen en /voor/werk.
+// Kort blok met de stand van de AI-barometer (B30): startpagina en /voor/werk.
 import { huidigeStand, meter1InWoorden, METER2_LABEL } from "../lib/barometer";
 import { datumLeesbaar } from "../lib/edities";
 interface Props { kop?: string }
@@ -14,7 +14,7 @@ const s = huidigeStand();
       <ul class="bm-balkjes" aria-label={meter1InWoorden(s)}>
         {s.meter1.map((m) => (
           <li title={`${m.indicator.naam}: stand ${m.stand} van ${m.indicator.hoogst}`}>
-            <span class="bm-balk" aria-hidden="true">{Array.from({ length: m.indicator.hoogst }, (_, i) => <i class={i < m.stand ? "aan" : ""} />)}</span>
+            <span class="bm-balkje" aria-hidden="true">{Array.from({ length: m.indicator.hoogst }, (_, i) => <i class={i < m.stand ? "aan" : ""} />)}</span>
             <span class="bm-balk-naam">{m.indicator.naam}</span>
           </li>
         ))}

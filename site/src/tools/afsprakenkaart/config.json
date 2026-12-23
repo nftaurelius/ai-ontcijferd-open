@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "tool": "Afsprakenkaart",
+    "versie": "1.0.1",
+    "configBijgewerktOp": "2026-11-26",
+    "canonicalUrl": "https://aiontcijferd.be/afsprakenkaart",
+    "insluitUrl": "https://aiontcijferd.be/afsprakenkaart/app/",
+    "houdbaarheidDagen": { "feiten": 180 },
+    "toegestaneStatussen": ["gecontroleerd", "TE CONTROLEREN"],
+    "toegestaneControleurs": ["model", "eindredacteur"]
+  },
+  "redactie": {
+    "uitgever": "AI Ontcijferd",
+    "site": "https://aiontcijferd.be/",
+    "eindredacteur": "Duncan Panis",
+    "nagekekenDoorEindredacteurOp": "2026-11-26",
+    "gebouwdMet": "Claude Opus 5.5 van Anthropic",
+    "gebouwdOp": "2026-11-26"
+  },
+  "regels": {
+    "uitleg": "De afspraken per context (klas, werk, gemeente, vereniging, gezin) zijn keuzes van de redactie, vertrokken van de afsprakenkaart uit het pakket AI-geletterdheid in een doos en het werkblad uit AI-afspraken op school.",
+    "status": "gecontroleerd",
+    "nagekekenDoorEindredacteurOp": "2026-11-26"
+  },
+  "feiten": [
+    {
+      "id": "deepfake",
+      "wat": "Wie als organisatie of beroepshalve AI gebruikt om beeld, geluid of video te maken of te veranderen die echt lijkt (een deepfake), moet zeggen dat het door AI gemaakt of veranderd is (AI Act, artikel 50, lid 4). Dat geldt sinds 2 augustus 2026.",
+      "bron": "AI Act Service Desk, Europese Commissie: artikel 50",
+      "url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-50",
+      "laatstGecontroleerd": "2026-11-26",
+      "status": "gecontroleerd",
+      "gecontroleerdDoor": "model"
+    },
+    {
+      "id": "prive",
+      "wat": "Wie AI gebruikt voor een zuiver persoonlijke activiteit, niet beroepshalve, valt niet onder de plichten van een gebruiksverantwoordelijke uit de AI Act. Voor het gezin is vermelden dus een afspraak, geen wettelijke plicht.",
+      "bron": "Europese Commissie, vragen en antwoorden over de AI Act (gebruiksverantwoordelijken)",
+      "url": "https://digital-strategy.ec.europa.eu/en/node/17084",
+      "laatstGecontroleerd": "2026-11-26",
+      "status": "gecontroleerd",
+      "gecontroleerdDoor": "model"
+    },
+    {
+      "id": "artikel4",
+      "wat": "Organisaties die AI inzetten, moeten maatregelen nemen die de AI-geletterdheid van hun mensen ondersteunen, rekening houdend met hun kennis, ervaring en waarvoor ze AI gebruiken. Een bepaald niveau garanderen of een attest is niet nodig (AI Act, artikel 4, sinds de Omnibus van 27 juli 2026).",
+      "bron": "AI Literacy: Questions & Answers, Europese Commissie (bijgewerkt 20 oktober 2026)",
+      "url": "https://digital-strategy.ec.europa.eu/en/faqs/ai-literacy-questions-answers",
+      "laatstGecontroleerd": "2026-11-26",
+      "status": "gecontroleerd",
+      "gecontroleerdDoor": "model",
+      "meerBronnen": [
+        { "naam": "Fiche: Artikel 4 na de Omnibus", "url": "https://aiontcijferd.be/fiches/artikel-4-na-de-omnibus" }
+      ]
+    }
+  ]
+}

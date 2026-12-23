@@ -1,13 +1,12 @@
 ---
 // De Vlaamse modeltest (bouwplan B46). Methode uit content/onderzoek/metingen.yaml; uitkomsten volgen per ronde.
-import fs from "node:fs";
-import path from "node:path";
 import Basis from "../layouts/Basis.astro";
 import { metingVan, REPO } from "../lib/onderzoek";
 import { datumLeesbaar } from "../lib/edities";
+import { leesJson } from "../lib/inhoud";
 
 const m = metingVan("modeltest")!;
-const slot = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), "../content/modeltest/slot-1.json"), "utf8")) as { vastgelegd: string; taken: { nr: number; soort: string; sha256: string }[] };
+const slot = leesJson("modeltest", "slot-1.json") as { vastgelegd: string; taken: { nr: number; soort: string; sha256: string }[] };
 const soorten = [
   ["Klare taal", "Een moeilijke tekst begrijpelijk maken zonder dat er iets verschuift."],
   ["Recht en AI Act", "Een praktische vraag juist beantwoorden, met het recht dat hier geldt."],

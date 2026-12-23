@@ -1,0 +1,462 @@
+{
+  "meta": {
+    "tool": "Plakcheck en Urenrekening",
+    "versie": "1.0.3",
+    "configBijgewerktOp": "2026-11-23",
+    "canonicalUrl": "https://aiontcijferd.be/plakcheck",
+    "canonicalUrlUitleg": "Het adres van de pagina op aiontcijferd.be waar de tool staat. Deellinks wijzen hierheen. Leeg betekent: het adres waarop de pagina nu draait.",
+    "insluitUrl": "https://aiontcijferd.be/plakcheck/app/",
+    "insluitUrlUitleg": "Het adres van de kale tool, zonder de rest van de site. Andere sites sluiten dit in. Leeg betekent: hetzelfde als canonicalUrl.",
+    "houdbaarheidDagen": {
+      "prijzen": 60,
+      "aanbieders": 90,
+      "feiten": 180
+    },
+    "toegestaneStatussen": [
+      "gecontroleerd",
+      "TE CONTROLEREN"
+    ],
+    "toegestaneControleurs": [
+      "model",
+      "eindredacteur"
+    ]
+  },
+  "redactie": {
+    "uitgever": "AI Ontcijferd",
+    "site": "https://aiontcijferd.be/",
+    "eindredacteur": "Duncan Panis",
+    "nagekekenDoorEindredacteurOp": "2026-11-12",
+    "gebouwdMet": "Claude Fable 5.2 van Anthropic",
+    "gebouwdOp": "2026-11-11"
+  },
+  "aannames": {
+    "uitleg": "Dit zijn keuzes van de redactie, geen feiten. Ze staan hier zodat ze op één plek aan te passen zijn.",
+    "scenarios": [
+      {
+        "id": "voorzichtig",
+        "naam": "Voorzichtig",
+        "factor": 0.5,
+        "uitleg": "De helft van de gewonnen tijd wordt nuttig werk."
+      },
+      {
+        "id": "verwacht",
+        "naam": "Verwacht",
+        "factor": 0.75,
+        "uitleg": "Drie kwart van de gewonnen tijd wordt nuttig werk."
+      },
+      {
+        "id": "optimistisch",
+        "naam": "Optimistisch",
+        "factor": 1,
+        "uitleg": "Elke gewonnen minuut wordt nuttig werk."
+      }
+    ],
+    "standaardScenario": "verwacht",
+    "anonimiserenMinutenPerTaak": 3,
+    "standaardRekening": {
+      "n": 1,
+      "taken": 10,
+      "zonder": 20,
+      "met": 8,
+      "nakijk": 5,
+      "voorb": 0,
+      "uur": 47,
+      "weken": 44,
+      "lic": 23,
+      "opl": 2,
+      "eenm": 0
+    },
+    "standaardPrijsId": "chatgpt-plus"
+  },
+  "wisselkoers": {
+    "id": "usd-eur",
+    "usdNaarEur": 0.88,
+    "bron": "Richtkoers van de redactie, bevestigd door de eindredacteur (uitgangspunt: koers van het derde kwartaal van 2026)",
+    "bronUrl": "https://geotoolbox.ai/fr/blog/prix-claude",
+    "laatstGecontroleerd": "2026-11-12",
+    "status": "gecontroleerd",
+    "gecontroleerdDoor": "eindredacteur"
+  },
+  "prijzen": [
+    {
+      "id": "chatgpt-plus",
+      "naam": "ChatGPT Plus",
+      "soort": "particulier",
+      "bedrag": 23,
+      "munt": "EUR",
+      "btw": "inclusief btw",
+      "opmerking": "Bedrag bevestigd door de eindredacteur.",
+      "bron": "OpenAI, prijspagina ChatGPT",
+      "bronUrl": "https://chatgpt.com/nl-NL/pricing/",
+      "laatstGecontroleerd": "2026-11-12",
+      "status": "gecontroleerd",
+      "gecontroleerdDoor": "eindredacteur"
+    },
+    {
+      "id": "chatgpt-business",
+      "naam": "ChatGPT Business",
+      "soort": "zakelijk",
+      "bedrag": 25,
+      "munt": "USD",
+      "btw": "exclusief btw",
+      "opmerking": "Per gebruiker bij maandelijkse facturering, 20 dollar bij jaarlijkse. Minstens 2 gebruikers. De prijs kan per land en munt verschillen.",
+      "bron": "OpenAI Help Center, Wat is ChatGPT Business",
+      "bronUrl": "https://help.openai.com/nl-nl/articles/8792828-wat-is-chatgpt-business",
+      "laatstGecontroleerd": "2026-11-10",
+      "status": "gecontroleerd",
+      "gecontroleerdDoor": "model"
+    },
+    {
+      "id": "claude-pro",
+      "naam": "Claude Pro",
+      "soort": "particulier",
+      "bedrag": 20,
+      "munt": "USD",
+      "btw": "exclusief belasting",
+      "opmerking": "Bij maandelijkse betaling. 17 dollar per maand bij jaarbetaling.",
+      "bron": "Anthropic, prijspagina Claude",
+      "bronUrl": "https://claude.com/pricing",
+      "laatstGecontroleerd": "2026-11-11",
+      "status": "gecontroleerd",
+      "gecontroleerdDoor": "model"
+    },
+    {
+      "id": "claude-team",
+      "naam": "Claude Team (standaardplaats)",
+      "soort": "zakelijk",
+      "bedrag": 25,
+      "munt": "USD",
+      "btw": "exclusief belasting",
+      "opmerking": "Per plaats bij maandelijkse betaling, 20 dollar bij jaarbetaling. Voor teams van 2 tot 150.",
+      "bron": "Anthropic, prijspagina Claude",
+      "bronUrl": "https://claude.com/pricing",
+      "laatstGecontroleerd": "2026-11-11",
+      "status": "gecontroleerd",
+      "gecontroleerdDoor": "model"
+    },
+    {
+      "id": "google-ai-pro",
+      "naam": "Google AI Pro (Gemini)",
+      "soort": "particulier",
+      "bedrag": 21.99,
+      "munt": "EUR",
+      "btw": "btw niet vermeld bij het bedrag",
+      "opmerking": "Belgische prijspagina. Of het bedrag btw bevat, stond er niet bij.",
+      "bron": "Google, abonnementen voor Gemini (België)",
+      "bronUrl": "https://gemini.google/be/subscriptions/",
+      "laatstGecontroleerd": "2026-11-10",
+      "status": "gecontroleerd",
+      "gecontroleerdDoor": "model"
+    },
+    {
+      "id": "m365-standard-copilot",
+      "naam": "Microsoft 365 Business Standard met Copilot",
+      "soort": "zakelijk",
+      "bedrag": 20.36,
+      "munt": "EUR",
+      "btw": "exclusief btw",
+      "opmerking": "Per gebruiker per maand bij jaarlijkse betaling. Bevat Microsoft 365 zelf, dus vergelijk niet één op één met een los AI-abonnement.",
+      "bron": "Microsoft België, vergelijking Microsoft 365 voor bedrijven",
+      "bronUrl": "https://www.microsoft.com/nl-be/microsoft-365/compare-all-microsoft-office-products?tab=2",
+      "laatstGecontroleerd": "2026-11-10",
+      "status": "gecontroleerd",
+      "gecontroleerdDoor": "model"
+    },
+    {
+      "id": "m365-premium-copilot",
+      "naam": "Microsoft 365 Business Premium met Copilot",
+      "soort": "zakelijk",
+      "bedrag": 27.73,
+      "munt": "EUR",
+      "btw": "exclusief btw",
+      "opmerking": "Per gebruiker per maand bij jaarlijkse betaling. Bevat Microsoft 365 zelf.",
+      "bron": "Microsoft België, vergelijking Microsoft 365 voor bedrijven",
+      "bronUrl": "https://www.microsoft.com/nl-be/microsoft-365/compare-all-microsoft-office-products?tab=2",
+      "laatstGecontroleerd": "2026-11-10",
+      "status": "gecontroleerd",
+      "gecontroleerdDoor": "model"
+    },
+    {
+      "id": "m365-copilot-los",
+      "naam": "Microsoft 365 Copilot Business (los, boven op je licentie)",
+      "soort": "zakelijk",
+      "bedrag": 18.2,
+      "munt": "EUR",
+      "btw": "exclusief btw",
+      "opmerking": "Adviesprijs, bevestigd door de eindredacteur. Je hebt er een Microsoft 365 Business-licentie bij nodig.",
+      "bron": "VanRoey (wederverkoper), prijsupdate Microsoft 365 2026",
+      "bronUrl": "https://www.vanroey.be/en/microsoft-365-price-update-2026/",
+      "laatstGecontroleerd": "2026-11-12",
+      "status": "gecontroleerd",
+      "gecontroleerdDoor": "eindredacteur"
+    },
+    {
+      "id": "mistral-pro",
+      "naam": "Mistral Vibe Pro (vroeger Le Chat Pro)",
+      "soort": "particulier",
+      "bedrag": 14.99,
+      "munt": "EUR",
+      "btw": "exclusief btw",
+      "opmerking": "Europese aanbieder. Bedrag bevestigd door de eindredacteur.",
+      "bron": "Mistral, prijspagina",
+      "bronUrl": "https://www.mistral.ai/pricing",
+      "laatstGecontroleerd": "2026-11-12",
+      "status": "gecontroleerd",
+      "gecontroleerdDoor": "eindredacteur"
+    },
+    {
+      "id": "mistral-team",
+      "naam": "Mistral Vibe Team (vroeger Le Chat Team)",
+      "soort": "zakelijk",
+      "bedrag": 24.99,
+      "munt": "EUR",
+      "btw": "exclusief btw",
+      "opmerking": "Per gebruiker bij maandelijkse facturering. Bedrag bevestigd door de eindredacteur.",
+      "bron": "Mistral, prijspagina",
+      "bronUrl": "https://www.mistral.ai/pricing",
+      "laatstGecontroleerd": "2026-11-12",
+      "status": "gecontroleerd",
+      "gecontroleerdDoor": "eindredacteur"
+    }
+  ],
+  "aanbieders": [
+    {
+      "id": "openai-particulier",
+      "naam": "ChatGPT: Free, Go, Plus en Pro",
+      "bewering": "Je invoer kan gebruikt worden om modellen te trainen. Je kunt dat uitzetten in de instellingen. Geef je met een duimpje feedback op een antwoord, dan kan dat gesprek toch gebruikt worden, ook na het uitzetten.",
+      "bron": "OpenAI Help Center, How your data is used to improve model performance",
+      "bronUrl": "https://help.openai.com/en/articles/5722486-how-openai-uses-data-to-improve-model-performance",
+      "laatstGecontroleerd": "2026-11-11",
+      "status": "gecontroleerd",
+      "gecontroleerdDoor": "model"
+    },
+    {
+      "id": "openai-zakelijk",
+      "naam": "ChatGPT: Business, Enterprise en Edu",
+      "bewering": "Invoer en uitvoer worden standaard niet gebruikt om modellen te verbeteren.",
+      "bron": "OpenAI Help Center, How your data is used to improve model performance",
+      "bronUrl": "https://help.openai.com/en/articles/5722486-how-openai-uses-data-to-improve-model-performance",
+      "laatstGecontroleerd": "2026-11-10",
+      "status": "gecontroleerd",
+      "gecontroleerdDoor": "model"
+    },
+    {
+      "id": "anthropic-particulier",
+      "naam": "Claude: Free, Pro, Max en Ultra",
+      "bewering": "De prijspagina vermeldt bij training: opt-out. Training staat dus aan tot je het zelf uitzet.",
+      "bron": "Anthropic, prijspagina Claude (vergelijkingstabel)",
+      "bronUrl": "https://claude.com/pricing",
+      "laatstGecontroleerd": "2026-11-11",
+      "status": "gecontroleerd",
+      "gecontroleerdDoor": "model"
+    },
+    {
+      "id": "anthropic-zakelijk",
+      "naam": "Claude: Team en Enterprise",
+      "bewering": "Standaard geen training op je inhoud.",
+      "bron": "Anthropic, prijspagina Claude (vergelijkingstabel)",
+      "bronUrl": "https://claude.com/pricing",
+      "laatstGecontroleerd": "2026-11-11",
+      "status": "gecontroleerd",
+      "gecontroleerdDoor": "model"
+    },
+    {
+      "id": "google-particulier",
+      "naam": "Gemini met een persoonlijk Google-account",
+      "bewering": "De instelling Activiteit bewaren (Keep Activity) staat standaard aan voor wie 18 of ouder is. Dan bewaart Google je gesprekken bij je account en gebruikt het ze om Google AI te verbeteren, met hulp van menselijke beoordelaars. Gesprekken die een beoordelaar zag, blijven bewaard ook als je je activiteit wist. Zet je de instelling uit, dan gebruikt Google je gesprekken nog om te antwoorden en om misbruik tegen te gaan, ook dan met menselijke beoordelaars.",
+      "bron": "Google, Privacyhub voor Gemini-apps (bijgewerkt op 26 oktober 2026) en Hulp voor Gemini-apps, Activiteit in Gemini-apps",
+      "bronUrl": "https://support.google.com/gemini/answer/13594961",
+      "laatstGecontroleerd": "2026-11-23",
+      "status": "gecontroleerd",
+      "gecontroleerdDoor": "model"
+    },
+    {
+      "id": "google-zakelijk",
+      "naam": "Gemini in Google Workspace",
+      "bewering": "Je inhoud wordt niet door mensen nagekeken en niet gebruikt om generatieve modellen te trainen buiten je eigen domein, tenzij met toestemming.",
+      "bron": "Google Workspace, Generative AI in Google Workspace Privacy Hub",
+      "bronUrl": "https://support.google.com/a/answer/15706919?hl=en",
+      "laatstGecontroleerd": "2026-11-10",
+      "status": "gecontroleerd",
+      "gecontroleerdDoor": "model"
+    },
+    {
+      "id": "microsoft-particulier",
+      "naam": "Copilot met een persoonlijk Microsoft-account",
+      "bewering": "Je gesprekken kunnen gebruikt worden om de AI-modellen van Copilot te trainen. Je kunt dat altijd uitzetten: profiel, Privacy, Training on conversation activity (en apart voor spraak). Microsoft traint niet op gegevens van wie jonger is dan 18. Je gespreksgeschiedenis blijft 18 maanden bewaard, tenzij je ze zelf wist.",
+      "bron": "Microsoft Support, Microsoft Copilot privacy controls en Privacy FAQ for Microsoft Copilot",
+      "bronUrl": "https://support.microsoft.com/microsoft-copilot/microsoft-copilot-privacy-controls",
+      "laatstGecontroleerd": "2026-11-23",
+      "status": "gecontroleerd",
+      "gecontroleerdDoor": "model"
+    },
+    {
+      "id": "microsoft-zakelijk",
+      "naam": "Microsoft 365 Copilot en Copilot Chat voor organisaties",
+      "bewering": "Vragen, antwoorden en gegevens waar Copilot via Microsoft Graph bij kan, worden niet gebruikt om de basismodellen te trainen. Microsoft treedt op als verwerker onder zijn verwerkersovereenkomst. Voor zoekopdrachten op het web via Bing is Microsoft zelf verantwoordelijke.",
+      "bron": "Microsoft Learn, Enterprise data protection in Microsoft Copilot and Microsoft Copilot Chat",
+      "bronUrl": "https://learn.microsoft.com/en-us/microsoft-365/copilot/enterprise-data-protection",
+      "laatstGecontroleerd": "2026-11-12",
+      "status": "gecontroleerd",
+      "gecontroleerdDoor": "model"
+    },
+    {
+      "id": "mistral",
+      "naam": "Mistral Vibe (vroeger Le Chat)",
+      "bewering": "Bij het gratis abonnement kunnen je gesprekken gebruikt worden om de modellen te trainen, tot je dat uitzet. Voor Pro en Team spreken de eigen bronnen van Mistral elkaar tegen: de documentatie zegt dat er standaard niet getraind wordt, het helpcentrum dat alleen Enterprise standaard is uitgezet. Ga ervan uit dat training aanstaat en zet het zelf uit in de privacy-instellingen. Bij Enterprise staat het standaard uit.",
+      "bron": "Mistral, documentatie Privacy and data controls en helpcentrum, Do you use my user data to train your AI models?",
+      "bronUrl": "https://docs.mistral.ai/admin/monitor-comply/privacy-data-controls",
+      "laatstGecontroleerd": "2026-11-23",
+      "status": "gecontroleerd",
+      "gecontroleerdDoor": "model"
+    }
+  ],
+  "feiten": [
+    {
+      "id": "avg-verwerkersovereenkomst",
+      "onderwerp": "Verwerkersovereenkomst",
+      "bewering": "Laat een organisatie persoonsgegevens verwerken door een externe dienst, dan moet die verwerking geregeld zijn in een overeenkomst of andere rechtshandeling die de verwerker bindt (artikel 28, lid 3 AVG).",
+      "bron": "Europees Comité voor gegevensbescherming (EDPB), gids voor kmo's",
+      "bronUrl": "https://edpb.europa.eu/sme-data-protection-guide/data-breaches_nl",
+      "laatstGecontroleerd": "2026-11-12",
+      "status": "gecontroleerd",
+      "gecontroleerdDoor": "model",
+      "meerBronnen": [
+        {
+          "naam": "AVG, artikel 28, lid 3, op EUR-Lex",
+          "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/HTML/?uri=CELEX:32016R0679"
+        }
+      ]
+    },
+    {
+      "id": "avg-datalek-72u",
+      "onderwerp": "Datalek melden",
+      "bewering": "Een datalek meld je zonder onredelijke vertraging en, indien mogelijk, binnen 72 uur aan de toezichthouder, tenzij een risico voor personen onwaarschijnlijk is (artikel 33, lid 1 AVG).",
+      "bron": "Europees Comité voor gegevensbescherming (EDPB), gids voor kmo's",
+      "bronUrl": "https://www.edpb.europa.eu/sme/assess-the-risks/data-breaches_nl",
+      "laatstGecontroleerd": "2026-11-12",
+      "status": "gecontroleerd",
+      "gecontroleerdDoor": "model",
+      "meerBronnen": [
+        {
+          "naam": "AVG, artikel 33, lid 1, op EUR-Lex",
+          "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/HTML/?uri=CELEX:32016R0679"
+        }
+      ]
+    },
+    {
+      "id": "vtc-melding",
+      "onderwerp": "Datalek bij Vlaamse besturen en scholen",
+      "bewering": "Vlaamse bestuursinstanties melden een gegevenslek aan de Vlaamse Toezichtcommissie, binnen 72 uur na de vaststelling; een voormelding binnen die termijn volstaat om te beginnen. Gemeenten, OCMW's en provincies vallen daaronder. Volgens de commissie kunnen ook bijna alle onderwijsinstellingen eronder vallen, als ze aan de criteria voldoen. Andere organisaties melden aan de Gegevensbeschermingsautoriteit.",
+      "bron": "Vlaamse Toezichtcommissie, Gegevenslek melden",
+      "bronUrl": "https://www.vlaanderen.be/vlaamse-toezichtcommissie/verplichtingen-bij-het-verwerken-van-persoonsgegevens/gegevenslek-melden",
+      "laatstGecontroleerd": "2026-11-12",
+      "status": "gecontroleerd",
+      "gecontroleerdDoor": "model",
+      "meerBronnen": [
+        {
+          "naam": "Vlaamse Toezichtcommissie, Is uw organisatie een Vlaamse bestuursinstantie",
+          "url": "https://www.vlaanderen.be/vlaamse-toezichtcommissie/is-uw-organisatie-een-vlaamse-bestuursinstantie"
+        }
+      ]
+    },
+    {
+      "id": "avg-huishoudelijk",
+      "onderwerp": "Privégebruik",
+      "bewering": "De AVG geldt niet voor verwerking door een natuurlijke persoon bij een zuiver persoonlijke of huishoudelijke activiteit (artikel 2, lid 2, c). De Plakcheck steunt hierop bij de keuze voor mezelf of mijn gezin. Voor de aanbieder van de dienst geldt de AVG wel.",
+      "bron": "Verordening (EU) 2016/679 (AVG), artikel 2 en overweging 18, Nederlandse tekst op EUR-Lex",
+      "bronUrl": "https://eur-lex.europa.eu/legal-content/NL/TXT/HTML/?uri=CELEX:32016R0679",
+      "laatstGecontroleerd": "2026-11-12",
+      "status": "gecontroleerd",
+      "gecontroleerdDoor": "model"
+    },
+    {
+      "id": "avg-bijzondere-categorieen",
+      "onderwerp": "Gevoelige gegevens",
+      "bewering": "Artikel 9 AVG verbiedt in beginsel de verwerking van bijzondere categorieën: ras of etnische afkomst, politieke opvattingen, religieuze of levensbeschouwelijke overtuigingen, vakbondslidmaatschap, genetische gegevens, biometrische gegevens om iemand te identificeren, gezondheid, en seksueel gedrag of seksuele gerichtheid. De tool gebruikt gevoelig ruimer dan die juridische term: ook rijksregisternummers, financiële gegevens, evaluaties en gegevens over kinderen vallen eronder. Dat is een keuze van de redactie.",
+      "bron": "Verordening (EU) 2016/679 (AVG), artikel 9, lid 1, Nederlandse tekst op EUR-Lex",
+      "bronUrl": "https://eur-lex.europa.eu/legal-content/NL/TXT/HTML/?uri=CELEX:32016R0679",
+      "laatstGecontroleerd": "2026-11-12",
+      "status": "gecontroleerd",
+      "gecontroleerdDoor": "model"
+    },
+    {
+      "id": "avg-dpia",
+      "onderwerp": "Effectbeoordeling",
+      "bewering": "Houdt een verwerking waarschijnlijk een hoog risico in voor de rechten en vrijheden van personen, in het bijzonder met nieuwe technologieën, dan voert de verantwoordelijke vooraf een gegevensbeschermingseffectbeoordeling (DPIA) uit (artikel 35, lid 1 AVG).",
+      "bron": "Verordening (EU) 2016/679 (AVG), artikel 35, lid 1, Nederlandse tekst op EUR-Lex",
+      "bronUrl": "https://eur-lex.europa.eu/legal-content/NL/TXT/HTML/?uri=CELEX:32016R0679",
+      "laatstGecontroleerd": "2026-11-12",
+      "status": "gecontroleerd",
+      "gecontroleerdDoor": "model"
+    },
+    {
+      "id": "particulier-geen-overeenkomst",
+      "onderwerp": "Abonnementen voor particulieren",
+      "bewering": "Bij OpenAI, Anthropic, Google en Microsoft hoort de verwerkersovereenkomst bij de zakelijke producten: ChatGPT Business, Enterprise en Edu en de API; Claude for Work en de API; Google Workspace; Copilot voor organisaties. Anthropic verwijst particuliere abonnementen uitdrukkelijk naar aparte voorwaarden. Bij de andere drie volgt het uit het toepassingsgebied: hun pagina's noemen alleen zakelijke producten. Mistral is niet nagekeken.",
+      "bron": "OpenAI, Business data privacy, security, and compliance",
+      "bronUrl": "https://openai.com/business-data/",
+      "laatstGecontroleerd": "2026-11-12",
+      "status": "gecontroleerd",
+      "gecontroleerdDoor": "model",
+      "meerBronnen": [
+        {
+          "naam": "Anthropic, How do I view and sign your Data Processing Addendum",
+          "url": "https://support.claude.com/en/articles/7996862-how-do-i-view-and-sign-your-data-processing-addendum-dpa"
+        },
+        {
+          "naam": "Google Workspace, Privacy compliance and records",
+          "url": "https://knowledge.workspace.google.com/admin/compliance/privacy-compliance-and-records-for-google-workspace-and-cloud-identity"
+        },
+        {
+          "naam": "Microsoft Learn, Enterprise data protection in Copilot",
+          "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/enterprise-data-protection"
+        }
+      ]
+    },
+    {
+      "id": "aiact-omnibus",
+      "onderwerp": "AI Act: nieuwe data na de omnibus",
+      "bewering": "Verordening (EU) 2026/1744 van 8 juli 2026 verscheen op 24 juli 2026 in het Publicatieblad en is sinds 27 juli 2026 in werking. De verplichtingen voor AI met een hoog risico gelden vanaf 2 december 2027 (bijlage III) en 2 augustus 2028 (bijlage I). Bestaande hoogrisicosystemen bij overheden moeten uiterlijk op 2 augustus 2030 in orde zijn. Nieuwe verboden op AI die zonder toestemming intieme beelden of beelden van kindermisbruik maakt, gelden vanaf 2 december 2026. Aanbieders van oudere generatieve systemen moeten hun uitvoer uiterlijk dan als AI-gemaakt markeren.",
+      "bron": "Publicatieblad van de EU, Verordening (EU) 2026/1744, artikelen 111 en 113 zoals gewijzigd (Engelse tekst)",
+      "bronUrl": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:L_202601744",
+      "laatstGecontroleerd": "2026-11-12",
+      "status": "gecontroleerd",
+      "gecontroleerdDoor": "model"
+    },
+    {
+      "id": "aiact-geletterdheid",
+      "onderwerp": "AI Act: AI-geletterdheid",
+      "bewering": "Artikel 4 van de AI Act vraagt sinds 27 juli 2026 dat aanbieders en gebruikers van AI-systemen maatregelen nemen om AI-geletterdheid te ondersteunen. Voordien moesten ze zelf voor een toereikend niveau zorgen. De plicht is dus afgezwakt, niet geschrapt.",
+      "bron": "Publicatieblad van de EU, Verordening (EU) 2026/1744, nieuw artikel 4 (Engelse tekst)",
+      "bronUrl": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:L_202601744",
+      "laatstGecontroleerd": "2026-11-12",
+      "status": "gecontroleerd",
+      "gecontroleerdDoor": "model"
+    },
+    {
+      "id": "loonkost-belgie",
+      "onderwerp": "Wat een uur werk kost",
+      "bewering": "De gemiddelde loonkost per uur in België was 47,10 euro in 2023 (bedrijven met minstens tien werknemers). De rekening start daarom met 47 euro; je kunt dat bedrag zelf aanpassen. Voor 2025 publiceerde Eurostat geen Belgische schatting.",
+      "bron": "Eurostat, geciteerd door VRT NWS (27 maart 2024)",
+      "bronUrl": "https://www.vrt.be/vrtnws/en/2024/03/27/labour-costs-in-belgium-are-the-third-highest-in-the-eu/",
+      "laatstGecontroleerd": "2026-11-12",
+      "status": "gecontroleerd",
+      "gecontroleerdDoor": "eindredacteur"
+    }
+  ],
+  "verder": [
+    {
+      "naam": "Kenniscentrum Data & Maatschappij: tools rond de AI Act en AI-geletterdheid",
+      "url": "https://data-en-maatschappij.ai/tools"
+    },
+    {
+      "naam": "Europese Commissie: AI Act Compliance Checker",
+      "url": "https://ai-act-service-desk.ec.europa.eu/en/eu-ai-act-compliance-checker"
+    },
+    {
+      "naam": "Safeonweb@work: cyberveiligheid voor Belgische organisaties",
+      "url": "https://atwork.safeonweb.be/"
+    }
+  ]
+}

@@ -1,10 +1,9 @@
 // Kant-en-klare tekst om een stuk van AI Ontcijferd over te nemen (CC BY 4.0).
 // Geen model nodig: de tekst komt rechtstreeks uit de editie of het dossier, met naamsvermelding.
-import type { Editie } from "./edities";
-import { weekNummer } from "./edities";
+import { weekNummer, type Editie } from "./edities";
 import type { Dossier } from "./plus";
 import { SITE_URL } from "./seo";
-import { inkorten } from "./tekst";
+import { inkorten, zonderHtml } from "./tekst";
 
 export type Overneemblok = { kort: string; lang: string; url: string };
 
@@ -29,20 +28,6 @@ export function overneemEditie(e: Editie): Overneemblok {
     .join("\n")
     .replace(/\n{3,}/g, "\n\n");
   return { kort, lang, url };
-}
-
-/** HTML naar platte tekst, voor de korte inleiding van een dossier. */
-function zonderHtml(html: string): string {
-  return html
-    .replace(/<[^>]+>/g, " ")
-    .replace(/&nbsp;/g, " ")
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;|&apos;/g, "'")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&amp;/g, "&")
-    .replace(/\s+/g, " ")
-    .trim();
 }
 
 export function overneemDossier(d: Dossier): Overneemblok {

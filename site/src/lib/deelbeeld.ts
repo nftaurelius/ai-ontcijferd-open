@@ -36,7 +36,6 @@ const VAST: Deelbeeld[] = [
   { pad: "/ai-in-vlaanderen", soort: "Cijfers", titel: "AI in Vlaanderen in cijfers", onder: "Per domein, met bron en grens, en wat niemand meet" },
   { pad: "/ai-week", soort: "Draaiboek", titel: "Organiseer zelf een AI-week", onder: "Zes dagen · twaalf sessies · planning van tien weken" },
   { pad: "/redactie-in-een-doos", soort: "Werkwijze", titel: "Redactie in een doos", onder: "Zelf een nieuwsbrief maken met AI-agents en een mens die beslist" },
-  { pad: "/onderzoek", soort: "Onderzoek", titel: "Wat AI Ontcijferd zelf meet", onder: "Methode · grenzen · open data · citeerregel" },
   { pad: "/lab", soort: "Het lab", titel: "Wat konden modellen, en wanneer?", onder: "De opdracht · de uitkomst zoals ze was · wat niet werkte" },
   { pad: "/modeltest", soort: "Onderzoek", titel: "Hoe goed zijn gratis AI-tools bij gewone Vlaamse taken?", onder: "Vijf tools · vijftien taken · geen winnaar" },
   { pad: "/voorspellingen", soort: "Voorspellingen", titel: "Wat verwachten we van AI in 2027, en hadden we gelijk?", onder: "Met kansen, vooraf vastgelegde criteria en een eerlijke afrekening" },

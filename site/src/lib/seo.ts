@@ -26,6 +26,38 @@ export const auteur = {
   sameAs: ["https://duncanpanis.be"],
 };
 
+/** De korte verwijzing naar uitgever en auteur, voor de gegevens van één pagina. */
+export const UITGEVER = { "@id": uitgever["@id"], "@type": uitgever["@type"], name: uitgever.name };
+export const AUTEUR = { "@id": auteur["@id"], "@type": auteur["@type"], name: auteur.name };
+
+/** Gestructureerde gegevens van één pagina. `plek` is een pad ("/barometer") of een volledig adres. */
+export function paginaSchema(type: string, plek: string, velden: Record<string, unknown> = {}) {
+  const url = plek.startsWith("/") ? SITE_URL + plek : plek;
+  return { "@context": "https://schema.org", "@type": type, "@id": url, url, inLanguage: "nl-BE", publisher: UITGEVER, ...velden };
+}
+
+/** Gestructureerde gegevens van een weekeditie, dagbrief of dossier, met de eigen deelafbeelding. */
+export function artikelSchema(type: string, a: { pad: string; titel: string; beschrijving: string; datum: string; gewijzigd: string }, velden: Record<string, unknown> = {}) {
+  const url = SITE_URL + a.pad;
+  return {
+    "@context": "https://schema.org",
+    "@type": type,
+    "@id": url,
+    mainEntityOfPage: url,
+    headline: a.titel,
+    description: a.beschrijving,
+    datePublished: a.datum,
+    dateModified: a.gewijzigd,
+    inLanguage: "nl-BE",
+    image: [`${SITE_URL}/deel${a.pad}.png`],
+    author: { ...AUTEUR, url: auteur.url },
+    publisher: { ...UITGEVER, logo: uitgever.logo },
+    license: LICENTIE_URL,
+    isAccessibleForFree: true,
+    ...velden,
+  };
+}
+
 export function websiteSchema() {
   return {
     "@context": "https://schema.org",

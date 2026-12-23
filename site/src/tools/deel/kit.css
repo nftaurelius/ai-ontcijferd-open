@@ -1,0 +1,52 @@
+/* Gedeeld door de tools met kit.js: keuzes, velden, vragen, bronnen, testpaneel en afdrukken. */
+/* Keuze van de context */
+fieldset{border:0;margin:0;padding:0;min-width:0}
+.keuze{display:grid;grid-template-columns:auto 1fr;column-gap:.8rem;align-items:start;padding:.8rem .9rem;background:var(--blad);border:1px solid var(--lijn);cursor:pointer;font-family:var(--sans)}
+.keuze input{width:1.3rem;height:1.3rem;margin:.15rem 0 0;accent-color:var(--inkt)}
+.keuze .titel{display:block;font-weight:600;line-height:1.35}
+.keuze .vb{display:block;font-size:.93rem;color:var(--inkt-zacht);line-height:1.4;margin-top:.15rem}
+.keuze.gekozen{border-color:var(--inkt);box-shadow:inset 4px 0 0 var(--inkt);background:var(--vlak)}
+.keuze.gekozen .vb{color:var(--inkt)}
+/* Gegevens bovenaan de kaart */
+.velden{display:grid;gap:1rem;margin-top:1rem}
+@media (min-width:36rem){.velden{grid-template-columns:1fr 1fr}}
+.veld{display:flex;flex-direction:column;gap:.25rem;font-family:var(--sans)}
+.veld.vol{grid-column:1/-1}
+.veld label{font-weight:600;line-height:1.3}
+.veld input,.veld textarea{font:inherit;color:var(--inkt);background:var(--blad);padding:.6rem .7rem;border:1px solid var(--inkt-zacht);min-height:44px;width:100%;border-radius:0}
+.veld textarea{min-height:4.5rem;resize:vertical}
+.veld .hulp{font-size:.9rem;color:var(--inkt-zacht);line-height:1.4;margin:0}
+/* Vragen */
+.vraag{margin-top:2rem}
+.vraag > legend{font-family:var(--serif);font-weight:700;font-size:1.4rem;line-height:1.2;padding:0;margin-bottom:.35rem;display:flex;gap:.6rem;align-items:baseline}
+.nr{flex:none;display:inline-grid;place-items:center;width:1.9rem;height:1.9rem;background:var(--stift);color:var(--inkt);font-family:var(--sans);font-size:1rem;font-weight:700;transform:translateY(-.1rem)}
+.hint{font-family:var(--sans);font-size:.95rem;color:var(--inkt-zacht);margin:0 0 .8rem}
+.keuzes{display:grid;gap:.45rem}
+.keuzes .keuze{padding:.65rem .85rem}
+.vast{font-family:var(--sans);font-size:.95rem;background:var(--vlak);padding:.7rem .9rem;margin:0 0 .6rem}
+/* Bronnen en transparantie */
+.bron{font-family:var(--sans);font-size:.95rem;border-top:1px solid var(--lijn);padding:.7rem 0}
+.bron p{margin:0 0 .3rem}
+.label{display:inline-block;font-family:var(--sans);font-size:.8rem;font-weight:700;padding:.05rem .45rem;border:1px solid var(--inkt);margin-right:.4rem}
+.label.vol{background:var(--inkt);color:#fff}
+.transparantie{background:var(--vlak);padding:1.2rem 1.2rem .4rem}
+details summary{cursor:pointer;font-family:var(--sans);font-weight:600}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.85rem;background:var(--blad);border:1px solid var(--lijn);padding:.7rem}
+.voet{padding:2rem 1rem 3rem;font-family:var(--sans);font-size:.9rem;color:var(--inkt-zacht)}
+/* Testpaneel */
+#testpaneel{position:fixed;inset:0;z-index:50;background:rgba(32,38,43,.55);padding:1rem;overflow:auto}
+.testblad{background:var(--blad);max-width:46rem;margin:2rem auto;padding:1.5rem}
+.testlijst{list-style:none;padding:0;font-family:var(--sans);font-size:.92rem}
+.testlijst li{border-top:1px solid var(--lijn);padding:.35rem 0;margin:0}
+.testlijst .ok,.testlijst .fout{font-weight:700}
+.ingesloten .kop{padding-top:1rem}
+.ingesloten .kop h1{font-size:clamp(1.6rem,5vw,2.3rem)}
+.ingesloten #insluiten{display:none}
+
+@media print{
+  @page{size:A4;margin:12mm 14mm}
+  body{background:#fff;font-size:10pt;line-height:1.35}
+  body > *:not(main),#testpaneel{display:none !important}
+  section{padding:0}
+  a{text-decoration:none}
+}

@@ -2,15 +2,9 @@
 // naar onderdelen die de site kan tonen. Alleen edities met `status: klaar`
 // én een ingevulde "Mijn inschatting" worden gepubliceerd.
 
-import fs from "node:fs";
-import path from "node:path";
-import matter from "gray-matter";
-import { marked } from "marked";
+import { eenmaal, iso, leesMap, md as naarHtml, tekst } from "./inhoud";
 
-marked.setOptions({ gfm: true });
-
-const MAP = path.resolve(process.cwd(), process.env.EDITIES_MAP ?? "../content/edities");
-const TOON_CONCEPTEN = process.env.TOON_CONCEPTEN === "1";
+export const TOON_CONCEPTEN = process.env.TOON_CONCEPTEN === "1";
 
 export const HYPE_STANDEN = [
   "Sterk overroepen",
@@ -36,7 +30,6 @@ export type Editie = {
   titel: string;
   datum: string;
   labels: string[];
-  status: string;
   kern: string; // "De week in één alinea", als HTML
   kernTekst: string; // idem, platte tekst (voor RSS en beschrijving)
   onderwerpen: Onderwerp[];
@@ -97,76 +90,48 @@ export function haalRegel(body: string, label: string): [string | null, string] 
 
 // HTML-commentaar (redactienotities zoals "NAKIJKEN: ...") hoort niet in de gepubliceerde HTML, de RSS-feed of de mail:
 // het is onzichtbaar op de pagina maar leest wel mee in de broncode en in feedlezers (gebruikerstest 17/12/2026).
-export const html = (md: string) => marked.parse(md.replace(/<!--[\s\S]*?-->/g, ""), { async: false }) as string;
+export const zonderCommentaar = (md: string) => md.replace(/<!--[\s\S]*?-->/g, "").trim();
+export const html = (md: string) => naarHtml(zonderCommentaar(md));
+export const lijstVan = (regel: string | null) => (regel ?? "").split(",").map((l) => l.trim()).filter(Boolean);
 export const platteTekst = (md: string) =>
   md.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/[*_`#>]/g, "").replace(/\s+/g, " ").trim();
 
-function isGepubliceerd(status: string, inschatting: string): boolean {
-  if (TOON_CONCEPTEN) return true;
-  const ingevuld = inschatting.replace(/<!--[\s\S]*?-->/g, "").trim().length > 0;
-  return status === "klaar" && ingevuld;
-}
+/** Een editie of dossier verschijnt pas met `status: klaar` én een ingevulde "Mijn inschatting". */
+export const isGepubliceerd = (status: unknown, inschatting: string) => TOON_CONCEPTEN || (status === "klaar" && zonderCommentaar(inschatting).length > 0);
 
-function leesEditie(bestand: string): Editie | null {
-  const bron = fs.readFileSync(path.join(MAP, bestand), "utf-8");
-  const { data, content } = matter(bron);
-  const secties = splitsSecties(content);
-  const vind = (naam: string) => secties.find((s) => s.titel === naam)?.body ?? "";
+const VAST = new Set(Object.values(VASTE_SECTIES));
 
-  const inschattingMd = vind(VASTE_SECTIES.inschatting);
-  const status = String(data.status ?? "concept");
-  if (!isGepubliceerd(status, inschattingMd)) return null;
-
-  const vast = new Set(Object.values(VASTE_SECTIES));
-  const onderwerpen: Onderwerp[] = secties
-    .filter((s) => !vast.has(s.titel))
-    .map((s) => {
-      let [labelsRuw, body] = haalRegel(s.body, "Labels");
-      let hypeRuw: string | null;
-      [hypeRuw, body] = haalRegel(body, "Hype-meter");
-      return {
-        slug: slugify(s.titel),
-        titel: s.titel,
-        labels: labelsRuw ? labelsRuw.split(",").map((l) => l.trim()).filter(Boolean) : [],
-        hype: hypeRuw ? leesHype(hypeRuw) : null,
-        html: html(body),
-      };
-    });
-
-  const kernMd = vind(VASTE_SECTIES.kern);
-  return {
-    week: String(data.week ?? bestand.replace(/-stand-van-ai\.md$/, "")),
-    bestand: `content/edities/${bestand}`,
-    titel: String(data.titel ?? "Stand van AI"),
-    datum: data.datum instanceof Date ? data.datum.toISOString().slice(0, 10) : String(data.datum ?? ""),
-    labels: Array.isArray(data.labels) ? data.labels : [],
-    status,
-    kern: html(kernMd),
-    kernTekst: platteTekst(kernMd),
-    onderwerpen,
-    ruis: html(vind(VASTE_SECTIES.ruis)),
-    woord: html(vind(VASTE_SECTIES.woord)),
-    inschatting: html(inschattingMd.replace(/<!--[\s\S]*?-->/g, "")),
-    gemaakt: html(vind(VASTE_SECTIES.gemaakt)),
-    bronnen: html(vind(VASTE_SECTIES.bronnen)),
-    lezersvraag: html(vind(VASTE_SECTIES.lezersvraag)),
-    lezersvraagTitel: (vind(VASTE_SECTIES.lezersvraag).match(/^\*\*(.+?)\*\*/) ?? [])[1] ?? "",
-  };
-}
-
-let cache: Editie[] | null = null;
-
-export function alleEdities(): Editie[] {
-  if (cache) return cache;
-  if (!fs.existsSync(MAP)) return (cache = []);
-  cache = fs
-    .readdirSync(MAP)
-    .filter((f) => f.endsWith(".md"))
-    .map(leesEditie)
-    .filter((e): e is Editie => e !== null)
-    .sort((a, b) => b.week.localeCompare(a.week));
-  return cache;
-}
+export const alleEdities = eenmaal((): Editie[] =>
+  leesMap("edities")
+    .flatMap(({ bestand, data, content }) => {
+      const secties = splitsSecties(content);
+      const vind = (sleutel: keyof typeof VASTE_SECTIES) => secties.find((s) => s.titel === VASTE_SECTIES[sleutel])?.body ?? "";
+      if (!isGepubliceerd(data.status, vind("inschatting"))) return [];
+      const onderwerpen = secties.filter((s) => !VAST.has(s.titel)).map((s): Onderwerp => {
+        const [labels, zonderLabels] = haalRegel(s.body, "Labels");
+        const [hype, body] = haalRegel(zonderLabels, "Hype-meter");
+        return { slug: slugify(s.titel), titel: s.titel, labels: lijstVan(labels), hype: hype ? leesHype(hype) : null, html: html(body) };
+      });
+      return [{
+        week: tekst(data.week, bestand.replace(/-stand-van-ai\.md$/, "")),
+        bestand: `content/edities/${bestand}`,
+        titel: tekst(data.titel, "Stand van AI"),
+        datum: iso(data.datum),
+        labels: data.labels ?? [],
+        kern: html(vind("kern")),
+        kernTekst: platteTekst(vind("kern")),
+        onderwerpen,
+        ruis: html(vind("ruis")),
+        woord: html(vind("woord")),
+        inschatting: html(vind("inschatting")),
+        gemaakt: html(vind("gemaakt")),
+        bronnen: html(vind("bronnen")),
+        lezersvraag: html(vind("lezersvraag")),
+        lezersvraagTitel: vind("lezersvraag").match(/^\*\*(.+?)\*\*/)?.[1] ?? "",
+      }];
+    })
+    .sort((a, b) => b.week.localeCompare(a.week)),
+);
 
 export function weekNummer(week: string): string {
   const m = week.match(/^(\d{4})-w(\d{2})$/);

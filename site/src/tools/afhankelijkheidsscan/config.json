@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "tool": "Afhankelijkheidsscan",
+    "versie": "1.0",
+    "configBijgewerktOp": "2026-12-23",
+    "canonicalUrl": "https://aiontcijferd.be/afhankelijkheidsscan",
+    "insluitUrl": "https://aiontcijferd.be/afhankelijkheidsscan/app/",
+    "houdbaarheidDagen": { "feiten": 90 },
+    "toegestaneStatussen": ["gecontroleerd", "TE CONTROLEREN"],
+    "toegestaneControleurs": ["model", "eindredacteur"]
+  },
+  "redactie": {
+    "uitgever": "AI Ontcijferd",
+    "site": "https://aiontcijferd.be/",
+    "eindredacteur": "Duncan Panis",
+    "nagekekenDoorEindredacteurOp": null,
+    "gebouwdMet": "Claude Opus 5.6 van Anthropic",
+    "gebouwdOp": "2026-12-23"
+  },
+  "regels": {
+    "uitleg": "De vijf functies, de vragen, de punten, de volgorde, de volgende stappen en de acht vragen voor de raad zijn keuzes van de redactie. Ze steunen op geen officieel model en op geen wet.",
+    "status": "TE CONTROLEREN",
+    "nagekekenDoorEindredacteurOp": null
+  },
+  "feiten": [
+    {
+      "id": "dataverordening",
+      "wat": "Vanaf 12 januari 2027 mag een cloudaanbieder klanten in de Europese Unie geen overstapkosten meer vragen, ook niet voor het ophalen van gegevens. Een softwaredienst moet gegevens geven in een gangbaar formaat dat een computer kan lezen (Europese dataverordening).",
+      "bron": "Data Act explained, Europese Commissie",
+      "url": "https://digital-strategy.ec.europa.eu/en/factpages/data-act-explained",
+      "laatstGecontroleerd": "2026-12-23",
+      "status": "gecontroleerd",
+      "gecontroleerdDoor": "model",
+      "meerBronnen": [
+        { "naam": "Digitale soevereiniteit: de stand", "url": "https://aiontcijferd.be/digitale-soevereiniteit" }
+      ]
+    },
+    {
+      "id": "aankoop",
+      "wat": "Een lokaal bestuur hoeft niet automatisch voor een Europese leverancier te kiezen. De regels voor overheidsopdrachten blijven gelden, maar een bestuur kan voorwaarden in een bestek zetten.",
+      "bron": "Europese technologische autonomie: wat betekent dat voor je lokaal bestuur?, VVSG (30 september 2026)",
+      "url": "https://www.vvsg.be/nieuwsoverzicht/europese-technologische-autonomie-wat-betekent-dat-voor-je-lokaal-bestuur",
+      "laatstGecontroleerd": "2026-12-23",
+      "status": "gecontroleerd",
+      "gecontroleerdDoor": "model"
+    }
+  ]
+}

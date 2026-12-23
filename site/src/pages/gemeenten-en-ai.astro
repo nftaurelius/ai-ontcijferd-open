@@ -1,62 +1,43 @@
 ---
 // Wat doen Vlaamse gemeenten met AI? (bouwplan B62): een "stand per thema" (formaat B20), elk kwartaal bijgewerkt.
 // Gegevens: content/gemeenten/stand.yaml; lib: src/lib/gemeenten.ts.
-import Basis from "../layouts/Basis.astro";
-import WerkteDit from "../components/WerkteDit.astro";
-import { datumLeesbaar } from "../lib/edities";
-import { SITE_URL, uitgever } from "../lib/seo";
+import StandPagina from "../components/StandPagina.astro";
+import StandLabel from "../components/StandLabel.astro";
+import StandLegende from "../components/StandLegende.astro";
+import Bronnen from "../components/Bronnen.astro";
 import { CONTACT_EMAIL } from "../lib/site";
-import { gemeenten, telVoorbeelden, STATUSSEN } from "../lib/gemeenten";
+import { gemeenten } from "../lib/gemeenten";
 
 const { stand, statussen, themas } = gemeenten();
-const { totaal, perStatus } = telVoorbeelden();
-const url = `${SITE_URL}/gemeenten-en-ai`;
-const schema = {
-  "@context": "https://schema.org",
-  "@type": "WebPage",
-  "@id": url,
-  url,
-  name: stand.titel,
-  description: stand.kort,
-  inLanguage: "nl-BE",
-  dateModified: stand.nagekeken,
-  publisher: { "@id": uitgever["@id"], "@type": "NewsMediaOrganization", name: uitgever.name },
-};
-const telZin = STATUSSEN.filter((s) => perStatus[s] > 0)
-  .map((s) => `${perStatus[s]} ${statussen[s].naam.toLowerCase()}`)
+const voorbeelden = themas.flatMap((t) => t.voorbeelden);
+const totaal = voorbeelden.length;
+const telZin = statussen
+  .map((s) => ({ naam: s.naam.toLowerCase(), n: voorbeelden.filter((v) => v.status === s.id).length }))
+  .filter((s) => s.n > 0)
+  .map((s) => `${s.n} ${s.naam}`)
   .join(", ");
 ---
 
-<Basis titel={stand.titel} beschrijving={stand.kort} schema={schema} bron="content/gemeenten/stand.yaml">
-  <section class="rij sectie">
-    <div class="kantlijn">
-      <p class="kantlijn-kop">Stand per thema</p>
-      <p>Versie {stand.versie}<br />Nagekeken op {datumLeesbaar(stand.nagekeken)}<br />Volgende stand: {datumLeesbaar(stand.volgende)}</p>
-    </div>
-    <div class="proza">
-      <h1 style="margin-top:0">{stand.titel}</h1>
-      <p class="lead">
-        Raadsleden en medewerkers vragen het vaak: wat doen andere gemeenten al? Hier staan {totaal} voorbeelden uit
-        Vlaanderen, per thema, elk met een bron. Ook wat een bestuur bewust nog niet doet, staat erbij.
-      </p>
-      <p>
-        Dit is een stand: we werken deze pagina elk kwartaal bij in plaats van er nieuwe artikels over te schrijven.
-        Stand nu: {telZin}.
-      </p>
-      <p>
-        <strong>Wat opvalt.</strong> De meeste voorbeelden zijn chatbots die vragen van inwoners beantwoorden met
-        informatie van de gemeente zelf, en AI-assistenten voor medewerkers in een beveiligde omgeving. Gemeten resultaten
-        (hoeveel vragen, hoeveel fouten, wat het kost) vonden we bijna nergens gepubliceerd.
-      </p>
-    </div>
-  </section>
+<StandPagina stand={stand} pad="/gemeenten-en-ai" bron="content/gemeenten/stand.yaml" naam="Wat doen Vlaamse gemeenten met AI?">
+  <Fragment slot="lead">
+    <p class="lead">
+      Raadsleden en medewerkers vragen het vaak: wat doen andere gemeenten al? Hier staan {totaal} voorbeelden uit
+      Vlaanderen, per thema, elk met een bron. Ook wat een bestuur bewust nog niet doet, staat erbij.
+    </p>
+    <p>
+      Dit is een stand: we werken deze pagina elk kwartaal bij in plaats van er nieuwe artikels over te schrijven.
+      Stand nu: {telZin}.
+    </p>
+    <p>
+      <strong>Wat opvalt.</strong> De meeste voorbeelden zijn chatbots die vragen van inwoners beantwoorden met
+      informatie van de gemeente zelf, en AI-assistenten voor medewerkers in een beveiligde omgeving. Gemeten resultaten
+      (hoeveel vragen, hoeveel fouten, wat het kost) vonden we bijna nergens gepubliceerd.
+    </p>
+  </Fragment>
 
   <section class="rij sectie" aria-labelledby="themas">
     <div class="kantlijn">
-      <p class="kantlijn-kop">De voorbeelden</p>
-      <ul class="pf-legende">
-        {STATUSSEN.map((s) => <li><span class:list={["bm-label", { "bm-label-aan": s === "in-gebruik" }]}>{statussen[s].naam}</span> {statussen[s].uitleg}</li>)}
-      </ul>
+      <StandLegende kop="De voorbeelden" labels={statussen} />
     </div>
     <div>
       <h2 id="themas" style="margin-top:0">{themas.length} thema's</h2>
@@ -70,13 +51,13 @@ const telZin = STATUSSEN.filter((s) => perStatus[s] > 0)
           {t.voorbeelden.map((v) => (
             <article class="pf-profiel">
               <p class="pf-kop">
-                <span class:list={["bm-label", { "bm-label-aan": v.status === "in-gebruik" }]}>{statussen[v.status].naam}</span>
+                <StandLabel labels={statussen} id={v.status} />
                 <span class="meta">{v.sinds}</span>
               </p>
               <h4>{v.gemeente}</h4>
               <p>{v.wat}</p>
               {v.let_op && <p><strong>Wat we niet weten:</strong> {v.let_op}</p>}
-              <p class="meta">Bronnen: {v.bronnen.map((b, i) => <>{i > 0 && " · "}<a href={b.url} rel="noopener">{b.naam}</a></>)}</p>
+              <p class="meta">Bronnen: <Bronnen bronnen={v.bronnen} /></p>
             </article>
           ))}
         </section>
@@ -97,29 +78,22 @@ const telZin = STATUSSEN.filter((s) => perStatus[s] > 0)
     </div>
   </section>
 
-  <section class="rij sectie" aria-labelledby="hoe">
-    <div class="kantlijn"><p class="kantlijn-kop">Hoe we werken</p></div>
-    <div class="proza">
-      <h2 id="hoe" style="margin-top:0">Hoe deze stand gemaakt is</h2>
-      <p>
-        Elk voorbeeld steunt op een bron met datum: de gemeente zelf, een antwoord op een raadsvraag, de VVSG, de Vlaamse
-        overheid of een nieuwsmedium. Een leverancier gebruiken we alleen als tweede bron. De status zegt wat de bron zegt.
-        Weten we niet of iets nog draait, dan staat dat erbij.
-      </p>
-      <p>
-        <strong>Wat dit niet is.</strong> Geen volledige lijst en geen rangschikking: een gemeente die hier niet staat, kan
-        net zo goed iets doen. We beoordelen niet of een toepassing goed of slecht is; we tonen wat er is, zodat besturen
-        van elkaar kunnen leren.
-      </p>
-      <p>
-        <strong>Doet jouw gemeente iets met AI, of bewust niet?</strong> Stuur een link naar een bron (een persbericht,
-        een raadsbesluit, een praktijkfiche) naar{" "}
-        <a href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Voorbeeld voor Gemeenten en AI")}`}>{CONTACT_EMAIL}</a>.
-        We kijken het na voor het hier komt.
-      </p>
-      <h3>Wijzigingen</h3>
-      <ul>{stand.wijzigingen.map((w) => <li>{datumLeesbaar(w.datum)}: {w.wat}</li>)}</ul>
-      <WerkteDit titel="Wat doen Vlaamse gemeenten met AI?" versie={stand.versie} pad="/gemeenten-en-ai" />
-    </div>
-  </section>
-</Basis>
+  <Fragment slot="hoe">
+    <p>
+      Elk voorbeeld steunt op een bron met datum: de gemeente zelf, een antwoord op een raadsvraag, de VVSG, de Vlaamse
+      overheid of een nieuwsmedium. Een leverancier gebruiken we alleen als tweede bron. De status zegt wat de bron zegt.
+      Weten we niet of iets nog draait, dan staat dat erbij.
+    </p>
+    <p>
+      <strong>Wat dit niet is.</strong> Geen volledige lijst en geen rangschikking: een gemeente die hier niet staat, kan
+      net zo goed iets doen. We beoordelen niet of een toepassing goed of slecht is; we tonen wat er is, zodat besturen
+      van elkaar kunnen leren.
+    </p>
+    <p>
+      <strong>Doet jouw gemeente iets met AI, of bewust niet?</strong> Stuur een link naar een bron (een persbericht,
+      een raadsbesluit, een praktijkfiche) naar{" "}
+      <a href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Voorbeeld voor Gemeenten en AI")}`}>{CONTACT_EMAIL}</a>.
+      We kijken het na voor het hier komt.
+    </p>
+  </Fragment>
+</StandPagina>

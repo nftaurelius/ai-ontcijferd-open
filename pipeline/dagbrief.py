@@ -13,16 +13,16 @@ Gebruik:  python -m pipeline.dagbrief
 from __future__ import annotations
 
 import datetime as dt
-import json
 import os
 from urllib.parse import urlsplit
 
 from pipeline import common
-from pipeline.common import (CONTENT, DATA, config, haal_json, lees_json, log, nu, prompt,
-                             schrijf_json, systeemprompt, vraag)
-from pipeline.weekeditie import BRONGEWICHT, brontekst, splits
+from pipeline.common import (CONTENT, DATA, RADAR_DOMEINEN, bewaar_stuk, config, haal_json, lees_json, log, nu,
+                             op_domein, pr_lijst, prompt, rapporteer_fouten, reviseer, schrijf_json, systeemprompt,
+                             voor_de_bronnen, vraag)
+from pipeline.common import bronnen as bronnen_uit_config
+from pipeline.weekeditie import BRONGEWICHT, brontekst
 
-RADAR_DOMEINEN = ("youtube.com", "youtu.be", "x.com", "twitter.com")
 # Links in videobeschrijvingen zijn vaak sponsors of affiliates. Alleen deze domeinen gelden als bron;
 # aangevuld met elk domein uit sources.yaml.
 BETROUWBAAR = ("openai.com", "anthropic.com", "deepmind.google", "blog.google", "ai.google.dev", "x.ai",
@@ -35,14 +35,8 @@ BETROUWBAAR = ("openai.com", "anthropic.com", "deepmind.google", "blog.google", 
 
 
 def betrouwbaar(url: str) -> bool:
-    from pipeline.common import bronnen
-    host = urlsplit(url).netloc.lower().removeprefix("www.")
-    eigen = {urlsplit(b["url"]).netloc.lower().removeprefix("www.") for b in bronnen() if b.get("url")}
-    return any(host == d or host.endswith("." + d) for d in (*BETROUWBAAR, *eigen))
-
-
-def is_radar(url: str) -> bool:
-    return any(d in urlsplit(url).netloc for d in RADAR_DOMEINEN)
+    eigen = [urlsplit(b["url"]).netloc.lower().removeprefix("www.") for b in bronnen_uit_config() if b.get("url")]
+    return op_domein(url, (*BETROUWBAAR, *eigen))
 
 
 def opgehaald(item: dict) -> dt.datetime | None:
@@ -84,7 +78,7 @@ def kandidaten(cfg: dict) -> tuple[list[dict], list[dict], list[dict]]:
         if i["type"] == "video" and i.get("rol") == "techniek":
             techniek.append(i)
             continue
-        if is_radar(i["url"]):
+        if op_domein(i["url"], RADAR_DOMEINEN):
             radar.append(i)
             continue
         sleutel = i["onderwerp"].lower().strip() or i["id"]
@@ -161,10 +155,7 @@ def main() -> None:
     tekst, verantwoording = concept, []
     if kritiek and kritiek[0].get("passage") != "(hele dagbrief)":
         log(f"Dagbrief: revisie ({len(kritiek)} kritieke bevindingen)")
-        tekst, verantwoording = splits(vraag(
-            "dagbrief", systeemprompt("revisie"),
-            f"CONCEPT:\n\n{concept}\n\n=====\nBEVINDINGEN:\n\n{json.dumps(bevindingen, ensure_ascii=False, indent=1)}"
-            f"\n\n=====\nBRONMATERIAAL:\n\n{mat}"), "---VERANTWOORDING---")
+        tekst, verantwoording = reviseer("dagbrief", concept, bevindingen, mat)
     schrijf_json(map_ / "verantwoording.json", verantwoording)
 
     # De dagbrief heeft geen hype-meter (die is voor de weekeditie); revisies voegen er soms een toe
@@ -180,22 +171,11 @@ def main() -> None:
         "- De dagbrief verschijnt automatisch als de controle geen open problemen meer ziet; anders leest "
         "eindredacteur Duncan Panis hem eerst na. Fout gezien? [Meld het](/correcties). "
         "Meer: [Zo werken we](/zo-werken-we).\n")
-    if "## Bronnen" in tekst:
-        kern, bronlijst = tekst.split("## Bronnen", 1)
-        tekst = f"{kern.rstrip()}\n\n{gemaakt}\n## Bronnen{bronlijst}"
-    else:
-        tekst = f"{tekst.rstrip()}\n\n{gemaakt}"
+    tekst = voor_de_bronnen(tekst, gemaakt)
 
     labels = sorted({l for k in bronnen for l in k["labels"]})
-    voorkant = ("---\n"
-                f"titel: \"Plus · {datum}\"\n"
-                f"datum: {datum}\n"
-                "status: klaar\n"
-                f"labels: {json.dumps(labels, ensure_ascii=False)}\n"
-                "---\n\n")
     uit = CONTENT / "plus" / "dag" / f"{datum}.md"
-    uit.parent.mkdir(parents=True, exist_ok=True)
-    uit.write_text(voorkant + tekst.strip() + "\n", encoding="utf-8")
+    bewaar_stuk(uit, {"titel": f"Plus · {datum}", "datum": datum, "status": "klaar", "labels": labels}, tekst)
 
     # Alles wat de schrijver te zien kreeg, telt als gebruikt; zo herhaalt morgen niets
     gebruikt_pad = DATA / "plus" / "gebruikt.json"
@@ -223,12 +203,8 @@ def main() -> None:
           "**Samenvoegen = publiceren.** Niet goed? Sluit de pull request, of pas het bestand eerst aan.", "",
           f"- Bronnen bekeken: {len(bronnen)}, techniek: {len(techniek)}, radar: {len(radar)}.",
           f"- Controle: {len(bevindingen)} bevinding(en), waarvan {len(kritiek)} kritiek."]
-    if kritiek:
-        pr += ["", "### Kritieke bevindingen (check of ze opgelost zijn)"]
-        pr += [f"- *{b.get('passage', '')[:120]}* — {b.get('probleem', '')}" for b in kritiek]
-    if niet:
-        pr += ["", "### Niet verwerkt, met motivering"]
-        pr += [f"- *{v.get('passage', '')[:120]}* — {v.get('toelichting', '')}" for v in niet]
+    pr += pr_lijst("Kritieke bevindingen (check of ze opgelost zijn)", kritiek, "probleem")
+    pr += pr_lijst("Niet verwerkt, met motivering", niet, "toelichting")
     (map_ / "pr.md").write_text("\n".join(pr) + "\n", encoding="utf-8")
     log(f"Dagbrief klaar: {uit.relative_to(CONTENT.parent)}")
 
@@ -238,7 +214,6 @@ if __name__ == "__main__":
         main()
     except Exception as fout:
         import traceback
-        from pipeline.common import rapporteer_fouten
         rapporteer_fouten(f"dagbrief-{nu().date().isoformat()}",
                           [f"{fout.__class__.__name__}: {str(fout)[:800]}", traceback.format_exc()[-1500:]])
         raise

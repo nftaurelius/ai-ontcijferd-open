@@ -4,7 +4,7 @@ import Basis from "../../layouts/Basis.astro";
 import WerkteDit from "../../components/WerkteDit.astro";
 import { alleVragen, DWARSVRAGEN, type Vraag } from "../../lib/vragen";
 import { datumLeesbaar } from "../../lib/edities";
-import { LICENTIE_URL, SITE_URL, auteur, uitgever } from "../../lib/seo";
+import { AUTEUR, LICENTIE_URL, paginaSchema } from "../../lib/seo";
 
 export function getStaticPaths() {
   return alleVragen().map((v) => ({ params: { slug: v.slug }, props: { v } }));
@@ -12,19 +12,12 @@ export function getStaticPaths() {
 const { v } = Astro.props as { v: Vraag };
 const dv = DWARSVRAGEN[v.dwarsvraag];
 const verwant = alleVragen().filter((x) => x.dwarsvraag === v.dwarsvraag && x.slug !== v.slug);
-const url = `${SITE_URL}/vragen/${v.slug}`;
-const schema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "@id": url,
-  url,
-  inLanguage: "nl-BE",
+const schema = paginaSchema("FAQPage", `/vragen/${v.slug}`, {
   dateModified: v.nagekeken,
-  author: { "@id": auteur["@id"], "@type": "Person", name: auteur.name },
-  publisher: { "@id": uitgever["@id"], "@type": "NewsMediaOrganization", name: uitgever.name },
+  author: AUTEUR,
   license: LICENTIE_URL,
   mainEntity: [{ "@type": "Question", name: v.vraag, acceptedAnswer: { "@type": "Answer", text: `${v.kort} ${v.tekst}`.slice(0, 1500) } }],
-};
+});
 ---
 
 <Basis titel={v.vraag} beschrijving={v.kort} schema={schema} bron={`content/vragen/${v.slug}.md`}>

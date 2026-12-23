@@ -2,7 +2,19 @@
 titel: "AI-afspraken op school: het kader op één pagina"
 samenvatting: "Een school hoeft geen dik AI-beleid te schrijven om te starten. Deze vijf vragen vormen de kern."
 voor: ["Onderwijs"]
-bijgewerkt: 2026-11-26
+niveau: "N1 · Starter"
+duur: "5 minuten lezen"
+versie: "1.1"
+bijgewerkt: 2026-12-23
+nagekeken: 2026-12-23
+getest: "Nagekeken door de redactie bij de bronnen; nog geen feedback van gebruikers"
+bronnen:
+  - naam: "Verordening (EU) 2024/1689 (AI Act), EUR-Lex"
+    url: "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024R1689"
+  - naam: "Weber-Wulff e.a. (2023), test van veertien detectietools, International Journal for Educational Integrity"
+    url: "https://doi.org/10.1007/s40979-023-00146-z"
+  - naam: "Vlaamse Toezichtcommissie: AI en persoonsgegevens"
+    url: "https://www.vlaanderen.be/vlaamse-toezichtcommissie/domeinen/ai-en-persoonsgegevens"
 ---
 
 Leerlingen gebruiken AI, of de school dat nu regelt of niet. Met heldere afspraken maak je er een leerkans van in plaats van een bron van onzekerheid. Deze vijf vragen vormen samen een kader dat op één pagina past. Beantwoord ze samen met leraren, en liefst ook met leerlingen.
@@ -17,7 +29,7 @@ Eén eenvoudige regel volstaat vaak: wie AI gebruikt, zegt waarvoor en met welke
 
 ## 3. Hoe toetsen we nog wat een leerling zelf kan?
 
-Taken die thuis gemaakt worden, kun je moeilijk controleren. Denk aan een mondelinge toelichting, werk in de klas of opdrachten waarbij het proces telt. Vertrouw niet blind op AI-detectoren: die zijn onbetrouwbaar en kunnen leerlingen onterecht beschuldigen.
+Taken die thuis gemaakt worden, kun je moeilijk controleren. Denk aan een mondelinge toelichting, werk in de klas of opdrachten waarbij het proces telt. Vertrouw niet blind op AI-detectoren: die [zijn geen bewijs](/vragen/ai-detectie-leerling) en kunnen leerlingen onterecht beschuldigen.
 
 ## 4. Welke tools gebruiken we, en wat gebeurt er met gegevens?
 
@@ -29,7 +41,7 @@ Afspraken alleen volstaan niet. Leer leerlingen dat AI fouten maakt ([hallucinat
 
 ## Goed om te weten
 
-De AI Act verbiedt AI die de emoties van leerlingen herkent op school, en systemen die bijvoorbeeld beslissen over toelating of het beoordelen van leerresultaten gelden als hoog risico. Meer in het [AI Act-kompas](/ai-act).
+De AI Act verbiedt AI die de emoties van leerlingen herkent, behalve om medische of veiligheidsredenen. AI die mee beslist over toelating of leerresultaten beoordeelt, geldt als hoog risico; daarvoor komen er vanaf 2 december 2027 extra plichten. Meer in het [AI Act-kompas](/ai-act).
 
 De klasafspraken zelf zet je op één pagina met de [Afsprakenkaart](/afsprakenkaart): kies "In de klas".
 

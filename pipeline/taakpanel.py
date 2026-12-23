@@ -7,12 +7,12 @@
 
 Antwoorden: data/taakpanel/<kwartaal>/antwoorden.json. De codes blijven apart in codes.json.
 """
-import hashlib, json, random, sys
+import hashlib, json, sys
 from datetime import date
 from pathlib import Path
 import yaml
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from pipeline.modeltest import NAMEN, opkuisen
+from pipeline.modeltest import blindeer
 
 R = Path(__file__).resolve().parent.parent
 MAP, SLOT = R / "content/taakpanel", R / "content/taakpanel/slot.json"
@@ -54,18 +54,7 @@ def blad(kwartaal, uit):
 
 
 def blind(kwartaal, uit):
-    map_ = R / "data/taakpanel" / kwartaal
-    antw = [a for a in json.loads((map_ / "antwoorden.json").read_text())["antwoorden"] if a["antwoord"].strip()]
-    random.SystemRandom().shuffle(antw)
-    codes, stuk = {}, []
-    for i, a in enumerate(antw, 1):
-        c = f"P{i:03d}"
-        codes[c] = dict(tool=a["tool"], model=a.get("model", ""), taak=a["taak"])
-        stuk.append(dict(code=c, taak=a["taak"], antwoord=NAMEN.sub("[NAAM]", opkuisen(a["antwoord"]))))
-    Path(uit).mkdir(parents=True, exist_ok=True)
-    (Path(uit) / "blind.json").write_text(json.dumps(sorted(stuk, key=lambda x: (x["taak"], x["code"])), ensure_ascii=False, indent=1))
-    (map_ / "codes.json").write_text(json.dumps(codes, ensure_ascii=False, indent=1))
-    print(len(stuk), "antwoorden geblindeerd")
+    blindeer(R / "data/taakpanel" / kwartaal, uit, "P")
 
 
 if __name__ == "__main__":

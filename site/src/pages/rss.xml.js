@@ -1,7 +1,7 @@
 import rss from "@astrojs/rss";
 import { alleEdities } from "../lib/edities";
 
-// Deze feed gebruikt MailerLite om elke nieuwe editie automatisch te versturen.
+// Deze feed gebruikt Brevo om bij elke nieuwe editie een conceptmail klaar te zetten.
 export function GET(context) {
   return rss({
     title: "AI Ontcijferd",

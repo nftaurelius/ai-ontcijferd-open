@@ -1,10 +1,11 @@
 // Wat AI Ontcijferd zelf meet (bouwplan B45). Gegevens: content/onderzoek/metingen.yaml.
 // Elke meting moet de onderzoekslat halen (prompts/onderzoek.md): de bouw stopt als een veld ontbreekt.
 import fs from "node:fs";
-import path from "node:path";
-import yaml from "js-yaml";
 import { huidigeStand } from "./barometer";
+import { eenmaal, iso, leesYaml, repoPad } from "./inhoud";
 import { register } from "./voorspellingen";
+import { datumLeesbaar } from "./edities";
+import { SITE_URL } from "./seo";
 
 export type Link = { naam: string; href: string; formaat: string };
 export type Script = { naam: string; pad: string };
@@ -15,7 +16,6 @@ export type Meting = {
   versie: string; sinds: string; bijgewerkt: string;
 };
 
-export const SITE = "https://aiontcijferd.be";
 export const REPO = "https://github.com/nftaurelius/ai-ontcijferd-open/blob/main/";
 
 /** De zeven regels, zoals in prompts/onderzoek.md. Het veld zegt waar elke meting de regel invult. */
@@ -29,8 +29,6 @@ export const LAT: { naam: string; uitleg: string; veld: keyof Meting | null }[] 
   { naam: "Geen totaalcijfer dat meer zegt dan de data", uitleg: "Liever een stand per indicator dan één score die misleidt.", veld: "geen_totaalcijfer" },
 ];
 
-const iso = (d: unknown): string => (d instanceof Date ? d.toISOString().slice(0, 10) : String(d));
-
 // Voor metingen die zelf bijhouden wanneer ze veranderden, rekent de site de datum uit.
 const BIJGEWERKT: Record<string, () => string> = {
   barometer: () => huidigeStand().datum,
@@ -41,13 +39,9 @@ const BIJGEWERKT: Record<string, () => string> = {
   },
 };
 
-let cache: Meting[] | null = null;
-export function metingen(): Meting[] {
-  if (cache) return cache;
-  const bestand = "content/onderzoek/metingen.yaml";
-  const data = yaml.load(fs.readFileSync(path.resolve(process.cwd(), "../content/onderzoek/metingen.yaml"), "utf8")) as any;
-  const fout = (m: string): never => { throw new Error(`${bestand}: ${m}`); };
-  cache = (data.metingen as any[]).map((m) => {
+export const metingen = eenmaal((): Meting[] => {
+  const fout = (m: string): never => { throw new Error(`content/onderzoek/metingen.yaml: ${m}`); };
+  return (leesYaml("onderzoek", "metingen.yaml").metingen as any[]).map((m) => {
     for (const v of ["slug", "titel", "bouwplan", "pagina", "status", "vraag", "vooraf", "aanvulling", "toestemming", "tegenspraak", "geen_totaalcijfer", "versie", "sinds"]) {
       if (!m[v]) fout(`${m.slug}: veld ${v} ontbreekt (onderzoekslat)`);
     }
@@ -57,22 +51,18 @@ export function metingen(): Meting[] {
     if (!m.data?.length && !m.data_volgt) fout(`${m.slug}: geen data en geen data_volgt (regel 2: alles open)`);
     if (!m.scripts?.length) fout(`${m.slug}: geen scripts (regel 2: alles open)`);
     for (const s of m.scripts) {
-      if (!fs.existsSync(path.resolve(process.cwd(), "..", s.pad))) fout(`${m.slug}: script ${s.pad} bestaat niet`);
+      if (!fs.existsSync(repoPad(s.pad))) fout(`${m.slug}: script ${s.pad} bestaat niet`);
     }
     const bijgewerkt = BIJGEWERKT[m.slug]?.() || iso(m.bijgewerkt ?? m.sinds);
     return { ...m, sinds: iso(m.sinds), bijgewerkt } as Meting;
   });
-  return cache;
-}
+});
 
 export const metingVan = (slug: string): Meting | undefined => metingen().find((m) => m.slug === slug);
 
-const MAANDEN = ["januari", "februari", "maart", "april", "mei", "juni", "juli", "augustus", "september", "oktober", "november", "december"];
-const leesbaar = (d: string) => { const [j, m, dag] = d.split("-").map(Number); return `${dag} ${MAANDEN[m - 1]} ${j}`; };
-
 /** Citeerregel: wie, jaar, titel, versie, datum, vaste link, licentie. */
 export function citeerregel(m: Meting): string {
-  return `AI Ontcijferd (${m.bijgewerkt.slice(0, 4)}). ${m.titel}, versie ${m.versie}, bijgewerkt op ${leesbaar(m.bijgewerkt)}. ${SITE}/onderzoek#${m.slug}. CC BY 4.0.`;
+  return `AI Ontcijferd (${m.bijgewerkt.slice(0, 4)}). ${m.titel}, versie ${m.versie}, bijgewerkt op ${datumLeesbaar(m.bijgewerkt)}. ${SITE_URL}/onderzoek#${m.slug}. CC BY 4.0.`;
 }
 
 // ---------------------------------------------------------------- data als bestand

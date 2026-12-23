@@ -6,22 +6,16 @@ import WerkteDit from "../../components/WerkteDit.astro";
 import ZoGeefJeDit from "../../components/ZoGeefJeDit.astro";
 import { beschikbarePakketten, LICENTIES, SOORTEN, grootte, groepen, totaleGrootte, naamsvermelding, personalisatiePrompt, type Pakket } from "../../lib/materiaal";
 import { datumLeesbaar } from "../../lib/edities";
-import { SITE_URL, auteur, uitgever } from "../../lib/seo";
+import { UITGEVER, auteur, paginaSchema } from "../../lib/seo";
 
 export function getStaticPaths() {
   return beschikbarePakketten().map((p) => ({ params: { slug: p.slug }, props: { p } }));
 }
 const { p } = Astro.props as { p: Pakket };
 const lic = LICENTIES[p.licentie];
-const url = `${SITE_URL}/materiaal/${p.slug}`;
-const schema = {
-  "@context": "https://schema.org",
-  "@type": p.soort === "cursus" ? "Course" : "LearningResource",
-  "@id": url,
-  url,
+const schema = paginaSchema(p.soort === "cursus" ? "Course" : "LearningResource", `/materiaal/${p.slug}`, {
   name: p.titel,
   description: p.samenvatting,
-  inLanguage: "nl-BE",
   learningResourceType: SOORTEN[p.soort],
   ...(p.niveau ? { educationalLevel: p.niveau } : {}),
   ...(p.deelnemers ? { audience: { "@type": "Audience", audienceType: p.deelnemers } } : {}),
@@ -30,9 +24,8 @@ const schema = {
   isAccessibleForFree: true,
   license: lic.url,
   author: { "@id": auteur["@id"], "@type": "Person", name: p.maker },
-  publisher: { "@id": uitgever["@id"], "@type": "NewsMediaOrganization", name: uitgever.name },
-  ...(p.soort === "cursus" ? { provider: { "@id": uitgever["@id"], "@type": "NewsMediaOrganization", name: uitgever.name } } : {}),
-};
+  ...(p.soort === "cursus" ? { provider: UITGEVER } : {}),
+});
 ---
 
 <Basis titel={`${p.titel} · Open lesmateriaal`} beschrijving={`${p.samenvatting} Gratis te downloaden en aan te passen, ${p.licentie}.`} schema={schema} bron={`content/materiaal/${p.slug}/pakket.md`}>
@@ -47,7 +40,7 @@ const schema = {
           Versie {p.versie}<br />
           {p.bijgewerkt && <>Bijgewerkt {datumLeesbaar(p.bijgewerkt)}<br /></>}
           {p.praktijk.length > 0 && <><strong>Getest in de praktijk</strong>: {p.praktijk.map((x, i) => <>{i > 0 && "; "}{datumLeesbaar(x.datum)}, {x.plaats}, {x.deelnemers} deelnemers{x.noot && ` (${x.noot})`}</>)}<br /></>}
-          {p.getest && <>Getest: {p.getest}<br /></>}
+          {(p.getest || (p.praktijk.length === 0 && p.zoGeefJeDitRuw)) && <>Getest: {p.getest || "Nagekeken door de redactie. Nog niet gegeven, voor zover we weten."}<br /></>}
           {p.organisatie?.naarHuisMet && <>Je gaat naar huis met: {p.organisatie.naarHuisMet}<br /></>}
           <a rel="license" href={lic.url}>{p.licentie}</a>
         </p>
@@ -99,7 +92,7 @@ const schema = {
           <li>Kijk alles na wat de assistent met [NAKIJKEN] markeert, en geef de sessie één keer op proef.</li>
         </ol>
         <label class="meta" for="prompt">De prompt</label>
-        <textarea id="prompt" class="prompt" readonly rows="16">{personalisatiePrompt(p)}</textarea>
+        <textarea id="prompt" class="prompt" aria-label="Prompt om te kopiëren" readonly rows="16">{personalisatiePrompt(p)}</textarea>
         <p><button type="button" class="knop" data-kopieer="prompt">Kopieer de prompt</button></p>
         <p class="meta">
           Twijfel je of je iets in een chatbot mag zetten? Doe eerst de <a href="/plakcheck">Plakcheck</a>. Meer uitleg in{" "}

@@ -2,31 +2,24 @@
 import Basis from "../../layouts/Basis.astro";
 import { bijsluiters, bedrag } from "../../lib/bijsluiters";
 import { datumLeesbaar } from "../../lib/edities";
-import { LICENTIE_URL, SITE_URL, uitgever } from "../../lib/seo";
+import { LICENTIE_URL, paginaSchema } from "../../lib/seo";
 
 const { bijsluiters: lijst, versie, bijgewerkt } = bijsluiters();
-const url = `${SITE_URL}/bijsluiters`;
 const soortTekst: Record<string, string> = { particulier: "Persoonlijk", zakelijk: "Zakelijk" };
 const door: Record<string, string> = { model: "door een AI-model, met bron", eindredacteur: "door de eindredacteur" };
 
-const schema = {
-  "@context": "https://schema.org",
-  "@type": "WebPage",
-  "@id": url,
-  url,
+const schema = paginaSchema("WebPage", "/bijsluiters", {
   name: "Bijsluiters van AI-tools: wat gebeurt er met je invoer, en wat kost het?",
-  inLanguage: "nl-BE",
   dateModified: bijgewerkt,
   license: LICENTIE_URL,
-  publisher: { "@id": uitgever["@id"], "@type": "NewsMediaOrganization", name: uitgever.name },
-};
+});
 ---
 
 <Basis
   titel="Bijsluiters van AI-tools"
   beschrijving="Wat doen ChatGPT, Claude, Gemini, Copilot en Mistral Vibe met wat je intypt, en wat kosten ze? Per tool en per soort account, met bron en datum."
   schema={schema}
-  bron="site/public/plakcheck/app/index.html"
+  bron="site/src/tools/plakcheck/config.json"
 >
   <section class="rij sectie">
     <div class="kantlijn"><p class="kantlijn-kop">Bijsluiters</p><p>Bijgewerkt {datumLeesbaar(bijgewerkt)}</p></div>
@@ -130,6 +123,7 @@ const schema = {
         <a href="/meedoen#fout">Meld het</a>, dan kijken we het na. Wil je deze bijsluiters gebruiken in een opleiding of op je intranet?
         Dat mag, onder <a href="/overnemen">CC BY 4.0</a>.
       </p>
+      <p>Welke tool het best werkt, staat hier niet. Dat onderzoeken we apart, met de <a href="/modeltest">Vlaamse modeltest</a>.</p>
       <p>Dit is geen juridisch advies. Lees bij twijfel de voorwaarden van je eigen abonnement.</p>
     </div>
   </section>

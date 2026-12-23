@@ -1,5 +1,5 @@
 ---
-import { DOELGROEPEN } from "../lib/doelgroepen";
+import { slugsVan } from "../lib/doelgroepen";
 import { datumLeesbaar } from "../lib/edities";
 import { videoBron, youtubeId, type Toepassing } from "../lib/toepassingen";
 
@@ -7,14 +7,11 @@ interface Props {
   t: Toepassing;
 }
 const { t } = Astro.props;
-const slugs = t.doelgroepen
-  .map((d) => DOELGROEPEN.find((g) => g.label.toLowerCase() === d.toLowerCase())?.slug)
-  .filter(Boolean)
-  .join(" ");
+const slugs = slugsVan(t.doelgroepen, `toepassingen.yaml, ${t.slug}`).join("|");
 const yt = youtubeId(t.video);
 ---
 
-<article class="toepassing" id={t.slug} data-doelgroepen={slugs} data-soort={t.soort} data-dichtbij={t.dichtbij ? "ja" : "nee"}>
+<article class="toepassing" id={t.slug} data-voor={slugs} data-soort={t.soort} data-dichtbij={t.dichtbij ? "ja" : "nee"}>
   <p class="meta toepassing-kop">
     <span class="soort" data-soort={t.soort}>{t.soort === "demo" ? "Demo" : "In de praktijk"}</span>
     {t.wie} · {t.waar}{t.dichtbij ? " · dichtbij" : ""} · {datumLeesbaar(t.datum)}

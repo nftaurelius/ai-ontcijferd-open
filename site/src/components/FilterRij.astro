@@ -1,0 +1,11 @@
+---
+// Eén rij filterknoppen; werkt met scripts/filter.ts. Extra knoppen (een ander veld) kunnen in `extra`.
+type Props = { label: string; veld: string; alles: string; opties: (readonly [string, string])[]; extra?: [string, string, string][] };
+const { label, veld, alles, opties, extra = [] } = Astro.props;
+---
+
+<div class="filter" role="group" aria-label={label}>
+  <button type="button" data-veld={veld} data-waarde="" aria-pressed="true">{alles}</button>
+  {opties.map(([waarde, naam]) => <button type="button" data-veld={veld} data-waarde={waarde} aria-pressed="false">{naam}</button>)}
+  {extra.map(([v, waarde, naam]) => <button type="button" data-veld={v} data-waarde={waarde} aria-pressed="false">{naam}</button>)}
+</div>

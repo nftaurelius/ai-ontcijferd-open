@@ -23,9 +23,4 @@ jobs:
         run: python -m pipeline.bronnencheck --alle
       - name: Overzicht bewaren
         run: |
-          git config user.name "ai-ontcijferd-bot"
-          git config user.email "actions@users.noreply.github.com"
-          git add data/bronnencheck.md
-          git diff --cached --quiet || git commit -m "Bronnencheck $(date +%F)"
-          git pull --rebase --autostash origin main
-          git push
+          sh .github/bewaar.sh "Bronnencheck $(date +%F)" data/bronnencheck.md

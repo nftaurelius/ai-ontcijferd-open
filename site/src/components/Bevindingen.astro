@@ -1,0 +1,31 @@
+---
+// De bevindingen van een stand per thema, met de legende in de kantlijn. Het eerste label in de YAML krijgt de volle kleur.
+import Bronnen from "./Bronnen.astro";
+import StandLabel from "./StandLabel.astro";
+import StandLegende from "./StandLegende.astro";
+import type { Groep, Label } from "../lib/stand";
+interface Props { labels: Label[]; groepen: Groep[]; kop: string; legende: string; id?: string }
+const { labels, groepen, kop, legende, id = "stand" } = Astro.props;
+---
+
+<section class="rij sectie" aria-labelledby={id}>
+  <div class="kantlijn"><StandLegende kop={legende} labels={labels} /></div>
+  <div>
+    <h2 id={id} style="margin-top:0">{kop}</h2>
+    {groepen.map((g) => (
+      <section class="gm-thema" id={g.slug} aria-labelledby={`${g.slug}-kop`}>
+        <h3 id={`${g.slug}-kop`}>{g.naam}</h3>
+        {g.bevindingen.map((b) => (
+          <article class="pf-profiel">
+            <p class="pf-kop"><StandLabel labels={labels} id={b.label} /></p>
+            <h4>{b.kop}</h4>
+            <p>{b.wat}</p>
+            <p><strong>Wat je ermee doet:</strong> {b.dus}</p>
+            <p><strong>Let op:</strong> {b.beperking}</p>
+            <p class="meta">Bronnen: <Bronnen bronnen={b.bronnen} /></p>
+          </article>
+        ))}
+      </section>
+    ))}
+  </div>
+</section>

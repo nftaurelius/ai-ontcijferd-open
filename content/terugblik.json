@@ -1,1 +1,214 @@
-[]
+[
+  {
+    "week": "2026-w43",
+    "onderwerp": "twee-php-lekken-volgens-openai-ontdekt-met-ai-halen-sites-of",
+    "oordeel": "klopte",
+    "toelichting": "De lekken bleken echt en werden misbruikt: het Belgische CCB raadde op 22 oktober aan om meteen bij te werken of offline te gaan, en eind oktober stonden ze op de Amerikaanse lijst van misbruikte lekken.",
+    "bronnen": [
+      "https://ccb.belgium.be/advisories/warning-multiple-critical-vulnerabilities-php-can-lead-remote-code-execution-patch",
+      "https://cve.socradar.io/cve/CVE-2026-109618"
+    ],
+    "datum": "2026-12-23"
+  },
+  {
+    "week": "2026-w43",
+    "onderwerp": "microsoft-ai-systeem-diagnosticeert-beter-dan-artsen-binnen-",
+    "oordeel": "klopte",
+    "toelichting": "De studie staat in Science, maar toetst oude dossiers op papier. Echte patiënten kwamen er niet aan te pas; een proef in Boston moet dat nog tonen.",
+    "bronnen": [
+      "https://singularityhub.com/2026/11/04/microsofts-medical-ai-is-over-twice-as-good-diagnosing-diseases-as-doctors/"
+    ],
+    "datum": "2026-12-23"
+  },
+  {
+    "week": "2026-w43",
+    "onderwerp": "hoe-test-je-een-ai-agent-princeton-zet-de-vragen-op-een-rij",
+    "oordeel": "klopte",
+    "toelichting": "Een nuttig kader zonder grote claim. De vragen uit het paper kun je nog altijd stellen voor je een AI-agent in huis haalt.",
+    "bronnen": [],
+    "datum": "2026-12-23"
+  },
+  {
+    "week": "2026-w43",
+    "onderwerp": "uber-geeft-30-000-medewerkers-chatgpt-work",
+    "oordeel": "te mild",
+    "toelichting": "We noemden het een nuttig signaal, maar Uber en OpenAI gaven geen kosten of resultaten vrij. Een aankondiging van een leverancier zonder cijfers verdiende minder krediet.",
+    "bronnen": [
+      "https://www.leadwithai.co/ai-strategy/uber",
+      "https://tsnmedia.org/uber-chatgpt-work-rollout/"
+    ],
+    "datum": "2026-12-23"
+  },
+  {
+    "week": "2026-w44",
+    "onderwerp": "nederland-wil-25-000-banen-bij-de-rijksoverheid-schrappen-me",
+    "oordeel": "klopte",
+    "toelichting": "Het Nederlandse kabinet schreef zelf dat je het effect van AI niet mag overschatten, en in het Kamerdebat van 1 december bleef onduidelijk wat het plan inhoudt.",
+    "bronnen": [
+      "https://aiinsider.nl/nieuws/kabinet-wil-25-000-rijksbanen-schrappen-maar-waarschuwt-zelf-overschat-de-effecten-van-ai-niet/",
+      "https://ontslagmaatje.nl/reorganisaties/rijksoverheid"
+    ],
+    "datum": "2026-12-23"
+  },
+  {
+    "week": "2026-w44",
+    "onderwerp": "google-kondigt-gemini-4-carbon-aan-eerst-enkel-voor-cyberver",
+    "oordeel": "klopte",
+    "toelichting": "Carbon stond even bovenaan een onafhankelijke index, maar zakte daar naar de vierde plaats. De topscores in beveiliging, waar de aankondiging op leunde, zijn nog niet onafhankelijk herhaald.",
+    "bronnen": [
+      "https://neuraltrust.ai/blog/gemini-4-carbon"
+    ],
+    "datum": "2026-12-23"
+  },
+  {
+    "week": "2026-w44",
+    "onderwerp": "vlaamse-boekensector-eist-toestemming-en-vergoeding-van-ai-b",
+    "oordeel": "klopte",
+    "toelichting": "Bijna duizend auteurs steunden de campagne en op 25 november volgde overleg met het kabinet van de cultuurminister. Een wet is er nog niet.",
+    "bronnen": [
+      "https://focus-wtv.be/nieuws/bijna-1-000-vlaamse-auteurs-protesteren-tegen-gebruik-van-hun-boeken-door-ai",
+      "https://www.gewu.be/nieuws"
+    ],
+    "datum": "2026-12-23"
+  },
+  {
+    "week": "2026-w45",
+    "onderwerp": "klassieke-automatisering-klopt-ai-agent-in-zorgtest",
+    "oordeel": "te mild",
+    "toelichting": "Het blijft één studie over één taak, en een herhaling kennen we niet. Voor een algemene les over AI-agents was dat te smal.",
+    "bronnen": [],
+    "datum": "2026-12-23"
+  },
+  {
+    "week": "2026-w45",
+    "onderwerp": "mistral-zet-large-4-aan-het-werk-in-studio-voor-bedrijfsagen",
+    "oordeel": "klopte",
+    "toelichting": "Een onafhankelijke test zette het model bovenaan de open modellen van buiten China, maar achter de Chinese. Over Studio zelf hebben we alleen de claims van Mistral.",
+    "bronnen": [
+      "https://www.artiverse.ca/mistrals-large-4-makes-open-weights-practical-for-enterprise-ai/"
+    ],
+    "datum": "2026-12-23"
+  },
+  {
+    "week": "2026-w45",
+    "onderwerp": "google-brengt-ai-video-naar-15-seconden-tegen-een-lagere-pri",
+    "oordeel": "klopte",
+    "toelichting": "De langere clips en de lagere prijs kloppen, en een praktijktest gaf een gemengd beeld van de kwaliteit. Het was een stap vooruit, geen sprong.",
+    "bronnen": [
+      "https://www.datacamp.com/blog/gemini-omni-1-2-flash"
+    ],
+    "datum": "2026-12-23"
+  },
+  {
+    "week": "2026-w45",
+    "onderwerp": "proofpaths-ai-die-studenten-over-hun-eigen-werk-ondervraagt",
+    "oordeel": "te mild",
+    "toelichting": "Een proef in een echte klas kennen we nog niet. Zonder zo'n proef gaven we het te veel krediet.",
+    "bronnen": [],
+    "datum": "2026-12-23"
+  },
+  {
+    "week": "2026-w45",
+    "onderwerp": "pink-slime-partijdige-nieuwssites-vullen-ook-chatbotantwoord",
+    "oordeel": "klopte",
+    "toelichting": "Voor de VS klopte het. Een meting voor het Nederlands kennen we niet.",
+    "bronnen": [
+      "https://digitalis.com/news/political-campaigns-and-the-digital-battleground-for-votes-what-happened-online-during-the-us-midterms/"
+    ],
+    "datum": "2026-12-23"
+  },
+  {
+    "week": "2026-w46",
+    "onderwerp": "gemini-4-twee-nieuwe-google-modellen-en-een-nieuwe-search",
+    "oordeel": "klopte",
+    "toelichting": "Hydrogen werd het standaardmodel in de AI-modus van Google voor alle gebruikers, ook in het Nederlands. Dat raakt meer mensen dan een nieuwe topscore.",
+    "bronnen": [
+      "https://datanorth.ai/news/gemini-4-hydrogen-now-answers-in-google-search-and-matches-googles-larger-argon-model"
+    ],
+    "datum": "2026-12-23"
+  },
+  {
+    "week": "2026-w46",
+    "onderwerp": "gartner-ai-risico-s-en-banen-via-data-news",
+    "oordeel": "nog open",
+    "toelichting": "De voorspelling over jobs loopt tot 2030, dus een afrekening kan nog niet.",
+    "bronnen": [],
+    "datum": "2026-12-23"
+  },
+  {
+    "week": "2026-w46",
+    "onderwerp": "openai-en-upwork-verschuivende-vraag-naar-freelancers",
+    "oordeel": "te mild",
+    "toelichting": "De studie komt van twee bedrijven met belang bij de uitkomst. AI-projecten hadden hogere vaste budgetten, maar het uurtarief lag amper hoger. Dat hadden we scherper moeten zeggen.",
+    "bronnen": [
+      "https://www.beri.net/article/openai-upwork-freelance-study-ai-projects-52-percent-higher-budgets-web-development-content-writing-decline-contingent-labor-planning",
+      "https://arxiv.org/pdf/2611.14708"
+    ],
+    "datum": "2026-12-23"
+  },
+  {
+    "week": "2026-w46",
+    "onderwerp": "kinderen-en-ai-meer-geld-en-een-nieuw-onderzoeksplatform",
+    "oordeel": "nog open",
+    "toelichting": "Geld en een platform zijn een begin. Onderzoeksresultaten kennen we nog niet.",
+    "bronnen": [],
+    "datum": "2026-12-23"
+  },
+  {
+    "week": "2026-w46",
+    "onderwerp": "datacenters-waarom-omwonenden-zich-verzetten",
+    "oordeel": "te streng",
+    "toelichting": "We schreven dat bescheiden aandacht volstond. Twee weken later legde Wallonië een werf van Google stil, nadat de vergunning na beroep van omwonenden was ingetrokken. In december weigerde het een vergunning voor een ander datacenter.",
+    "bronnen": [
+      "https://www.vrt.be/vrtnws/nl/2026/11/25/google-bouwt-verder-aan-datacenter-farciennes-zonder-vergunning/",
+      "https://www.dewereldmorgen.be/artikel/2026/11/27/waals-gewest-legt-bouw-van-datacenter-google-stil-na-onderzoek-van-greenpeace",
+      "/plus/dag/2026-12-10"
+    ],
+    "datum": "2026-12-23"
+  },
+  {
+    "week": "2026-w47",
+    "onderwerp": "docenten-die-zelf-ai-ontwerpen-verbeteren-het-leren",
+    "oordeel": "nog open",
+    "toelichting": "De opzet is stevig, maar we wachten op de beoordeling door vakgenoten en op de grootte van het effect.",
+    "bronnen": [],
+    "datum": "2026-12-23"
+  },
+  {
+    "week": "2026-w47",
+    "onderwerp": "gpt-6-2-astra-en-fable-5-2-recordscore-maar-geen-getest-mode",
+    "oordeel": "nog open",
+    "toelichting": "Ons oordeel steunde op één onafhankelijke test. Een tweede hebben we nog niet nagekeken.",
+    "bronnen": [],
+    "datum": "2026-12-23"
+  },
+  {
+    "week": "2026-w47",
+    "onderwerp": "testagents-probeerden-binnen-te-dringen-op-een-echte-website",
+    "oordeel": "nog open",
+    "toelichting": "Het incident is goed beschreven. Of het vaker voorkomt buiten een test, weten we niet.",
+    "bronnen": [],
+    "datum": "2026-12-23"
+  },
+  {
+    "week": "2026-w47",
+    "onderwerp": "oostende-rekent-op-ai-bij-besparing-van-20-7-miljoen-euro",
+    "oordeel": "te mild",
+    "toelichting": "AI is één van meer dan 300 maatregelen, en we vonden nergens hoeveel ze opbrengt. Onze titel gaf AI een te grote rol.",
+    "bronnen": [
+      "https://focus-wtv.be/nieuws/oostende-voert-meer-dan-300-besparingsmaatregelen-door-maar-geen-naakte-ontslagen-of-belastingverhoging",
+      "https://www.vrt.be/vrtnws/nl/2026/11/17/stad-oostende-besparingen-miljoen-hervorming/"
+    ],
+    "datum": "2026-12-23"
+  },
+  {
+    "week": "2026-w47",
+    "onderwerp": "agoria-maakbedrijven-die-ai-invoeren-riskeren-kennisverlies",
+    "oordeel": "klopte",
+    "toelichting": "Agoria publiceerde daarna de studie zelf, met tien rollen en kennisbeheer als deel van de oplossing. Het blijft onderzoek van een sectorfederatie.",
+    "bronnen": [
+      "https://www.agoria.be/en/services/expertise/industry-40/make-the-future/new-ai-skill-shift-study-ai-is-not-changing-manufacturing-jobs-so-much-as-what-they-involve"
+    ],
+    "datum": "2026-12-23"
+  }
+]

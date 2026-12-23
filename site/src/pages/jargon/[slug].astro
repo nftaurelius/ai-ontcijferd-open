@@ -1,6 +1,6 @@
 ---
 import Basis from "../../layouts/Basis.astro";
-import { alleTermen, type Term } from "../../lib/jargon";
+import { alleTermen, verwanteTermen, type Term } from "../../lib/jargon";
 import { SITE_URL } from "../../lib/seo";
 
 export function getStaticPaths() {
@@ -8,7 +8,7 @@ export function getStaticPaths() {
 }
 
 const { t } = Astro.props as { t: Term };
-const andere = alleTermen().filter((x) => x.slug !== t.slug);
+const verwant = verwanteTermen(t);
 const schema = {
   "@context": "https://schema.org",
   "@type": "DefinedTerm",
@@ -40,9 +40,10 @@ const schema = {
     </div>
   </article>
   <section class="rij sectie">
-    <div class="kantlijn"><p>Andere termen</p></div>
-    <p class="meta" style="line-height:2">
-      {andere.map((x, i) => (<><a href={`/jargon/${x.slug}`}>{x.term}</a>{i < andere.length - 1 ? " · " : ""}</>))}
-    </p>
+    <div class="kantlijn"><p>{verwant.length ? "Verwante termen" : "Meer termen"}</p></div>
+    <div class="proza">
+      {verwant.length > 0 && <ul>{verwant.map((x) => <li><a href={`/jargon/${x.slug}`}>{x.term}</a></li>)}</ul>}
+      <p class="meta"><a href="/jargon">Alle termen in de jargonfilter</a></p>
+    </div>
   </section>
 </Basis>

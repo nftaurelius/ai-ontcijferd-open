@@ -2,7 +2,7 @@
 // content/cursus/bouw/web.py zet ze om in JSON (content/cursus/web), build.py maakt de PDF's en bewerkbaar.py de
 // Word- en Markdown-versies in content/materiaal/ai-cursus/bestanden. Na een wijziging in de bron: de drie scripts draaien.
 import fs from "node:fs";
-import path from "node:path";
+import { eenmaal, leesJson, pad } from "./inhoud";
 
 export type Hoofdstuk = { id: string; nr: number | null; kicker: string; titel: string; onder: string; html: string };
 export type CursusDeel = {
@@ -12,17 +12,21 @@ export type CursusDeel = {
   hoofdstukken: Hoofdstuk[];
 };
 
-const MAP = path.resolve(process.cwd(), "../content/cursus/web");
-let cache: CursusDeel[] | null = null;
-
-export function cursusDelen(): CursusDeel[] {
-  if (cache) return cache;
-  cache = fs.readdirSync(MAP)
-    .filter((f) => /^\d\d-.+\.json$/.test(f))
-    .sort()
-    .map((f) => JSON.parse(fs.readFileSync(path.join(MAP, f), "utf-8")) as CursusDeel);
-  return cache;
+/** Elke tekening krijgt eigen id's (anders staat dezelfde pijlpunt vaker op één pagina), en schuift op een gsm ook met de pijltjestoetsen. */
+function maakUniek(html: string, voorvoegsel: string) {
+  let n = 0;
+  return html
+    .replace(/<svg[\s\S]*?<\/svg>/g, (svg) => { n++; return svg.replace(/( id="|url\(#)([\w-]+)/g, `$1${voorvoegsel}-${n}-$2`); })
+    .replace(/<div class="figure"/g, '<div tabindex="0" class="figure"')
+    .replace(/<table/g, '<table tabindex="0"');
 }
+
+export const cursusDelen = eenmaal(() =>
+  fs.readdirSync(pad("cursus", "web")).filter((f) => /^\d\d-.+\.json$/.test(f)).sort().map((f) => {
+    const deel = leesJson("cursus", "web", f) as CursusDeel;
+    return { ...deel, intro: maakUniek(deel.intro, "intro"), hoofdstukken: deel.hoofdstukken.map((h) => ({ ...h, html: maakUniek(h.html, h.id) })) };
+  }),
+);
 
 export const GROEP_UITLEG: Record<string, string> = {
   "Start": "Lees dit eerst.",

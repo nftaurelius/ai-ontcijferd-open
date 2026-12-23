@@ -2,111 +2,167 @@
 export const CONTACT_EMAIL = "redactie@aiontcijferd.be"; // stel doorsturing in bij Combell
 export const LINKEDIN = ""; // url van de LinkedIn-pagina van AI Ontcijferd, als die er is
 
-// Hoofdmenu: de vier ingangen uit de visie (Volgen, Leren, Doen, Lesgeven), sinds 16/12/2026 Onderzoek als vijfde
-// (beslist door Duncan), en de doelgroepen dwars erdoor.
-// `ook` = paden die onder dezelfde ingang vallen (voor de markering in het menu).
-// `kort` = ondertitel onder het label in het menu (bouwplan B51, gebruikerstest 17/12/2026: de werkwoorden alleen
-// zeiden bezoekers niet wat erachter zit). Sinds 17/12 ook "Vragen" (de vragenbank) als eigen ingang in het menu.
-export const MENU = [
-  { href: "/vragen", tekst: "Vragen", kort: "met een antwoord", uitleg: "Mag ik dit in een chatbot plakken? Is die video echt? Echte vragen met een kort, nagekeken antwoord en wat je doet.", ook: [] as string[] },
-  { href: "/volgen", tekst: "Volgen", kort: "nieuws en dagbrief", uitleg: "Wat gebeurt er? De Stand van AI, de dagbrief, dossiers en praktijkvoorbeelden.", ook: ["/edities", "/plus", "/wat-kan-ai", "/barometer", "/profielen", "/gemeenten-en-ai", "/digitale-transformatie", "/digitale-soevereiniteit", "/leren-met-ai", "/ai-en-werk", "/ai-in-vlaanderen", "/claimcheck", "/terugblik"] },
-  { href: "/leren", tekst: "Leren", kort: "uitleg, AI Act, cursus", uitleg: "Hoe werkt het? Begin hier, het AI Act-kompas, de cursus en de jargonfilter.", ook: ["/begin-hier", "/gewone-taal", "/niveaucheck", "/leerpad", "/ai-act", "/jargon", "/naslag", "/wegwijzer", "/cursus"] },
-  { href: "/doen", tekst: "Doen", kort: "tools en fiches", uitleg: "Wat kan ik ermee? De Plakcheck, de afsprakenkaart, bijsluiters van AI-tools, AI per job, prompts en fiches.", ook: ["/plakcheck", "/afsprakenkaart", "/organisatiescan", "/afhankelijkheidsscan", "/mijn-job", "/bijsluiters", "/werkwijzen", "/jobs", "/fiches", "/gratis"] },
-  { href: "/lesgeven", tekst: "Lesgeven", kort: "zelf een sessie geven", uitleg: "Hoe geef ik het door? Open lespakketten om zelf een sessie te geven, en alles om over te nemen.", ook: ["/materiaal", "/overnemen", "/ai-week"] },
-  { href: "/onderzoek", tekst: "Onderzoek", kort: "cijfers en metingen", uitleg: "Wat meten we zelf? Het voorspellingsregister, de bevragingen, de AI-barometer en de modeltest, met methode, open data en citeerregel.", ook: ["/voorspellingen", "/bevraging", "/modeltest"] },
-  { href: "/voor", tekst: "Voor wie?", kort: "per doelgroep", uitleg: "Kies wie je bent: onderwijs, werk, gemeente en OCMW, zelfstandige, bibliotheek of burger.", ook: [] as string[] },
-];
-
-// Wat onder elke ingang staat (de pagina's /volgen, /leren, /doen, /lesgeven en de startpagina).
 export type IngangItem = { href: string; tekst: string; uitleg: string; ritme?: string };
-export const INGANGEN: Record<string, { titel: string; vraag: string; lead: string; items: IngangItem[] }> = {
+export type IngangGroep = { kop?: string; onder?: string; items: IngangItem[] };
+export type Ingang = { titel: string; vraag: string; lead: string; groepen: IngangGroep[] };
+
+// Wat onder elke ingang staat (/volgen, /leren, /doen, /lesgeven, /onderzoek). Verdeling van 23/12/2026: Volgen is
+// alleen wat nieuw is, Onderzoek is wat we weten (standen per thema) en wat we zelf meten.
+// Een nieuwe vaste pagina hoort in één groep; het menu markeert dan vanzelf de juiste ingang.
+export const INGANGEN: Record<"volgen" | "leren" | "doen" | "lesgeven" | "onderzoek", Ingang> = {
   volgen: {
     titel: "Volgen",
     vraag: "Wat gebeurt er?",
     lead: "Het nieuws over AI, zonder hype, met wat het betekent voor Vlaanderen.",
-    items: [
-      { href: "/edities", tekst: "Stand van AI", uitleg: "De week in AI in vijf minuten, met een hype-meter per onderwerp.", ritme: "Elke vrijdag" },
-      { href: "/plus", tekst: "Dagbrief en dossiers", uitleg: "Elke dag een korte dagbrief met een status per onderwerp, en dossiers die één ontwikkeling grondig uitleggen.", ritme: "Elke dag" },
-      { href: "/wat-kan-ai", tekst: "Wat kan AI al?", uitleg: "Demo's en praktijkvoorbeelden, met bron en wat ze niet tonen." },
-      { href: "/barometer", tekst: "AI-barometer", uitleg: "Hoe ver staat AI op de werkvloer, en hoe staat de wereld ertegenover? Twee meters met vaste drempels en bronnen.", ritme: "Elke maand" },
-      { href: "/profielen", tekst: "Nieuwe profielen", uitleg: "Welke rollen doet AI in organisaties ontstaan? Elf profielen, met waarom nu en of je iemand intern kunt laten doorgroeien.", ritme: "Elk kwartaal" },
-      { href: "/gemeenten-en-ai", tekst: "Gemeenten en AI", uitleg: "Wat doen Vlaamse steden en gemeenten met AI, en wat bewust nog niet? Voorbeelden per thema, elk met bron.", ritme: "Elk kwartaal" },
-      { href: "/digitale-transformatie", tekst: "Digitale transformatie", uitleg: "Waarom je bij taken begint en niet bij een tool, en wat onderzoek zegt over mensen meenemen. Met hoe zeker we het weten.", ritme: "Elk kwartaal" },
-      { href: "/digitale-soevereiniteit", tekst: "Digitale soevereiniteit", uitleg: "Hoe afhankelijk zijn we van enkele grote leveranciers, wat kan er misgaan en kun je nog weg? Met zes vragen voor je eigen organisatie.", ritme: "Elk kwartaal" },
-      { href: "/leren-met-ai", tekst: "Leren met AI", uitleg: "Leren leerlingen meer of minder met AI? Wat onderzoek zegt, hoe sterk het bewijs is en vier vuistregels voor de klas.", ritme: "Elk kwartaal" },
-      { href: "/ai-en-werk", tekst: "AI en werk", uitleg: "Verdwijnen er jobs, en hebben starters het moeilijker? Wat gemeten is, ook waar studies elkaar tegenspreken.", ritme: "Elk kwartaal" },
-      { href: "/ai-in-vlaanderen", tekst: "AI in Vlaanderen in cijfers", uitleg: "Hoeveel mensen, bedrijven en scholen gebruiken AI? De recentste cijfers met bron en grens, en wat niemand meet.", ritme: "Elk jaar in april" },
-      { href: "/claimcheck", tekst: "Claimcheck", uitleg: "Klopt het wat ze over AI zeggen? Beweringen die rondgaan, met een oordeel en de bron." },
-      { href: "/lab", tekst: "Het lab", uitleg: "Wat konden modellen, en wanneer? Echte opdrachten met de uitkomst zoals ze was, ook wat niet werkte." },
-      { href: "/terugblik", tekst: "Terugblik", uitleg: "Klopte onze hype-meter achteraf? Elk kwartaal kijken we terug." },
-      { href: "/voorspellingen", tekst: "Voorspellingen", uitleg: "Wat verwachten we van AI in 2027? Elke voorspelling met een kans en een vooraf vastgelegd criterium, en eind 2027 de afrekening.", ritme: "Afrekening eind 2027" },
-      { href: "/nieuwsbrief", tekst: "Nieuwsbrief", uitleg: "De Stand van AI elke vrijdag in je mailbox. Gratis." },
+    groepen: [
+      {
+        items: [
+          { href: "/edities", tekst: "Stand van AI", uitleg: "De belangrijkste ontwikkelingen van de week, met een hype-meter per onderwerp.", ritme: "Elke vrijdag" },
+          { href: "/plus", tekst: "Dagbrief en dossiers", uitleg: "Elke dag een dagbrief met een status per onderwerp, en dossiers die één ontwikkeling grondig uitleggen.", ritme: "Elke dag" },
+          { href: "/wat-kan-ai", tekst: "Wat kan AI al?", uitleg: "Demo's en praktijkvoorbeelden, met bron en wat ze niet tonen." },
+          { href: "/claimcheck", tekst: "Claimcheck", uitleg: "Klopt het wat ze over AI zeggen? Beweringen die rondgaan, met een oordeel en de bron." },
+          { href: "/nieuwsbrief", tekst: "Nieuwsbrief", uitleg: "De Stand van AI elke vrijdag in je mailbox. Gratis." },
+        ],
+      },
     ],
   },
   leren: {
     titel: "Leren",
     vraag: "Hoe werkt het?",
     lead: "Wat AI is, wat het kan en niet kan, en welke regels gelden. In gewoon Nederlands.",
-    items: [
-      { href: "/begin-hier", tekst: "Begin hier", uitleg: "Nieuw in AI? In tien minuten wat je moet weten, en waar je verder kunt." },
-      { href: "/gewone-taal", tekst: "AI in gewone taal", uitleg: "Korte zinnen en grote letters. Voor wie moeilijk leest of Nederlands leert, en voor wie helpt." },
-      { href: "/vragen", tekst: "Vragen en antwoorden", uitleg: "Mag ik dit in een chatbot plakken? Is die video echt? Echte vragen met een nagekeken antwoord." },
-      { href: "/niveaucheck", tekst: "Niveaucheck", uitleg: "Vijf vragen met ja of nee: op welk niveau sta je met AI, en wat leer je hierna?" },
-      { href: "/leerpad", tekst: "AI voor je werk in vier weken", uitleg: "Een leerpad voor werknemers: een half uur in de eerste week, daarna in je eigen tempo." },
-      { href: "/ai-act", tekst: "AI Act-kompas", uitleg: "Wat de Europese AI-wet betekent voor jou, en wat wanneer geldt." },
-      { href: "/jargon", tekst: "Jargonfilter", uitleg: "AI-termen in gewoon Nederlands." },
-      { href: "/cursus", tekst: "AI-cursus", uitleg: "Leren werken met AI door het te doen: vier delen, zeven modules, online, als PDF of als Word." },
-      { href: "/wegwijzer", tekst: "Wegwijzer", uitleg: "Waar je elders in Vlaanderen terechtkunt: richtlijnen, lesmateriaal, opleidingen en hulp, nagekeken." },
+    groepen: [
+      {
+        items: [
+          { href: "/begin-hier", tekst: "Begin hier", uitleg: "Nieuw in AI? In tien minuten wat je moet weten, en waar je verder kunt." },
+          { href: "/gewone-taal", tekst: "AI in gewone taal", uitleg: "Korte zinnen en grote letters. Voor wie moeilijk leest of Nederlands leert, en voor wie helpt." },
+          { href: "/vragen", tekst: "Vragen en antwoorden", uitleg: "Mag ik dit in een chatbot plakken? Is die video echt? Echte vragen met een nagekeken antwoord." },
+          { href: "/niveaucheck", tekst: "Niveaucheck", uitleg: "Vijf vragen met ja of nee: op welk niveau sta je met AI, en wat leer je hierna?" },
+          { href: "/leerpad", tekst: "AI voor je werk in vier weken", uitleg: "Een leerpad voor werknemers: een half uur in de eerste week, daarna in je eigen tempo." },
+          { href: "/ai-act", tekst: "AI Act-kompas", uitleg: "Wat de Europese AI-wet betekent voor jou, en wat wanneer geldt." },
+          { href: "/jargon", tekst: "Jargonfilter", uitleg: "AI-termen in gewoon Nederlands." },
+          { href: "/cursus", tekst: "AI-cursus", uitleg: "Leren werken met AI door het te doen: vier delen, zeven modules, online, als PDF of als Word." },
+          { href: "/wegwijzer", tekst: "Wegwijzer", uitleg: "Waar je elders in Vlaanderen terechtkunt: richtlijnen, lesmateriaal, opleidingen en hulp, nagekeken." },
+        ],
+      },
     ],
   },
   doen: {
     titel: "Doen",
     vraag: "Wat kan ik ermee?",
     lead: "Gratis gereedschap om morgen verstandig met AI aan de slag te gaan.",
-    items: [
-      { href: "/plakcheck", tekst: "Mag dit in een chatbot? (Plakcheck)", uitleg: "Vier vragen zeggen of je gegevens in een AI-tool mogen. Alles draait in je browser." },
-      { href: "/plakcheck#urenrekening", tekst: "Bespaar ik er echt tijd mee? (Urenrekening)", uitleg: "Winst per taak min nalezen en voorbereiden, maal je taken per jaar, min abonnement en opleiding. Met een rekenvoorbeeld van tien klantmails per week." },
-      { href: "/afsprakenkaart", tekst: "Afspraken op één A4 (Afsprakenkaart)", uitleg: "Eén pagina met jullie afspraken over AI, voor de klas, het werk, de gemeente, de vereniging of thuis." },
-      { href: "/organisatiescan", tekst: "Waar staan wij met AI? (Organisatiescan)", uitleg: "Waar staat je organisatie met AI? Vijftien vragen, per onderdeel een fase en een volgende stap." },
-      { href: "/afhankelijkheidsscan", tekst: "Wat als een dienst wegvalt? (Afhankelijkheidsscan)", uitleg: "Mail, documenten, aanmelden, ledenlijst en AI: heb je een uitweg, en waar begin je?" },
-      { href: "/bijsluiters", tekst: "Bijsluiters van AI-tools", uitleg: "Wat ChatGPT, Claude, Gemini, Copilot en Mistral met je invoer doen, en wat ze kosten." },
-      { href: "/bijsluiters/open-alternatieven", tekst: "Bijsluiters van open alternatieven", uitleg: "LibreOffice, Nextcloud, openDesk en AI op je eigen computer: wat ze kosten, wat ze vragen en voor wie ze niet passen." },
-      { href: "/mijn-job", tekst: "Wat doet AI met mijn job?", uitleg: "Zoek je job en zie je taken in vijf zones, van \"Nu al\" tot \"Blijft van ons\". Zonder percentage." },
-      { href: "/jobs", tekst: "AI per job", uitleg: "Taakkaarten voor je job: wat AI wel en niet kan bij een concrete taak, met een prompt en wat je er nooit in zet." },
-      { href: "/redactie-in-een-doos", tekst: "Redactie in een doos", uitleg: "Zelf een nuchtere nieuwsbrief maken met AI-agents en een mens die beslist. Onze werkwijze en code, om over te nemen." },
-      { href: "/werkwijzen", tekst: "Werkwijzen", uitleg: "Prompts, skills en agents om AI verstandig te gebruiken, met wat je zelf nakijkt." },
-      { href: "/fiches", tekst: "Fiches", uitleg: "Praktische checklists om af te drukken." },
+    groepen: [
+      {
+        kop: "Mag dit en loont het?",
+        onder: "Voor je begint",
+        items: [
+          { href: "/plakcheck", tekst: "Mag dit in een chatbot? (Plakcheck)", uitleg: "Vier vragen zeggen of je gegevens in een AI-tool mogen. Alles draait in je browser." },
+          { href: "/plakcheck#urenrekening", tekst: "Bespaar ik er echt tijd mee? (Urenrekening)", uitleg: "Winst per taak min nalezen en voorbereiden, maal je taken per jaar, min abonnement en opleiding. Met een rekenvoorbeeld van tien klantmails per week." },
+          { href: "/bijsluiters", tekst: "Bijsluiters van AI-tools", uitleg: "Wat ChatGPT, Claude, Gemini, Copilot en Mistral met je invoer doen, en wat ze kosten." },
+          { href: "/bijsluiters/open-alternatieven", tekst: "Bijsluiters van open alternatieven", uitleg: "LibreOffice, Nextcloud, openDesk en AI op je eigen computer: wat ze kosten, wat ze vragen en voor wie ze niet passen." },
+        ],
+      },
+      {
+        kop: "Afspraken in je organisatie",
+        onder: "Team, bestuur of vereniging",
+        items: [
+          { href: "/afsprakenkaart", tekst: "Afspraken op één A4 (Afsprakenkaart)", uitleg: "Eén pagina met jullie afspraken over AI, voor de klas, het werk, de gemeente, de vereniging of thuis." },
+          { href: "/organisatiescan", tekst: "Waar staan wij met AI? (Organisatiescan)", uitleg: "Waar staat je organisatie met AI? Vijftien vragen, per onderdeel een fase en een volgende stap." },
+          { href: "/afhankelijkheidsscan", tekst: "Wat als een dienst wegvalt? (Afhankelijkheidsscan)", uitleg: "Mail, documenten, aanmelden, ledenlijst en AI: heb je een uitweg, en waar begin je?" },
+        ],
+      },
+      {
+        kop: "AI in je job",
+        onder: "Aan de slag",
+        items: [
+          { href: "/mijn-job", tekst: "Wat doet AI met mijn job?", uitleg: "Zoek je job en zie je taken in vijf zones, van \"Nu al\" tot \"Blijft van ons\". Zonder percentage." },
+          { href: "/jobs", tekst: "AI per job", uitleg: "Taakkaarten voor je job: wat AI wel en niet kan bij een concrete taak, met een prompt en wat je er nooit in zet." },
+          { href: "/werkwijzen", tekst: "Werkwijzen", uitleg: "Prompts, skills en agents om AI verstandig te gebruiken, met wat je zelf nakijkt." },
+          { href: "/fiches", tekst: "Fiches", uitleg: "Praktische checklists om af te drukken." },
+        ],
+      },
     ],
   },
   lesgeven: {
     titel: "Lesgeven",
     vraag: "Hoe geef ik het door?",
     lead: "Alles om zelf een sessie over AI te geven, ook als je geen expert bent. Gratis en aan te passen.",
-    items: [
-      { href: "/materiaal", tekst: "Open lespakketten", uitleg: "Draaiboek, presentatie en werkbladen per sessie, onder Creative Commons." },
-      { href: "/materiaal/ai-geletterdheid-in-een-doos", tekst: "AI-geletterdheid in een doos", uitleg: "In één uur afspraken maken over AI met je collega's of vrijwilligers. Voor artikel 4 van de AI Act." },
-      { href: "/materiaal/gebruiken", tekst: "Zo pas je een pakket aan", uitleg: "Met AI op maat van je eigen organisatie en publiek, in zes stappen." },
-      { href: "/ai-week", tekst: "Draaiboek voor een AI-week", uitleg: "Zes dagen, twaalf bestaande sessies en een planning van tien weken, voor wie een hele week wil organiseren." },
-      { href: "/overnemen", tekst: "Neem het over", uitleg: "Teksten, fiches en tools overnemen in je eigen nieuwsbrief, blad of intranet." },
-      { href: "/wegwijzer", tekst: "Liever iemand die het komt geven?", uitleg: "AI Ontcijferd geeft zelf geen les. De wegwijzer toont wie in Vlaanderen opleidingen en vorming aanbiedt, met prijs en doelgroep." },
+    groepen: [
+      {
+        items: [
+          { href: "/materiaal", tekst: "Open lespakketten", uitleg: "Draaiboek, presentatie en werkbladen per sessie, onder Creative Commons." },
+          { href: "/materiaal/ai-geletterdheid-in-een-doos", tekst: "AI-geletterdheid in een doos", uitleg: "In één uur afspraken maken over AI met je collega's of vrijwilligers. Voor artikel 4 van de AI Act." },
+          { href: "/materiaal/gebruiken", tekst: "Zo pas je een pakket aan", uitleg: "Met AI op maat van je eigen organisatie en publiek, in zes stappen." },
+          { href: "/ai-week", tekst: "Draaiboek voor een AI-week", uitleg: "Zes dagen, twaalf bestaande sessies en een planning van tien weken, voor wie een hele week wil organiseren." },
+          { href: "/overnemen", tekst: "Neem het over", uitleg: "Teksten, fiches en tools overnemen in je eigen nieuwsbrief, blad of intranet." },
+          { href: "/redactie-in-een-doos", tekst: "Redactie in een doos", uitleg: "Zelf een nuchtere nieuwsbrief maken met AI-agents en een mens die beslist. Onze werkwijze en code, om over te nemen." },
+          { href: "/wegwijzer", tekst: "Liever iemand die het komt geven?", uitleg: "AI Ontcijferd geeft zelf geen les. De wegwijzer toont wie in Vlaanderen opleidingen en vorming aanbiedt, met prijs en doelgroep." },
+        ],
+      },
+    ],
+  },
+  onderzoek: {
+    titel: "Onderzoek",
+    vraag: "Wat weten we echt?",
+    lead: "Wat onderzoek zegt over AI, met hoe zeker het is, en wat we zelf meten.",
+    groepen: [
+      {
+        kop: "Wat weten we?",
+        onder: "Onderzoek en cijfers van anderen, nagekeken en per thema",
+        items: [
+          { href: "/ai-en-werk", tekst: "AI en werk", uitleg: "Verdwijnen er jobs, en hebben starters het moeilijker? Wat gemeten is, ook waar studies elkaar tegenspreken.", ritme: "Elk kwartaal" },
+          { href: "/leren-met-ai", tekst: "Leren met AI", uitleg: "Leren leerlingen meer of minder met AI? Wat onderzoek zegt, hoe sterk het bewijs is en vier vuistregels voor de klas.", ritme: "Elk kwartaal" },
+          { href: "/gemeenten-en-ai", tekst: "Gemeenten en AI", uitleg: "Wat doen Vlaamse steden en gemeenten met AI, en wat bewust nog niet? Voorbeelden per thema, elk met bron.", ritme: "Elk kwartaal" },
+          { href: "/digitale-transformatie", tekst: "Digitale transformatie", uitleg: "Waarom je bij taken begint en niet bij een tool, en wat onderzoek zegt over mensen meenemen. Met hoe zeker we het weten.", ritme: "Elk kwartaal" },
+          { href: "/digitale-soevereiniteit", tekst: "Digitale soevereiniteit", uitleg: "Hoe afhankelijk zijn we van enkele grote leveranciers, wat kan er misgaan en kun je nog weg? Met zes vragen voor je eigen organisatie.", ritme: "Elk kwartaal" },
+          { href: "/profielen", tekst: "Nieuwe profielen", uitleg: "Welke rollen doet AI in organisaties ontstaan? Elf profielen, met waarom nu en of je iemand intern kunt laten doorgroeien.", ritme: "Elk kwartaal" },
+          { href: "/ai-in-vlaanderen", tekst: "AI in Vlaanderen in cijfers", uitleg: "Hoeveel mensen, bedrijven en scholen gebruiken AI? De recentste cijfers met bron en grens, en wat niemand meet.", ritme: "Elk jaar in april" },
+        ],
+      },
+      {
+        kop: "Wat meten we zelf?",
+        onder: "Eigen metingen en experimenten",
+        items: [
+          { href: "/barometer", tekst: "AI-barometer", uitleg: "Hoe ver staat AI op de werkvloer, en hoe staat de wereld ertegenover? Twee meters met vaste drempels en bronnen.", ritme: "Elke maand" },
+          { href: "/voorspellingen", tekst: "Voorspellingen", uitleg: "Wat verwachten we van AI in 2027? Elke voorspelling met een kans en een vooraf vastgelegd criterium, en eind 2027 de afrekening.", ritme: "Afrekening eind 2027" },
+          { href: "/bevraging", tekst: "Bevragingen", uitleg: "Wat vragen verenigingen, bibliotheekmedewerkers, raadsleden en eenmanszaken over AI? Vier korte, anonieme vragenlijsten.", ritme: "Open van 4 januari tot 28 februari" },
+          { href: "/modeltest", tekst: "Vlaamse modeltest", uitleg: "Hoe goed zijn vijf gratis AI-tools bij gewone Vlaamse taken? Vier oordelen, geen winnaar.", ritme: "Ronde 1 in voorbereiding" },
+          { href: "/lab", tekst: "Het lab", uitleg: "Wat konden modellen, en wanneer? Echte opdrachten met de uitkomst zoals ze was, ook wat niet werkte." },
+          { href: "/terugblik", tekst: "Terugblik", uitleg: "Klopte onze hype-meter achteraf? Elk kwartaal kijken we terug." },
+        ],
+      },
     ],
   },
 };
 
-// Wat onder "Naslag" valt (pagina /naslag en de startpagina).
-export const NASLAG = [
-  { href: "/ai-act", tekst: "AI Act-kompas", uitleg: "Wat de Europese AI-wet betekent voor jou, en wat wanneer geldt." },
-  { href: "/jargon", tekst: "Jargonfilter", uitleg: "AI-termen in gewoon Nederlands." },
-  { href: "/fiches", tekst: "Fiches", uitleg: "Praktische checklists om morgen mee aan de slag te gaan." },
-  { href: "/terugblik", tekst: "Terugblik", uitleg: "Klopte onze hype-meter achteraf? Elk kwartaal kijken we terug." },
+// Hoofdmenu: de vier ingangen uit de visie (Volgen, Leren, Doen, Lesgeven), sinds 16/12/2026 Onderzoek als vijfde
+// (beslist door Duncan), en de doelgroepen dwars erdoor.
+// `kort` = ondertitel onder het label in het menu (bouwplan B51, gebruikerstest 17/12/2026: de werkwoorden alleen
+// zeiden bezoekers niet wat erachter zit). Sinds 17/12 ook "Vragen" (de vragenbank) als eigen ingang in het menu.
+const HOOFD = [
+  { href: "/vragen", tekst: "Vragen", kort: "met een antwoord", uitleg: "Mag ik dit in een chatbot plakken? Is die video echt? Echte vragen met een kort, nagekeken antwoord en wat je doet." },
+  { href: "/volgen", tekst: "Volgen", kort: "nieuws en dagbrief", uitleg: "Wat gebeurt er? De Stand van AI, de dagbrief, dossiers, praktijkvoorbeelden en de claimcheck." },
+  { href: "/leren", tekst: "Leren", kort: "uitleg, AI Act, cursus", uitleg: "Hoe werkt het? Begin hier, het AI Act-kompas, de cursus en de jargonfilter." },
+  { href: "/doen", tekst: "Doen", kort: "tools en fiches", uitleg: "Wat kan ik ermee? De Plakcheck, de afsprakenkaart, bijsluiters van AI-tools, je job in taken, prompts en fiches." },
+  { href: "/lesgeven", tekst: "Lesgeven", kort: "zelf een sessie geven", uitleg: "Hoe geef ik het door? Open lespakketten om zelf een sessie te geven, en alles om over te nemen." },
+  { href: "/onderzoek", tekst: "Onderzoek", kort: "cijfers en metingen", uitleg: "Wat weten we echt? Onderzoek per thema (werk, leren, gemeenten, soevereiniteit), en wat we zelf meten, zoals de AI-barometer." },
+  { href: "/voor", tekst: "Voor wie?", kort: "per doelgroep", uitleg: "Kies wie je bent: onderwijs, werk, gemeente of OCMW, zelfstandige, bibliotheek, ouder, jongere, vereniging, maker of burger." },
 ];
+
+// `ook` = paden die onder dezelfde ingang vallen, voor de markering in het menu. Afgeleid uit INGANGEN; staat een
+// pagina onder twee ingangen, dan telt de eerste.
+const gezien = new Set(HOOFD.map((m) => m.href));
+export const MENU = HOOFD.map((m) => {
+  const groepen = INGANGEN[m.href.slice(1) as keyof typeof INGANGEN]?.groepen ?? [];
+  const ook = groepen.flatMap((g) => g.items.map((i) => i.href.split("#")[0])).filter((h) => !gezien.has(h) && gezien.add(h));
+  return { ...m, ook };
+});
 
 // Vraag-ingangen bovenaan de startpagina (bouwplan B52, gebruikerstest 17/12/2026): in de woorden van de bezoeker,
 // boven het nieuws. Elke knop leidt in één klik naar een pagina met een antwoord.
 export const VRAAGKNOPPEN = [
   { href: "/vragen/werkgegevens-in-chatgpt", vraag: "Mag dit in ChatGPT?", uitleg: "Wat je wel en niet in een chatbot plakt, en de Plakcheck." },
   { href: "/fiches/is-dit-echt", vraag: "Is dit echt?", uitleg: "Een vreemd bericht, telefoontje of filmpje: wat je doet bij twijfel." },
-  { href: "/plus/dossiers/2026-12-07-wat-doet-ai-met-je-job", vraag: "Wat doet AI met mijn job?", uitleg: "Kijk naar je taken, niet naar je functietitel." },
+  { href: "/mijn-job", vraag: "Wat doet AI met mijn job?", uitleg: "Zoek je job en zie wat AI met je taken doet." },
   { href: "/ai-act", vraag: "Wat moet ik volgens de AI Act?", uitleg: "Wat geldt wanneer, voor werkgevers, scholen en gemeenten." },
   { href: "/materiaal", vraag: "Zelf een sessie geven?", uitleg: "Gratis lespakketten met draaiboek, ook als je geen expert bent." },
   { href: "/begin-hier", vraag: "Nieuw in AI?", uitleg: "Begin hier: in tien minuten wat je moet weten." },

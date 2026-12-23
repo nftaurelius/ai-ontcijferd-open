@@ -9,8 +9,8 @@ De methode staat in `data/zoeker-per-job.md`.
 - `proeven.yaml`: de proeven met invoer en uitvoer, altijd verzonnen gegevens. Uitvoer nooit achteraf mooier maken.
 - `ilo.csv`: groep per beroep uit ILO Working Paper 140 (2025, CC BY 4.0), alleen als context.
 
-Na elke wijziging: `python3 pipeline/mijn_job.py`. Het script stopt als een regel van de methode niet klopt en zet de gegevens
-in de tool. Testpaneel: `/mijn-job/app/#test`. Een job toevoegen: kies de juiste ISCO-code en vul zo nodig `ilo.csv` aan.
+De bouw van de site leest deze map, stopt als een regel van de methode niet klopt en zet de gegevens in de tool
+(`site/src/lib/mijnjob.ts`). Testpaneel: `/mijn-job/app/#test`. Een job toevoegen: kies de juiste ISCO-code en vul zo nodig `ilo.csv` aan.
 
 Het label "Zelf getest" komt er alleen als de taak dezelfde naam houdt als in `soorten.yaml`; met een eigen naam wordt het
 "Vergelijkbare taak getest". Verschuift een taak door een nieuwe proef, verhoog dan `versie` en `nagekeken`.

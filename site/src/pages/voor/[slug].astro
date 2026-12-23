@@ -4,12 +4,12 @@
 // taakkaarten 4. Lespakketten 5. Wegwijzer 6. Nieuws (ingeklapt). Eerst wat blijft, daarna het nieuws.
 import Basis from "../../layouts/Basis.astro";
 import HypeMeter from "../../components/HypeMeter.astro";
-import { DOELGROEPEN, onderwerpenVoor, type Doelgroep } from "../../lib/doelgroepen";
+import { DOELGROEPEN, onderwerpenVoor, zelfdeLabel, type Doelgroep } from "../../lib/doelgroepen";
 import { aantal, inkorten, eersteZinnen } from "../../lib/tekst";
 import { alleFiches } from "../../lib/fiches";
 import { toepassingenVoor } from "../../lib/toepassingen";
 import { datumLeesbaar } from "../../lib/edities";
-import { plusVoor, alleDossiers } from "../../lib/plus";
+import { plusVoor, dossiersVoor } from "../../lib/plus";
 import { wegwijzersVoor, prijsLeesbaar } from "../../lib/wegwijzer";
 import { vragenVoor } from "../../lib/vragen";
 import { jobsVoor } from "../../lib/jobs";
@@ -27,7 +27,7 @@ export function getStaticPaths() {
 }
 
 const { d } = Astro.props as { d: Doelgroep };
-const zelfde = (l: string) => l.toLowerCase() === d.label.toLowerCase();
+const zelfde = (l: string) => zelfdeLabel(l, d.label);
 const eersteZin = (html: string) => eersteZinnen(html, 180);
 
 const blokken = START_PER_DOELGROEP[d.slug] ?? [];
@@ -40,7 +40,7 @@ const pakketten = beschikbarePakketten().filter((p) => p.voor.some(zelfde) && p.
 const elders = wegwijzersVoor(d.slug);
 
 const onderwerpen = onderwerpenVoor(d.label);
-const dossiers = alleDossiers().filter((x) => x.labels.some(zelfde));
+const dossiers = dossiersVoor(d.label);
 const plus = plusVoor(d.label).slice(0, 8);
 const voorbeelden = toepassingenVoor(d.label);
 const nieuwsAantal = onderwerpen.length + dossiers.length + plus.length;

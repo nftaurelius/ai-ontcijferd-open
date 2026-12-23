@@ -4,22 +4,15 @@
 import Basis from "../layouts/Basis.astro";
 import { niveaucheck, VERDER } from "../lib/niveaucheck";
 import { beschikbarePakketten, niveauKort } from "../lib/materiaal";
-import { SITE_URL, uitgever } from "../lib/seo";
+import { paginaSchema } from "../lib/seo";
 
 const { niveaus, vragen, onderElke, versie, nagekeken, chatbot } = niveaucheck();
-const url = `${SITE_URL}/niveaucheck`;
-const schema = {
-  "@context": "https://schema.org",
-  "@type": "Quiz",
-  "@id": url,
-  url,
+const schema = paginaSchema("Quiz", "/niveaucheck", {
   name: "Niveaucheck: op welk niveau sta je met AI?",
-  inLanguage: "nl-BE",
   educationalLevel: "N0 tot N4",
   license: "https://creativecommons.org/licenses/by/4.0/",
   author: { "@type": "Person", name: "Duncan Panis" },
-  publisher: { "@id": uitgever["@id"], "@type": "NewsMediaOrganization", name: uitgever.name },
-};
+});
 // Lespakketten per niveau: alles wat beschikbaar is, behalve de cursus (die staat al bij "verder") en het fundament.
 const pakketten = beschikbarePakketten().filter((p) => p.soort !== "fundament" && p.slug !== "ai-cursus");
 const voorIedereen = (p: { voor: string[] }) => p.voor.includes("Burgers");

@@ -879,7 +879,7 @@ de eerste bevraging (B11) loopt.
   "Zelf bouwen met AI: wanneer wel, wanneer niet"; (e) sessie van een uur voor besturen.
 - **Grens:** geen uitvoering voor organisaties. Komt er ooit betaalde hulp, dan apart en vermeld op `/over`.
 - **Stand 23/12:** (a) gebouwd: `/digitale-soevereiniteit`, gegevens in `content/soevereiniteit/stand.yaml`, lib
-  `site/src/lib/soevereiniteit.ts`. Tien bevindingen met label (staat vast, gemeten, volgens de maker, betwist,
+  `site/src/lib/stand.ts`. Tien bevindingen met label (staat vast, gemeten, volgens de maker, betwist,
   voorstel), zes vragen, een eerste stap per soort organisatie, en de vraag `moeten-we-weg-van-microsoft-of-google`.
   Volgende stand 23/3/2027. Online op 23/12 (PR #96).
   (b) gebouwd: `/afhankelijkheidsscan` (`site/public/afhankelijkheidsscan/app/index.html`, geen netwerkverkeer,
@@ -1149,3 +1149,8 @@ hier gewoon verder.
 | 23/12/2026 | B20 | Stand "Wat weten we echt over AI en werk?" op /ai-en-werk: negen bevindingen, tegenstrijdige studies naast elkaar | #102 |
 | 23/12/2026 | B15, B19, B22, B24, B25, B47 | Maandoverzicht per doelgroep, claimcheck en veld `praktijk`, draaiboek AI-week, redactie in een doos, luisterversie van edities, voorlopig overzicht AI in Vlaanderen in cijfers | #103 |
 | 23/12/2026 | B15, B48, B50 | Verspreidingsagents (vanaf 4/1), taakpanel met invulblad, uitvoerder van de ijkproeven | #104 |
+| 23/12/2026 | – | Technische opschoning: gedeelde bouwstenen voor inhoud, standen, filters en tools; bron van de tools naar `site/src/tools/`, `mijn_job.py` vervangen door controle in de bouw; bugs hersteld op barometer, gewone taal, gsm-kop, toolkaders, wat-kan-ai, zoekgegevens en triage | #105 |
+| 23/12/2026 | – | Structuur: Volgen is alleen nog wat nieuw is (van 16 naar 5 items), Onderzoek toont de standen per thema en onze eigen metingen, Doen in drie groepen; /naslag en /gratis sturen door naar /leren en /doen; jobknop op de startpagina naar /mijn-job; meer links naar claimcheck, modeltest, lab, AI-week en redactie in een doos; het menu markeert vanzelf de juiste ingang | #106 |
+| 23/12/2026 | – | Inhoud: dubbele jargontermen samengevoegd (en de pijplijn houdt ze voortaan tegen), verwante termen in plaats van de volledige lijst op elke jargonpagina, berekende leestijd bij edities en dagbrieven, drie oude fiches met bijsluiter en bronnen (v1.1), eerlijke testregel bij pakketten die nog niet gegeven zijn | #107 |
+| 23/12/2026 | – | Hype-meter oordeelt voortaan over de grootste claim, met strengere voorwaarden voor "Terecht" (statuut, analist, tegenspreker, waarschuwing in de pull request, /zo-werken-we); dagbrief hoogstens vijf onderwerpen; skill nuchter lezen v1.1 | #108 |
+| 23/12/2026 | – | Vormgeving: menu op één rij, zeven lettergroottes in plaats van 27, startpagina zonder kaders, minder filterknoppen op /materiaal; eerste terugblik op de hype-meter (week 43 tot 47) | #109 |

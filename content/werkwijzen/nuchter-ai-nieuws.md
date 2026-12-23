@@ -4,8 +4,8 @@ soort: skill
 samenvatting: "Een skill voor Claude die een artikel, persbericht of post over AI leest zoals wij dat doen: wat gebeurde er, wie zegt het, wat ontbreekt er, en hoeveel aandacht verdient het, met een hype-meter."
 voor: ["Burgers", "Onderwijs", "Werk", "Bibliotheken", "Lokale overheden", "Zelfstandigen"]
 niveau: "Instap"
-versie: "1.0"
-bijgewerkt: 2026-11-23
+versie: "1.1"
+bijgewerkt: 2026-12-23
 getest: "Nog niet getest. Probeer je het? Laat weten wat het gaf."
 licentie: "CC BY 4.0"
 status: beschikbaar

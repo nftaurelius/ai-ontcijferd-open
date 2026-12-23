@@ -1,0 +1,69 @@
+<!-- titel: Afhankelijkheidsscan | AI Ontcijferd
+     beschrijving: Van welke diensten hangt je organisatie af, en kun je nog weg? Vijf functies, een volgorde en een volgende stap. Gratis, draait in je browser en verstuurt niets. -->
+<a class="skip" href="#start">Naar de eerste vraag</a>
+
+<header class="kop smal">
+  <p class="merk"><a href="https://aiontcijferd.be/" target="_top" rel="noopener">AI Ontcijferd</a></p>
+  <h1>Waar hangt je organisatie van af?</h1>
+  <p class="lede">Vijf functies, vijf korte vragen per functie. Je ziet wat stilvalt als een dienst verdwijnt, of je een uitweg hebt en waar je het best begint. Ongeveer tien minuten.</p>
+  <p class="privacy"><strong>Deze tool verstuurt niets en bewaart niets.</strong> Alles gebeurt in je eigen browser. Je antwoorden staan alleen in een link als je die zelf maakt. De namen van diensten die je intikt, komen nooit in die link.</p>
+  <p class="stand" id="stand"></p>
+</header>
+
+<main id="start">
+  <noscript><p class="smal"><strong>Deze tool heeft JavaScript nodig.</strong> Alles gebeurt in je browser; zonder JavaScript kan dat niet.</p></noscript>
+
+  <section id="vragen-deel" class="smal" aria-labelledby="h-vragen">
+    <div class="papierkop">
+      <h2>Afhankelijkheidsscan</h2>
+      <p class="klein">Kruis per vraag één antwoord aan. Uitweg = de punten van vraag 2, 3 en 4 samen (a = 0, b = 1, c = 2, d = 3, "weet ik niet" = 0): 0 tot 2 geen uitweg, 3 tot 5 smal, 6 of 7 bekend, 8 of 9 getest. Eerst doen: bij vraag 1 c, d of "weet ik niet", en een uitweg van 5 of minder. De volgende stappen staan op aiontcijferd.be/afhankelijkheidsscan.</p>
+    </div>
+    <h2 id="h-vragen">Vijf functies</h2>
+    <p class="intro">Antwoord zoals het nu is, niet zoals het zou moeten. Vul de scan het best in met iemand die de diensten beheert en iemand die er elke dag mee werkt. Je hoeft niet alles in één keer te doen: elke functie krijgt een eigen uitslag.</p>
+    <div class="knoppen">
+      <button type="button" class="knop licht" id="k-papier">Druk de lege vragenlijst af</button>
+    </div>
+    <form id="f-vragen" novalidate></form>
+    <p class="voortgang" id="voortgang" role="status" aria-live="polite"></p>
+  </section>
+
+  <section id="uitslag-deel" class="smal" aria-labelledby="h-uitslag">
+    <h2 id="h-uitslag">Jullie overzicht</h2>
+    <p class="intro">Bovenaan staat wat het eerst aandacht vraagt. Afhankelijk zijn is geen fout: het gaat erom of je weg kunt als het moet.</p>
+    <div class="knoppen">
+      <button type="button" class="knop" id="k-print">Druk het overzicht af of bewaar als pdf</button>
+      <button type="button" class="knop licht" id="k-link">Maak een link met deze antwoorden</button>
+      <button type="button" class="knop licht" id="k-tekst">Kopieer als tekst</button>
+    </div>
+    <p class="klein">Een ingevuld overzicht toont ook waar je kwetsbaar bent. Deel het binnen je organisatie, niet op een publieke plek.</p>
+    <div class="uitvoer" id="uitvoer" hidden></div>
+    <p class="alleen-lezer" role="status" aria-live="polite" id="kopie-live"></p>
+    <article class="uitslag" id="uitslag" aria-label="Het overzicht"></article>
+  </section>
+
+  <section id="raad" class="smal" aria-labelledby="h-raad">
+    <h2 id="h-raad">Voor raadsleden: acht vragen aan het bestuur</h2>
+    <p class="intro">Zit je in de gemeenteraad, dan kun je de scan zelf niet invullen. Deze vragen wel stellen. Achter elke vraag staat waar je op let.</p>
+    <ol class="raadlijst" id="raadlijst"></ol>
+    <p class="klein">Details over beveiliging horen niet in een openbare zitting. Vraag of er een plan is en wanneer het getest werd, niet hoe het precies werkt.</p>
+    <div class="knoppen"><button type="button" class="knop licht" id="k-raad">Druk de acht vragen af</button></div>
+  </section>
+
+  <section id="uitleg" class="smal" aria-labelledby="h-uitleg">
+    <h2 id="h-uitleg">Hoe we rekenen</h2>
+    <p class="intro">De uitweg is de som van drie antwoorden: gegevens, noodplan en beheer. Naast hoe erg het is als de dienst wegvalt, geeft dat de volgorde. Waar het bedrijf gevestigd is, telt niet mee.</p>
+    <table class="fasetabel" id="standtabel"></table>
+    <table class="fasetabel" id="volgordetabel"></table>
+  </section>
+
+  <section id="bronnen" class="smal" aria-labelledby="h-bronnen">
+    <h2 id="h-bronnen">Feiten en bronnen</h2>
+    <div id="bron-inhoud"></div>
+  </section>
+
+  <section id="transparantie-blok" class="smal" aria-labelledby="h-trans">
+    <div class="transparantie">
+      <h2 id="h-trans">Wie maakte dit, en hoe</h2>
+      <div id="trans-inhoud"></div>
+    </div>
+  </section>

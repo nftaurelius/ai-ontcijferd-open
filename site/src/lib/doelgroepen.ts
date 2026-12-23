@@ -17,12 +17,14 @@ export const DOELGROEPEN = [
 
 export type Doelgroep = (typeof DOELGROEPEN)[number];
 
-export function onderwerpenVoor(label: string): { editie: Editie; onderwerp: Onderwerp }[] {
-  const uit: { editie: Editie; onderwerp: Onderwerp }[] = [];
-  for (const editie of alleEdities()) {
-    for (const onderwerp of editie.onderwerpen) {
-      if (onderwerp.labels.some((l) => l.toLowerCase() === label.toLowerCase())) uit.push({ editie, onderwerp });
-    }
-  }
-  return uit;
-}
+export const zelfdeLabel = (a: string, b: string) => a.toLowerCase() === b.toLowerCase();
+/** De slugs bij een lijst labels uit de inhoud. Een onbekend label stopt de bouw. */
+export const slugsVan = (labels: string[] = [], waar: string): string[] =>
+  labels.map((l) => {
+    const d = DOELGROEPEN.find((g) => zelfdeLabel(g.label, l));
+    if (!d) throw new Error(`${waar}: onbekende doelgroep "${l}"`);
+    return d.slug;
+  });
+
+export const onderwerpenVoor = (label: string): { editie: Editie; onderwerp: Onderwerp }[] =>
+  alleEdities().flatMap((editie) => editie.onderwerpen.filter((o) => o.labels.some((l) => zelfdeLabel(l, label))).map((onderwerp) => ({ editie, onderwerp })));

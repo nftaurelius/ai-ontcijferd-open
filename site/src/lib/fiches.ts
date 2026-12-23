@@ -1,57 +1,27 @@
-import fs from "node:fs";
-import path from "node:path";
-import matter from "gray-matter";
-import { marked } from "marked";
+import { eenmaal, iso, leesMap, md, tekst, type Bron } from "./inhoud";
 
-export type Bron = { naam: string; url: string };
 // Bijsluitervelden (huisstijl 1.0) zijn optioneel: oudere fiches hebben alleen voor en bijgewerkt.
 export type Fiche = {
-  slug: string;
-  titel: string;
-  samenvatting: string;
-  voor: string[];
-  bijgewerkt: string;
-  niveau: string;
-  duur: string;
-  versie: string;
-  nagekeken: string;
-  getest: string;
-  bronnen: Bron[];
-  html: string;
+  slug: string; titel: string; samenvatting: string; voor: string[]; bijgewerkt: string; niveau: string; duur: string;
+  versie: string; nagekeken: string; getest: string; bronnen: Bron[]; html: string;
 };
 
-const datum = (d: unknown) => (d instanceof Date ? d.toISOString().slice(0, 10) : String(d ?? ""));
-
-let cache: Fiche[] | null = null;
-
-export function alleFiches(): Fiche[] {
-  if (cache) return cache;
-  const map = path.resolve(process.cwd(), "../content/fiches");
-  if (!fs.existsSync(map)) return (cache = []);
-  cache = fs
-    .readdirSync(map)
-    .filter((f) => f.endsWith(".md"))
-    .map((f) => {
-      const { data, content } = matter(fs.readFileSync(path.join(map, f), "utf-8"));
-      const bijgewerkt = datum(data.bijgewerkt);
-      return {
-        slug: f.replace(/\.md$/, ""),
-        titel: String(data.titel ?? f),
-        samenvatting: String(data.samenvatting ?? ""),
-        voor: Array.isArray(data.voor) ? data.voor : [],
-        bijgewerkt,
-        niveau: String(data.niveau ?? ""),
-        duur: String(data.duur ?? ""),
-        versie: String(data.versie ?? ""),
-        nagekeken: data.nagekeken ? datum(data.nagekeken) : "",
-        getest: String(data.getest ?? ""),
-        bronnen: Array.isArray(data.bronnen)
-          ? data.bronnen.filter((b: any) => b?.naam && b?.url).map((b: any) => ({ naam: String(b.naam), url: String(b.url) }))
-          : [],
-        // checkboxes uit markdown worden gewone, aanvinkbare vakjes
-        html: (marked.parse(content, { async: false, gfm: true }) as string).replace(/disabled=""\s*/g, ""),
-      };
-    })
-    .sort((a, b) => a.titel.localeCompare(b.titel, "nl"));
-  return cache;
-}
+export const alleFiches = eenmaal((): Fiche[] =>
+  leesMap("fiches")
+    .map(({ slug, data, content }) => ({
+      slug,
+      titel: tekst(data.titel, slug),
+      samenvatting: tekst(data.samenvatting),
+      voor: data.voor ?? [],
+      bijgewerkt: iso(data.bijgewerkt),
+      niveau: tekst(data.niveau),
+      duur: tekst(data.duur),
+      versie: tekst(data.versie),
+      nagekeken: iso(data.nagekeken),
+      getest: tekst(data.getest),
+      bronnen: data.bronnen ?? [],
+      // checkboxes uit markdown worden gewone, aanvinkbare vakjes, met hun tekst als label
+      html: md(content).replace(/<input disabled="" type="checkbox">([\s\S]*?)(?=<\/li>|<ul|<ol)/g, '<label><input type="checkbox">$1</label>'),
+    }))
+    .sort((a, b) => a.titel.localeCompare(b.titel, "nl")),
+);

@@ -3,15 +3,11 @@
 // Volgt de huisstijl (versie 1.0): geel alleen voor het blokje "AI" en de ene knop.
 import { groepen, type Pakket } from "./materiaal";
 import { datumLeesbaar } from "./edities";
+import { K } from "./mail";
 import { SITE_URL } from "./seo";
 
-const K = { buiten: "#e8eae4", papier: "#ffffff", vlak: "#f2f3ef", inkt: "#20262b", grijs: "#5c6368", lijn: "#cfd3cc", geel: "#ffd400" };
 const TEKST = "Georgia,'Times New Roman',serif";
 const UI = "Arial,Helvetica,sans-serif";
-
-export function materiaalOnderwerp(p: Pakket): string {
-  return `Nieuw en gratis: ${p.titel}`;
-}
 
 export function materiaalMail(p: Pakket): string {
   const url = `${SITE_URL}/materiaal/${p.slug}`;
@@ -22,7 +18,7 @@ export function materiaalMail(p: Pakket): string {
     .join("");
   return `<!doctype html>
 <html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<meta name="onderwerp" content="${materiaalOnderwerp(p).replace(/"/g, "&quot;")}"><title>${p.titel}</title></head>
+<meta name="onderwerp" content="${`Nieuw en gratis: ${p.titel}`.replace(/"/g, "&quot;")}"><title>${p.titel}</title></head>
 <body style="margin:0;padding:0;background:${K.buiten};">
 <div style="display:none;max-height:0;overflow:hidden;">${p.samenvatting}</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:${K.buiten};"><tr><td align="center" style="padding:20px 8px;">

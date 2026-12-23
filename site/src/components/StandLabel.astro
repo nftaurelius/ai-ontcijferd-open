@@ -1,0 +1,6 @@
+---
+// Label bij een stand per thema; het eerste label van de lijst krijgt de volle kleur.
+import type { Label } from "../lib/stand";
+const { labels, id } = Astro.props as { labels: Label[]; id: string };
+---
+<span class:list={["bm-label", { "bm-label-aan": id === labels[0].id }]}>{labels.find((l) => l.id === id)?.naam}</span>

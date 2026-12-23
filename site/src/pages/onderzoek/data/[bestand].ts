@@ -1,18 +1,17 @@
 // Open data van de metingen (bouwplan B45, regel 2 van de onderzoekslat: alles open, CC BY 4.0).
 // YAML en JSON zijn letterlijke kopieën van de bronbestanden; CSV wordt eruit afgeleid.
 import type { APIRoute } from "astro";
-import fs from "node:fs";
-import path from "node:path";
 import { barometer } from "../../../lib/barometer";
 import { register, uitspraken, STATUS_LABEL, UITSPRAAK_LABEL } from "../../../lib/voorspellingen";
 import { vlaanderen } from "../../../lib/vlaanderen";
+import { leesTekst, pad, type Bron } from "../../../lib/inhoud";
 import { csv } from "../../../lib/onderzoek";
 
-const lees = (p: string) => fs.readFileSync(path.resolve(process.cwd(), "..", p), "utf8");
-const bronnen = (b: { naam: string; url: string }[]) => b.map((x) => `${x.naam} <${x.url}>`).join(" | ");
+const kopie = (type: string, ...delen: string[]) => ({ type, maak: () => leesTekst(pad(...delen)) });
+const bronnen = (b: Bron[]) => b.map((x) => `${x.naam} <${x.url}>`).join(" | ");
 
 const BESTANDEN: Record<string, { type: string; maak: () => string }> = {
-  "barometer.yaml": { type: "text/yaml", maak: () => lees("content/barometer/barometer.yaml") },
+  "barometer.yaml": kopie("text/yaml", "barometer", "barometer.yaml"),
   "barometer-meter1.csv": {
     type: "text/csv",
     maak: () => csv(
@@ -27,8 +26,8 @@ const BESTANDEN: Record<string, { type: string; maak: () => string }> = {
       barometer().standen.flatMap((s) => s.signalen.map((x) => [s.datum, s.meter2, x.id, x.vraag, x.speelt ? "ja" : "nee", bronnen(x.bronnen)])),
     ),
   },
-  "voorspellingen-2027.yaml": { type: "text/yaml", maak: () => lees("content/voorspellingen/2027.yaml") },
-  "voorspellingen-2027.slot.json": { type: "application/json", maak: () => lees("content/voorspellingen/2027.slot.json") },
+  "voorspellingen-2027.yaml": kopie("text/yaml", "voorspellingen", "2027.yaml"),
+  "voorspellingen-2027.slot.json": kopie("application/json", "voorspellingen", "2027.slot.json"),
   "voorspellingen-2027.csv": {
     type: "text/csv",
     maak: () => {
@@ -40,7 +39,7 @@ const BESTANDEN: Record<string, { type: string; maak: () => string }> = {
       );
     },
   },
-  "ai-in-vlaanderen.yaml": { type: "text/yaml", maak: () => lees("content/vlaanderen/cijfers.yaml") },
+  "ai-in-vlaanderen.yaml": kopie("text/yaml", "vlaanderen", "cijfers.yaml"),
   "ai-in-vlaanderen.csv": {
     type: "text/csv",
     maak: () => csv(
@@ -48,7 +47,7 @@ const BESTANDEN: Record<string, { type: string; maak: () => string }> = {
       vlaanderen().domeinen.flatMap((d) => d.cijfers.map((c) => [d.naam, c.cijfer, c.wat, c.jaar, c.gebied, c.bron, c.url, c.grens, c.gelezen])),
     ),
   },
-  "modeltest-slot-1.json": { type: "application/json", maak: () => lees("content/modeltest/slot-1.json") },
+  "modeltest-slot-1.json": kopie("application/json", "modeltest", "slot-1.json"),
   "uitspraken.csv": {
     type: "text/csv",
     maak: () => csv(
@@ -58,12 +57,7 @@ const BESTANDEN: Record<string, { type: string; maak: () => string }> = {
   },
 };
 
-// Het slot bestaat pas na de eerste vastlegging.
-const beschikbaar = () => Object.keys(BESTANDEN).filter((b) => b !== "voorspellingen-2027.slot.json" || fs.existsSync(path.resolve(process.cwd(), "../content/voorspellingen/2027.slot.json")));
-
-export function getStaticPaths() {
-  return beschikbaar().map((bestand) => ({ params: { bestand } }));
-}
+export const getStaticPaths = () => Object.keys(BESTANDEN).map((bestand) => ({ params: { bestand } }));
 
 export const GET: APIRoute = ({ params }) => {
   const b = BESTANDEN[params.bestand as string];

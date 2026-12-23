@@ -30,7 +30,17 @@ BRONREGELS
 HYPE-METER (vijf standen)
 Sterk overroepen · Overroepen · Terecht · Onderschat · Sterk onderschat.
 Gebruik exact één van deze vijf woorden, zonder toevoegingen tussen haakjes. Twijfel hoort in de uitleg.
-De stand vergelijkt de aandacht die iets krijgt met de verwachte impact voor Vlaanderen. Elke stand krijgt één zin uitleg.
+De stand oordeelt over de grootste claim rond het onderwerp, niet over de vraag of het nieuws klopt of of het bericht voorzichtig is geschreven.
+1. Zoek de grootste claim in het bronmateriaal: wat belooft of vreest de maker, de kop of de sector?
+2. Vergelijk die claim met het bewijs en met de verwachte impact voor Vlaanderen.
+- Sterk overroepen: de claim is weerlegd, of er is geen enkel bewijs voor.
+- Overroepen: de claim gaat verder dan het bewijs. Dat geldt ook als alleen de maker ze staaft, of als een resultaat uit een test, een ander land of een kleine groep als algemeen wordt voorgesteld.
+- Terecht: de claim is onafhankelijk bevestigd, én de aandacht past bij wat ze voor Vlaanderen betekent. Zeg waarom ze past.
+- Onderschat: het bewijs is er, maar het gevolg voor Vlaanderen krijgt weinig aandacht.
+- Sterk onderschat: idem, en wie het mist, loopt schade op of mist een plicht.
+"Terecht" is geen middenstand. Kies ze niet omdat iets een kleine update is, omdat de bron zelf voorzichtig is, omdat het onderwerp nuttig is of omdat je twijfelt.
+Er is geen quotum: verdeel de standen niet om af te wisselen.
+De uitleg is één zin die de claim noemt en zegt waarom ze wel of niet standhoudt.
 
 SCHRIJF VOOR DE LEZER, NIET OVER DE WERKWIJZE
 - De lezer weet niets van onze pijplijn. Schrijf dus nooit "het aangeleverde materiaal", "het fragment", "de brontekst is afgekapt", "lag niet voor", "K3" of iets dergelijks.

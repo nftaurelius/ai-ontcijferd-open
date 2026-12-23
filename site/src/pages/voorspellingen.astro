@@ -2,9 +2,10 @@
 // Voorspellingsregister (bouwplan B44). Gegevens: content/voorspellingen/<jaar>.yaml (+ .slot.json) en
 // content/uitspraken.yaml; lib: src/lib/voorspellingen.ts; vastleggen: pipeline/voorspellingen.py.
 import Basis from "../layouts/Basis.astro";
+import Bronnen from "../components/Bronnen.astro";
 import WerkteDit from "../components/WerkteDit.astro";
 import { datumLeesbaar } from "../lib/edities";
-import { SITE_URL, uitgever } from "../lib/seo";
+import { paginaSchema } from "../lib/seo";
 import {
   register, zichtbaar, uitkomsten, brier, kalibratie, toonScore, uitspraken, zelftest,
   STATUS_LABEL, UITSPRAAK_LABEL, MIN_BEOORDEELD, KANS_MIN, KANS_MAX,
@@ -27,17 +28,10 @@ const us = uitspraken();
 const essay = "https://duncanpanis.be/geschriften/butlerian-jihad/";
 const komma = (x: number, d = 3) => x.toFixed(d).replace(".", ",");
 const naamVan = (id: string) => r.deelnemers.find((d) => d.id === id)!.naam;
-const url = `${SITE_URL}/voorspellingen`;
-const schema = {
-  "@context": "https://schema.org",
-  "@type": "WebPage",
-  "@id": url,
-  url,
+const schema = paginaSchema("WebPage", "/voorspellingen", {
   name: "Voorspellingen: wat verwachten we van AI in 2027, en hadden we gelijk?",
   description: "Een openbaar register van voorspellingen over AI, met kansen, vooraf vastgelegde criteria en een eerlijke afrekening.",
-  inLanguage: "nl-BE",
-  publisher: { "@id": uitgever["@id"], "@type": "NewsMediaOrganization", name: uitgever.name },
-};
+});
 // Kalibratiegrafiek: 0-100 op beide assen, 200 px.
 const G = 200;
 const X0 = 30, Y0 = 18;
@@ -131,7 +125,7 @@ const xy = (kans: number, waar: number) => [X0 + kans * G, Y0 + G - waar * G];
                   <p><strong>Criterium.</strong> {v.criterium}</p>
                   <p><strong>Wat beslist.</strong> {v.bron}</p>
                   {v.stand && <p><strong>Stand bij vastlegging.</strong> {v.stand}</p>}
-                  <p class="meta">{v.stand_bronnen.map((b, i) => <>{i > 0 && " · "}<a href={b.url}>{b.naam}</a></>)}</p>
+                  <p class="meta"><Bronnen bronnen={v.stand_bronnen} /></p>
                 </details>
               </article>
             ))}

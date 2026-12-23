@@ -2,7 +2,19 @@
 titel: "10 vragen aan je AI-leverancier"
 samenvatting: "Stel deze vragen voor je een AI-toepassing koopt of inzet, of je nu een gemeente, school of kmo bent."
 voor: ["Lokale overheden", "Zelfstandigen", "Onderwijs", "Bibliotheken"]
-bijgewerkt: 2026-10-27
+niveau: "N1 · Starter"
+duur: "5 minuten lezen"
+versie: "1.1"
+bijgewerkt: 2026-12-23
+nagekeken: 2026-12-23
+getest: "Nagekeken door de redactie bij de bronnen; nog geen feedback van gebruikers"
+bronnen:
+  - naam: "Verordening (EU) 2024/1689 (AI Act), EUR-Lex"
+    url: "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024R1689"
+  - naam: "Annex III: AI met een hoog risico, artificialintelligenceact.eu"
+    url: "https://artificialintelligenceact.eu/annex/3/"
+  - naam: "Vlaamse Toezichtcommissie: Verwerkersovereenkomst"
+    url: "https://www.vlaanderen.be/vlaamse-toezichtcommissie/verplichtingen-bij-het-verwerken-van-persoonsgegevens/verwerkersovereenkomst"
 ---
 
 Een leverancier vertelt je graag wat zijn AI kan. Deze tien vragen helpen je te achterhalen wat ze écht doet, wat ze met je gegevens doet en wat er gebeurt als het misloopt. Krijg je op een vraag geen helder antwoord, dan is dat ook een antwoord.
@@ -21,11 +33,11 @@ Een leverancier vertelt je graag wat zijn AI kan. Deze tien vragen helpen je te 
 ## Wat gebeurt er met onze gegevens?
 
 6. **Waar worden onze gegevens verwerkt en bewaard, en hoe lang?** Binnen de Europese Unie of daarbuiten? Gebruikt de leverancier je gegevens om zijn modellen verder te trainen? Vraag het zwart op wit.
-7. **Wat staat er in de verwerkersovereenkomst?** Verwerkt het systeem persoonsgegevens, dan heb je volgens de GDPR afspraken nodig. Laat je DPO (functionaris voor gegevensbescherming) meekijken.
+7. **Wat staat er in de verwerkersovereenkomst?** Verwerkt het systeem persoonsgegevens, dan ben je volgens de AVG (GDPR) verplicht om zo'n overeenkomst te sluiten. Laat je DPO (functionaris voor gegevensbescherming) meekijken.
 
 ## Regels en verantwoordelijkheid
 
-8. **Valt dit systeem onder de AI Act, en in welke risicocategorie?** Systemen die bijvoorbeeld beslissen over toegang tot onderwijs, werk of openbare dienstverlening gelden als hoog risico, met extra plichten voor jou als gebruiker. Lees het [AI Act-kompas](/ai-act).
+8. **Valt dit systeem onder de AI Act, en in welke risicocategorie?** Systemen die bijvoorbeeld beslissen over toegang tot onderwijs, werk of openbare dienstverlening gelden als hoog risico, met extra plichten voor jou als gebruiker vanaf 2 december 2027. Lees het [AI Act-kompas](/ai-act).
 9. **Wie is aansprakelijk als het systeem een fout maakt?** En hoe kan iemand die door een beslissing geraakt wordt, uitleg krijgen of bezwaar maken?
 
 ## Na de aankoop

@@ -103,7 +103,7 @@ def pakket(e: dict) -> str:
     eerste = zinnen(e["kern"])[0] if e["kern"] else ""
     if eerste[:2] not in ("AI",) and not eerste[:2].isupper():
         eerste = eerste[:1].lower() + eerste[1:]
-    bericht = f"Stand van AI, week {nr}: {eerste} Vijf minuten lezen, gratis: {e['url']}"
+    bericht = f"Stand van AI, week {nr}: {eerste} Lees het gratis: {e['url']}"
 
     luister = [f"Dit is de Stand van AI van week {nr}, van AI Ontcijferd. Wat er gebeurde in AI, en wat het betekent voor Vlaanderen.",
                tot_woorden(e["kern"], 90)]

@@ -5,11 +5,10 @@ import NeemDitOver from "../components/NeemDitOver.astro";
 import { alleEdities, datumLeesbaar } from "../lib/edities";
 import { alleDossiers } from "../lib/plus";
 import { NAAMSVERMELDING, overneemDossier, overneemEditie } from "../lib/overnemen";
-import { LICENTIE_URL, SITE_URL, uitgever } from "../lib/seo";
+import { LICENTIE_URL, paginaSchema } from "../lib/seo";
 
 const editie = alleEdities()[0];
 const dossier = alleDossiers()[0];
-const url = `${SITE_URL}/overnemen`;
 
 const wat = [
   { href: "/edities", tekst: "De weekeditie en de dagbrief", uitleg: "een onderwerp, een alinea of de hele editie." },
@@ -18,19 +17,14 @@ const wat = [
   { href: "/jargon", tekst: "De jargonfilter", uitleg: "elke term apart, bijvoorbeeld als woordenlijst bij een sessie." },
   { href: "/fiches", tekst: "Fiches", uitleg: "om af te drukken en uit te delen." },
   { href: "/materiaal", tekst: "Lespakketten", uitleg: "om zelf een sessie te geven. Lees eerst hoe je ze aanpast." },
+  { href: "/redactie-in-een-doos", tekst: "Onze werkwijze en code", uitleg: "om zelf een nieuwsbrief te maken met AI-agents en een mens die beslist." },
   { href: "/plakcheck#insluiten", tekst: "Tools zoals de Plakcheck", uitleg: "insluiten op je eigen site of intranet, met één stukje code." },
 ];
 
-const schema = {
-  "@context": "https://schema.org",
-  "@type": "WebPage",
-  "@id": url,
-  url,
+const schema = paginaSchema("WebPage", "/overnemen", {
   name: "Neem het over: zo gebruik je wat op AI Ontcijferd staat",
-  inLanguage: "nl-BE",
   license: LICENTIE_URL,
-  publisher: { "@id": uitgever["@id"], "@type": "NewsMediaOrganization", name: uitgever.name },
-};
+});
 ---
 
 <Basis

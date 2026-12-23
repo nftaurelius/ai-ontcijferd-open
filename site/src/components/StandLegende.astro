@@ -1,0 +1,8 @@
+---
+// Uitleg van de labels bij een stand per thema, voor in de kantlijn.
+import StandLabel from "./StandLabel.astro";
+import type { Label } from "../lib/stand";
+const { kop, labels } = Astro.props as { kop: string; labels: Label[] };
+---
+<p class="kantlijn-kop">{kop}</p>
+<ul class="pf-legende">{labels.map((l) => <li><StandLabel labels={labels} id={l.id} /> {l.uitleg}</li>)}</ul>

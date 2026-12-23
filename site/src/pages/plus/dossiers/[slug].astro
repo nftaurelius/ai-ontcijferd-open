@@ -8,29 +8,18 @@ import HypeMeter from "../../../components/HypeMeter.astro";
 import Inschrijven from "../../../components/Inschrijven.astro";
 import { alleDossiers, type Dossier } from "../../../lib/plus";
 import { datumLeesbaar } from "../../../lib/edities";
-import { LICENTIE_URL, SITE_URL, auteur, uitgever } from "../../../lib/seo";
+import { laatstGewijzigd } from "../../../lib/citeren";
+import { artikelSchema } from "../../../lib/seo";
 
 export function getStaticPaths() {
   return alleDossiers().map((d) => ({ params: { slug: d.slug }, props: { d } }));
 }
 
 const { d } = Astro.props as { d: Dossier };
-const url = `${SITE_URL}/plus/dossiers/${d.slug}`;
-const schema = {
-  "@context": "https://schema.org",
-  "@type": "AnalysisNewsArticle",
-  "@id": url,
-  mainEntityOfPage: url,
-  headline: d.titel,
-  description: d.samenvatting,
-  datePublished: d.datum,
-  inLanguage: "nl-BE",
-  image: [`${SITE_URL}/og.png`],
-  author: { "@id": auteur["@id"], "@type": "Person", name: auteur.name, url: auteur.url },
-  publisher: { "@id": uitgever["@id"], "@type": "NewsMediaOrganization", name: uitgever.name, logo: uitgever.logo },
-  license: LICENTIE_URL,
-  isAccessibleForFree: true,
-};
+const pad = `/plus/dossiers/${d.slug}`;
+const schema = artikelSchema("AnalysisNewsArticle", {
+  pad, titel: d.titel, beschrijving: d.samenvatting, datum: d.datum, gewijzigd: laatstGewijzigd(d.datum, pad),
+});
 ---
 
 <Basis titel={d.titel} beschrijving={d.samenvatting.slice(0, 160)} type="article" schema={schema} gepubliceerd={d.datum} bron={`content/plus/dossiers/${d.slug}.md`}>
@@ -44,7 +33,7 @@ const schema = {
         {d.hype && <HypeMeter hype={d.hype} />}
       </div>
       <div>
-        <h1 style="font-size:2.2rem;margin:0 0 1.25rem">{d.titel}</h1>
+        <h1 style="margin:0 0 1.25rem">{d.titel}</h1>
         <div class="lead proza" set:html={d.kort} />
         <Inhoud titel="In dit dossier" items={[...d.secties.map((x) => ({ href: `#${x.slug}`, tekst: x.titel })), { href: "#inschatting", tekst: "Mijn inschatting" }]} />
       </div>
@@ -67,7 +56,7 @@ const schema = {
     </section>
 
     <NeemDitOver blok={overneemDossier(d)} id={`overneem-${d.slug}`} />
-    <Citeer titel={d.titel} soort="Dossier, AI Ontcijferd Plus" datum={d.datum} pad={`/plus/dossiers/${d.slug}`} sleutels={[`plus/dossiers/${d.slug}`]} />
+    <Citeer titel={d.titel} soort="Dossier, AI Ontcijferd Plus" datum={d.datum} pad={pad} />
 
     <section class="rij sectie klein">
       <div class="kantlijn"><p>Transparantie</p></div>

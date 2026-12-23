@@ -1,6 +1,7 @@
 ---
 // Claimcheck (bouwplan B19). Gegevens: content/claims/claims.yaml en de "mythes" uit de standen; lib: src/lib/claims.ts.
 import Basis from "../layouts/Basis.astro";
+import Bronnen from "../components/Bronnen.astro";
 import WerkteDit from "../components/WerkteDit.astro";
 import { claims, OORDELEN } from "../lib/claims";
 import { datumLeesbaar } from "../lib/edities";
@@ -34,7 +35,7 @@ const laatst = alle.map((c) => c.nagekeken).sort().at(-1) ?? "";
             <h3>"{c.bewering}"</h3>
             <p>{c.uitleg}</p>
             <p class="meta">
-              Bronnen: {c.bronnen.map((b, i) => <>{i > 0 && " · "}<a href={b.url} rel="noopener">{b.naam}</a></>)}
+              Bronnen: <Bronnen bronnen={c.bronnen} />
               <br />Nagekeken op {datumLeesbaar(c.nagekeken)}{c.verder && <> · <a href={c.verder.href}>{c.verder.tekst}</a></>}
             </p>
           </article>

@@ -10,7 +10,8 @@ on:
   push:
     branches: [main]
     paths:
-      - "site/public/afsprakenkaart/app/index.html"
+      - "site/src/tools/afsprakenkaart/**"
+      - "site/src/tools/deel/**"
       - "site/src/lib/afsprakenvoorbeelden.ts"
       - "site/scripts/voorbeeldkaarten.py"
       - ".github/workflows/voorbeeldkaarten.yml"
@@ -60,10 +61,4 @@ jobs:
           done
       - name: Terugzetten
         run: |
-          git config user.name "nftaurelius"
-          git config user.email "129065880+nftaurelius@users.noreply.github.com"
-          git add public/afsprakenkaart/voorbeelden
-          git diff --cached --quiet && exit 0
-          git commit -m "Voorbeeldkaarten Afsprakenkaart bijgewerkt ($(date +%F))"
-          git pull --rebase --autostash origin main
-          git push
+          sh ../.github/bewaar.sh --vercel "Voorbeeldkaarten Afsprakenkaart bijgewerkt ($(date +%F))" public/afsprakenkaart/voorbeelden

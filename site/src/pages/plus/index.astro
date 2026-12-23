@@ -42,6 +42,12 @@ const dossiers = alleDossiers();
           ))}
         </ul>
       )}
+      {dagen.length > 30 && (
+        <details>
+          <summary>Oudere dagbrieven ({dagen.length - 30})</summary>
+          <ul class="klein-lijst">{dagen.slice(30).map((d) => <li><a href={`/plus/dag/${d.datum}`}>{dagNaam(d.datum)}</a></li>)}</ul>
+        </details>
+      )}
     </div>
   </section>
 

@@ -15,7 +15,7 @@ import feedparser
 import requests
 from bs4 import BeautifulSoup
 
-from pipeline.common import DATA, bronnen, config, lees_json, log, nu, schrijf_json
+from pipeline.common import DATA, bronnen, config, lees_json, log, nu, op_domein, schrijf_json
 
 UA = "AI-Ontcijferd-verkenner/1.0 (+https://aiontcijferd.be/zo-werken-we)"
 HEADERS = {
@@ -125,7 +125,7 @@ def lees_youtube(inhoud: bytes, bron: dict) -> list[dict]:
         links = []
         for url in LINK_RE.findall(beschrijving):
             url = schone_url(url.rstrip(".,;"))
-            if not any(d in urlsplit(url).netloc for d in RUIS_DOMEINEN) and url not in links:
+            if not op_domein(url, RUIS_DOMEINEN) and url not in links:
                 links.append(url)
         items.append({
             "url": schone_url(e.link),

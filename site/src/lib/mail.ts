@@ -6,7 +6,7 @@ import { HYPE_STANDEN, datumLeesbaar, weekNummer, type Editie } from "./edities"
 import { SITE_URL } from "./seo";
 import { meter1InWoorden, standWijzigingRond, barometer, METER2_LABEL } from "./barometer";
 
-const K = {
+export const K = {
   buiten: "#e8eae4",
   papier: "#ffffff",
   vlak: "#f2f3ef",
@@ -58,8 +58,7 @@ function blok(inhoud: string, opties: { boven?: number; onder?: number } = {}): 
   return `<tr><td style="padding:${opties.boven ?? 0}px 32px ${opties.onder ?? 0}px 32px;" class="rand">${inhoud}</td></tr>`;
 }
 
-function kader(kop: string, inhoud: string, rand: "links" | "boven" = "links"): string {
-  void rand;
+function kader(kop: string, inhoud: string): string {
   return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:${K.vlak};"><tr><td style="padding:14px 18px 2px 18px;">
 <p style="margin:0 0 8px 0;font-family:${UI};font-size:14px;font-weight:bold;color:${K.inkt};">${kop}</p>
 ${inhoud}</td></tr></table>`;
@@ -71,12 +70,12 @@ function knop(href: string, tekst: string): string {
 </tr></table>`;
 }
 
-export function onderwerpregel(e: Editie): string {
+function onderwerpregel(e: Editie): string {
   return `${weekNummer(e.week).replace(/^week/, "Stand van AI, week").replace(/, \d{4}$/, "")}: ${e.onderwerpen.map((o) => o.titel.split(/[,:]/)[0]).join(" · ")}`;
 }
 
 /** AI-barometer (B30): beide meters in de eerste nieuwsbrief van de maand, en altijd een melding als een stand veranderde. */
-export function barometerInMail(e: Editie): string {
+function barometerInMail(e: Editie): string {
   if (!barometer().standen.length) return "";
   const dag = Number(e.datum.slice(8, 10));
   const wijziging = standWijzigingRond(e.datum);
@@ -98,8 +97,7 @@ export function barometerInMail(e: Editie): string {
 export function nieuwsbriefMail(e: Editie): string {
   const url = `${SITE_URL}/edities/${e.week}`;
   const voorvertoning = e.kernTekst.split(/(?<=[.!?])\s/)[0];
-  const eersteZin = voorvertoning;
-  const rest = e.kernTekst.slice(eersteZin.length).trim();
+  const rest = e.kernTekst.slice(voorvertoning.length).trim();
   const n = e.onderwerpen.length;
 
   const inhoud = e.onderwerpen
@@ -133,7 +131,7 @@ ${labels}${hype}${inline(zonderLinks(eerstePara(o.html)))}`,
     .join("\n");
 
   const rubriek = (kop: string, html: string) =>
-    html ? blok(kader(kop, inline(zonderLinks(html), 15), "boven"), { boven: 24 }) : "";
+    html ? blok(kader(kop, inline(zonderLinks(html), 15)), { boven: 24 }) : "";
 
   const inschattingEerste = eerstePara(e.inschatting);
 
@@ -164,7 +162,7 @@ ${blok(
 
 ${blok(
   `<p style="margin:18px 0 8px 0;font-family:${UI};font-size:14px;font-weight:bold;color:${K.inkt};">De week in 30 seconden</p>
-<p style="margin:0 0 6px 0;font-family:${TEKST};font-size:18px;line-height:1.6;color:${K.inkt};"><span style="background:${K.markeer};">${eersteZin}</span> ${rest}</p>`,
+<p style="margin:0 0 6px 0;font-family:${TEKST};font-size:18px;line-height:1.6;color:${K.inkt};"><span style="background:${K.markeer};">${voorvertoning}</span> ${rest}</p>`,
 )}
 
 ${blok(

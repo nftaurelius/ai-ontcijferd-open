@@ -1,0 +1,120 @@
+---
+// Landingspagina van een tool. De tool zelf (src/tools/<slug>/) staat in een kader; deellinks (#...) gaan mee naar het kader.
+// Slots: lead, intro, "voor" (boven de tool), standaard (onder de tool), insluiten en gemaakt.
+import Basis from "./Basis.astro";
+import Inschrijven from "../components/Inschrijven.astro";
+import WerkteDit from "../components/WerkteDit.astro";
+import { insluitCode, insluitScript, type Tool } from "../lib/tools";
+import { datumLeesbaar } from "../lib/edities";
+import { LICENTIE_URL, paginaSchema } from "../lib/seo";
+
+type Props = {
+  t: Tool; titel: string; beschrijving: string; bron?: string;
+  /** Kop van de pagina, met zachte afbreekstreepjes waar nodig. */
+  kop: string;
+  /** Hoe de tool heet in "Zet ... op je eigen site". */
+  insluitnaam: string;
+  bijsluiter?: { voor: string; niveau: string; duur: string; getest: string };
+};
+const { t, titel, beschrijving, kop, insluitnaam, bijsluiter: b, bron = `site/src/tools/${Astro.props.t.slug}/tool.js` } = Astro.props;
+const app = `/${t.slug}/app/`;
+const rijen = b && [
+  ["Voor wie", b.voor], ["Niveau", b.niveau], ["Duur", b.duur], ["Versie", t.versie],
+  ["Nagekeken op", datumLeesbaar(t.bijgewerkt)], ["Getest", b.getest], ["Licentie", "CC BY 4.0, AI Ontcijferd"],
+];
+const schema = paginaSchema("WebApplication", `/${t.slug}`, {
+  name: t.naam,
+  description: t.uitleg,
+  applicationCategory: "UtilitiesApplication",
+  operatingSystem: "Elke recente browser",
+  browserRequirements: "JavaScript",
+  softwareVersion: t.versie,
+  dateModified: t.bijgewerkt,
+  isAccessibleForFree: true,
+  offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
+  license: LICENTIE_URL,
+});
+---
+
+<Basis titel={titel} beschrijving={beschrijving} schema={schema} bron={bron}>
+  <section class="rij sectie">
+    <div class="kantlijn">
+      <p class="kantlijn-kop">Gratis tool</p>
+      <p>Versie {t.versie}<br />Bijgewerkt op {datumLeesbaar(t.bijgewerkt)}</p>
+    </div>
+    <div class="proza">
+      <h1 style="margin-top:0" set:html={kop} />
+      <p class="lead"><slot name="lead" /></p>
+      {rijen && <table class="bijsluiter"><tbody>{rijen.map(([k, v]) => <tr><th scope="row">{k}</th><td>{v}</td></tr>)}</tbody></table>}
+      <slot name="intro" />
+    </div>
+  </section>
+
+  <slot name="voor" />
+
+  <section class="tool-kader" aria-label="De tool">
+    <iframe id="tool" src={`${app}?embed=1`} title={t.naam} allow="clipboard-write" height={t.hoogte}></iframe>
+    <script is:inline>
+      // Een deellink (#...) meteen doorgeven aan het kader, voor het laadt.
+      if (location.hash) document.getElementById("tool").src += location.hash;
+    </script>
+    <noscript><p class="meta">Deze tool heeft JavaScript nodig. <a href={app}>Open de tool apart</a>.</p></noscript>
+    <p class="meta tool-apart">Werkt het kader niet goed? <a href={app}>Open de tool op een aparte pagina</a>.</p>
+  </section>
+
+  <slot />
+
+  <section class="rij sectie">
+    <div class="kantlijn"><p class="kantlijn-kop">Jouw ervaring</p></div>
+    <div class="proza"><WerkteDit titel={t.naam} versie={t.versie} pad={`/${t.slug}`} /></div>
+  </section>
+
+  <section class="rij sectie">
+    <div class="kantlijn"><p class="kantlijn-kop">Nieuwsbrief</p></div>
+    <div><Inschrijven variant="kort" /></div>
+  </section>
+
+  <section class="rij sectie" id="insluiten">
+    <div class="kantlijn"><p class="kantlijn-kop">Op je eigen site</p></div>
+    <div class="proza">
+      <h2>Zet <Fragment set:html={insluitnaam} /> op je eigen site</h2>
+      <p><slot name="insluiten">Scholen, besturen, bibliotheken, bedrijven en verenigingen</slot> mogen de tool gratis op hun eigen site of intranet zetten. Ook ingesloten verstuurt hij niets. Kopieer deze code:</p>
+      <div class="codeblok">
+        <pre id="code-kader">{insluitCode(t)}</pre>
+        <button type="button" class="knop knop-klein" data-kopieer="code-kader">Kopieer de code</button>
+      </div>
+      <p>Wil je dat het kader automatisch meegroeit met de inhoud? Zet dan ook dit stukje op dezelfde pagina. De tool geeft alleen zijn hoogte door, niets anders.</p>
+      <div class="codeblok">
+        <pre id="code-script">{insluitScript(t)}</pre>
+        <button type="button" class="knop knop-klein" data-kopieer="code-script">Kopieer het script</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="rij sectie klein">
+    <div class="kantlijn"><p>Hoe dit gemaakt is</p></div>
+    <div class="proza">
+      <slot name="gemaakt" />
+      <p>
+        De tool zelf doet geen enkel netwerkverzoek: een beveiligingsinstelling in de pagina blokkeert elke verbinding naar buiten.
+        Deze pagina eromheen telt bezoeken zoals de rest van aiontcijferd.be. <slot name="voorbehoud" />
+      </p>
+    </div>
+  </section>
+</Basis>
+
+<script>
+  import { koppelKopieerknoppen } from "../scripts/kopieer";
+  const kader = document.getElementById("tool") as HTMLIFrameElement;
+  // Het kader laten meegroeien (en krimpen) met de inhoud van de tool. We vragen de hoogte ook zelf:
+  // de tool kan al klaar zijn voor deze pagina luistert.
+  window.addEventListener("message", (e) => {
+    if (e.source === kader.contentWindow && /^ao-.+-hoogte$/.test(e.data?.type) && typeof e.data.hoogte === "number") kader.height = String(Math.ceil(e.data.hoogte));
+  });
+  kader.contentWindow?.postMessage({ type: "ao-hoogte-vraag" }, "*");
+  // Een nieuwe deellink in de adresbalk ook in het kader openen.
+  window.addEventListener("hashchange", () => {
+    if (location.hash) kader.src = kader.src.split("#")[0] + location.hash;
+  });
+  koppelKopieerknoppen();
+</script>

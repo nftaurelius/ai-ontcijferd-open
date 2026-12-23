@@ -28,7 +28,7 @@ const lees = (f: string) => fs.readFileSync(path.join(e.map, f), "utf8");
     </div>
     <div class="proza taakkaart-tekst">
       <p class="meta" style="margin-top:0"><a href="/lab">{ARCHIEF_NAAM}</a>{!e.vastgelegd && " · concept, nog niet vastgelegd"}</p>
-      <h1 class="taaktitel" style="margin-top:0">{e.titel}</h1>
+      <h1 style="margin-top:0">{e.titel}</h1>
       <p class="lead">{e.kort}</p>
       {proef && <p>Dit is een <a href={`/lab/proef/${proef.id}`}>ijkproef</a>: elk nieuw topmodel krijgt letterlijk dezelfde opdracht.</p>}
 

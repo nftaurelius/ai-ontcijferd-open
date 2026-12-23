@@ -1,21 +1,16 @@
 ---
 import Basis from "../layouts/Basis.astro";
+import FilterRij from "../components/FilterRij.astro";
 import ToepassingKaart from "../components/ToepassingKaart.astro";
 import { DOELGROEPEN } from "../lib/doelgroepen";
 import { alleToepassingen } from "../lib/toepassingen";
-import { SITE_URL, uitgever, LICENTIE_URL } from "../lib/seo";
+import { LICENTIE_URL, SITE_URL, paginaSchema } from "../lib/seo";
 
 const items = alleToepassingen();
 const url = `${SITE_URL}/wat-kan-ai`;
-const schema = {
-  "@context": "https://schema.org",
-  "@type": "CollectionPage",
-  "@id": url,
-  url,
+const schema = paginaSchema("CollectionPage", url, {
   name: "Wat kan AI al? Demo's en praktijkvoorbeelden",
   description: "Wat de nieuwste AI echt kan en wat organisaties ermee doen, met bron en kanttekening, voor onderwijs, werk, gemeenten, zelfstandigen, bibliotheken en burgers in Vlaanderen.",
-  inLanguage: "nl-BE",
-  publisher: { "@id": uitgever["@id"], "@type": "NewsMediaOrganization", name: uitgever.name },
   license: LICENTIE_URL,
   mainEntity: {
     "@type": "ItemList",
@@ -26,7 +21,7 @@ const schema = {
       name: t.titel,
     })),
   },
-};
+});
 ---
 
 <Basis titel="Wat kan AI al? Demo's en praktijkvoorbeelden" beschrijving="Wat de nieuwste AI echt kan en wat scholen, gemeenten, bibliotheken en bedrijven ermee doen. Elk voorbeeld met bron en kanttekening, zonder hype." schema={schema}>
@@ -49,16 +44,9 @@ const schema = {
   <section class="rij sectie filter-sectie">
     <div class="kantlijn"><p>Toon voorbeelden voor</p></div>
     <div>
-      <div class="filter" role="group" aria-label="Filter op doelgroep">
-        <button type="button" data-filter="" aria-pressed="true">Iedereen</button>
-        {DOELGROEPEN.map((d) => <button type="button" data-filter={d.slug} aria-pressed="false">{d.label}</button>)}
-      </div>
-      <div class="filter" role="group" aria-label="Filter op soort">
-        <button type="button" data-soort="" aria-pressed="true">Alles</button>
-        <button type="button" data-soort="demo" aria-pressed="false">Demo's</button>
-        <button type="button" data-soort="praktijk" aria-pressed="false">In de praktijk</button>
-        <button type="button" data-dichtbij aria-pressed="false">Alleen Vlaanderen en België</button>
-      </div>
+      <FilterRij label="Filter op doelgroep" veld="voor" alles="Iedereen" opties={DOELGROEPEN.map((d) => [d.slug, d.label])} />
+      <FilterRij label="Filter op soort" veld="soort" alles="Alles" opties={[["demo", "Demo's"], ["praktijk", "In de praktijk"]]}
+        extra={[["dichtbij", "ja", "Alleen Vlaanderen en België"]]} />
       <p class="meta" id="filter-leeg" hidden>Nog geen voorbeelden met deze filter. Ze komen eraan.</p>
     </div>
   </section>
@@ -73,45 +61,15 @@ const schema = {
   <section class="rij sectie klein">
     <div class="kantlijn"><p>Iets gezien?</p></div>
     <div class="proza">
+      <p>Wil je weten wat modellen doen met een echte opdracht, ook als het mislukt? Kijk in <a href="/lab">het lab</a>. Hoe goed gratis tools zijn bij gewone Vlaamse taken, onderzoeken we met de <a href="/modeltest">modeltest</a>.</p>
       <p>Zag je een indrukwekkende demo, of gebruikt jouw school, gemeente of bibliotheek AI op een manier die anderen kan inspireren? Mail het naar <a href="mailto:redactie@aiontcijferd.be">redactie@aiontcijferd.be</a>. We controleren elk voorbeeld voor het hier verschijnt.</p>
     </div>
   </section>
 </Basis>
 
 <script>
-  const kaarten = Array.from(document.querySelectorAll<HTMLElement>(".toepassing"));
-  const leeg = document.getElementById("filter-leeg");
-  const staat = { voor: "", soort: "", dichtbij: false };
-
-  function pasToe() {
-    let zichtbaar = 0;
-    for (const k of kaarten) {
-      const ok =
-        (!staat.voor || (k.dataset.doelgroepen ?? "").split(" ").includes(staat.voor)) &&
-        (!staat.soort || k.dataset.soort === staat.soort) &&
-        (!staat.dichtbij || k.dataset.dichtbij === "ja");
-      k.hidden = !ok;
-      if (ok) zichtbaar++;
-    }
-    if (leeg) leeg.hidden = zichtbaar > 0;
-    document.querySelectorAll<HTMLButtonElement>("[data-filter]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.filter === staat.voor)));
-    document.querySelectorAll<HTMLButtonElement>("[data-soort]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.soort === staat.soort)));
-    document.querySelector("[data-dichtbij]")?.setAttribute("aria-pressed", String(staat.dichtbij));
-    const params = new URLSearchParams();
-    if (staat.voor) params.set("voor", staat.voor);
-    history.replaceState(null, "", params.size ? `?${params}${location.hash}` : location.pathname + location.hash);
-  }
-
-  document.querySelectorAll<HTMLButtonElement>("[data-filter]").forEach((b) =>
-    b.addEventListener("click", () => { staat.voor = b.dataset.filter ?? ""; pasToe(); }),
-  );
-  document.querySelectorAll<HTMLButtonElement>("[data-soort]").forEach((b) =>
-    b.addEventListener("click", () => { staat.soort = b.dataset.soort ?? ""; pasToe(); }),
-  );
-  document.querySelector("[data-dichtbij]")?.addEventListener("click", () => { staat.dichtbij = !staat.dichtbij; pasToe(); });
-
-  const start = new URLSearchParams(location.search).get("voor");
-  if (start) { staat.voor = start; pasToe(); }
+  import { koppelFilter } from "../scripts/filter";
+  koppelFilter(".toepassing");
 
   // YouTube pas laden na een klik (privacy en snelheid)
   document.querySelectorAll<HTMLElement>(".video[data-yt]").forEach((v) =>

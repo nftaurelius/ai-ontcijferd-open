@@ -20,12 +20,18 @@ export function inkorten(tekst: string, max: number): string {
   return `${stuk.slice(0, spatie > 0 ? spatie : max).replace(/[\s,;:–-]+$/, "")}…`;
 }
 
-/** Eerste zinnen van een stuk HTML als gewone tekst: zonder tags, tekencodes of het tussenkopje "Wat gebeurde er?". */
-export function eersteZinnen(html: string, max: number): string {
-  const tekst = html
+/** HTML als gewone tekst: zonder tags en tekencodes. */
+export const zonderHtml = (html: string): string =>
+  html
     .replace(/<[^>]+>/g, " ")
     .replace(/&nbsp;/g, " ").replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&")
-    .replace(/\s+/g, " ").trim()
-    .replace(/^Wat gebeurde er\?\s*/, "");
-  return inkorten(tekst, max);
+    .replace(/\s+/g, " ").trim();
+
+/** Eerste zinnen van een stuk HTML als gewone tekst, zonder het tussenkopje "Wat gebeurde er?". */
+export const eersteZinnen = (html: string, max: number): string => inkorten(zonderHtml(html).replace(/^Wat gebeurde er\?\s*/, ""), max);
+
+/** Leestijd in minuten van markdown of html, aan 220 woorden per minuut; de ingeklapte verdieping telt niet mee. */
+export function leesMinuten(bron: string): number {
+  const plat = bron.replace(/<!--[\s\S]*?-->/g, "").replace(/<details[\s\S]*?<\/details>/g, "").replace(/<[^>]+>/g, " ").replace(/\]\([^)]*\)/g, "]");
+  return Math.max(1, Math.round((plat.match(/[\p{L}\p{N}]+/gu) ?? []).length / 220));
 }

@@ -9,7 +9,9 @@ import Citeer from "../../components/Citeer.astro";
 import { overneemEditie } from "../../lib/overnemen";
 import { kaderVlaanderen, markeerEerste } from "../../lib/opmaak";
 import { alleEdities, datumLeesbaar, weekNummer, type Editie } from "../../lib/edities";
-import { LICENTIE_URL, SITE_URL, auteur, uitgever } from "../../lib/seo";
+import { leesMinuten } from "../../lib/tekst";
+import { laatstGewijzigd } from "../../lib/citeren";
+import { artikelSchema } from "../../lib/seo";
 import { standWijzigingRond, METER2_LABEL } from "../../lib/barometer";
 
 export function getStaticPaths() {
@@ -17,7 +19,8 @@ export function getStaticPaths() {
 }
 
 const { editie } = Astro.props as { editie: Editie };
-const url = `${SITE_URL}/edities/${editie.week}`;
+const pad = `/edities/${editie.week}`;
+const minuten = leesMinuten([editie.kern, ...editie.onderwerpen.map((o) => o.html), editie.ruis, editie.lezersvraag, editie.woord, editie.inschatting].join(" "));
 // AI-barometer (B30): melding als een stand veranderde in de week van deze editie.
 const barometer = standWijzigingRond(editie.datum);
 const inhoud = [
@@ -28,24 +31,11 @@ const inhoud = [
   { href: "#inschatting", tekst: "Mijn inschatting" },
   { href: "#bronnen", tekst: "Bronnen" },
 ];
-const schema = {
-  "@context": "https://schema.org",
-  "@type": "NewsArticle",
-  "@id": url,
-  mainEntityOfPage: url,
-  headline: editie.titel,
-  description: editie.kernTekst.slice(0, 300),
-  datePublished: editie.datum,
-  dateModified: editie.datum,
-  inLanguage: "nl-BE",
-  image: [`${SITE_URL}/og.png`],
-  author: { "@id": auteur["@id"], "@type": "Person", name: auteur.name, url: auteur.url },
-  publisher: { "@id": uitgever["@id"], "@type": "NewsMediaOrganization", name: uitgever.name, logo: uitgever.logo },
-  license: LICENTIE_URL,
-  isAccessibleForFree: true,
-  about: editie.onderwerpen.map((o) => ({ "@type": "Thing", name: o.titel })),
-  keywords: ["AI", "artificiële intelligentie", "Vlaanderen", ...editie.labels].join(", "),
-};
+const schema = artikelSchema(
+  "NewsArticle",
+  { pad, titel: editie.titel, beschrijving: editie.kernTekst.slice(0, 300), datum: editie.datum, gewijzigd: laatstGewijzigd(editie.datum, pad) },
+  { about: editie.onderwerpen.map((o) => ({ "@type": "Thing", name: o.titel })), keywords: ["AI", "artificiële intelligentie", "Vlaanderen", ...editie.labels].join(", ") },
+);
 ---
 
 <Basis titel={editie.titel} beschrijving={editie.kernTekst.slice(0, 160)} type="article" schema={schema} gepubliceerd={editie.datum} bron={editie.bestand}>
@@ -53,11 +43,11 @@ const schema = {
     <header class="rij sectie">
       <div class="kantlijn">
         <p class="kantlijn-kop">Weekeditie</p>
-        <p>{weekNummer(editie.week)} · {datumLeesbaar(editie.datum)}</p>
+        <p>{weekNummer(editie.week)} · {datumLeesbaar(editie.datum)}<br />{minuten} minuten lezen</p>
         <p class="pagina-uitleg">Elke vrijdag de belangrijkste AI-ontwikkelingen van de week, met een hype-meter per onderwerp.</p>
       </div>
       <div>
-        <h1 style="font-size:2.2rem;margin:0 0 1.25rem">{editie.titel}</h1>
+        <h1 style="margin:0 0 1.25rem">{editie.titel}</h1>
         <p class="lead" set:html={markeerEerste(editie.kern)} />
         <LeesVoor selector="article h1, article header .lead, .onderwerp h2, .onderwerp .proza > p:not(.onderwerp-nr), .onderwerp .proza > ul li, #inschatting h2, #inschatting p" />
         <Inhoud items={inhoud} />
@@ -131,7 +121,7 @@ const schema = {
     </section>
 
     <NeemDitOver blok={overneemEditie(editie)} id={`overneem-${editie.week}`} />
-    <Citeer titel={editie.titel} soort="Stand van AI, weekeditie" datum={editie.datum} pad={`/edities/${editie.week}`} sleutels={[editie.week, `edities/${editie.week}`]} />
+    <Citeer titel={editie.titel} soort="Stand van AI, weekeditie" datum={editie.datum} pad={pad} />
 
     <section class="rij sectie klein">
       <div class="kantlijn"><p>Transparantie</p></div>

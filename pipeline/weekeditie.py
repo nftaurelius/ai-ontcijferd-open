@@ -11,20 +11,25 @@ Gebruik:  python -m pipeline.weekeditie
 from __future__ import annotations
 
 import datetime as dt
-import json
 import os
+import re
 from email.utils import parsedate_to_datetime
 from urllib.parse import urlsplit
 
-from pipeline.common import (CONTENT, DATA, DROOG, config, haal_json, lees_json, log, nu, prompt,
-                             schrijf_json, systeemprompt, vraag)
+from pipeline.common import (CONTENT, DATA, DROOG, RADAR_DOMEINEN, bewaar_stuk, config, haal_json, lees_json, log, nu,
+                             op_domein, pr_lijst, prompt, reviseer, schrijf_json, splits, systeemprompt,
+                             voor_de_bronnen, vraag)
 
 import yaml
 
 BRONGEWICHT = {"primair": 1.0, "beleid": 1.0, "meting": 0.8, "vlaams": 0.8, "duiding": 0.5, "radar": 0.6,
                "x": 0.5, "video": 0.4}
-# Radar-items die naar een post of video zelf wijzen, zijn geen bron voor de weekeditie
-GEEN_BRON = ("youtube.com", "youtu.be", "x.com", "twitter.com")
+
+
+def jargon_kern(term: str) -> str:
+    """Vergelijkt termen zonder hoofdletters, "AI-" of een meervouds-s, zodat "Tokens" niet naast "Token" komt."""
+    kaal = term.lower().strip().removeprefix("ai-")
+    return kaal[:-1] if len(kaal) > 4 and kaal.endswith("s") and not kaal.endswith("ss") else kaal
 
 
 def peildatum() -> dt.date:
@@ -72,7 +77,7 @@ def kandidaten(cfg: dict, peil: dt.date) -> list[dict]:
             s = scores.get(item["id"])
             if not s or s["relevantie"] < cfg["triage"]["min_relevantie"]:
                 continue
-            if any(d in urlsplit(item["url"]).netloc for d in GEEN_BRON):
+            if op_domein(item["url"], RADAR_DOMEINEN):
                 continue
             if terugblik:
                 pub = publicatiedatum(item.get("gepubliceerd", ""))
@@ -150,27 +155,17 @@ def open_lezersvraag() -> dict | None:
     return None
 
 
-def markeer_vraag_beantwoord(vraag: str, sleutel: str) -> None:
-    pad = CONTENT / "lezersvragen.yaml"
-    tekst = pad.read_text(encoding="utf-8")
-    kop = "".join(r + "\n" for r in tekst.splitlines() if r.startswith("#"))
-    data = yaml.safe_load(tekst) or {}
-    for v in data.get("vragen") or []:
-        if v.get("vraag") == vraag:
-            v["beantwoord_in"] = sleutel
-    pad.write_text(kop + yaml.safe_dump(data, allow_unicode=True, sort_keys=False), encoding="utf-8")
-
-
-def markeer_tips_gebruikt(urls: set[str], sleutel: str) -> None:
-    pad = CONTENT / "tips.yaml"
-    if not urls or not pad.exists():
+def markeer(bestand: str, lijst: str, sleutelveld: str, waarden: set[str], veld: str, week: str) -> None:
+    """Zet `veld: week` bij de items van content/<bestand> met een van deze waarden; het commentaar bovenaan blijft."""
+    pad = CONTENT / bestand
+    if not waarden or not pad.exists():
         return
     tekst = pad.read_text(encoding="utf-8")
     kop = "".join(r + "\n" for r in tekst.splitlines() if r.startswith("#"))
     data = yaml.safe_load(tekst) or {}
-    for t in data.get("tips") or []:
-        if t.get("url") in urls:
-            t["gebruikt_in"] = sleutel
+    for item in data.get(lijst) or []:
+        if item.get(sleutelveld) in waarden:
+            item[veld] = week
     pad.write_text(kop + yaml.safe_dump(data, allow_unicode=True, sort_keys=False), encoding="utf-8")
 
 
@@ -236,16 +231,6 @@ def vraag_model_post(editie: str, sleutel: str) -> str:
     return vraag("triage", prompt("statuut"), opdracht).strip()
 
 
-def splits(antwoord: str, marker: str) -> tuple[str, list]:
-    if marker in antwoord:
-        tekst, rest = antwoord.split(marker, 1)
-        try:
-            return tekst.strip(), haal_json(rest)
-        except ValueError:
-            return tekst.strip(), []
-    return antwoord.strip(), []
-
-
 def main() -> None:
     cfg = config()
     peil = peildatum()
@@ -262,7 +247,7 @@ def main() -> None:
     begin = peil - dt.timedelta(days=cfg["triage"]["dagen_terug"] - 1)
     if getipt:
         logboek.append(f"Tips van de eindredactie meegenomen: {len(getipt)}.")
-    markeer_tips_gebruikt({t["url"] for t in getipt}, sleutel)
+    markeer("tips.yaml", "tips", "url", {t["url"] for t in getipt}, "gebruikt_in", sleutel)
     logboek.append(f"Verkenner en triage: {len(kand)} kandidaat-onderwerpen uit de periode "
                    f"{begin:%d/%m} tot {peil:%d/%m/%Y}.")
 
@@ -288,10 +273,10 @@ def main() -> None:
     # Nieuwe termen gaan mee in de pull request naar de jargonfilter, zodat Duncan ze nakijkt
     jargon_pad = CONTENT / "jargon.json"
     bestaand = lees_json(jargon_pad, [])
-    gekend = {t["term"].lower().removeprefix("ai-") for t in bestaand}
+    gekend = {jargon_kern(n) for t in bestaand for n in [t["term"], *t.get("ook", [])]}
     nieuw = [{"term": t["term"], "uitleg_leek": t.get("uitleg_leek", ""), "voorbeeld": t.get("voorbeeld", "")}
              for t in jargon if isinstance(t, dict) and t.get("term")
-             and t["term"].lower().removeprefix("ai-") not in gekend][:8]
+             and jargon_kern(t["term"]) not in gekend][:8]
     if nieuw:
         schrijf_json(jargon_pad, bestaand + nieuw)
     logboek.append(f"Vertaler: maakte de tekst leesbaar voor leken (vaktermen uitgelegd: {len(jargon)}).")
@@ -305,16 +290,13 @@ def main() -> None:
     logboek.append(f"Tegenspreker: bevindingen {len(bevindingen)}, waarvan kritiek {kritiek}.")
 
     log("Analist verwerkt de bevindingen")
-    definitief, verantwoording = splits(vraag(
-        "analist", systeemprompt("revisie"),
-        f"CONCEPT:\n\n{leesbaar}\n\n=====\nBEVINDINGEN:\n\n{json.dumps(bevindingen, ensure_ascii=False, indent=1)}"
-        f"\n\n=====\nBRONMATERIAAL:\n\n{materiaal}"), "---VERANTWOORDING---")
+    definitief, verantwoording = reviseer("analist", leesbaar, bevindingen, materiaal)
     schrijf_json(map_ / "verantwoording.json", verantwoording)
     niet = [v for v in verantwoording if v.get("beslissing") == "niet verwerkt"]
     logboek.append(f"Revisie: {len(verantwoording) - len(niet)} bevindingen verwerkt, {len(niet)} gemotiveerd niet.")
 
     if lezersvraag and "## Lezersvraag" in definitief:
-        markeer_vraag_beantwoord(lezersvraag["vraag"], sleutel)
+        markeer("lezersvragen.yaml", "vragen", "vraag", {lezersvraag["vraag"]}, "beantwoord_in", sleutel)
 
     # Concept voor een LinkedIn-post (goedkoop model), mee in de pull request
     try:
@@ -338,41 +320,28 @@ def main() -> None:
         "## Mijn inschatting\n\n"
         "<!-- DUNCAN: schrijf hier je oordeel. Zonder deze sectie gaat de editie niet online. -->\n"
     )
-    # Bronnen achteraan houden: inschatting en werkwijze komen ervoor.
-    if "## Bronnen" in definitief:
-        kern, bronlijst = definitief.split("## Bronnen", 1)
-        tekst = f"{kern.rstrip()}\n\n{inschatting}\n{gemaakt}\n## Bronnen{bronlijst}"
-    else:
-        tekst = f"{definitief}\n\n{inschatting}\n{gemaakt}"
+    tekst = voor_de_bronnen(definitief, f"{inschatting}\n{gemaakt}")
 
     labels = sorted({l for k in kand for l in k["labels"]})
-    voorkant = (
-        "---\n"
-        f"titel: \"Stand van AI — {week_label}\"\n"
-        f"week: {sleutel}\n"
-        f"datum: {peil.isoformat()}\n"
-        "status: concept\n"
-        f"labels: {json.dumps(labels, ensure_ascii=False)}\n"
-        "---\n\n"
-    )
     uit = CONTENT / "edities" / f"{sleutel}-stand-van-ai.md"
-    uit.parent.mkdir(parents=True, exist_ok=True)
-    uit.write_text(voorkant + tekst.strip() + "\n", encoding="utf-8")
+    bewaar_stuk(uit, {"titel": f"Stand van AI — {week_label}", "week": sleutel, "datum": peil.isoformat(), "status": "concept", "labels": labels}, tekst)
+
+    # Staat de hype-meter overal gelijk, dan onderscheidt hij niets: laat Duncan dat zien
+    hype_standen = re.findall(r"^\*\*Hype-meter:\*\*\s*(.+?)\s+[—–-]\s", tekst, re.M)
+    if len(hype_standen) > 2 and len(set(hype_standen)) == 1:
+        logboek.append(f"LET OP: de hype-meter staat {len(hype_standen)} keer op \"{hype_standen[0]}\". Kijk na of dat klopt.")
 
     # Samenvatting voor de pull request: wat Duncan moet nakijken
     open_kritiek = [b for b in bevindingen if b.get("ernst") == "kritiek"]
     pr = [f"Concept van de Stand van AI, {week_label}.", "", "### Te doen voor publicatie",
           "- [ ] Tekst nalezen tegen de bronnen",
           "- [ ] Sectie **Mijn inschatting** schrijven",
+          "- [ ] Hype-meter: klopt elke stand voor de grootste claim? (\"Terecht\" vraagt onafhankelijke bevestiging)",
           "- [ ] Nieuwe termen in `content/jargon.json` nakijken",
           "- [ ] `status: concept` veranderen in `status: klaar`", "", "### Logboek"]
     pr += [f"- {regel}" for regel in logboek]
-    if open_kritiek:
-        pr += ["", "### Kritieke bevindingen van de tegenspreker (check of ze opgelost zijn)"]
-        pr += [f"- *{b.get('passage', '')[:120]}* — {b.get('probleem', '')}" for b in open_kritiek]
-    if niet:
-        pr += ["", "### Niet verwerkt, met motivering"]
-        pr += [f"- *{v.get('passage', '')[:120]}* — {v.get('toelichting', '')}" for v in niet]
+    pr += pr_lijst("Kritieke bevindingen van de tegenspreker (check of ze opgelost zijn)", open_kritiek, "probleem")
+    pr += pr_lijst("Niet verwerkt, met motivering", niet, "toelichting")
     (map_ / "pr.md").write_text("\n".join(pr) + "\n", encoding="utf-8")
     (map_ / "logboek.md").write_text("\n".join(f"- {r}" for r in logboek) + "\n", encoding="utf-8")
 

@@ -6,34 +6,26 @@ import Citeer from "../../../components/Citeer.astro";
 import { kaderVlaanderen, markeerEerste } from "../../../lib/opmaak";
 import { alleDagbrieven, type Dagbrief } from "../../../lib/plus";
 import { datumLeesbaar } from "../../../lib/edities";
-import { LICENTIE_URL, SITE_URL, auteur, uitgever } from "../../../lib/seo";
+import { leesMinuten } from "../../../lib/tekst";
+import { laatstGewijzigd } from "../../../lib/citeren";
+import { artikelSchema } from "../../../lib/seo";
 
 export function getStaticPaths() {
   return alleDagbrieven().map((dag) => ({ params: { datum: dag.datum }, props: { dag } }));
 }
 
 const { dag } = Astro.props as { dag: Dagbrief };
-const url = `${SITE_URL}/plus/dag/${dag.datum}`;
+const pad = `/plus/dag/${dag.datum}`;
+const minuten = leesMinuten([dag.kort, ...dag.items.map((i) => i.html), dag.proberen, dag.radar].join(" "));
 const titel = `Dagbrief · ${datumLeesbaar(dag.datum)}`;
 const inhoud = [
   ...dag.items.map((i) => ({ href: `#${i.slug}`, tekst: i.titel, extra: i.status })),
   ...(dag.proberen ? [{ href: "#proberen", tekst: "Om te proberen" }] : []),
   ...(dag.radar ? [{ href: "#radar", tekst: "Uit de radar" }] : []),
 ];
-const schema = {
-  "@context": "https://schema.org",
-  "@type": "NewsArticle",
-  "@id": url,
-  mainEntityOfPage: url,
-  headline: titel,
-  description: dag.kortTekst.slice(0, 300),
-  datePublished: dag.datum,
-  inLanguage: "nl-BE",
-  author: { "@id": auteur["@id"], "@type": "Person", name: auteur.name, url: auteur.url },
-  publisher: { "@id": uitgever["@id"], "@type": "NewsMediaOrganization", name: uitgever.name, logo: uitgever.logo },
-  license: LICENTIE_URL,
-  isAccessibleForFree: true,
-};
+const schema = artikelSchema("NewsArticle", {
+  pad, titel, beschrijving: dag.kortTekst.slice(0, 300), datum: dag.datum, gewijzigd: laatstGewijzigd(dag.datum, pad),
+});
 ---
 
 <Basis titel={titel} beschrijving={dag.kortTekst.slice(0, 160)} type="article" schema={schema} gepubliceerd={dag.datum} bron={`content/plus/dag/${dag.datum}.md`}>
@@ -41,11 +33,11 @@ const schema = {
     <header class="rij sectie">
       <div class="kantlijn">
         <p class="kantlijn-kop">Dagbrief</p>
-        <p>{datumLeesbaar(dag.datum)} · <a href="/plus">alle dagbrieven</a></p>
+        <p>{datumLeesbaar(dag.datum)} · <a href="/plus">alle dagbrieven</a><br />{minuten} {minuten === 1 ? "minuut" : "minuten"} lezen</p>
         <p class="pagina-uitleg">Elke dag de belangrijkste AI-berichten. Per bericht zie je hoe zeker het is: Bevestigd, Volgens de maker of Eén bron. Gratis, zonder account.</p>
       </div>
       <div>
-        <h1 style="font-size:2.2rem;margin:0 0 1.25rem">{titel}</h1>
+        <h1 style="margin:0 0 1.25rem">{titel}</h1>
         <p class="lead" set:html={markeerEerste(dag.kort)} />
         <Inhoud titel="In deze dagbrief" items={inhoud} />
       </div>
@@ -103,7 +95,7 @@ const schema = {
       <div class="kantlijn"><p>Fout gezien? <a href="/correcties">Meld het</a></p></div>
       <div class="proza"><h2>Bronnen</h2><Fragment set:html={dag.bronnen} /></div>
     </section>
-    <Citeer titel={dag.titel} soort="Dagbrief AI Ontcijferd Plus" datum={dag.datum} pad={`/plus/dag/${dag.datum}`} sleutels={[`plus/dag/${dag.datum}`]} />
+    <Citeer titel={dag.titel} soort="Dagbrief AI Ontcijferd Plus" datum={dag.datum} pad={pad} />
   </article>
 
   <section class="rij sectie">

@@ -2,15 +2,9 @@
 // Een dagbrief verschijnt met `status: klaar` (de pijplijn zet dat; samenvoegen van de PR is de
 // goedkeuring). Een dossier verschijnt pas met `status: klaar` én een ingevulde "Mijn inschatting".
 
-import fs from "node:fs";
-import path from "node:path";
-import matter from "gray-matter";
-import { haalRegel, html, leesHype, platteTekst, slugify, splitsSecties, type Hype } from "./edities";
-
-const MAP = path.resolve(process.cwd(), process.env.PLUS_MAP ?? "../content/plus");
-const TOON_CONCEPTEN = process.env.TOON_CONCEPTEN === "1";
-
-export const STATUSSEN = ["Bevestigd", "Volgens de maker", "Eén bron"] as const;
+import { zelfdeLabel } from "./doelgroepen";
+import { haalRegel, html, isGepubliceerd, leesHype, lijstVan, platteTekst, slugify, splitsSecties, zonderCommentaar, TOON_CONCEPTEN, type Hype } from "./edities";
+import { eenmaal, iso, leesMap, tekst } from "./inhoud";
 
 export type PlusItem = { slug: string; titel: string; labels: string[]; status: string; html: string };
 
@@ -42,102 +36,66 @@ export type Dossier = {
   bronnen: string;
 };
 
-const datumTekst = (d: unknown) => (d instanceof Date ? d.toISOString().slice(0, 10) : String(d ?? ""));
-const zonderCommentaar = (md: string) => md.replace(/<!--[\s\S]*?-->/g, "").trim();
-
-function lees(sub: string) {
-  const map = path.join(MAP, sub);
-  if (!fs.existsSync(map)) return [];
-  return fs
-    .readdirSync(map)
-    .filter((f) => f.endsWith(".md"))
-    .map((f) => ({ bestand: f, ...matter(fs.readFileSync(path.join(map, f), "utf-8")) }));
+/** De vaste secties van een stuk, en de rest (de onderwerpen of hoofdstukken) apart. */
+function verdeel(content: string, vast: string[]) {
+  const secties = splitsSecties(zonderCommentaar(content));
+  return {
+    vind: (naam: string) => secties.find((s) => s.titel === naam)?.body ?? "",
+    rest: secties.filter((s) => !vast.includes(s.titel)).map((s) => ({ slug: slugify(s.titel), ...s })),
+  };
 }
 
-let dagCache: Dagbrief[] | null = null;
-
-export function alleDagbrieven(): Dagbrief[] {
-  if (dagCache) return dagCache;
-  const vast = ["Vandaag in het kort", "Om te proberen", "Uit de radar", "Kort oordeel", "Zo is dit gemaakt", "Bronnen"];
-  dagCache = lees("dag")
+export const alleDagbrieven = eenmaal((): Dagbrief[] =>
+  leesMap("plus", "dag")
     .filter(({ data }) => TOON_CONCEPTEN || data.status === "klaar")
-    .map(({ bestand, data, content }) => {
-      // NAKIJKEN-notities voor de eindredactie horen niet in de gepubliceerde pagina, ook niet in de broncode
-      const secties = splitsSecties(zonderCommentaar(content));
-      const vind = (naam: string) => secties.find((s) => s.titel === naam)?.body ?? "";
-      const items = secties
-        .filter((s) => !vast.includes(s.titel))
-        .map((s) => {
-          let [labelsRuw, body] = haalRegel(s.body, "Labels");
-          let statusRuw: string | null;
-          [statusRuw, body] = haalRegel(body, "Status");
-          return {
-            slug: slugify(s.titel),
-            titel: s.titel,
-            labels: labelsRuw ? labelsRuw.split(",").map((l) => l.trim()).filter(Boolean) : [],
-            status: statusRuw ?? "",
-            html: html(body),
-          };
-        });
-      const kortMd = vind("Vandaag in het kort");
+    .map(({ slug, data, content }) => {
+      const { vind, rest } = verdeel(content, ["Vandaag in het kort", "Om te proberen", "Uit de radar", "Kort oordeel", "Zo is dit gemaakt", "Bronnen"]);
       return {
-        datum: datumTekst(data.datum) || bestand.replace(/\.md$/, ""),
-        titel: String(data.titel ?? "Plus"),
-        labels: Array.isArray(data.labels) ? data.labels : [],
-        kort: html(kortMd),
-        kortTekst: platteTekst(kortMd),
-        items,
+        datum: iso(data.datum) || slug,
+        titel: tekst(data.titel, "Plus"),
+        labels: data.labels ?? [],
+        kort: html(vind("Vandaag in het kort")),
+        kortTekst: platteTekst(vind("Vandaag in het kort")),
+        items: rest.map((s) => {
+          const [labels, zonderLabels] = haalRegel(s.body, "Labels");
+          const [status, body] = haalRegel(zonderLabels, "Status");
+          return { slug: s.slug, titel: s.titel, labels: lijstVan(labels), status: status ?? "", html: html(body) };
+        }),
         proberen: html(vind("Om te proberen")),
         radar: html(vind("Uit de radar")),
-        oordeel: html(zonderCommentaar(vind("Kort oordeel"))),
+        oordeel: html(vind("Kort oordeel")),
         gemaakt: html(vind("Zo is dit gemaakt")),
         bronnen: html(vind("Bronnen")),
       };
     })
-    .sort((a, b) => b.datum.localeCompare(a.datum));
-  return dagCache;
-}
+    .sort((a, b) => b.datum.localeCompare(a.datum)),
+);
 
-let dossierCache: Dossier[] | null = null;
-
-export function alleDossiers(): Dossier[] {
-  if (dossierCache) return dossierCache;
-  const vast = ["In het kort", "Mijn inschatting", "Zo is dit gemaakt", "Bronnen"];
-  dossierCache = lees("dossiers")
-    .map(({ bestand, data, content }) => {
-      const secties = splitsSecties(content);
-      const vind = (naam: string) => secties.find((s) => s.titel === naam)?.body ?? "";
-      const inschattingMd = zonderCommentaar(vind("Mijn inschatting"));
-      if (!TOON_CONCEPTEN && !(data.status === "klaar" && inschattingMd.length > 0)) return null;
-      const [hypeRuw, kortMd] = haalRegel(vind("In het kort"), "Hype-meter");
+export const alleDossiers = eenmaal((): Dossier[] =>
+  leesMap("plus", "dossiers")
+    .map(({ slug, data, content }) => ({ slug, data, ...verdeel(content, ["In het kort", "Mijn inschatting", "Zo is dit gemaakt", "Bronnen"]) }))
+    .filter(({ data, vind }) => isGepubliceerd(data.status, vind("Mijn inschatting")))
+    .map(({ slug, data, vind, rest }) => {
+      const [hype, kort] = haalRegel(vind("In het kort"), "Hype-meter");
       return {
-        slug: bestand.replace(/\.md$/, ""),
-        titel: String(data.titel ?? bestand),
-        datum: datumTekst(data.datum),
-        labels: Array.isArray(data.labels) ? data.labels : [],
-        samenvatting: String(data.samenvatting ?? "") || platteTekst(kortMd).slice(0, 200),
-        kort: html(zonderCommentaar(kortMd)),
-        hype: hypeRuw ? leesHype(hypeRuw) : null,
-        secties: secties
-          .filter((s) => !vast.includes(s.titel))
-          .map((s) => ({ slug: slugify(s.titel), titel: s.titel, html: html(zonderCommentaar(s.body)) })),
-        inschatting: html(inschattingMd),
+        slug,
+        titel: tekst(data.titel, slug),
+        datum: iso(data.datum),
+        labels: data.labels ?? [],
+        samenvatting: tekst(data.samenvatting) || platteTekst(kort).slice(0, 200),
+        kort: html(kort),
+        hype: hype ? leesHype(hype) : null,
+        secties: rest.map((s) => ({ slug: s.slug, titel: s.titel, html: html(s.body) })),
+        inschatting: html(vind("Mijn inschatting")),
         gemaakt: html(vind("Zo is dit gemaakt")),
         bronnen: html(vind("Bronnen")),
       };
     })
-    .filter((d): d is Dossier => d !== null)
-    .sort((a, b) => b.datum.localeCompare(a.datum));
-  return dossierCache;
-}
+    .sort((a, b) => b.datum.localeCompare(a.datum)),
+);
+
+export const dossiersVoor = (label: string) => alleDossiers().filter((d) => d.labels.some((l) => zelfdeLabel(l, label)));
 
 /** Plus-onderwerpen voor één doelgroep, nieuwste eerst (voor /voor/<doelgroep> en de RSS). */
-export function plusVoor(label: string): { dag: Dagbrief; item: PlusItem }[] {
-  const uit: { dag: Dagbrief; item: PlusItem }[] = [];
-  for (const dag of alleDagbrieven()) {
-    for (const item of dag.items) {
-      if (item.labels.some((l) => l.toLowerCase() === label.toLowerCase())) uit.push({ dag, item });
-    }
-  }
-  return uit;
-}
+export const plusVoor = (label: string): { dag: Dagbrief; item: PlusItem }[] =>
+  alleDagbrieven().flatMap((dag) => dag.items.filter((i) => i.labels.some((l) => zelfdeLabel(l, label))).map((item) => ({ dag, item })));

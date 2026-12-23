@@ -1,30 +1,18 @@
 // AI in gewone taal (bouwplan B18). Bladen in content/gewone-taal/<slug>.md, regels in de README daar.
 // De bouw stopt als een zin langer is dan 12 woorden of als het gemiddelde boven 9 ligt.
-import fs from "node:fs";
-import path from "node:path";
-import matter from "gray-matter";
-import { marked } from "marked";
+import { eenmaal, iso, leesMap, md, type Bron, type Link } from "./inhoud";
 
 const MAX = 12;
 const MAX_GEMIDDELD = 9;
 
 export type Blad = {
-  slug: string;
-  titel: string;
-  kort: string;
-  volgorde: number;
-  tekening: string;
-  versie: string;
-  nagekeken: string;
-  getest: string;
-  bronnen: { naam: string; url: string }[];
-  meer: { tekst: string; href: string }[];
-  html: string;
+  slug: string; titel: string; kort: string; volgorde: number; tekening: string; versie: string; nagekeken: string;
+  getest: string; bronnen: Bron[]; meer: Link[]; html: string;
 };
 
 // Eenvoudige lijntekeningen, eigen ontwerp, hoekig zoals de huisstijl.
 const T = (d: string) => `<svg viewBox="0 0 120 90" width="120" height="90" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="miter" aria-hidden="true">${d}</svg>`;
-export const TEKENINGEN: Record<string, string> = {
+const TEKENINGEN: Record<string, string> = {
   praten: T('<path d="M6 8h64v38H34L20 60V46H6z"/><path d="M18 21h40M18 33h26"/><path d="M50 58v10h36l12 14V68h16V30H82"/><path d="M66 56h34M84 44h16"/>'),
   stop: T('<path d="M42 6h36l22 22v34L78 84H42L20 62V28z"/><path d="M60 22v30" stroke-width="7"/><path d="M60 60v8" stroke-width="7"/>'),
   brief: T('<path d="M12 6h66v78H12z"/><path d="M24 22h30M24 36h42M24 50h42M24 64h24"/><path d="M88 34h22v34H88z"/><path d="M95 43h8M95 51h8"/>'),
@@ -33,7 +21,7 @@ export const TEKENINGEN: Record<string, string> = {
 };
 
 // Zinnen uit de tekst: koppen, lijstpunten en alinea's apart, dan per punt, vraagteken of uitroepteken.
-export function zinnen(md: string): string[] {
+function zinnen(md: string): string[] {
   return md
     .split(/\n\s*\n|\n(?=\s*(?:[-#>]|\d+\.))/)
     .map((s) => s.replace(/^\s*(?:[-#>]+|\d+\.)\s*/, "").replace(/\*\*/g, "").replace(/\.{4,}/g, "").replace(/\s+/g, " ").trim())
@@ -42,22 +30,16 @@ export function zinnen(md: string): string[] {
 }
 const woorden = (z: string) => z.split(/\s+/).filter((w) => /[a-z0-9]/i.test(w)).length;
 
-let cache: Blad[] | null = null;
-export function bladen(): Blad[] {
-  if (cache) return cache;
-  const map = path.resolve(process.cwd(), "..", "content", "gewone-taal");
-  cache = fs
-    .readdirSync(map)
-    .filter((f) => f.endsWith(".md") && f !== "README.md")
-    .map((f) => {
-      const slug = f.replace(/\.md$/, "");
-      const { data, content } = matter(fs.readFileSync(path.join(map, f), "utf-8"));
+export const bladen = eenmaal((): Blad[] =>
+  leesMap("gewone-taal")
+    .map(({ slug, data, content }) => {
+      const fout = (m: string) => { throw new Error(`gewone-taal/${slug}.md: ${m}`); };
       const z = [data.titel, data.kort, ...zinnen(content)].map(String);
       const lang = z.find((s) => woorden(s) > MAX);
-      if (lang) throw new Error(`gewone-taal/${f}: zin van ${woorden(lang)} woorden (hoogstens ${MAX}): "${lang}"`);
+      if (lang) fout(`zin van ${woorden(lang)} woorden (hoogstens ${MAX}): "${lang}"`);
       const gemiddeld = z.reduce((t, s) => t + woorden(s), 0) / z.length;
-      if (gemiddeld > MAX_GEMIDDELD) throw new Error(`gewone-taal/${f}: gemiddeld ${gemiddeld.toFixed(1)} woorden per zin (hoogstens ${MAX_GEMIDDELD})`);
-      if (!TEKENINGEN[data.tekening]) throw new Error(`gewone-taal/${f}: onbekende tekening "${data.tekening}"`);
+      if (gemiddeld > MAX_GEMIDDELD) fout(`gemiddeld ${gemiddeld.toFixed(1)} woorden per zin (hoogstens ${MAX_GEMIDDELD})`);
+      if (!TEKENINGEN[data.tekening]) fout(`onbekende tekening "${data.tekening}"`);
       return {
         slug,
         titel: data.titel,
@@ -65,13 +47,12 @@ export function bladen(): Blad[] {
         volgorde: Number(data.volgorde),
         tekening: TEKENINGEN[data.tekening],
         versie: String(data.versie),
-        nagekeken: data.nagekeken instanceof Date ? data.nagekeken.toISOString().slice(0, 10) : String(data.nagekeken),
+        nagekeken: iso(data.nagekeken),
         getest: String(data.getest),
         bronnen: data.bronnen ?? [],
         meer: data.meer ?? [],
-        html: marked.parse(content, { async: false, gfm: true }) as string,
+        html: md(content),
       };
     })
-    .sort((a, b) => a.volgorde - b.volgorde);
-  return cache;
-}
+    .sort((a, b) => a.volgorde - b.volgorde),
+);

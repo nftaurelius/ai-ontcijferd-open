@@ -8,7 +8,7 @@ Het script leest de deellinks van /afsprakenkaart, drukt elke kaart af via de to
 public/afsprakenkaart/voorbeelden/<context>.pdf en stand.json (met de versie van de tool).
 De pagina toont de pdf's alleen als die versie gelijk is aan de huidige, zodat er nooit een verouderde kaart online staat.
 """
-import asyncio, json, os, re, sys
+import asyncio, json, os
 from pathlib import Path
 from playwright.async_api import async_playwright
 
@@ -19,9 +19,7 @@ CHROME = os.environ.get("CHROME", "/usr/bin/google-chrome")
 
 async def main():
     UIT.mkdir(parents=True, exist_ok=True)
-    html = Path("public/afsprakenkaart/app/index.html").read_text(encoding="utf-8")
-    cfg = json.loads(re.search(r'<script type="application/json" id="ao-config">([\s\S]*?)</script>', html).group(1))
-    versie = cfg["meta"]["versie"]
+    versie = json.loads(Path("src/tools/afsprakenkaart/config.json").read_text(encoding="utf-8"))["meta"]["versie"]
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path=CHROME)
         pg = await b.new_page()

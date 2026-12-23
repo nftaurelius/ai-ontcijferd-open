@@ -1,0 +1,39 @@
+---
+// Een "stand per thema" (bouwplan B20): kop met versie en datums, de eigen tekst van de pagina, en onderaan de
+// werkwijze met de wijzigingen. Slots: lead (inleiding), standaard (alles in het midden), hoe (de werkwijze).
+import Basis from "../layouts/Basis.astro";
+import WerkteDit from "./WerkteDit.astro";
+import { datumLeesbaar } from "../lib/edities";
+import { paginaSchema } from "../lib/seo";
+import type { Stand } from "../lib/stand";
+interface Props { stand: Stand; pad: string; bron: string; titel?: string; naam?: string }
+const { stand, pad, bron, titel = stand.titel, naam = titel } = Astro.props;
+const schema = paginaSchema("WebPage", pad, { name: stand.titel, description: stand.kort, dateModified: stand.nagekeken });
+---
+
+<Basis titel={titel} beschrijving={stand.kort} schema={schema} bron={bron}>
+  <section class="rij sectie">
+    <div class="kantlijn">
+      <p class="kantlijn-kop"><a href="/onderzoek">Stand per thema</a></p>
+      <p>Versie {stand.versie}<br />Nagekeken op {datumLeesbaar(stand.nagekeken)}<br />Volgende stand: {datumLeesbaar(stand.volgende)}</p>
+    </div>
+    <div class="proza">
+      <h1 style="margin-top:0">{titel}</h1>
+      <slot name="lead" />
+    </div>
+  </section>
+
+  <slot />
+
+  <section class="rij sectie" aria-labelledby="hoe">
+    <div class="kantlijn"><p class="kantlijn-kop">Hoe we werken</p></div>
+    <div class="proza">
+      <h2 id="hoe" style="margin-top:0">Hoe deze stand gemaakt is</h2>
+      <slot name="hoe" />
+      <p>Hoorde je iets anders? Kijk in de <a href="/claimcheck">claimcheck</a> wat er klopt van beweringen die rondgaan.</p>
+      <h3>Wijzigingen</h3>
+      <ul>{stand.wijzigingen.map((w) => <li>{datumLeesbaar(w.datum)}: {w.wat}</li>)}</ul>
+      <WerkteDit titel={naam} versie={stand.versie} pad={pad} />
+    </div>
+  </section>
+</Basis>

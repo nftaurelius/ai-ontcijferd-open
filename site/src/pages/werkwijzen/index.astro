@@ -2,7 +2,7 @@
 import Basis from "../../layouts/Basis.astro";
 import { alleWerkwijzen, SOORT_NAAM, type Soort } from "../../lib/werkwijzen";
 import { datumLeesbaar } from "../../lib/edities";
-import { LICENTIE_URL, SITE_URL, uitgever } from "../../lib/seo";
+import { LICENTIE_URL, paginaSchema } from "../../lib/seo";
 
 const alle = alleWerkwijzen();
 const groepen: { soort: Soort; titel: string; uitleg: string }[] = [
@@ -10,17 +10,10 @@ const groepen: { soort: Soort; titel: string; uitleg: string }[] = [
   { soort: "skill", titel: "Skills", uitleg: "Een map met instructies die een assistent zelf laadt als de taak erom vraagt. Eén keer klaarzetten, daarna werkt hij vanzelf." },
   { soort: "agent", titel: "Assistenten en agents", uitleg: "Een eigen assistent voor een vaste taak, of een agent die zelf stappen zet. Met wat hij wel en niet mag aanraken." },
 ];
-const url = `${SITE_URL}/werkwijzen`;
-const schema = {
-  "@context": "https://schema.org",
-  "@type": "CollectionPage",
-  "@id": url,
-  url,
+const schema = paginaSchema("CollectionPage", "/werkwijzen", {
   name: "Werkwijzen: prompts, skills en agents om AI verstandig te gebruiken",
-  inLanguage: "nl-BE",
   license: LICENTIE_URL,
-  publisher: { "@id": uitgever["@id"], "@type": "NewsMediaOrganization", name: uitgever.name },
-};
+});
 ---
 
 <Basis titel="Werkwijzen: prompts, skills en agents" beschrijving="Prompts, skills en agents om AI verstandig te gebruiken, met een bijsluiter: voor wie, getest met welk model, en wat je nakijkt. Gratis, onder CC BY 4.0." schema={schema} bron="content/werkwijzen/README.md">

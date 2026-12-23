@@ -20,6 +20,6 @@ export const GET: APIRoute = ({ props }) => {
     for (const d of delen.slice(0, -1)) doel = (doel[d] ??= {}) as Zippable;
     doel[delen[delen.length - 1]] = [new Uint8Array(fs.readFileSync(b.pad)), { mtime }];
   }
-  const zip = zipSync({ [`${p.slug}-v${p.versie}`]: map }, { level: 6 });
+  const zip = zipSync({ [`${p.slug}-v${p.versie}`]: map }, { level: 6, mtime });
   return new Response(zip, { headers: { "Content-Type": "application/zip" } });
 };

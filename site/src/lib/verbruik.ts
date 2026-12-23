@@ -3,7 +3,7 @@
 // en data/weken/<week>/kosten.csv). Proefdraaien tellen niet mee.
 // Bedragen in euro staan hier bewust niet: die hangen af van de prijs per model en van de facturen.
 import fs from "node:fs";
-import path from "node:path";
+import { repoPad } from "./inhoud";
 
 export type VerbruikRij = { rol: string; modellen: string[]; oproepen: number; tokensIn: number; tokensUit: number };
 export type Verbruik = { rijen: VerbruikRij[]; totaal: VerbruikRij; van: string | null; tot: string | null };
@@ -20,13 +20,9 @@ const ROLNAMEN: Record<string, string> = {
 };
 
 function bestanden(): string[] {
-  const data = path.resolve(process.cwd(), "../data");
-  const lijst = [path.join(data, "kosten.csv"), path.join(data, "plus", "kosten.csv")];
-  const weken = path.join(data, "weken");
-  if (fs.existsSync(weken)) {
-    for (const week of fs.readdirSync(weken).sort()) lijst.push(path.join(weken, week, "kosten.csv"));
-  }
-  return lijst.filter((f) => fs.existsSync(f));
+  const weken = repoPad("data", "weken");
+  const perWeek = fs.existsSync(weken) ? fs.readdirSync(weken).sort().map((week) => repoPad("data", "weken", week, "kosten.csv")) : [];
+  return [repoPad("data", "kosten.csv"), repoPad("data", "plus", "kosten.csv"), ...perWeek].filter((f) => fs.existsSync(f));
 }
 
 export function verbruik(): Verbruik {

@@ -1,6 +1,6 @@
 import rss from "@astrojs/rss";
 import { DOELGROEPEN, onderwerpenVoor } from "../../../lib/doelgroepen";
-import { plusVoor, alleDossiers } from "../../../lib/plus";
+import { plusVoor, dossiersVoor } from "../../../lib/plus";
 
 export function getStaticPaths() {
   return DOELGROEPEN.map((d) => ({ params: { slug: d.slug }, props: { d } }));
@@ -22,14 +22,12 @@ export function GET(context) {
         content: onderwerp.html,
       })),
       // Dossiers die deze doelgroep raken
-      ...alleDossiers()
-        .filter((x) => x.labels.some((l) => l.toLowerCase() === d.label.toLowerCase()))
-        .map((x) => ({
-          title: `Dossier: ${x.titel}`,
-          pubDate: new Date(x.datum + "T07:00:00Z"),
-          link: `/plus/dossiers/${x.slug}/`,
-          description: x.samenvatting,
-        })),
+      ...dossiersVoor(d.label).map((x) => ({
+        title: `Dossier: ${x.titel}`,
+        pubDate: new Date(x.datum + "T07:00:00Z"),
+        link: `/plus/dossiers/${x.slug}/`,
+        description: x.samenvatting,
+      })),
       // Dagelijkse updates uit Plus, zodat elke doelgroep een eigen dagelijkse feed heeft
       ...plusVoor(d.label).slice(0, 40).map(({ dag, item }) => ({
         title: `Plus: ${item.titel}`,

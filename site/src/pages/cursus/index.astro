@@ -1,7 +1,7 @@
 ---
 import Basis from "../../layouts/Basis.astro";
 import { cursusDelen, downloads, EDITIE, GROEP_UITLEG, groepNaam, VOLLEDIG_PDF } from "../../lib/cursus";
-import { LICENTIE_URL, SITE_URL, uitgever } from "../../lib/seo";
+import { LICENTIE_URL, SITE_URL, UITGEVER } from "../../lib/seo";
 
 const delen = cursusDelen();
 const groepen = [...new Set(delen.map((d) => d.groep))];
@@ -24,7 +24,7 @@ const schema = {
   inLanguage: "nl-BE",
   isAccessibleForFree: true,
   license: LICENTIE_URL,
-  provider: { "@id": uitgever["@id"], "@type": "NewsMediaOrganization", name: uitgever.name },
+  provider: UITGEVER,
   hasPart: delen.map((d) => ({ "@type": "LearningResource", name: d.titel, url: `${SITE_URL}/cursus/${d.id}` })),
 };
 ---

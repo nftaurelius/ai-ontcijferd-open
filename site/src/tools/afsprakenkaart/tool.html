@@ -1,0 +1,56 @@
+<!-- titel: Afsprakenkaart AI | AI Ontcijferd
+     beschrijving: Maak in tien minuten één pagina met jullie afspraken over AI: voor de klas, het werk, de gemeente, de vereniging of thuis. Gratis, draait in je browser en verstuurt niets. -->
+<a class="skip" href="#start">Naar de eerste vraag</a>
+
+<header class="kop smal">
+  <p class="merk"><a href="https://aiontcijferd.be/" target="_top" rel="noopener">AI Ontcijferd</a></p>
+  <h1>Maak jullie afsprakenkaart over AI</h1>
+  <p class="lede">Kies waar de afspraken voor zijn, loop acht vragen door en je krijgt één pagina om af te drukken, op te hangen of te delen.</p>
+  <p class="privacy"><strong>Deze tool verstuurt niets en bewaart niets.</strong> Alles gebeurt in je eigen browser. Wat je intikt, staat alleen op de kaart en, als je daarvoor kiest, in een link die je zelf deelt.</p>
+  <p class="stand" id="stand"></p>
+</header>
+
+<main id="start">
+  <noscript><p class="smal"><strong>Deze tool heeft JavaScript nodig.</strong> Alles gebeurt in je browser; zonder JavaScript kan dat niet.</p></noscript>
+
+  <section id="context-deel" class="smal" aria-labelledby="h-context">
+    <h2 id="h-context">Voor wie zijn de afspraken?</h2>
+    <fieldset>
+      <legend class="alleen-lezer">Kies de context</legend>
+      <div class="contexten" id="contexten"></div>
+    </fieldset>
+    <div class="velden" id="velden"></div>
+  </section>
+
+  <section id="vragen-deel" class="smal" aria-labelledby="h-vragen">
+    <h2 id="h-vragen">Acht vragen</h2>
+    <p class="intro">We vulden al in wat we aanraden. Pas aan wat bij jullie niet past; de kaart onderaan verandert mee.</p>
+    <form id="f-vragen" novalidate></form>
+  </section>
+
+  <section id="kaart-deel" class="smal" aria-labelledby="h-kaart">
+    <h2 id="h-kaart">Jullie kaart</h2>
+    <p class="intro">Bespreek ze samen voor ze geldt: afspraken werken pas als iedereen ze kent.</p>
+    <div class="knoppen">
+      <button type="button" class="knop" id="k-print">Afdrukken of bewaren als pdf</button>
+      <button type="button" class="knop licht" id="k-link">Maak een link met deze kaart</button>
+      <button type="button" class="knop licht" id="k-tekst">Kopieer als tekst</button>
+    </div>
+    <p class="klein">De link bevat je keuzes en wat je intikte (zoals de naam van het aanspreekpunt), in het stuk na het hekje. Je browser stuurt dat stuk niet naar een server. De link wordt pas gemaakt als je op de knop drukt.</p>
+    <div class="uitvoer" id="uitvoer" hidden></div>
+    <p class="alleen-lezer" role="status" aria-live="polite" id="kopie-live"></p>
+    <article class="kaart" id="kaart" aria-label="De afsprakenkaart"></article>
+  </section>
+
+  <section id="bronnen" class="smal" aria-labelledby="h-bronnen">
+    <h2 id="h-bronnen">Feiten en bronnen</h2>
+    <p class="intro">De meeste afspraken zijn keuzes die je zelf maakt. Waar de kaart zegt wat de wet vraagt, staat hier de bron en wanneer we die nakeken.</p>
+    <div id="bron-inhoud"></div>
+  </section>
+
+  <section id="transparantie-blok" class="smal" aria-labelledby="h-trans">
+    <div class="transparantie">
+      <h2 id="h-trans">Wie maakte dit, en hoe</h2>
+      <div id="trans-inhoud"></div>
+    </div>
+  </section>

@@ -1,10 +1,11 @@
 ---
 // Een blad in gewone taal (bouwplan B18): grote letters, voorleesknop, één A4.
 import Basis from "../../layouts/Basis.astro";
+import Bronnen from "../../components/Bronnen.astro";
 import WerkteDit from "../../components/WerkteDit.astro";
 import { bladen, type Blad } from "../../lib/gewonetaal";
 import { datumLeesbaar } from "../../lib/edities";
-import { LICENTIE_URL, SITE_URL, uitgever } from "../../lib/seo";
+import { LICENTIE_URL, SITE_URL, UITGEVER } from "../../lib/seo";
 
 export function getStaticPaths() {
   const alle = bladen();
@@ -20,7 +21,7 @@ const schema = {
   dateModified: b.nagekeken,
   inLanguage: "nl-BE",
   url,
-  publisher: { "@id": uitgever["@id"], "@type": "NewsMediaOrganization", name: uitgever.name },
+  publisher: UITGEVER,
   license: LICENTIE_URL,
   isAccessibleForFree: true,
 };
@@ -46,7 +47,7 @@ const schema = {
   </article>
   <section class="gt gt-achter niet-printen">
     {b.meer.length > 0 && <><h2>Meer lezen</h2><ul>{b.meer.map((m) => <li><a href={m.href}>{m.tekst}</a></li>)}</ul></>}
-    <p class="meta">{b.getest}{b.bronnen.length > 0 && <> Bronnen: {b.bronnen.map((x, i) => <>{i > 0 && " · "}<a href={x.url} rel="noopener">{x.naam}</a></>)}</>}</p>
+    <p class="meta">{b.getest}{b.bronnen.length > 0 && <> Bronnen: <Bronnen bronnen={b.bronnen} /></>}</p>
     <WerkteDit titel={b.titel} versie={b.versie} pad={`/gewone-taal/${b.slug}`} />
   </section>
 </Basis>

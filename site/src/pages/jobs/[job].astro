@@ -1,6 +1,7 @@
 ---
 // Eén job met zijn taakkaarten (bouwplan B12).
 import Basis from "../../layouts/Basis.astro";
+import Bronnen from "../../components/Bronnen.astro";
 import { alleJobs, type Job } from "../../lib/jobs";
 import { BIJ_JOBPAGINA } from "../../lib/mijnjob";
 import { datumLeesbaar } from "../../lib/edities";
@@ -48,7 +49,7 @@ const { j } = Astro.props as { j: Job };
           <ul>{j.verder.map((v) => <li><a href={v.href}>{v.tekst}</a></li>)}</ul>
         </>
       )}
-      {j.bronnen.length > 0 && <p class="meta">Bronnen: {j.bronnen.map((b, i) => <>{i > 0 && " · "}<a href={b.url} rel="noopener">{b.naam}</a></>)}</p>}
+      {j.bronnen.length > 0 && <p class="meta">Bronnen: <Bronnen bronnen={j.bronnen} /></p>}
     </div>
   </article>
 </Basis>

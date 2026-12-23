@@ -2,9 +2,9 @@
 // Overzichtspagina van één ingang (Volgen, Leren, Doen of Lesgeven).
 import Basis from "../layouts/Basis.astro";
 import { INGANGEN, MENU } from "../lib/site";
-import { SITE_URL, uitgever } from "../lib/seo";
+import { SITE_URL, UITGEVER } from "../lib/seo";
 import VerderDenken from "./VerderDenken.astro";
-import BarometerBlok from "./BarometerBlok.astro";
+import TegelGroepen from "./TegelGroepen.astro";
 
 interface Props { sleutel: "volgen" | "leren" | "doen" | "lesgeven" }
 const { sleutel } = Astro.props;
@@ -17,7 +17,7 @@ const schema = {
   url: `${SITE_URL}/${sleutel}`,
   name: `${i.titel}: ${i.vraag}`,
   inLanguage: "nl-BE",
-  publisher: { "@id": uitgever["@id"], "@type": "NewsMediaOrganization", name: uitgever.name },
+  publisher: UITGEVER,
 };
 ---
 
@@ -30,24 +30,7 @@ const schema = {
     </div>
   </section>
   <slot name="boven" />
-  <section class="rij sectie">
-    <div class="kantlijn">{Astro.slots.has("boven") && <p class="kantlijn-kop">Verder</p>}</div>
-    <ul class="tegels">
-      {i.items.map((n) => (
-        <li>
-          {n.ritme && <p class="meta" style="margin:0 0 0.2rem">{n.ritme}</p>}
-          <a href={n.href}>{n.tekst}</a>
-          <p>{n.uitleg}</p>
-        </li>
-      ))}
-    </ul>
-  </section>
-  {sleutel === "volgen" && (
-    <section class="rij sectie">
-      <div class="kantlijn"><p>Elke maand</p></div>
-      <div><BarometerBlok /></div>
-    </section>
-  )}
+  <TegelGroepen groepen={i.groepen} kop={Astro.slots.has("boven") ? "Verder" : undefined} />
   <slot />
   {(sleutel === "leren" || sleutel === "volgen") && <VerderDenken />}
   <section class="rij sectie klein">

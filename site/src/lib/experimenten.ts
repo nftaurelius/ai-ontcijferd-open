@@ -6,7 +6,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
-import yaml from "js-yaml";
+import { eenmaal, iso, leesJson, leesYaml, pad, repoPad } from "./inhoud";
 import { canon } from "./voorspellingen";
 
 // De naam van het archief op de site (Duncan, 22/12/2026).
@@ -39,13 +39,12 @@ export type Experiment = {
   vastgelegd: string | null; vingerafdruk: string;
 };
 
-const MAP = path.resolve(process.cwd(), "../content/experimenten");
-const iso = (d: unknown): string => (d instanceof Date ? d.toISOString().slice(0, 10) : String(d));
-const laad = (f: string) => yaml.load(fs.readFileSync(path.join(MAP, f), "utf8")) as any;
+const MAP = pad("experimenten");
+const laad = (f: string) => leesYaml("experimenten", f);
 const sha = (b: Buffer | string) => crypto.createHash("sha256").update(b).digest("hex");
 
 /** Vingerafdruk: de vaste velden plus de hash van elk bestand in de map. Gelijk aan pipeline/experimenten.py. */
-export function vingerafdruk(slug: string): string {
+function vingerafdruk(slug: string): string {
   const e = laad(`${slug}/experiment.yaml`);
   for (const v of VRIJ) delete e[v];
   const bestanden: Record<string, string> = {};
@@ -55,14 +54,11 @@ export function vingerafdruk(slug: string): string {
   return sha(canon({ velden: e, bestanden }));
 }
 
-let modelCache: Model[] | null = null;
-export function modellen(): Model[] {
-  return (modelCache ??= Object.entries(laad("modellen.yaml")).map(([id, m]: [string, any]) => ({ id, naam: m.naam, maker: m.maker })));
-}
+export const modellen = eenmaal((): Model[] => Object.entries(laad("modellen.yaml")).map(([id, m]: [string, any]) => ({ id, naam: m.naam, maker: m.maker })));
 
 /** Gesloten proef: vingerafdruk van alle bestanden in data/ijkproeven/<id>/. Vastgesteld = moet gelijk zijn aan `sha256`. */
 function geheimeDruk(p: any): string | null {
-  const map = path.resolve(process.cwd(), "../data/ijkproeven", p.id);
+  const map = repoPad("data", "ijkproeven", p.id);
   // In de publieke kopie van de repo ontbreekt deze map: dan geldt de vastgelegde vingerafdruk.
   if (!fs.existsSync(map)) return p.sha256 ?? null;
   const druk = sha(canon(Object.fromEntries(fs.readdirSync(map).filter((f) => !f.startsWith("_")).sort().map((f) => [f, sha(fs.readFileSync(path.join(map, f)))]))));
@@ -70,27 +66,23 @@ function geheimeDruk(p: any): string | null {
   return druk;
 }
 
-let proefCache: Proef[] | null = null;
 /** De ijkproeven die vastliggen (met AO_CONCEPTEN=1 ook de voorgestelde). */
-export function proeven(): Proef[] {
-  return (proefCache ??= (laad("ijkproeven.yaml").proeven as any[])
+export const proeven = eenmaal((): Proef[] =>
+  (laad("ijkproeven.yaml").proeven as any[])
     .map((p) => {
       if (!(p.soort in SOORTEN)) throw new Error(`ijkproef ${p.id}: onbekende soort "${p.soort}"`);
       if (p.toegang === "open" && !p.opdracht) throw new Error(`ijkproef ${p.id}: open, maar zonder opdracht`);
       if (p.toegang === "gesloten" && p.opdracht) throw new Error(`ijkproef ${p.id}: gesloten, dus de opdracht hoort niet in dit publieke bestand`);
       return { ...p, opdracht: p.opdracht ?? null, vingerafdruk: p.toegang === "gesloten" ? geheimeDruk(p) : null, vastgesteld: p.vastgesteld ? iso(p.vastgesteld) : null };
     })
-    .filter((p) => p.vastgesteld || process.env.AO_CONCEPTEN === "1"));
-}
+    .filter((p) => p.vastgesteld || process.env.AO_CONCEPTEN === "1"),
+);
 
 const VERPLICHT = ["titel", "kort", "soort", "type", "datum", "modellen", "tool", "toegang", "wie", "opdracht", "invoer", "pogingen", "tijd", "nabewerking", "werkte", "werkte_niet", "uitvoer"];
 
-let cache: Experiment[] | null = null;
 /** Alle experimenten voor de site, nieuwste eerst. */
-export function experimenten(): Experiment[] {
-  if (cache) return cache;
-  const slotPad = path.join(MAP, "slot.json");
-  const slot = (fs.existsSync(slotPad) ? JSON.parse(fs.readFileSync(slotPad, "utf8")).experimenten : {}) as Record<string, { datum: string; sha256: string }>;
+export const experimenten = eenmaal((): Experiment[] => {
+  const slot = leesJson("experimenten", "slot.json").experimenten as Record<string, { datum: string; sha256: string }>;
   const mappen = fs.readdirSync(MAP, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name);
   for (const s of Object.keys(slot)) if (!mappen.includes(s)) throw new Error(`experimenten: "${s}" is vastgelegd maar de map is weg`);
   const lijst = mappen.map((slug): Experiment => {
@@ -133,8 +125,8 @@ export function experimenten(): Experiment[] {
       vastgelegd: slot[slug]?.datum ?? null, vingerafdruk: druk,
     };
   });
-  return (cache = lijst.filter((e) => e.vastgelegd || process.env.AO_CONCEPTEN === "1").sort((a, b) => b.datum.localeCompare(a.datum) || a.titel.localeCompare(b.titel)));
-}
+  return lijst.filter((e) => e.vastgelegd || process.env.AO_CONCEPTEN === "1").sort((a, b) => b.datum.localeCompare(a.datum) || a.titel.localeCompare(b.titel));
+});
 
 /** Waar de bezoeker het originele bestand vindt. HTML gaat als platte tekst: los geopend draait ze zo nooit op ons domein. */
 export const bestandsnaam = (u: Uitvoer) => (u.vorm === "html" ? `${u.bestand}.txt` : u.bestand);

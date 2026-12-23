@@ -1,0 +1,59 @@
+<!-- titel: Organisatiescan AI | AI Ontcijferd
+     beschrijving: Waar staat je organisatie met AI? Vijftien vragen in vijf onderdelen, per onderdeel een fase en een volgende stap. Gratis, draait in je browser en verstuurt niets. -->
+<a class="skip" href="#start">Naar de eerste vraag</a>
+
+<header class="kop smal">
+  <p class="merk"><a href="https://aiontcijferd.be/" target="_top" rel="noopener">AI Ontcijferd</a></p>
+  <h1>Waar staat je organisatie met AI?</h1>
+  <p class="lede">Vijftien vragen in vijf onderdelen. Per onderdeel krijg je een fase en een volgende stap, met materiaal om die stap te zetten. Ongeveer tien minuten.</p>
+  <p class="privacy"><strong>Deze tool verstuurt niets en bewaart niets.</strong> Alles gebeurt in je eigen browser. Je antwoorden staan alleen in een link als je die zelf maakt.</p>
+  <p class="stand" id="stand"></p>
+</header>
+
+<main id="start">
+  <noscript><p class="smal"><strong>Deze tool heeft JavaScript nodig.</strong> Alles gebeurt in je browser; zonder JavaScript kan dat niet. Je kunt ook de lege vragenlijst afdrukken vanaf aiontcijferd.be/organisatiescan.</p></noscript>
+
+  <section id="vragen-deel" class="smal" aria-labelledby="h-vragen">
+    <div class="papierkop">
+      <h2>Organisatiescan AI</h2>
+      <p class="klein">Kruis per vraag één antwoord aan. Tel per onderdeel de punten: a = 0, b = 1, c = 2, d = 3, "weet ik niet" = 0. Fase: 0 tot 2 punten = 1 Verkennen, 3 tot 5 = 2 Proberen, 6 of 7 = 3 Afspreken, 8 of 9 = 4 Verankeren. De volgende stap per fase staat op aiontcijferd.be/organisatiescan.</p>
+    </div>
+    <h2 id="h-vragen">Vijftien vragen</h2>
+    <p class="intro">Antwoord voor je hele organisatie, zoals het nu is, niet zoals het zou moeten. Vul je dit samen in, met iemand van de leiding en iemand die AI elke dag gebruikt, dan zie je het scherpst. Weet je het niet, kies dan "Weet ik niet": dat zegt ook iets.</p>
+    <div class="knoppen">
+      <button type="button" class="knop licht" id="k-papier">Druk de lege vragenlijst af</button>
+    </div>
+    <form id="f-vragen" novalidate></form>
+    <p class="voortgang" id="voortgang" role="status" aria-live="polite"></p>
+  </section>
+
+  <section id="uitslag-deel" class="smal" aria-labelledby="h-uitslag">
+    <h2 id="h-uitslag">Jullie uitslag</h2>
+    <p class="intro">Geen totaalscore: een organisatie kan ver staan met afspraken en nog nergens met proeven. Per onderdeel zie je de fase en wat je nu het best doet.</p>
+    <div class="knoppen">
+      <button type="button" class="knop" id="k-print">Druk de uitslag af of bewaar als pdf</button>
+      <button type="button" class="knop licht" id="k-link">Maak een link met deze uitslag</button>
+      <button type="button" class="knop licht" id="k-tekst">Kopieer als tekst</button>
+    </div>
+    <p class="klein">De link bevat alleen je antwoorden, in het stuk na het hekje. Je browser stuurt dat stuk niet naar een server.</p>
+    <div class="uitvoer" id="uitvoer" hidden></div>
+    <p class="alleen-lezer" role="status" aria-live="polite" id="kopie-live"></p>
+    <article class="uitslag" id="uitslag" aria-label="De uitslag"></article>
+  </section>
+
+  <section id="fases" class="smal" aria-labelledby="h-fases">
+    <h2 id="h-fases">De vier fases</h2>
+    <table class="fasetabel" id="fasetabel"></table>
+  </section>
+
+  <section id="bronnen" class="smal" aria-labelledby="h-bronnen">
+    <h2 id="h-bronnen">Feiten en bronnen</h2>
+    <div id="bron-inhoud"></div>
+  </section>
+
+  <section id="transparantie-blok" class="smal" aria-labelledby="h-trans">
+    <div class="transparantie">
+      <h2 id="h-trans">Wie maakte dit, en hoe</h2>
+      <div id="trans-inhoud"></div>
+    </div>
+  </section>

@@ -29,7 +29,7 @@ zet er de oorspronkelijke bron bij als je die vindt.
 - **Inhoud** volgt het redactiestatuut in [`prompts/statuut.md`](prompts/statuut.md): standaard Nederlands, droog en
   helder, geen superlatieven, elke bewering met een bron.
 - **Code:** test de site met `cd site && npm run build` en de keten met `AIO_DROOG=1` (zie de LEESMIJ).
-- **Tools** in `site/public/` maken geen netwerkverbindingen. Gegevens die veranderen (prijzen, regels) krijgen een bron,
+- **Tools** in `site/src/tools/` maken geen netwerkverbindingen. Gegevens die veranderen (prijzen, regels) krijgen een bron,
   een datum en een status.
 
 ## Wat we niet overnemen

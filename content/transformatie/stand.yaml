@@ -1,12 +1,12 @@
 # Digitale transformatie: het begint bij taken (bouwplan B31, 22/12/2026)
 # Een "stand per thema" (formaat B20, zoals /profielen en /gemeenten-en-ai): een blijvende pagina die we bijwerken.
-# Pagina: /digitale-transformatie (site/src/pages/digitale-transformatie.astro), lib: site/src/lib/transformatie.ts.
+# Pagina: /digitale-transformatie (site/src/pages/digitale-transformatie.astro), lib: site/src/lib/stand.ts.
 #
 # De lijn is die van Duncan Panis: de module "AI in je organisatie" van de AI-cursus (/cursus/m-organisatie) en de
 # lezing "AI op je werk". De stand volgt die lijn, niet omgekeerd.
 #
 # Regels
-# - Elke bevinding krijgt een zekerheid en minstens één bron die we zelf openden.
+# - Elke bevinding krijgt een `label` (hoe zeker we het weten) en minstens één bron die we zelf openden.
 # - `beperking` is verplicht: zeg wie er bevraagd is en wat het cijfer niet toont.
 # - Verandermodellen met een merknaam noemen we; we nemen hun teksten of schema's niet over.
 # - Elk kwartaal nakijken: `versie`, `nagekeken`, `volgende` en `wijzigingen` bijwerken.
@@ -23,7 +23,7 @@ stand:
     - datum: 2026-12-22
       wat: "Eerste stand: drie begrippen, vier stappen en tien bevindingen."
 
-zekerheden:
+labels:
   breed: { naam: "Breed onderzocht", uitleg: "Meerdere studies wijzen in dezelfde richting." }
   meting: { naam: "Eén meting", uitleg: "Een degelijke bevraging, maar één bron of één groep." }
   verband: { naam: "Verband, geen bewijs", uitleg: "Twee dingen gaan samen. Of het ene het andere veroorzaakt, weten we niet." }
@@ -60,28 +60,28 @@ groepen:
     bevindingen:
       - kop: "Weten waarvoor het dient, is een grotere drempel dan privacy of de wet"
         wat: "Van de Vlaamse bedrijven die AI gebruiken, noemt 72,5% een gebrek aan kennis, vaardigheden en ervaring als drempel. 63,7% kan moeilijk inschatten waarvoor AI kan dienen. Privacy (47,3%) en onduidelijke juridische verplichtingen (43,8%) volgen daarna."
-        zekerheid: meting
+        label: meting
         beperking: "Bedrijven vanaf vijf werknemers, bevraagd in 2025. Gemeenten, scholen en verenigingen zitten er niet in."
         dus: "Begin met een lijst van taken, niet met een lijst van tools."
         bronnen:
           - { naam: "AI-Barometer, situatie 2025, Vlaamse overheid (februari 2026)", url: "https://publicaties.vlaanderen.be/view-file/82914" }
       - kop: "AI komt vaak binnen langs de medewerkers"
         wat: "Bij 48,9% van de Vlaamse bedrijven die AI gebruiken, namen vooral individuele werknemers het initiatief. Bij 28,4% was dat het management."
-        zekerheid: meting
+        label: meting
         beperking: "De bedrijven antwoordden zelf. Wat medewerkers stil gebruiken, blijft buiten beeld."
         dus: "Vraag eerst wat er al gebeurt, en zeg erbij dat het mag. Daar zit je kennis, en ook je risico."
         bronnen:
           - { naam: "AI-Barometer, situatie 2025, Vlaamse overheid (februari 2026)", url: "https://publicaties.vlaanderen.be/view-file/82914" }
       - kop: "Wie digitaliseert, verandert ook het werk"
         wat: "71% van de ondernemingen in Vlaanderen en Brussel paste werkprocessen aan door digitale toepassingen. 53% organiseerde er opleiding voor."
-        zekerheid: meting
+        label: meting
         beperking: "Telefonische bevraging van 1.650 ondernemingen in het voorjaar van 2025. Het gaat over digitalisering in het algemeen, niet alleen over AI."
         dus: "Reken bij een nieuwe tool ook tijd voor het werk eromheen: wie doet wat voortaan anders?"
         bronnen:
           - { naam: "SERV, Stichting Innovatie & Arbeid: Digitalisering en duurzaamheid, ondernemingsenquête 2025", url: "https://publicaties.vlaanderen.be/view-file/78088" }
       - kop: "Leiding en werkvloer zien inspraak heel anders"
         wat: "In de bevraging van ondernemingen zegt 45% dat werknemers mee beslissen over digitalisering. In een bevraging van werknemers uit de metaal- en textielindustrie zegt ongeveer 70% dat ze zelden of nooit betrokken worden bij de invoering van nieuwe technologie."
-        zekerheid: meting
+        label: meting
         beperking: "Twee verschillende onderzoeken met andere vragen en andere groepen, dus geen rechtstreekse vergelijking. De ruim 2.800 werknemers zijn leden van één vakbond; KU Leuven voerde het onderzoek uit en betaalde het zelf."
         dus: "Vraag niet aan de leiding of mensen betrokken worden. Vraag het aan de mensen."
         bronnen:
@@ -93,14 +93,14 @@ groepen:
     bevindingen:
       - kop: "Vertrouwen en inspraak maken het verschil"
         wat: "Een overzicht van 79 studies uit zestig jaar vindt meestal hetzelfde: wie mag meedoen, aanvaardt een verandering vaker en heeft er minder stress van. Vertrouwen in de leiding is misschien wel de sterkste factor. Wie er persoonlijk nadeel van verwacht, zoals jobverlies of meer werk, verzet zich vaker."
-        zekerheid: breed
+        label: breed
         beperking: "De studies dateren van voor 2008 en gaan niet over AI. Of vertrouwen de oorzaak is of het gevolg, is niet altijd duidelijk."
         dus: "Weerstand is informatie. Vraag waar iemand bang voor is, en beantwoord dat voor je de tool toont."
         bronnen:
           - { naam: "Oreg, Vakola en Armenakis, Change Recipients' Reactions to Organizational Change, 2011", url: "https://journals.sagepub.com/doi/10.1177/0021886310396550" }
       - kop: "Steunt de leidinggevende het, dan gebruiken mensen het vaker"
         wat: "Bij Amerikaanse werknemers met een leidinggevende die AI-gebruik actief steunt, gebruikt 78% het minstens enkele keren per week. Bij de anderen is dat 44%. Wie AI kan gebruiken maar het niet doet, zegt vooral dat hij liever werkt zoals nu (46%)."
-        zekerheid: verband
+        label: verband
         beperking: "Bijna 24.000 werknemers, alleen in de VS, februari 2026. Vaak gebruiken is nog niet hetzelfde als er beter van worden."
         dus: "Wie leidinggeeft, begint bij zijn eigen taken en vertelt ook wat misging."
         bronnen:
@@ -111,21 +111,21 @@ groepen:
     bevindingen:
       - kop: "De winst zit vaker in de keten dan in de losse taak"
         wat: "Onderzoekers van onder meer MIT en Yale redeneren dat AI het meeste oplevert als je een hele reeks taken herbekijkt. Elke keer dat werk van AI naar een mens gaat en terug, kost dat tijd. Eén moeilijke stap kan de hele reeks blokkeren."
-        zekerheid: model
+        label: model
         beperking: "Vooral een theoretisch model. Hoeveel het in een gewone organisatie uitmaakt, is niet gemeten."
         dus: "Volg één vraag van een klant, burger of lid van begin tot einde. Kijk waar ze blijft liggen."
         bronnen:
           - { naam: "MIT Sloan, How AI is reshaping workflows and redefining jobs (april 2026)", url: "https://mitsloan.mit.edu/ideas-made-to-matter/how-ai-reshaping-workflows-and-redefining-jobs" }
       - kop: "Klein beginnen heeft bewijs, angst zaaien niet"
         wat: "Een overzicht onder leiding van KU Leuven legde populaire adviezen naast onderzoek. Goed onderbouwd zijn: eerst kijken wat er aan de hand is, mensen vaardigheden geven, en opvolgen met feedback. Kleine, plaatselijke veranderingen helpen grotere op weg. Druk zetten met angst werkt averechts: mensen verstarren of ontwijken."
-        zekerheid: breed
+        label: breed
         beperking: "Het gaat over verandering in het algemeen, niet over AI. Inspraak helpt volgens dit overzicht vooral als de aanpak ook eerlijk aanvoelt."
         dus: "Kies één proef met een begin en een einde. Zeg niet dat wie niet meedoet, achterblijft."
         bronnen:
           - { naam: "Stouten, Rousseau en De Cremer, Successful Organizational Change, Academy of Management Annals, 2018", url: "https://doi.org/10.5465/annals.2016.0095" }
       - kop: "De bekende verandermodellen steunen meer op ervaring dan op onderzoek"
         wat: "Kotters acht stappen en ADKAR (besef, verlangen, kennis, kunnen, verankeren) zijn handige geheugensteunen. Een overzicht uit 2012 vond steun voor de meeste stappen van Kotter, maar geen enkele studie die het hele model testte. Een overzicht uit 2018 besluit dat ook ADKAR en andere populaire modellen zelden getest zijn."
-        zekerheid: breed
+        label: breed
         beperking: "Weinig bewijs betekent niet dat een model fout is."
         dus: "Gebruik een model om niets te vergeten, niet als garantie."
         bronnen:
@@ -134,7 +134,7 @@ groepen:
           - { naam: "Prosci, het ADKAR-model (de maker)", url: "https://www.prosci.com/methodology/adkar" }
       - kop: "\"Zeventig procent van alle veranderingen mislukt\""
         wat: "Dat cijfer staat in talloze presentaties. Een onderzoeker ging vijf publicaties na die het noemen en vond nergens geldig bewijs."
-        zekerheid: mythe
+        label: mythe
         beperking: "Hoeveel veranderingen dan wel mislukken, weet niemand: er is geen eerlijke telling."
         dus: "Laat het cijfer weg. Het maakt mensen moedeloos en het klopt niet."
         bronnen:

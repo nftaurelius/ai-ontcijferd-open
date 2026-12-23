@@ -3,8 +3,7 @@
 // Geen formulier dat iets opslaat: de browser zet de antwoorden in een mail die de invuller zelf verstuurt.
 // De verwerking (zonder adressen) gebeurt met pipeline/bevraging.py. Uitleg: content/bevragingen/README.md.
 import fs from "node:fs";
-import path from "node:path";
-import yaml from "js-yaml";
+import { eenmaal, iso, leesYaml, pad, type Bron } from "./inhoud";
 
 export type Soort = "keuze" | "meer" | "max2" | "open";
 
@@ -25,7 +24,7 @@ export type Bevraging = {
   voor: string;
   kort: string;
   waarom: string;
-  bronnen: { naam: string; url: string }[];
+  bronnen: Bron[];
   versie: string;
   nagekeken: string;
   status: string;
@@ -44,14 +43,12 @@ export const SOORT_UITLEG: Record<Soort, string> = {
   open: `Hoogstens ${MAX_OPEN} tekens.`,
 };
 
-const MAP = path.resolve(process.cwd(), "../content/bevragingen");
 const LETTERS = "abcdefghijklmnopqrstuvwxyz";
 
-const iso = (d: unknown): string => (d instanceof Date ? d.toISOString().slice(0, 10) : String(d ?? ""));
 const vul = (s: string | undefined, bij: string, wie: string) => s?.replaceAll("{bij}", bij).replaceAll("{wie}", wie);
 
 function lees(slug: string, kern: Record<string, any>): Bevraging {
-  const d = yaml.load(fs.readFileSync(path.join(MAP, `${slug}.yaml`), "utf8")) as Record<string, any>;
+  const d = leesYaml("bevragingen", `${slug}.yaml`);
   const vragen: BVraag[] = (d.vragen as any[]).map((v, i) => {
     const basis = v.kern ? kern[v.kern] : {};
     if (v.kern && !basis) throw new Error(`Bevraging ${slug}: onbekende kernvraag "${v.kern}"`);
@@ -92,18 +89,15 @@ function lees(slug: string, kern: Record<string, any>): Bevraging {
 const VOLGORDE = ["B11-VER", "B11-BIB", "B11-RAA", "B11-EEN"];
 const plaats = (code: string) => (VOLGORDE.includes(code) ? VOLGORDE.indexOf(code) : VOLGORDE.length);
 
-let cache: Bevraging[] | undefined;
-export function alleBevragingen(): Bevraging[] {
-  if (cache) return cache;
-  const kern = yaml.load(fs.readFileSync(path.join(MAP, "_kern.yaml"), "utf8")) as Record<string, any>;
-  cache = fs
-    .readdirSync(MAP)
+export const alleBevragingen = eenmaal((): Bevraging[] => {
+  const kern = leesYaml("bevragingen", "_kern.yaml");
+  return fs
+    .readdirSync(pad("bevragingen"))
     .filter((f) => f.endsWith(".yaml") && !f.startsWith("_"))
     .map((f) => lees(f.replace(/\.yaml$/, ""), kern))
     .filter((b) => b.status === "klaar")
     .sort((a, b) => plaats(a.code) - plaats(b.code));
-  return cache;
-}
+});
 
 // Stand op een gegeven dag (de pagina rekent het ook in de browser opnieuw uit, want de site wordt niet elke dag gebouwd).
 export function stand(b: Bevraging, vandaag = new Date().toISOString().slice(0, 10)): "binnenkort" | "open" | "gesloten" {

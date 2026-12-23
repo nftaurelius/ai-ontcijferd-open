@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import json
-import re
 
 CONCEPT = """## De week in één alinea
 Proefdraai: dit is geen echte editie.

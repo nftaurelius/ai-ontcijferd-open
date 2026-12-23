@@ -12,17 +12,14 @@ Gebruik:  AIO_TITEL="..." AIO_URLS="https://... https://..." AIO_TREFWOORDEN="ph
 from __future__ import annotations
 
 import datetime as dt
-import json
 import os
 import re
 import unicodedata
 
-from pipeline.common import (CONTENT, DATA, config, haal_json, lees_json, log, nu, prompt,
-                             schrijf_json, systeemprompt, vraag)
+from pipeline.common import (CONTENT, DATA, RADAR_DOMEINEN, bewaar_stuk, config, haal_json, lees_json, log, nu,
+                             op_domein, pr_lijst, prompt, reviseer, schrijf_json, systeemprompt, voor_de_bronnen, vraag)
 from pipeline.verkenner import item_id, schone_url
-from pipeline.weekeditie import brontekst, splits
-
-GEEN_BRON = ("youtube.com", "youtu.be", "x.com", "twitter.com")
+from pipeline.weekeditie import brontekst
 
 
 def slug(tekst: str) -> str:
@@ -42,7 +39,7 @@ def verwante_items(trefwoorden: list[str], dagen: int = 30, maximum: int = 10) -
         scores = lees_json(DATA / "triage" / pad.name, {})
         for i in lees_json(pad, []):
             s = scores.get(i["id"], {})
-            if any(d in i["url"] for d in GEEN_BRON) or s.get("relevantie", 0) < 2:
+            if op_domein(i["url"], RADAR_DOMEINEN) or s.get("relevantie", 0) < 2:
                 continue
             if patroon.search(i["titel"] + " " + s.get("onderwerp", "")):
                 uit.append({**i, **s})
@@ -88,10 +85,7 @@ def main() -> None:
     schrijf_json(map_ / "bevindingen.json", bevindingen)
 
     log("Dossier: revisie")
-    tekst, verantwoording = splits(vraag(
-        "dossier", systeemprompt("revisie"),
-        f"CONCEPT:\n\n{concept}\n\n=====\nBEVINDINGEN:\n\n{json.dumps(bevindingen, ensure_ascii=False, indent=1)}"
-        f"\n\n=====\nBRONMATERIAAL:\n\n{mat}"), "---VERANTWOORDING---")
+    tekst, verantwoording = reviseer("dossier", concept, bevindingen, mat)
     schrijf_json(map_ / "verantwoording.json", verantwoording)
 
     m = cfg["modellen"]
@@ -103,31 +97,17 @@ def main() -> None:
              f"controleren door {m['tegenspreker']['model']} ({m['tegenspreker']['leverancier']}): "
              f"{len(bevindingen)} opmerking(en), waarvan {len(kritiek)} kritiek.\n"
              "- Duncan Panis las alles na en schreef zelf \"Mijn inschatting\". Meer: [Zo werken we](/zo-werken-we).\n")
-    if "## Bronnen" in tekst:
-        kern, bronlijst = tekst.split("## Bronnen", 1)
-        tekst = f"{kern.rstrip()}\n\n{extra}\n## Bronnen{bronlijst}"
-    else:
-        tekst = f"{tekst.rstrip()}\n\n{extra}"
+    tekst = voor_de_bronnen(tekst, extra)
 
     labels = sorted({l for i in items for l in i.get("labels", [])})
-    voorkant = ("---\n"
-                f"titel: {json.dumps(titel, ensure_ascii=False)}\n"
-                f"datum: {datum}\n"
-                "status: concept\n"
-                f"labels: {json.dumps(labels, ensure_ascii=False)}\n"
-                "samenvatting: \"\"\n"
-                "---\n\n")
     uit = CONTENT / "plus" / "dossiers" / f"{datum}-{s}.md"
-    uit.parent.mkdir(parents=True, exist_ok=True)
-    uit.write_text(voorkant + tekst.strip() + "\n", encoding="utf-8")
+    bewaar_stuk(uit, {"titel": titel, "datum": datum, "status": "concept", "labels": labels, "samenvatting": ""}, tekst)
 
     pr = [f"Concept-dossier: **{titel}**", "", "### Te doen voor publicatie",
           "- [ ] Tekst nalezen tegen de bronnen", "- [ ] `samenvatting` in de kop invullen (één zin)",
           "- [ ] Sectie **Mijn inschatting** schrijven", "- [ ] `status: concept` veranderen in `status: klaar`",
           "", f"Bronnen: {len(items)} ({len(urls)} van jou, {len(items) - len(urls)} uit de verkenner)."]
-    if kritiek:
-        pr += ["", "### Kritieke bevindingen van de tegenspreker"]
-        pr += [f"- *{b.get('passage', '')[:120]}* — {b.get('probleem', '')}" for b in kritiek]
+    pr += pr_lijst("Kritieke bevindingen van de tegenspreker", kritiek, "probleem")
     (map_ / "pr.md").write_text("\n".join(pr) + "\n", encoding="utf-8")
     log(f"Dossier klaar: {uit.relative_to(CONTENT.parent)}")
 

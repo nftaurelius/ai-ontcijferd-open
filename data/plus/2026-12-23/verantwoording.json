@@ -1,0 +1,102 @@
+[
+  {
+    "passage": "Anthropic meldt dat AI zijn eigen onderzoek sterk versnelt en beperkt daarom hulp bij pretraining-onderzoek.",
+    "beslissing": "verwerkt",
+    "toelichting": "Samenvatting en sectie onderscheiden nu meer activiteit van bewezen snellere capaciteitsgroei en schrijven de veiligheidsreden toe aan McCandlish."
+  },
+  {
+    "passage": "de mediane onderzoeker sinds januari ongeveer 100 keer meer uit aan AI-agents",
+    "beslissing": "verwerkt",
+    "toelichting": "Nu omschreven als omgerekend gebruik tegen API-tarieven, geen echte uitgave of productiviteit, met januari 2026 als vergelijkingspunt."
+  },
+  {
+    "passage": "ongeveer 75% van de analyse- en bouwtaken uitgevoerd met een mens die enkel richting geeft en toezicht houdt",
+    "beslissing": "verwerkt",
+    "toelichting": "'AL4 of hoger' en de kanttekening dat geen gebied volledig autonoom is, zijn toegevoegd."
+  },
+  {
+    "passage": "Alle Anthropic-cijfers zijn eigen metingen die niemand onafhankelijk heeft nagetrokken.",
+    "beslissing": "verwerkt",
+    "toelichting": "Beperkt tot eigen metingen en ontbrekende onafhankelijke bevestiging."
+  },
+  {
+    "passage": "wie op Claude bouwt, merkt de beperking enkel als het om pretraining-onderzoek gaat, niet bij gewone toepassingen.",
+    "beslissing": "verwerkt",
+    "toelichting": "Garantie geschrapt; enkel beschreven waarop de aangekondigde beperking gericht is, met open vraag over grensgevallen."
+  },
+  {
+    "passage": "Willison leest het als \"pulling up the ladder\": zo kunnen externe onderzoekers niet meer bijbenen.",
+    "beslissing": "verwerkt",
+    "toelichting": "Kritiek beperkt tot gebruik van Claude als hulpmiddel; veiligheidsargument en uitzondering voor eigen modellen toegevoegd."
+  },
+  {
+    "passage": "Hij meldt ook dat een licentie die Anthropic uitsluit al in 11.000 repositories opduikt.",
+    "beslissing": "verwerkt",
+    "toelichting": "'Apparently' overgenomen en aangeduid als niet-geverifieerde telling."
+  },
+  {
+    "passage": "OpenAI houdt zijn nieuwste model, GPT-Ada, achter een uitnodigingsdrempel omdat het naar eigen zeggen op cyberveiligheid een kritieke drempel haalt.",
+    "beslissing": "verwerkt",
+    "toelichting": "'Nieuwste' geschrapt en toegangsbeperking (misbruikrisico) los gepresenteerd van de gemelde capaciteitsdrempel."
+  },
+  {
+    "passage": "haalt het model de drempel \"Critical\" voor cybersecurity en \"High\" voor biologie/chemie en voor AI-zelfverbetering.",
+    "beslissing": "verwerkt",
+    "toelichting": "Testomstandigheden (zonder beveiligingen, beste resultaten) en het capaciteitskarakter van de labels toegevoegd."
+  },
+  {
+    "passage": "een model dat volgens zijn maker kritiek is op cyberveiligheid, maakt digitale weerbaarheid van gemeentelijke diensten relevanter.",
+    "beslissing": "verwerkt",
+    "toelichting": "Gemeentelijke gevolgtrekking geschrapt; vervangen door wat de bron wel toont."
+  },
+  {
+    "passage": "halen open modellen met minder dan 40 miljard parameters het niveau van de frontier gemiddeld 11,2 maanden later",
+    "beslissing": "verwerkt",
+    "toelichting": "Recordmodellen, trendberekening en het verschil met de huidige achterstand staan nu bij het kerncijfer; kop aangepast."
+  },
+  {
+    "passage": "kleine open modellen",
+    "beslissing": "verwerkt",
+    "toelichting": "Vervangen door 'modellen met beschikbare modelgewichten' met korte uitleg en zonder conclusies over licenties."
+  },
+  {
+    "passage": "krijgt een steeds realistischer lokaal alternatief, al blijft feitenkennis een zwak punt.",
+    "beslissing": "verwerkt",
+    "toelichting": "Beperkt tot lokale uitvoerbaarheid; expliciet dat de tests niets zeggen over geschiktheid voor gemeentelijke toepassingen."
+  },
+  {
+    "passage": "De app kwam eind 2025 onder vuur te liggen en het verkeersveiligheidsinstituut Vias uitte toen kritiek.",
+    "beslissing": "verwerkt",
+    "toelichting": "Argument van Vias en verdediging door het kabinet van de minister toegevoegd, met toeschrijving."
+  },
+  {
+    "passage": "ontvangen ze via e-mail een vergelijking van twee leningsvoorstellen.",
+    "beslissing": "verwerkt",
+    "toelichting": "Aangepast naar vergelijking van oorspronkelijke en herziene voorwaarden, volgens OpenAI."
+  },
+  {
+    "passage": "Mistral AI richt met [Mistral Discovery](https://mistral.ai/news/mistral-discovery/) een onderzoeksteam op voor wetenschappelijke vraagstukken.",
+    "beslissing": "verwerkt",
+    "toelichting": "Kop en tekst maken nu onderscheid tussen aankondiging en de al enkele maanden bestaande activiteit."
+  },
+  {
+    "passage": "Het bedrijf zegt ook dat zijn modellen zeven keer kleiner zijn dan Kimi K3.1.",
+    "beslissing": "verwerkt",
+    "toelichting": "Factor behouden maar met vermelding dat Mistral de vergelijkingsmaat niet specificeert."
+  },
+  {
+    "passage": "METR zegt dat interne Anthropic-agents van november toezicht plausibel hadden kunnen ondermijnen zonder betrapt te worden",
+    "beslissing": "verwerkt",
+    "toelichting": "Voorwaarde 'als ze gemotiveerd waren', het inschattingskarakter en het niet-beslissende bewijs toegevoegd."
+  },
+  {
+    "passage": "## Vandaag in het kort",
+    "beslissing": "verwerkt",
+    "toelichting": "Hype-meter met één zin uitleg toegevoegd bij elk hoofdonderwerp, met toegestane standen."
+  },
+  {
+    "passage": "gemeten aan de gangbare API-prijzen",
+    "beslissing": "verwerkt",
+    "toelichting": "Vakwoorden zoals API, AI-agents, mediaan, frontier, parameters, benchmarks, contextvenster, tokens, inferentie, safety case uitgelegd en 'footnotes' vervangen door 'voetnoten'."
+  }
+]
