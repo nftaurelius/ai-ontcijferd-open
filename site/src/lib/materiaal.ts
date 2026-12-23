@@ -91,6 +91,8 @@ export type Pakket = {
   maker: string;
   /** Wie testte het en hoe; leeg = nog niet getest (bijsluiter, huisstijl 1.0). */
   getest: string;
+  /** Sessies die iemand echt gaf (bouwplan B19): datum, soort plaats, aantal deelnemers. Leeg = nog nooit gegeven. */
+  praktijk: { datum: string; plaats: string; deelnemers: number; noot: string }[];
   /** "Zo geef je dit" (bouwplan B09): ruwe velden uit de frontmatter; zie zoGeefJeDit() in lib/zogeefjedit.ts. */
   zoGeefJeDitRuw: Record<string, unknown> | null;
   /** Vaste werkvormen voor pakketten voor organisaties (bouwplan B42); null als het pakket voor personen is. */
@@ -241,6 +243,10 @@ export function allePakketten(): Pakket[] {
         licentie: LICENTIES[String(data.licentie)] ? String(data.licentie) : "CC BY 4.0",
         maker: String(data.maker ?? "Duncan Panis"),
         getest: String(data.getest ?? ""),
+        praktijk: (Array.isArray(data.praktijk) ? data.praktijk : []).map((x: any) => {
+          if (!x?.datum || !x?.plaats || !Number(x?.deelnemers)) throw new Error(`pakket ${slug}: een sessie onder "praktijk" mist datum, plaats of deelnemers`);
+          return { datum: datum(x.datum), plaats: String(x.plaats), deelnemers: Number(x.deelnemers), noot: String(x.noot ?? "") };
+        }),
         zoGeefJeDitRuw: data.zo_geef_je_dit && typeof data.zo_geef_je_dit === "object" ? (data.zo_geef_je_dit as Record<string, unknown>) : null,
         organisatie: data.organisatie && typeof data.organisatie === "object"
           ? {

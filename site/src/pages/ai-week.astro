@@ -1,0 +1,72 @@
+---
+// Open draaiboek voor een AI-week (bouwplan B22), opgebouwd uit de pakketten die er al zijn. Titels en duur komen uit content/materiaal.
+import Basis from "../layouts/Basis.astro";
+import WerkteDit from "../components/WerkteDit.astro";
+import { beschikbarePakketten } from "../lib/materiaal";
+
+const p = (slug: string) => {
+  const x = beschikbarePakketten().find((y) => y.slug === slug);
+  if (!x) throw new Error(`ai-week: pakket ${slug} bestaat niet of is niet beschikbaar`);
+  return x;
+};
+const kort = (duur: string) => duur.split(/[,;(]/)[0].trim();
+const DAGEN = [
+  { dag: "Maandag", thema: "Proeven", wie: "Wie nog nooit een chatbot gebruikte", items: ["ai-proeverij"], tip: "Begin hiermee: geen toestel nodig, en wie komt, vertelt het door." },
+  { dag: "Dinsdag", thema: "Echt of nep", wie: "Senioren overdag, ouders 's avonds", items: ["echt-of-nep", "ai-thuis"], tip: "Vraag een seniorenvereniging en een ouderraad om mee uit te nodigen." },
+  { dag: "Woensdag", thema: "School", wie: "Klassen in de voormiddag, studenten in de namiddag", items: ["ai-in-het-zesde-leerjaar", "studeren-met-ai"], tip: "Scholen plannen vroeg: contacteer ze als eerste." },
+  { dag: "Donderdag", thema: "Werk en vereniging", wie: "Zelfstandigen, medewerkers en vrijwilligers", items: ["chatbot-zonder-risico", "veilig-digitaal-werken"], tip: "Kies één van de twee als je maar één avond hebt." },
+  { dag: "Vrijdag", thema: "De gemeente", wie: "Raadsleden en diensthoofden", items: ["briefing-raadsleden", "wat-als-het-misgaat"], tip: "Bied de briefing aan vlak voor of na een commissie." },
+  { dag: "Zaterdag", thema: "Samen doen", wie: "Iedereen", items: ["instap-n1", "wanneer-geen-ai"], tip: "Zet een tafel met de niveaucheck aan de ingang. Zo weet iedereen welke sessie past." },
+];
+const PLANNING = [
+  ["Tien weken vooraf", "Kies hoeveel dagen je aankunt. Twee goede dagen zijn beter dan zes halve. Leg de zaal vast en vraag scholen en verenigingen."],
+  ["Acht weken vooraf", "Zoek per sessie iemand die ze geeft en iemand die helpt. Laat hen het draaiboek lezen."],
+  ["Zes weken vooraf", "Open de inschrijvingen. Zeg erbij dat voorkennis niet nodig is, en welke sessie een eigen toestel vraagt."],
+  ["Vier weken vooraf", "Doe een proefrit van elke sessie met een paar collega's. Pas aan wat niet loopt."],
+  ["Eén week vooraf", "Druk de werkbladen af. Kijk na of de tools nog werken zoals in het draaiboek: ze veranderen snel."],
+  ["De week zelf", "Vraag na elke sessie één ding: wat ga je morgen anders doen? Schrijf de antwoorden op, zonder namen."],
+  ["Twee weken erna", "Vertel wat werkte en wat niet, ook aan ons. Dan wordt het volgende draaiboek beter."],
+];
+---
+
+<Basis titel="Draaiboek voor een AI-week" beschrijving="Een week vol AI-sessies in je bibliotheek, gemeente of vereniging: zes dagen, twaalf kant-en-klare sessies, een planning van tien weken. Gratis en aan te passen.">
+  <section class="rij sectie">
+    <div class="kantlijn"><p class="kantlijn-kop">Draaiboek</p><p>Versie 0.9<br />23 december 2026<br />Nog door niemand uitgevoerd<br />CC BY 4.0</p></div>
+    <div class="proza">
+      <h1 style="margin-top:0">Organiseer zelf een AI-week</h1>
+      <p class="lead">Zes dagen, elk met een ander publiek. Alle sessies bestaan al: je hoeft alleen te kiezen, te plannen en mensen uit te nodigen.</p>
+      <p>Voor bibliotheken, gemeenten, scholen en verenigingen. Eén dag mag ook. In het najaar kun je aansluiten bij de Digitale Week, dan doen veel organisaties al mee.</p>
+    </div>
+  </section>
+
+  <section class="rij sectie" aria-labelledby="programma">
+    <div class="kantlijn"><p class="kantlijn-kop">Programma</p></div>
+    <div>
+      <h2 id="programma" style="margin-top:0">Zes dagen om uit te kiezen</h2>
+      {DAGEN.map((d) => (
+        <article class="pf-profiel">
+          <h3>{d.dag}: {d.thema}</h3>
+          <p>{d.wie}.</p>
+          <ul>{d.items.map(p).map((x) => <li><a href={`/materiaal/${x.slug}`}>{x.titel}</a> <span class="meta">· {kort(x.duur)}</span></li>)}</ul>
+          <p class="meta">{d.tip}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="rij sectie" aria-labelledby="planning">
+    <div class="kantlijn"><p class="kantlijn-kop">Planning</p></div>
+    <div class="proza">
+      <h2 id="planning" style="margin-top:0">Van idee tot week</h2>
+      <dl>{PLANNING.map(([w, t]) => <><dt><strong>{w}</strong></dt><dd style="margin:0 0 0.8rem">{t}</dd></>)}</dl>
+      <h2>Goed om te weten</h2>
+      <ul>
+        <li>De meeste pakketten zijn nog niet in de praktijk gegeven. Doe dus zeker die proefrit.</li>
+        <li>Sommige sessies vragen een eigen account. Laat deelnemers dat vooraf maken, niet ter plaatse.</li>
+        <li>Noteer geen gegevens over deelnemers die je niet nodig hebt.</li>
+        <li>Niemand die het kan geven? In de <a href="/wegwijzer">wegwijzer</a> staat wie in Vlaanderen sessies komt geven.</li>
+      </ul>
+      <WerkteDit titel="Draaiboek voor een AI-week" versie="0.9" pad="/ai-week" />
+    </div>
+  </section>
+</Basis>

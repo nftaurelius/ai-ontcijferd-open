@@ -46,6 +46,7 @@ const schema = {
           {p.niveau && <>Niveau: {p.niveaus.length ? <a href="/niveaucheck">{p.niveau}</a> : p.niveau}<br /></>}
           Versie {p.versie}<br />
           {p.bijgewerkt && <>Bijgewerkt {datumLeesbaar(p.bijgewerkt)}<br /></>}
+          {p.praktijk.length > 0 && <><strong>Getest in de praktijk</strong>: {p.praktijk.map((x, i) => <>{i > 0 && "; "}{datumLeesbaar(x.datum)}, {x.plaats}, {x.deelnemers} deelnemers{x.noot && ` (${x.noot})`}</>)}<br /></>}
           {p.getest && <>Getest: {p.getest}<br /></>}
           {p.organisatie?.naarHuisMet && <>Je gaat naar huis met: {p.organisatie.naarHuisMet}<br /></>}
           <a rel="license" href={lic.url}>{p.licentie}</a>

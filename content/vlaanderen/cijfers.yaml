@@ -1,0 +1,44 @@
+# AI in Vlaanderen in cijfers (bouwplan B47, voorbereid op 23/12/2026). Pagina: /ai-in-vlaanderen, lib: site/src/lib/vlaanderen.ts.
+#
+# Dit is de basis voor het jaarrapport "Staat van AI in Vlaanderen 2027" (april). Tot dan heet de pagina een voorlopig overzicht.
+# Regels
+# - Alleen cijfers van anderen, met de oorspronkelijke bron, het jaar en de grens. Geen samengesteld cijfer, geen index.
+# - `gebied`: Vlaanderen of België. Nooit door elkaar vergelijken.
+# - `gelezen`: volledig, samenvatting of pers. Eerlijk over hoe we de bron kennen.
+# - Dezelfde cijfers staan op /pers en in de standen: hou ze gelijk.
+# - April 2027: imec.digimeter 2026, bevragingen (B11), Statbel en de AI-barometer van de Vlaamse overheid bijwerken; `status` op "rapport".
+stand:
+  status: voorlopig
+  versie: "0.9"
+  nagekeken: 2026-12-23
+  volgende: 2027-04-15
+domeinen:
+  - slug: bevolking
+    naam: "Mensen thuis"
+    cijfers:
+      - { cijfer: "43%", wat: "van de Vlamingen gebruikte minstens maandelijks generatieve AI. Een jaar eerder was dat 28%.", jaar: "2025", gebied: Vlaanderen, gelezen: samenvatting, bron: "imec.digimeter 2025, imec en UGent", url: "https://www.ugent.be/mict/nl/actueel/nieuws/digimeter2025", grens: "Ongeveer 3.000 bevraagden. Zegt hoe vaak, niet waarvoor of hoe goed." }
+  - slug: bedrijven
+    naam: "Bedrijven"
+    cijfers:
+      - { cijfer: "58,8%", wat: "van de Vlaamse bedrijven gebruikte minstens één AI-technologie, bijna dubbel zoveel als in 2023.", jaar: "2025", gebied: Vlaanderen, gelezen: samenvatting, bron: "AI-Barometer, Vlaamse overheid (februari 2026)", url: "https://publicaties.vlaanderen.be/view-file/82914", grens: "Andere steekproef dan Statbel. Leg de twee cijfers niet naast elkaar." }
+      - { cijfer: "50,3%", wat: "van de Belgische ondernemingen gebruikte minstens één AI-technologie. In 2024 was dat 24,7%.", jaar: "2026", gebied: België, gelezen: samenvatting, bron: "Statbel, ICT en e-commerce bij ondernemingen", url: "https://statbel.fgov.be/en/themes/enterprises/ict-and-e-commerce-enterprises", grens: "Alleen vanaf tien werkzame personen. Zonder financiële sector, zorg, onderwijs en overheid." }
+  - slug: werk
+    naam: "Werknemers"
+    cijfers:
+      - { cijfer: "1 op 3", wat: "werknemers in België gebruikte generatieve AI op het werk.", jaar: "2025", gebied: België, gelezen: samenvatting, bron: "Hoge Raad voor de Werkgelegenheid (februari 2026)", url: "https://hrw.belgie.be/nl/home/verslagen-adviezen/verslagen-2026/artificiele-intelligentie-op-de-belgische-arbeidsmarkt-februari-2026", grens: "Zegt niet hoe vaak of met welk resultaat." }
+      - { cijfer: "39% en 14%", wat: "39% van de werknemers zegt meer AI-kennis nodig te hebben, 14% volgde een opleiding.", jaar: "2025", gebied: België, gelezen: samenvatting, bron: "Hoge Raad voor de Werkgelegenheid (februari 2026)", url: "https://hrw.belgie.be/nl/home/verslagen-adviezen/verslagen-2026/artificiele-intelligentie-op-de-belgische-arbeidsmarkt-februari-2026", grens: "Wat mensen zelf zeggen, geen test van hun kennis." }
+  - slug: onderwijs
+    naam: "Onderwijs"
+    cijfers:
+      - { cijfer: "70%", wat: "van de bevraagde scholieren gebruikt AI om leerstof te begrijpen, en 14% laat het volledige schoolwerk door AI maken.", jaar: "2026", gebied: Vlaanderen, gelezen: pers, bron: "Vlaamse Scholierenkoepel, AI in de klas", url: "https://www.scholierenkoepel.be/kennisbank/pers-ai-in-de-klas-2026", grens: "Bijna 20.000 scholieren, maar de pagina zegt niet hoe ze gekozen werden." }
+      - { cijfer: "bijna de helft", wat: "van de leraren gebruikt soms AI zonder dat de school daar formele afspraken over heeft.", jaar: "2026", gebied: Vlaanderen, gelezen: pers, bron: "MAIVO, eindrapport 2026", url: "https://www.kenniswest.be/publicatie/monitoring-ai-integratie-en-percepties-in-het-vlaamse-onderwijs-eindrapport-maivo-2026-nulmeting-van-ai/300885", grens: "586 leraren. Meet gebruik, geen leerwinst." }
+  - slug: overheid
+    naam: "Lokale besturen"
+    geen: "We vonden geen telling van hoeveel Vlaamse gemeenten AI gebruiken. Wel verzamelden we voorbeelden, elk met bron."
+    verder: { tekst: "Wat doen Vlaamse gemeenten met AI?", href: "/gemeenten-en-ai" }
+    cijfers: []
+niet_gemeten:
+  - { wat: "Verenigingen, bibliotheekmedewerkers, raadsleden en eenmanszaken", waarom: "Statbel telt pas vanaf tien werkzame personen, en voor de andere groepen vonden we niets. Daarom bevragen we ze zelf, van 4 januari tot 28 februari 2027.", href: "/bevraging" }
+  - { wat: "Of leerlingen met AI meer of minder leren", waarom: "Er zijn buitenlandse proeven, maar geen Vlaamse.", href: "/leren-met-ai" }
+  - { wat: "Of bedrijven met AI minder mensen aanwerven", waarom: "In Denemarken en de VS onderzocht, in Vlaanderen niet.", href: "/ai-en-werk" }
+  - { wat: "Hoeveel gemeenten AI gebruiken, en met welk resultaat", waarom: "Er zijn losse voorbeelden, zelden met gemeten resultaten.", href: "/gemeenten-en-ai" }

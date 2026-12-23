@@ -1,0 +1,53 @@
+---
+// Claimcheck (bouwplan B19). Gegevens: content/claims/claims.yaml en de "mythes" uit de standen; lib: src/lib/claims.ts.
+import Basis from "../layouts/Basis.astro";
+import WerkteDit from "../components/WerkteDit.astro";
+import { claims, OORDELEN } from "../lib/claims";
+import { datumLeesbaar } from "../lib/edities";
+import { CONTACT_EMAIL } from "../lib/site";
+
+const alle = claims();
+const laatst = alle.map((c) => c.nagekeken).sort().at(-1) ?? "";
+---
+
+<Basis titel="Claimcheck: klopt het wat ze over AI zeggen?" beschrijving="Beweringen over AI die vaak rondgaan, met een oordeel, de reden en de bron. Zonder te zeggen wie ze deed." bron="content/claims/claims.yaml">
+  <section class="rij sectie">
+    <div class="kantlijn"><p class="kantlijn-kop">Claimcheck</p><p>{alle.length} beweringen<br />Laatst aangevuld op {datumLeesbaar(laatst)}</p></div>
+    <div class="proza">
+      <h1 style="margin-top:0">Klopt het wat ze over AI zeggen?</h1>
+      <p class="lead">Beweringen die je vaak hoort, met wat het bewijs zegt. We beoordelen de bewering, nooit wie ze deed.</p>
+      <p>Hoorde je iets over AI waar je aan twijfelt? <a href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Claimcheck: klopt dit?")}`}>Mail het ons</a>, liefst met de plaats waar je het zag. Zelf leren nakijken kan met de prompt <a href="/werkwijzen/beweringen-nakijken">Beweringen opsporen om na te kijken</a>.</p>
+    </div>
+  </section>
+
+  <section class="rij sectie" aria-labelledby="claims">
+    <div class="kantlijn">
+      <p class="kantlijn-kop">Vier oordelen</p>
+      <p>Klopt, klopt deels, klopt niet, of niet te zeggen. Dat laatste is ook een antwoord: dan is er te weinig goed onderzoek.</p>
+    </div>
+    <div>
+      <h2 id="claims" style="margin-top:0">De beweringen</h2>
+      <div>
+        {alle.map((c) => (
+          <article class="pf-profiel" id={c.id}>
+            <p class="pf-kop"><span class:list={["bm-label", { "bm-label-aan": c.oordeel === "klopt-niet" }]}>{OORDELEN[c.oordeel]}</span></p>
+            <h3>"{c.bewering}"</h3>
+            <p>{c.uitleg}</p>
+            <p class="meta">
+              Bronnen: {c.bronnen.map((b, i) => <>{i > 0 && " · "}<a href={b.url} rel="noopener">{b.naam}</a></>)}
+              <br />Nagekeken op {datumLeesbaar(c.nagekeken)}{c.verder && <> · <a href={c.verder.href}>{c.verder.tekst}</a></>}
+            </p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="rij sectie klein">
+    <div class="kantlijn"><p>Transparantie</p></div>
+    <div class="proza">
+      <p style="margin-top:0">Een AI-model zoekt de bronnen op en schrijft het oordeel. Verandert een oordeel later, dan staat dat bij <a href="/correcties">Correcties</a>.</p>
+      <WerkteDit titel="Claimcheck" versie="1.0" pad="/claimcheck" />
+    </div>
+  </section>
+</Basis>

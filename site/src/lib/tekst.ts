@@ -19,3 +19,13 @@ export function inkorten(tekst: string, max: number): string {
   const spatie = stuk.lastIndexOf(" ");
   return `${stuk.slice(0, spatie > 0 ? spatie : max).replace(/[\s,;:–-]+$/, "")}…`;
 }
+
+/** Eerste zinnen van een stuk HTML als gewone tekst: zonder tags, tekencodes of het tussenkopje "Wat gebeurde er?". */
+export function eersteZinnen(html: string, max: number): string {
+  const tekst = html
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&nbsp;/g, " ").replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&")
+    .replace(/\s+/g, " ").trim()
+    .replace(/^Wat gebeurde er\?\s*/, "");
+  return inkorten(tekst, max);
+}

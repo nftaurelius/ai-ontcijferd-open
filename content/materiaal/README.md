@@ -41,6 +41,8 @@ bijgewerkt: 2027-01-15
 licentie: "CC BY 4.0"      # of "CC BY-SA 4.0"
 maker: "Duncan Panis"      # standaard
 getest: "Door de redactie op ...: wat we deden. Nog niet in de praktijk."   # optioneel, altijd eerlijk
+praktijk:                      # pas invullen als iemand het echt gaf: dan verschijnt "Getest in de praktijk"
+  - { datum: 2027-02-10, plaats: "een bibliotheek", deelnemers: 14, noot: "blok 3 liep uit" }   # geen namen van personen
 bestanden:                 # optioneel: volgorde en uitleg per bestand
   - bestand: 01-draaiboek.docx
     omschrijving: "Wat je doet en zegt, minuut per minuut, met antwoorden op vragen die vaak komen."

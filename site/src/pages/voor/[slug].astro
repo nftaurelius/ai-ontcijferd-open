@@ -5,7 +5,7 @@
 import Basis from "../../layouts/Basis.astro";
 import HypeMeter from "../../components/HypeMeter.astro";
 import { DOELGROEPEN, onderwerpenVoor, type Doelgroep } from "../../lib/doelgroepen";
-import { aantal, inkorten } from "../../lib/tekst";
+import { aantal, inkorten, eersteZinnen } from "../../lib/tekst";
 import { alleFiches } from "../../lib/fiches";
 import { toepassingenVoor } from "../../lib/toepassingen";
 import { datumLeesbaar } from "../../lib/edities";
@@ -19,6 +19,7 @@ import { beschikbarePakketten, niveauKort } from "../../lib/materiaal";
 import BarometerBlok from "../../components/BarometerBlok.astro";
 import WieKanHetGeven from "../../components/WieKanHetGeven.astro";
 import Leerpad from "../../components/Leerpad.astro";
+import { maandenVoor, maandNaam } from "../../lib/maand";
 import { START_PER_DOELGROEP } from "../../lib/site";
 
 export function getStaticPaths() {
@@ -27,7 +28,7 @@ export function getStaticPaths() {
 
 const { d } = Astro.props as { d: Doelgroep };
 const zelfde = (l: string) => l.toLowerCase() === d.label.toLowerCase();
-const eersteZin = (html: string) => inkorten(html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim(), 180);
+const eersteZin = (html: string) => eersteZinnen(html, 180);
 
 const blokken = START_PER_DOELGROEP[d.slug] ?? [];
 const vragen = vragenVoor(d.slug);
@@ -44,6 +45,7 @@ const plus = plusVoor(d.label).slice(0, 8);
 const voorbeelden = toepassingenVoor(d.label);
 const nieuwsAantal = onderwerpen.length + dossiers.length + plus.length;
 const naam = d.titel.toLowerCase();
+const maanden = maandenVoor(d).slice(0, 3);
 ---
 
 <Basis titel={`AI voor ${naam}`} beschrijving={`Wat betekent AI voor ${d.wie} in Vlaanderen? Vragen met een nagekeken antwoord, tools, fiches, lespakketten en het nieuws dat jou raakt, zonder hype.`}>
@@ -182,7 +184,7 @@ const naam = d.titel.toLowerCase();
   )}
 
   <section class="rij sectie" id="nieuws">
-    <div class="kantlijn"><p class="kantlijn-kop">Nieuws</p><p>{aantal(nieuwsAantal, "stuk", "stukken")}<br /><a href={`/voor/${d.slug}/rss.xml`}>RSS</a></p></div>
+    <div class="kantlijn"><p class="kantlijn-kop">Nieuws</p><p>{aantal(nieuwsAantal, "stuk", "stukken")}<br /><a href={`/voor/${d.slug}/rss.xml`}>RSS</a></p>{maanden.length > 0 && <p>Per maand:{maanden.map((m) => <><br /><a href={`/voor/${d.slug}/${m.maand}`}>{maandNaam(m.maand)}</a></>)}</p>}</div>
     <div>
       {nieuwsAantal === 0 ? (
         <p style="margin-top:0">Nog geen nieuws voor {naam}. Het verschijnt hier vanzelf zodra een weekeditie, dagbrief of dossier jou raakt.</p>

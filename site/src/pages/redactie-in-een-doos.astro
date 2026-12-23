@@ -1,0 +1,82 @@
+---
+// Redactie in een doos (bouwplan B24): de eigen pijplijn, uitgelegd voor wie zelf nuchter AI-nieuws of vaknieuws wil maken.
+// De technische stappen staan in README.md van de publieke repo; hier de keuzes. Het verbruik komt uit onze eigen logboeken.
+import Basis from "../layouts/Basis.astro";
+import WerkteDit from "../components/WerkteDit.astro";
+import { verbruik } from "../lib/verbruik";
+import { datumLeesbaar } from "../lib/edities";
+
+const REPO = "https://github.com/nftaurelius/ai-ontcijferd-open";
+const v = verbruik();
+const mln = (n: number) => (n / 1e6).toLocaleString("nl-BE", { maximumFractionDigits: 1 });
+---
+
+<Basis titel="Redactie in een doos" beschrijving="Zelf een nuchtere nieuwsbrief maken voor je sector, regio of vereniging, met AI-agents en een mens die beslist. De werkwijze, de code en de valkuilen van AI Ontcijferd." bron="README.md">
+  <section class="rij sectie">
+    <div class="kantlijn"><p class="kantlijn-kop">Redactie in een doos</p><p>Versie 1.0<br />23 december 2026<br />Niveau: N4 · Bouwer<br />Code: MIT, teksten: CC BY 4.0</p></div>
+    <div class="proza">
+      <h1 style="margin-top:0">Maak je eigen nieuwsbrief met AI-agents</h1>
+      <p class="lead">AI Ontcijferd draait op een keten van AI-modellen en één mens die beslist. Je mag die hele keten overnemen, voor je eigen sector, regio of vereniging.</p>
+      <p>Bij ons weten draaide nog niemand anders dan wij ze. Je hebt iemand nodig die met GitHub overweg kan, en iemand die het vak kent en elke week tijd maakt om na te lezen.</p>
+      <p><a class="knop knop-hoofd" href={`${REPO}#readme`} rel="noopener">Naar de code en de stappen</a></p>
+    </div>
+  </section>
+
+  <section class="rij sectie" aria-labelledby="keten">
+    <div class="kantlijn"><p class="kantlijn-kop">De keten</p></div>
+    <div class="proza">
+      <h2 id="keten" style="margin-top:0">Zes rollen</h2>
+      <ol>
+        <li><strong>Verkenner.</strong> Haalt elke dag nieuwe berichten op uit een lijst bronnen die jij kiest. Geen AI, gewoon code.</li>
+        <li><strong>Triage.</strong> Een goedkoop model geeft elk bericht een score: raakt dit onze lezers?</li>
+        <li><strong>Schrijver.</strong> Een sterker model maakt een eerste versie, alleen op basis van de bronnen die het krijgt.</li>
+        <li><strong>Tegenspreker.</strong> Een model van een andere maker zoekt fouten: staat dit echt in de bron? Is het overdreven?</li>
+        <li><strong>Herwerker.</strong> De schrijver verwerkt elke opmerking, of legt uit waarom niet.</li>
+        <li><strong>Eindredacteur.</strong> Een mens leest na, schrijft een ondertekend oordeel en beslist. Zonder dat oordeel verschijnt onze weekeditie niet.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="rij sectie" aria-labelledby="begin">
+    <div class="kantlijn"><p class="kantlijn-kop">Zo begin je</p></div>
+    <div class="proza">
+      <h2 id="begin" style="margin-top:0">Begin zonder code</h2>
+      <ol>
+        <li><strong>Schrijf je statuut.</strong> Eén bladzijde: voor wie schrijf je, wat neem je op, welke woorden gebruik je nooit, wanneer telt iets als bevestigd? Vertrek van <a href={`${REPO}/blob/main/prompts/statuut.md`} rel="noopener">het onze</a>.</li>
+        <li><strong>Kies tien bronnen.</strong> Liever de organisatie zelf dan een site die erover schrijft.</li>
+        <li><strong>Maak vier weken lang een editie met de hand,</strong> met een chatbot als hulp. Zo weet je of iemand het leest, voor je iets bouwt.</li>
+        <li><strong>Automatiseer dan pas,</strong> te beginnen met de verkenner en de triage. Je kunt alles eerst gratis testen met een nepmodel.</li>
+        <li><strong>Zet een uitgavenlimiet</strong> bij elke aanbieder voor je de echte modellen aanzet.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="rij sectie" aria-labelledby="kost">
+    <div class="kantlijn"><p class="kantlijn-kop">Wat het vraagt</p></div>
+    <div class="proza">
+      <h2 id="kost" style="margin-top:0">Verbruik en tijd</h2>
+      <p>
+        Onze keten deed {v.totaal.oproepen.toLocaleString("nl-BE")} modeloproepen
+        {v.van && v.tot && <> tussen {datumLeesbaar(v.van)} en {datumLeesbaar(v.tot)}</>}, goed voor {mln(v.totaal.tokensIn)} miljoen tokens invoer en {mln(v.totaal.tokensUit)} miljoen tokens uitvoer.
+        Dat is een dagbrief én een weekeditie. Wat het in euro kost, hangt af van je modellen: reken het na met de actuele prijzen van de aanbieder. De verdeling per rol staat op <a href="/zo-werken-we">Zo werken we</a>.
+      </p>
+      <p>De tijd van de mens is de echte kost. Een editie die niemand grondig naleest, kun je beter niet versturen.</p>
+    </div>
+  </section>
+
+  <section class="rij sectie" aria-labelledby="valkuilen">
+    <div class="kantlijn"><p class="kantlijn-kop">Valkuilen</p></div>
+    <div class="proza">
+      <h2 id="valkuilen" style="margin-top:0">Waar het misloopt</h2>
+      <ul>
+        <li><strong>Een model gelooft een persbericht.</strong> Laat het altijd vermelden wie iets zegt, en geef "volgens de maker" een eigen label.</li>
+        <li><strong>De controleur is te mild.</strong> Neem een model van een andere maker en vraag naar fouten, niet naar een oordeel.</li>
+        <li><strong>Teksten van anderen lekken mee.</strong> Bewaar opgehaalde artikels nooit in een publieke map, en neem ze niet over.</li>
+        <li><strong>Een tekst in een bron geeft een opdracht aan je model.</strong> Behandel alles wat je ophaalt als gegevens, nooit als instructie. Geef de keten geen toegang tot je mail.</li>
+        <li><strong>Fouten verdwijnen stil.</strong> Hou een openbare lijst van <a href="/correcties">correcties</a> bij, vanaf de eerste dag.</li>
+      </ul>
+      <p>Neem ook eerlijk op dat AI meeschreef en wie eindverantwoordelijk is.</p>
+      <WerkteDit titel="Redactie in een doos" versie="1.0" pad="/redactie-in-een-doos" />
+    </div>
+  </section>
+</Basis>

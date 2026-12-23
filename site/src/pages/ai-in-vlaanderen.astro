@@ -1,0 +1,70 @@
+---
+// AI in Vlaanderen in cijfers (bouwplan B47): voorlopig overzicht, vanaf april 2027 het jaarrapport "Staat van AI in Vlaanderen".
+import Basis from "../layouts/Basis.astro";
+import WerkteDit from "../components/WerkteDit.astro";
+import { vlaanderen } from "../lib/vlaanderen";
+import { datumLeesbaar } from "../lib/edities";
+import { SITE_URL, uitgever, LICENTIE_URL } from "../lib/seo";
+
+const { stand, domeinen, niet_gemeten } = vlaanderen();
+const GELEZEN = { volledig: "we lazen de bron volledig", samenvatting: "we lazen de samenvatting", pers: "gelezen via een persbericht of fragmenten" };
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  name: "AI in Vlaanderen in cijfers",
+  description: "Cijfers over AI-gebruik in Vlaanderen en België per domein, met oorspronkelijke bron, jaar en grens.",
+  url: `${SITE_URL}/ai-in-vlaanderen`,
+  license: LICENTIE_URL,
+  inLanguage: "nl-BE",
+  dateModified: stand.nagekeken,
+  creator: { "@id": uitgever["@id"], "@type": "NewsMediaOrganization", name: uitgever.name },
+  distribution: [{ "@type": "DataDownload", encodingFormat: "text/csv", contentUrl: `${SITE_URL}/onderzoek/data/ai-in-vlaanderen.csv` }],
+};
+---
+
+<Basis titel="AI in Vlaanderen in cijfers" beschrijving="Hoeveel Vlamingen, bedrijven, werknemers en scholen gebruiken AI? De recentste cijfers per domein, met bron en grens, en wat niemand meet." schema={schema} bron="content/vlaanderen/cijfers.yaml">
+  <section class="rij sectie">
+    <div class="kantlijn">
+      <p class="kantlijn-kop">{stand.status === "rapport" ? "Jaarrapport" : "Voorlopig overzicht"}</p>
+      <p>Versie {stand.versie}<br />Nagekeken op {datumLeesbaar(stand.nagekeken)}<br />Volgende versie: {datumLeesbaar(stand.volgende)}</p>
+    </div>
+    <div class="proza">
+      <h1 style="margin-top:0">AI in Vlaanderen in cijfers</h1>
+      <p class="lead">De recentste cijfers staan verspreid over rapporten. Hier staan ze samen, met wat ze wel en niet zeggen.</p>
+      <p>
+        We maken er geen totaalcijfer van: elk onderzoek telt iets anders. {stand.status === "voorlopig" && <>In april 2027 wordt dit het eerste jaarrapport, <em>Staat van AI in Vlaanderen</em>, met de nieuwe imec.digimeter en onze eigen bevragingen erbij.</>}{" "}
+        Download alles als <a href="/onderzoek/data/ai-in-vlaanderen.csv">CSV</a> of <a href="/onderzoek/data/ai-in-vlaanderen.yaml">YAML</a> (CC BY 4.0).
+      </p>
+    </div>
+  </section>
+
+  {domeinen.map((d) => (
+    <section class="rij sectie" aria-labelledby={d.slug}>
+      <div class="kantlijn"><p class="kantlijn-kop" id={d.slug}>{d.naam}</p></div>
+      <div>
+        {d.geen && <p style="margin-top:0">{d.geen}</p>}
+        {d.cijfers.length > 0 && (
+          <ul class="kerncijfers" style="margin-top:0">
+            {d.cijfers.map((c) => (
+              <li>
+                <p style="margin:0"><strong style="font-size:1.5rem;font-family:var(--tekst)">{c.cijfer}</strong> {c.wat}</p>
+                <p class="meta" style="margin:0.3rem 0 0">{c.gebied}, {c.jaar} · <a href={c.url} rel="noopener">{c.bron}</a> ({GELEZEN[c.gelezen]})<br />Let op: {c.grens}</p>
+              </li>
+            ))}
+          </ul>
+        )}
+        {d.verder && <p><a href={d.verder.href}>{d.verder.tekst}</a></p>}
+      </div>
+    </section>
+  ))}
+
+  <section class="rij sectie" aria-labelledby="niet-gemeten">
+    <div class="kantlijn"><p class="kantlijn-kop">Witte vlekken</p></div>
+    <div class="proza">
+      <h2 id="niet-gemeten" style="margin-top:0">Wat we nergens gemeten vonden</h2>
+      <ul>{niet_gemeten.map((n) => <li><strong>{n.wat}.</strong> {n.waarom} <a href={n.href}>Meer</a></li>)}</ul>
+      <p>Ken je een cijfer dat hier hoort? Mail het met de bron naar <a href="mailto:redactie@aiontcijferd.be?subject=Cijfer%20over%20AI%20in%20Vlaanderen">redactie@aiontcijferd.be</a>.</p>
+      <WerkteDit titel="AI in Vlaanderen in cijfers" versie={stand.versie} pad="/ai-in-vlaanderen" />
+    </div>
+  </section>
+</Basis>

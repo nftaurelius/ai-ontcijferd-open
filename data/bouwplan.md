@@ -501,6 +501,8 @@ start (voorstellen, KlasCement, LinkedIn).
 
 ### B15 · Verspreiding, stap 2 (uit het verspreidingsplan)
 - De Speurder, de Voorsteller, de maandelijkse samenvatting per doelgroep, de chatbot-test bij de chatbots zelf.
+- **Stand 23/12:** maandoverzicht per doelgroep op `/voor/<doelgroep>/<jjjj-mm>`, zonder model, met overneemblok
+  (`site/src/lib/maand.ts`). Speurder, Voorsteller en chatbot-test: zie de pijplijn-PR van dezelfde dag.
 
 ### B28 · "Wat doet AI met mijn job?": de zoeker per job ✓ (22/12: online met 62 jobs)
 - **Toegevoegd door Duncan op 29/11.** Bouwt verder op B12: de taakkaarten zijn de bouwstenen, de zoeker is de ingang.
@@ -896,6 +898,9 @@ de eerste bevraging (B11) loopt.
 ### B19 · Getest in de praktijk
 - Elk pakket krijgt het label "Getest in de praktijk" (datum, plaats, aantal deelnemers) zodra iemand het gaf; opnames
   "Zo geef je dit"; de claimcheck; de proef van de AI-week.
+- **Stand 23/12:** veld `praktijk` in `pakket.md` zet "Getest in de praktijk" op de pakketpagina zodra iemand het gaf (nu
+  bij geen enkel pakket). Claimcheck online op `/claimcheck` (`content/claims/claims.yaml`; de "mythes" uit de standen
+  komen er vanzelf bij). Nog open: opnames "Zo geef je dit", die vragen een echte sessie.
 - **Poort fase 3:** drie andere bibliotheken gaven een pakket.
 
 ### B20 · Stand per thema ✓ (23/12: vier thema's, elk kwartaal bijwerken)
@@ -950,6 +955,8 @@ de eerste bevraging (B11) loopt.
   inhoud. Welkom, nooit een voorwaarde.
 - **Wie:** agents. **Wacht op Duncan:** het versturen van de nieuwsbrief.
 - **Klaar als:** rapport online, dataset op `/onderzoek`, elk cijfer met bron en datum, nieuwsbrief klaar.
+- **Stand 23/12:** voorlopig overzicht op `/ai-in-vlaanderen` (`content/vlaanderen/cijfers.yaml`, ook als CSV): vijf
+  domeinen, met grens per cijfer en wat niemand meet. In april bijwerken en `status` op "rapport" zetten.
 
 ### B49 · Leren met AI: proef in een doos
 - **Toegevoegd door Duncan op 15/12** (tweede laag).
@@ -974,10 +981,12 @@ de eerste bevraging (B11) loopt.
 ## Fase 4. Najaar 2027 en later
 
 - **B22 · Vlaamse AI-week** in de bibliotheek, aansluitend bij de Digitale Week in oktober in plaats van een eigen
-  datum; open draaiboek, met de koepels.
+  datum; open draaiboek, met de koepels. **Stand 23/12:** draaiboek v0.9 op `/ai-week`; nog door niemand uitgevoerd.
 - **B23 · Sectorpakketten met partners** (zorg, bouw, cultuur), uit de proef "Een uur AI voor je zaak" en AI per job.
-- **B24 · Redactie in een doos:** de pijplijn als open pakket voor wie zelf nuchter AI-nieuws wil maken.
-- **B25 · Luisterversie en overneemblok** voor elke editie, als vaste onderdelen.
+- **B24 · Redactie in een doos:** de pijplijn als open pakket voor wie zelf nuchter AI-nieuws wil maken. ✓ (23/12:
+  `/redactie-in-een-doos`, met de stappen in de publieke repo)
+- **B25 · Luisterversie en overneemblok** voor elke editie, als vaste onderdelen. ✓ (23/12: knop
+  "Luister" op elke editie, met de stem van het eigen toestel; het overneemblok bestond al)
 - **B43 · Jouw werk in 2030:** een scenarioworkshop van een halve dag op basis van "Wat brengt 2027?" (B27) en de
   AI-barometer (B30). Toegevoegd op 11/12; lagere prioriteit.
 - **B27 (afrekening, december 2027):** de tien verwachtingen uit "Wat brengt 2027?" naast wat echt gebeurde, in
@@ -1130,3 +1139,4 @@ hier gewoon verder.
 | 23/12/2026 | B49 | Deel (a): stand "Wat weten we echt over leren met AI?" op /leren-met-ai; vraag over leren met AI aangescherpt | #100 |
 | 23/12/2026 | B14 | Prompts en skills op elke doelgroeppagina; nieuwe werkwijze "Laat AI je overhoren" | #101 |
 | 23/12/2026 | B20 | Stand "Wat weten we echt over AI en werk?" op /ai-en-werk: negen bevindingen, tegenstrijdige studies naast elkaar | #102 |
+| 23/12/2026 | B15, B19, B22, B24, B25, B47 | Maandoverzicht per doelgroep, claimcheck en veld `praktijk`, draaiboek AI-week, redactie in een doos, luisterversie van edities, voorlopig overzicht AI in Vlaanderen in cijfers | #103 |

@@ -1,0 +1,44 @@
+---
+// Luisterversie (bouwplan B25): leest de tekst voor met een stem die op het toestel zelf staat. Geen audiobestand, geen dienst.
+// Is er geen Nederlandse stem op het toestel, dan blijft de knop weg: sommige browsers sturen de tekst anders naar een server.
+interface Props { selector: string; duur?: string }
+const { selector, duur } = Astro.props;
+---
+<p class="lees-voor niet-printen" data-leesvoor={selector} hidden>
+  <button type="button" class="knop knop-klein">Luister</button> <span class="meta">{duur && `Ongeveer ${duur}. `}Voorgelezen door de stem van je eigen toestel.</span>
+</p>
+
+<script>
+  const blok = document.querySelector<HTMLElement>("[data-leesvoor]");
+  const synth = window.speechSynthesis;
+  if (blok && synth) {
+    const knop = blok.querySelector("button")!;
+    const stem = () => {
+      const nl = synth.getVoices().filter((s) => s.localService && /^nl/i.test(s.lang));
+      return nl.find((s) => /BE/i.test(s.lang)) ?? nl[0] ?? null;
+    };
+    const toon = () => { blok.hidden = !stem(); };
+    toon();
+    synth.addEventListener?.("voiceschanged", toon);
+    let bezig = false;
+    const stop = () => { bezig = false; synth.cancel(); knop.textContent = "Luister"; };
+    knop.addEventListener("click", () => {
+      if (bezig) return stop();
+      const s = stem();
+      if (!s) return;
+      bezig = true;
+      knop.textContent = "Stop";
+      const teksten = [...document.querySelectorAll<HTMLElement>(blok.dataset.leesvoor!)]
+        .map((e) => (e.textContent ?? "").replace(/\s+/g, " ").trim()).filter(Boolean)
+        // Lange alinea's per zin: sommige stemmen vallen stil na een lang stuk.
+        .flatMap((t) => (t.length > 250 ? t.split(/(?<=[.!?])\s+(?=[A-Z"“])/) : [t]));
+      teksten.forEach((t, i) => {
+        const u = new SpeechSynthesisUtterance(t);
+        u.voice = s; u.lang = s.lang;
+        if (i === teksten.length - 1) u.onend = stop;
+        synth.speak(u);
+      });
+    });
+    window.addEventListener("pagehide", () => synth.cancel());
+  }
+</script>

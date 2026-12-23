@@ -1,0 +1,56 @@
+# Claimcheck (bouwplan B19, 23/12/2026). Pagina: /claimcheck, lib: site/src/lib/claims.ts.
+#
+# Beweringen over AI die vaak rondgaan, met een oordeel en de bron. Twee bronnen voor deze pagina:
+# - dit bestand;
+# - elke bevinding met het label "mythe" in de standen per thema (leren, werk, transformatie): die komen er vanzelf bij.
+#
+# Regels
+# - We beoordelen een bewering, nooit een persoon. Zeg niet wie ze deed, tenzij het een publieke organisatie is.
+# - Vier oordelen: klopt, klopt-deels, klopt-niet, niet-te-zeggen. Twijfel je, dan is het niet-te-zeggen.
+# - Elke claim heeft minstens één bron en, als die bestaat, een link naar onze eigen uitleg (`verder`).
+# - Wijzigt een oordeel, zet dan een regel in content/correcties.json met editie "claimcheck".
+claims:
+  - id: detectietool
+    bewering: "Een detectietool bewijst dat een leerling AI gebruikte."
+    oordeel: klopt-niet
+    uitleg: "Een grote test van veertien tools besloot in 2023 dat ze niet nauwkeurig en niet betrouwbaar zijn. In 2026 deed één tool het duidelijk beter, maar ook die onderzoekers raden af om een score als enig bewijs te gebruiken."
+    nagekeken: 2026-12-18
+    verder: { tekst: "Kan ik zien of een leerling AI gebruikte?", href: "/vragen/ai-detectie-leerling" }
+    bronnen:
+      - { naam: "Weber-Wulff e.a., International Journal for Educational Integrity, 2023", url: "https://doi.org/10.1007/s40979-023-00146-z" }
+      - { naam: "Vergelijking van vier detectietools, zelfde tijdschrift, 2026", url: "https://link.springer.com/article/10.1007/s40979-026-00226-w" }
+  - id: artikel-4-geschrapt
+    bewering: "Werkgevers hoeven door de nieuwe Europese regels niets meer te doen rond AI-geletterdheid."
+    oordeel: klopt-niet
+    uitleg: "De plicht is afgezwakt, niet geschrapt. Wie AI inzet, moet nog altijd maatregelen nemen om de AI-geletterdheid van zijn mensen te ondersteunen. Een bepaald niveau garanderen hoeft niet meer."
+    nagekeken: 2026-11-26
+    verder: { tekst: "Fiche: Artikel 4 na de Omnibus", href: "/fiches/artikel-4-na-de-omnibus" }
+    bronnen:
+      - { naam: "Verordening (EU) 2026/1744 (AI Omnibus)", url: "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:L_202601744" }
+  - id: chatbot-traint
+    bewering: "Alles wat je in een chatbot typt, wordt gebruikt om hem te trainen."
+    oordeel: klopt-deels
+    uitleg: "Bij de persoonlijke versies van ChatGPT, Gemini en Copilot kan het, tenzij je het uitzet. Bij de zakelijke versies gebeurt het standaard niet. Ook met training uit blijven je gesprekken meestal wel bewaard."
+    nagekeken: 2026-11-25
+    verder: { tekst: "Gebruikt een chatbot wat ik intik om bij te leren?", href: "/vragen/traint-chatbot-op-wat-ik-intik" }
+    bronnen:
+      - { naam: "OpenAI Help Center", url: "https://help.openai.com/en/articles/5722486-how-openai-uses-data-to-improve-model-performance" }
+      - { naam: "Google, Privacyhub voor Gemini-apps", url: "https://support.google.com/gemini/answer/13594961" }
+      - { naam: "Microsoft Support, Copilot privacy controls", url: "https://support.microsoft.com/microsoft-copilot/microsoft-copilot-privacy-controls" }
+  - id: ai-doet-starters-weg
+    bewering: "Jongeren vinden geen werk meer door AI."
+    oordeel: niet-te-zeggen
+    uitleg: "In de VS hebben starters in beroepen dicht bij AI minder werk. Maar een andere studie zag die daling al voor ChatGPT beginnen. Voor Vlaanderen vonden we geen onderzoek naar het verband."
+    nagekeken: 2026-12-23
+    verder: { tekst: "Wat weten we echt over AI en werk?", href: "/ai-en-werk#starters" }
+    bronnen:
+      - { naam: "Stanford Digital Economy Lab, 12 augustus 2026", url: "https://digitaleconomy.stanford.edu/news/canariesaug26/" }
+      - { naam: "Frank e.a., arXiv, 2026", url: "https://arxiv.org/pdf/2601.02554" }
+  - id: ai-in-helft-bedrijven
+    bewering: "De helft van de Belgische bedrijven gebruikt AI."
+    oordeel: klopt-deels
+    uitleg: "Statbel meet 50,3% in 2026, maar telt alleen bedrijven met minstens tien werkzame personen. Eén toepassing volstaat al. Over kleine zaken zegt het cijfer niets."
+    nagekeken: 2026-12-18
+    verder: { tekst: "AI in Vlaanderen in cijfers", href: "/ai-in-vlaanderen" }
+    bronnen:
+      - { naam: "Statbel, ICT en e-commerce bij ondernemingen, december 2026", url: "https://statbel.fgov.be/en/themes/enterprises/ict-and-e-commerce-enterprises" }

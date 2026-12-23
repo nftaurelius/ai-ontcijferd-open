@@ -1,0 +1,63 @@
+---
+// Maandoverzicht per doelgroep (bouwplan B15). Gegevens: src/lib/maand.ts; niets wordt met de hand geschreven.
+import Basis from "../../../layouts/Basis.astro";
+import HypeMeter from "../../../components/HypeMeter.astro";
+import NeemDitOver from "../../../components/NeemDitOver.astro";
+import { DOELGROEPEN, type Doelgroep } from "../../../lib/doelgroepen";
+import { maandenVoor, maandNaam, type Maand } from "../../../lib/maand";
+import { datumLeesbaar } from "../../../lib/edities";
+import { inkorten, eersteZinnen } from "../../../lib/tekst";
+
+export function getStaticPaths() {
+  return DOELGROEPEN.flatMap((d) => {
+    const alle = maandenVoor(d);
+    return alle.map((m, i) => ({ params: { slug: d.slug, maand: m.maand }, props: { d, m, vorige: alle[i + 1]?.maand ?? null, volgende: alle[i - 1]?.maand ?? null } }));
+  });
+}
+const { d, m, vorige, volgende } = Astro.props as { d: Doelgroep; m: Maand; vorige: string | null; volgende: string | null };
+const lopend = new Date().toISOString().slice(0, 7) === m.maand;
+const eersteZin = (html: string) => eersteZinnen(html, 220);
+---
+
+<Basis zoekbaar={false} titel={`AI in ${maandNaam(m.maand)}, voor ${d.titel.toLowerCase()}`} beschrijving={`Wat er in ${maandNaam(m.maand)} gebeurde in AI en ${d.wie} raakt: dossiers, weekonderwerpen met hype-meter en nagekeken vragen.`}>
+  <section class="rij sectie">
+    <div class="kantlijn">
+      <p class="kantlijn-kop">Maandoverzicht</p>
+      <p><a href={`/voor/${d.slug}`}>{d.titel}</a></p>
+      <p>{vorige && <a href={`/voor/${d.slug}/${vorige}`}>{maandNaam(vorige)}</a>}{vorige && volgende && " · "}{volgende && <a href={`/voor/${d.slug}/${volgende}`}>{maandNaam(volgende)}</a>}</p>
+    </div>
+    <div class="proza">
+      <h1 style="margin-top:0">AI in {maandNaam(m.maand)}</h1>
+      <p class="lead">Wat er deze maand verscheen dat {d.wie} raakt.{lopend && " De maand loopt nog: dit overzicht groeit mee."}</p>
+    </div>
+  </section>
+
+  {m.dossiers.length > 0 && (
+    <section class="rij sectie">
+      <div class="kantlijn"><p class="kantlijn-kop">Dossiers</p></div>
+      <ul class="editielijst">
+        {m.dossiers.map((x) => <li><a href={`/plus/dossiers/${x.slug}`}>{x.titel}</a><p class="meta" style="margin:0.2rem 0 0">{datumLeesbaar(x.datum)} · {inkorten(x.samenvatting, 220)}</p></li>)}
+      </ul>
+    </section>
+  )}
+  {m.onderwerpen.length > 0 && (
+    <section class="rij sectie">
+      <div class="kantlijn"><p class="kantlijn-kop">Uit de Stand van AI</p></div>
+      <ul class="onderwerpenlijst">
+        {m.onderwerpen.map(({ editie, onderwerp }) => (
+          <li>
+            <div>{onderwerp.hype ? <HypeMeter hype={onderwerp.hype} compact /> : null}<span class="meta">{onderwerp.hype?.stand}</span></div>
+            <div><a href={`/edities/${editie.week}#${onderwerp.slug}`}>{onderwerp.titel}</a><p class="meta" style="margin:0.2rem 0 0">{datumLeesbaar(editie.datum)} · {eersteZin(onderwerp.html)}</p></div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+  {m.vragen.length > 0 && (
+    <section class="rij sectie">
+      <div class="kantlijn"><p class="kantlijn-kop">Nagekeken vragen</p></div>
+      <ul class="editielijst">{m.vragen.map((v) => <li><a href={`/vragen/${v.slug}`}>{v.vraag}</a></li>)}</ul>
+    </section>
+  )}
+  <NeemDitOver blok={m.overneem} id={`maand-${d.slug}-${m.maand}`} />
+</Basis>

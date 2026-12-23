@@ -5,6 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { barometer } from "../../../lib/barometer";
 import { register, uitspraken, STATUS_LABEL, UITSPRAAK_LABEL } from "../../../lib/voorspellingen";
+import { vlaanderen } from "../../../lib/vlaanderen";
 import { csv } from "../../../lib/onderzoek";
 
 const lees = (p: string) => fs.readFileSync(path.resolve(process.cwd(), "..", p), "utf8");
@@ -38,6 +39,14 @@ const BESTANDEN: Record<string, { type: string; maak: () => string }> = {
         r.alle.filter((v) => v.vastgelegd).map((v) => [v.id, r.themas[v.thema], v.uitspraak, v.criterium, v.bron, v.beslisdatum, v.vastgelegd, ...ds.map((d) => v.kansen[d]), STATUS_LABEL[v.status], v.oordeel?.datum, v.oordeel?.toelichting, v.vingerafdruk]),
       );
     },
+  },
+  "ai-in-vlaanderen.yaml": { type: "text/yaml", maak: () => lees("content/vlaanderen/cijfers.yaml") },
+  "ai-in-vlaanderen.csv": {
+    type: "text/csv",
+    maak: () => csv(
+      ["domein", "cijfer", "wat", "jaar", "gebied", "bron", "url", "grens", "hoe_gelezen"],
+      vlaanderen().domeinen.flatMap((d) => d.cijfers.map((c) => [d.naam, c.cijfer, c.wat, c.jaar, c.gebied, c.bron, c.url, c.grens, c.gelezen])),
+    ),
   },
   "modeltest-slot-1.json": { type: "application/json", maak: () => lees("content/modeltest/slot-1.json") },
   "uitspraken.csv": {
