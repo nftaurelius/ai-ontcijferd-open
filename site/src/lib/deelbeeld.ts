@@ -17,6 +17,7 @@ const datumBarometer = () => { const [j, m, d] = huidigeStand().datum.split("-")
 const VAST: Deelbeeld[] = [
   { pad: "/plakcheck", soort: "Gratis tool", titel: "Mag dit in een chatbot? En loont het dan nog?", onder: "Plakcheck en Urenrekening · draait in je browser" },
   { pad: "/organisatiescan", soort: "Gratis tool", titel: "Waar staat je organisatie met AI?", onder: "Mensen · afspraken · data · tools · proeven" },
+  { pad: "/afhankelijkheidsscan", soort: "Gratis tool", titel: "Wat als een dienst morgen wegvalt?", onder: "Mail · documenten · aanmelden · ledenlijst · AI" },
   { pad: "/mijn-job", soort: "Gratis tool", titel: "Wat doet AI met mijn job?", onder: "Je taken in vijf zones · zonder percentage" },
   { pad: "/afsprakenkaart", soort: "Gratis tool", titel: "Welke afspraken over AI maken we?", onder: "Klas · werk · gemeente · vereniging · thuis" },
   { pad: "/bijsluiters", soort: "Bijsluiters", titel: "Wat doen AI-tools met wat je intypt, en wat kosten ze?", onder: "ChatGPT · Claude · Gemini · Copilot · Mistral" },

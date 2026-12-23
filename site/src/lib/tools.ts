@@ -53,6 +53,16 @@ const TOOLS: Basis[] = [
     voor: ["Werk", "Lokale overheden", "Onderwijs", "Bibliotheken", "Zelfstandigen"],
   },
   {
+    slug: "afhankelijkheidsscan",
+    naam: "Afhankelijkheidsscan",
+    korteNaam: "Afhankelijkheidsscan",
+    knop: "Doe de afhankelijkheidsscan",
+    vraag: "Wat als een dienst morgen wegvalt?",
+    uitleg:
+      "E-mail, documenten, aanmelden, ledenlijst en AI: wat valt stil, heb je een uitweg en waar begin je? Met acht vragen voor raadsleden. Alles draait in je browser.",
+    voor: ["Lokale overheden", "Onderwijs", "Werk", "Zelfstandigen", "Verenigingen", "Bibliotheken"],
+  },
+  {
     slug: "mijn-job",
     naam: "Wat doet AI met mijn job?",
     korteNaam: "Mijn job",

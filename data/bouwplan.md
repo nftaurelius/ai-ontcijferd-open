@@ -868,7 +868,13 @@ de eerste bevraging (B11) loopt.
 - **Stand 23/12:** (a) gebouwd: `/digitale-soevereiniteit`, gegevens in `content/soevereiniteit/stand.yaml`, lib
   `site/src/lib/soevereiniteit.ts`. Tien bevindingen met label (staat vast, gemeten, volgens de maker, betwist,
   voorstel), zes vragen, een eerste stap per soort organisatie, en de vraag `moeten-we-weg-van-microsoft-of-google`.
-  Volgende stand 23/3/2027. **Nog open:** (b), (c) en (d); (e) is een lespakket en wordt hier niet gebouwd.
+  Volgende stand 23/3/2027. Online op 23/12 (PR #96).
+  (b) gebouwd: `/afhankelijkheidsscan` (`site/public/afhankelijkheidsscan/app/index.html`, geen netwerkverkeer,
+  testpaneel 21 van 21): vijf functies (mail, documenten, aanmelden, leden en klanten, AI), per functie hoe erg het is
+  als ze wegvalt, de uitweg (gegevens, noodplan, beheer) en waar het bedrijf gevestigd is (telt niet mee). Uitslag:
+  volgorde (eerst doen, daarna, kan wachten) en één volgende stap per functie, geen totaalscore. Acht vragen voor raadsleden
+  op één A4. Regels in `ao-config` op `TE CONTROLEREN` tot Duncan ze naleest. **Nog open:** (c) en (d); (e) is een
+  lespakket en wordt hier niet gebouwd.
 
 ### B18 · AI in gewone taal
 - **Voor wie:** laaggeletterden, senioren, wie digitaal kwetsbaar is (meer dan 70% van de laagopgeleiden).
@@ -1100,3 +1106,4 @@ hier gewoon verder.
 | 22/12/2026 | B46 | Ronde 1 klaargezet: vijftien taken met sleutel uit officiële bronnen, vastgelegd met vingerafdruk; script voor vastleggen, verzamelen en blinderen; invulblad; pagina /modeltest en vierde meting op /onderzoek | #95 |
 | 23/12/2026 | B46 | Pagina /modeltest online; antwoorden van ChatGPT en Gemini bewaard | #95 |
 | 23/12/2026 | B17 | Deel (a): stand "Digitale soevereiniteit: kun je nog weg?" met tien bevindingen, zes vragen en een eerste stap per soort organisatie; nieuwe vraag over Microsoft en Google; links vanaf Volgen, het portaal Lokale overheden en Nieuwe profielen. Cijfer over mail bij gemeenten verbeterd | #96 |
+| 23/12/2026 | B17 | Deel (b): Afhankelijkheidsscan op /afhankelijkheidsscan, met acht vragen voor raadsleden; testpaneel 21 van 21; in TOOLS, /gratis, /doen, privacy, gelinkt vanaf de stand | #97 |

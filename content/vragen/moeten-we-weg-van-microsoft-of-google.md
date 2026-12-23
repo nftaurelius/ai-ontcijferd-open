@@ -12,8 +12,8 @@ niveau: N1
 verder:
 - tekst: 'Stand: digitale soevereiniteit'
   href: /digitale-soevereiniteit
-- tekst: 'Organisatiescan'
-  href: /organisatiescan
+- tekst: 'Afhankelijkheidsscan: wat als een dienst wegvalt?'
+  href: /afhankelijkheidsscan
 - tekst: 'Voorbeeld: waar wij zelf van afhangen'
   href: /zo-werken-we#afhankelijkheden
 bronnen:
@@ -24,7 +24,7 @@ bronnen:
 - naam: 'eGovernment.de en dpa, over de overstap in Schleswig-Holstein (5 januari 2026)'
   url: https://www.egovernment.de/schroedter-sieht-herausforderungen-bei-open-source-umstellung-a-20c8f0279751e96bf4f3f7184819f5ee/
 nagekeken: '2026-12-23'
-versie: '1.0'
+versie: '1.1'
 status: gecontroleerd
 getest: Antwoord nagekeken door de redactie; nog geen feedback van gebruikers.
 ---

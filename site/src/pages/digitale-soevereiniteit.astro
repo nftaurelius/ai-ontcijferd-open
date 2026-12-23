@@ -48,6 +48,7 @@ const schema = {
       <h2 id="vragen" style="margin-top:0">Zes vragen bij elke dienst die je gebruikt</h2>
       <ol>{vragen.map((v) => <li><strong>{v.vraag}</strong> {v.waarom}</li>)}</ol>
       <p class="meta">{vragenNoot.tekst} <a href={vragenNoot.url} rel="noopener">{vragenNoot.naam}</a></p>
+      <p>Liever stap voor stap? De <a href="/afhankelijkheidsscan">Afhankelijkheidsscan</a> loopt met je door vijf functies en zegt waar je het best begint.</p>
       <h3>Een eerste stap</h3>
       <dl class="pf-feiten">{eersteStap.map((e) => <><dt>{e.voor}</dt><dd>{e.stap}</dd></>)}</dl>
     </div>
