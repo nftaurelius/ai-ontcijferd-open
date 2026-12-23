@@ -65,6 +65,7 @@ export const INGANGEN: Record<string, { titel: string; vraag: string; lead: stri
       { href: "/organisatiescan", tekst: "Waar staan wij met AI? (Organisatiescan)", uitleg: "Waar staat je organisatie met AI? Vijftien vragen, per onderdeel een fase en een volgende stap." },
       { href: "/afhankelijkheidsscan", tekst: "Wat als een dienst wegvalt? (Afhankelijkheidsscan)", uitleg: "Mail, documenten, aanmelden, ledenlijst en AI: heb je een uitweg, en waar begin je?" },
       { href: "/bijsluiters", tekst: "Bijsluiters van AI-tools", uitleg: "Wat ChatGPT, Claude, Gemini, Copilot en Mistral met je invoer doen, en wat ze kosten." },
+      { href: "/bijsluiters/open-alternatieven", tekst: "Bijsluiters van open alternatieven", uitleg: "LibreOffice, Nextcloud, openDesk en AI op je eigen computer: wat ze kosten, wat ze vragen en voor wie ze niet passen." },
       { href: "/mijn-job", tekst: "Wat doet AI met mijn job?", uitleg: "Zoek je job en zie je taken in vijf zones, van \"Nu al\" tot \"Blijft van ons\". Zonder percentage." },
       { href: "/jobs", tekst: "AI per job", uitleg: "Taakkaarten voor je job: wat AI wel en niet kan bij een concrete taak, met een prompt en wat je er nooit in zet." },
       { href: "/werkwijzen", tekst: "Werkwijzen", uitleg: "Prompts, skills en agents om AI verstandig te gebruiken, met wat je zelf nakijkt." },

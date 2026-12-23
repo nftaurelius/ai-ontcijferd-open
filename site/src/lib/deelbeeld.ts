@@ -21,6 +21,7 @@ const VAST: Deelbeeld[] = [
   { pad: "/mijn-job", soort: "Gratis tool", titel: "Wat doet AI met mijn job?", onder: "Je taken in vijf zones · zonder percentage" },
   { pad: "/afsprakenkaart", soort: "Gratis tool", titel: "Welke afspraken over AI maken we?", onder: "Klas · werk · gemeente · vereniging · thuis" },
   { pad: "/bijsluiters", soort: "Bijsluiters", titel: "Wat doen AI-tools met wat je intypt, en wat kosten ze?", onder: "ChatGPT · Claude · Gemini · Copilot · Mistral" },
+  { pad: "/bijsluiters/open-alternatieven", soort: "Bijsluiters", titel: "Open alternatieven: wat krijg je, en wat vraagt het?", onder: "LibreOffice · Nextcloud · openDesk · AI op je computer" },
   { pad: "/niveaucheck", soort: "Niveaucheck", titel: "Op welk niveau sta je met AI?", onder: "Vijf vragen · N0 tot N4 · anoniem" },
   { pad: "/vragen", soort: "Vragen over AI", titel: "Echte vragen, nagekeken antwoorden", onder: "Privacy · nepbeelden · afspraken · de wet · je job" },
   { pad: "/barometer", soort: "AI-barometer", titel: "Hoe ver staat AI op de werkvloer, en hoe staat de wereld ertegenover?", onder: `Stand van ${datumBarometer()} · wereld: ${METER2_LABEL[huidigeStand().meter2].toLowerCase()}` },

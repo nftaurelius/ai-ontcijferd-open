@@ -1,0 +1,80 @@
+# Bijsluiters van open alternatieven (bouwplan B17 c, 23/12/2026)
+# Pagina: /bijsluiters/open-alternatieven, lib: site/src/lib/alternatieven.ts.
+#
+# Regels
+# - Geen rangschikking en geen aanbeveling. Per middel ook voor wie het NIET past.
+# - Wat het met gegevens doet, wat het kost en wat het vraagt: alleen met een bron van de maker zelf.
+# - Een prijs krijgt altijd de voorwaarden erbij (minimum aantal gebruikers, btw).
+# - Elk kwartaal nakijken, samen met /digitale-soevereiniteit: versies en prijzen veranderen.
+
+stand:
+  versie: "1.0"
+  nagekeken: 2026-12-23
+  volgende: 2027-03-23
+
+middelen:
+  - slug: libreoffice
+    naam: "LibreOffice"
+    maker: "The Document Foundation, een stichting, met vrijwilligers en bedrijven"
+    wat: "Teksten, rekenbladen en presentaties op je eigen computer."
+    vervangt: "Word, Excel en PowerPoint op je computer. Niet het samen online werken."
+    gegevens: "Je bestanden blijven op je computer. Loopt het programma vast, dan vraagt het of het een foutrapport mag sturen. Je documenten zitten daar niet in, en je kunt het uitzetten."
+    kost: "Gratis, ook voor een kleine organisatie. Voor scholen en grote organisaties raadt de stichting een betalende versie met ondersteuning aan, van een partner zoals Collabora."
+    vraagt: "Weinig: installeren en bijwerken. Ondersteuning bij de gratis versie komt van andere gebruikers."
+    past: "Wie vooral zelf teksten en rekenbladen maakt, of een tweede programma wil om bestanden mee te openen."
+    past_niet: "Een team dat de hele dag samen in één document werkt, of met zware rekenbladen vol draaitabellen en macro's."
+    valkuil: "Eenvoudige Word- en Excel-bestanden openen meestal goed. Bij wijzigingen bijhouden, formuliervelden, draaitabellen en voorwaardelijke opmaak kan er iets verschuiven. Kijk een belangrijk bestand altijd na."
+    probeer: "Installeer het naast wat je hebt. Open je drie lastigste bestanden en noteer wat er verandert."
+    bronnen:
+      - { naam: "LibreOffice voor organisaties", url: "https://www.libreoffice.org/download/libreoffice-in-business/" }
+      - { naam: "Privacybeleid", url: "https://www.libreoffice.org/about-us/privacy/privacy-policy-en/" }
+      - { naam: "Beperkingen bij Microsoft-bestanden", url: "https://help.libreoffice.org/latest/en-US/text/shared/guide/ms_import_export_limitations.html" }
+
+  - slug: nextcloud
+    naam: "Nextcloud"
+    maker: "Nextcloud GmbH (Duitsland)"
+    wat: "Bestanden bewaren en delen, met uitbreidingen voor agenda, overleg en samen schrijven."
+    vervangt: "OneDrive, SharePoint, Google Drive of Dropbox, en voor een deel Teams."
+    gegevens: "Ze staan waar jij kiest: op een eigen server, bij een webhost of bij Nextcloud zelf in Duitsland. Bij een webhost gelden ook de voorwaarden van die host."
+    kost: "De software is open en gratis als je ze zelf draait. Bij Nextcloud One, de dienst van de maker, betaal je 13 euro per gebruiker per maand vanaf vijf gebruikers en 15 euro voor een tot vier gebruikers, per jaar betaald. De versie voor grote organisaties begint bij 100 gebruikers: 71,29 euro per gebruiker per jaar, zonder btw."
+    vraagt: "Zelf draaien vraagt iemand die er elke maand naar kijkt. Een versie krijgt één jaar updates en er komt om de vier maanden een nieuwe. Daarna stoppen ook de beveiligingsupdates."
+    past: "Een school, gemeente of vereniging met iemand voor het beheer, of met een webhost die dat doet."
+    past_niet: "Een kleine club zonder iemand die updates doet. Neem dan een dienst waar een ander voor zorgt."
+    valkuil: "Een eigen server die niemand bijwerkt, is onveiliger dan een grote dienst die dat wel doet."
+    probeer: "Vraag een proefperiode van dertig dagen bij Nextcloud One of bij een webhost, en verhuis één map. Laat twee collega's er een week mee werken."
+    bronnen:
+      - { naam: "Prijzen van Nextcloud", url: "https://nextcloud.com/pricing/" }
+      - { naam: "Prijzen van Nextcloud One", url: "https://www.nextcloud-one.com/pricing/" }
+      - { naam: "Versies en einddatums", url: "https://github.com/nextcloud/server/wiki/Maintenance-and-Release-Schedule" }
+
+  - slug: opendesk
+    naam: "openDesk"
+    maker: "ZenDiS, een bedrijf van de Duitse overheid"
+    wat: "Een volledig kantoorpakket voor overheden: documenten, bestanden, mail, agenda, chat, videogesprek en planning. Het bundelt bestaande open programma's, zoals Nextcloud, Collabora en Open-Xchange."
+    vervangt: "Microsoft 365 of Google Workspace als geheel."
+    gegevens: "In een eigen datacenter, of als dienst in een Duits datacenter."
+    kost: "De basisversie is gratis te downloaden. Voor de versie met ondersteuning staat de prijs niet online: je vraagt een offerte."
+    vraagt: "Veel. Zelf draaien kan alleen met een ervaren ICT-team en eigen infrastructuur (Kubernetes)."
+    past: "Een groot bestuur, een regio of een groep besturen samen."
+    past_niet: "Eén school, kleine gemeente, zaak of vereniging op zichzelf."
+    valkuil: "Het is gemaakt voor de Duitse overheid. Of en hoe een Vlaams bestuur het met ondersteuning kan kopen, zegt de maker niet op zijn pagina. Vraag het na."
+    probeer: "Begin niet met de software maar met de buren: welke besturen in je regio willen dit mee bekijken?"
+    bronnen:
+      - { naam: "Veelgestelde vragen over openDesk", url: "https://www.opendesk.eu/en/faq" }
+
+  - slug: lokale-modellen
+    naam: "Een AI-model op je eigen computer"
+    maker: "Open modellen van verschillende makers, met een programma zoals LM Studio of Ollama"
+    wat: "Een chatbot die op je eigen computer draait, ook zonder internet."
+    vervangt: "ChatGPT, Claude of Copilot voor eenvoudig werk met teksten: samenvatten, herschrijven, ordenen."
+    gegevens: "Wat je intikt, verlaat je computer niet, zeggen beide makers. Let op bij Ollama: het biedt ook modellen in de cloud aan, en dan gaat je vraag wel naar hun servers. Dat kun je uitzetten."
+    kost: "Geen abonnement. Wel een stevige computer: LM Studio raadt 16 GB geheugen aan, en op een Mac een M1-chip of nieuwer."
+    vraagt: "Een halfuur om het te installeren en een model te kiezen. Daarna zelf bijhouden welke modellen goed zijn."
+    past: "Wie met teksten werkt die niet naar een dienst op internet mogen, en een sterke computer heeft."
+    past_niet: "Wie het beste antwoord nodig heeft, of een gewone kantoorlaptop gebruikt. Deze modellen zijn minder goed dan de grote assistenten."
+    valkuil: "Lokaal betekent niet dat alles mag. De privacyregels en je beroepsgeheim blijven gelden, en ook een lokaal model verzint dingen. LM Studio zelf is trouwens geen open software; de modellen die je erin gebruikt, zijn dat vaker wel."
+    probeer: "Geef het dezelfde drie opdrachten als je gewone assistent, met verzonnen gegevens, en vergelijk."
+    bronnen:
+      - { naam: "LM Studio: zonder internet", url: "https://lmstudio.ai/docs/app/offline" }
+      - { naam: "LM Studio: wat je computer moet kunnen", url: "https://lmstudio.ai/docs/app/system-requirements" }
+      - { naam: "Ollama: veelgestelde vragen", url: "https://docs.ollama.com/faq" }

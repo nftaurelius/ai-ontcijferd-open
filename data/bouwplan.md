@@ -873,8 +873,11 @@ de eerste bevraging (B11) loopt.
   testpaneel 21 van 21): vijf functies (mail, documenten, aanmelden, leden en klanten, AI), per functie hoe erg het is
   als ze wegvalt, de uitweg (gegevens, noodplan, beheer) en waar het bedrijf gevestigd is (telt niet mee). Uitslag:
   volgorde (eerst doen, daarna, kan wachten) en één volgende stap per functie, geen totaalscore. Acht vragen voor raadsleden
-  op één A4. Regels in `ao-config` op `TE CONTROLEREN` tot Duncan ze naleest. **Nog open:** (c) en (d); (e) is een
-  lespakket en wordt hier niet gebouwd.
+  op één A4. Regels in `ao-config` op `TE CONTROLEREN` tot Duncan ze naleest. Online op 23/12 (PR #97).
+  (c) gebouwd: `/bijsluiters/open-alternatieven` (LibreOffice, Nextcloud, openDesk, AI op je eigen computer), gegevens in
+  `content/alternatieven/bijsluiters.yaml`, per middel ook voor wie het niet past; volgende controle 23/3/2027.
+  (d) gebouwd: werkwijze `zelf-bouwen-met-ai` (wanneer wel, wanneer niet, met prompt), volgt deel 3 van de cursus; nog te
+  testen in een los gesprek. (e) is een lespakket en wordt hier niet gebouwd.
 
 ### B18 · AI in gewone taal
 - **Voor wie:** laaggeletterden, senioren, wie digitaal kwetsbaar is (meer dan 70% van de laagopgeleiden).
@@ -1107,3 +1110,4 @@ hier gewoon verder.
 | 23/12/2026 | B46 | Pagina /modeltest online; antwoorden van ChatGPT en Gemini bewaard | #95 |
 | 23/12/2026 | B17 | Deel (a): stand "Digitale soevereiniteit: kun je nog weg?" met tien bevindingen, zes vragen en een eerste stap per soort organisatie; nieuwe vraag over Microsoft en Google; links vanaf Volgen, het portaal Lokale overheden en Nieuwe profielen. Cijfer over mail bij gemeenten verbeterd | #96 |
 | 23/12/2026 | B17 | Deel (b): Afhankelijkheidsscan op /afhankelijkheidsscan, met acht vragen voor raadsleden; testpaneel 21 van 21; in TOOLS, /gratis, /doen, privacy, gelinkt vanaf de stand | #97 |
+| 23/12/2026 | B17 | Delen (c) en (d): bijsluiters van vier open alternatieven op /bijsluiters/open-alternatieven en de werkwijze "Zelf bouwen met AI: wanneer wel, wanneer niet" | #98 |

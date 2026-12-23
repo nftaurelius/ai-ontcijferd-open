@@ -1,0 +1,91 @@
+---
+// Bijsluiters van open alternatieven (bouwplan B17 c). Gegevens: content/alternatieven/bijsluiters.yaml.
+import Basis from "../../layouts/Basis.astro";
+import WerkteDit from "../../components/WerkteDit.astro";
+import { alternatieven, VELDEN } from "../../lib/alternatieven";
+import { datumLeesbaar } from "../../lib/edities";
+import { LICENTIE_URL, SITE_URL, uitgever } from "../../lib/seo";
+
+const { stand, middelen } = alternatieven();
+const url = `${SITE_URL}/bijsluiters/open-alternatieven`;
+const titel = "Bijsluiters van open alternatieven";
+const beschrijving = "LibreOffice, Nextcloud, openDesk en AI op je eigen computer: wat ze met je gegevens doen, wat ze kosten, wat ze van je vragen en voor wie ze niet passen. Met bron en datum.";
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": url,
+  url,
+  name: titel,
+  description: beschrijving,
+  inLanguage: "nl-BE",
+  dateModified: stand.nagekeken,
+  license: LICENTIE_URL,
+  publisher: { "@id": uitgever["@id"], "@type": "NewsMediaOrganization", name: uitgever.name },
+};
+---
+
+<Basis titel={titel} beschrijving={beschrijving} schema={schema} bron="content/alternatieven/bijsluiters.yaml">
+  <section class="rij sectie">
+    <div class="kantlijn">
+      <p class="kantlijn-kop">Bijsluiters</p>
+      <p>Versie {stand.versie}<br />Nagekeken op {datumLeesbaar(stand.nagekeken)}<br />Volgende controle: {datumLeesbaar(stand.volgende)}</p>
+      <p><a href="/bijsluiters">Bijsluiters van AI-tools</a></p>
+    </div>
+    <div class="proza">
+      <h1 style="margin-top:0">{titel}</h1>
+      <p class="lead">
+        <span class="markeer">Wat krijg je, wat kost het, en wat moet je er zelf voor doen?</span>{" "}
+        Vier middelen voor wie minder van één grote leverancier wil afhangen.
+      </p>
+      <p>
+        Open software betekent dat iedereen de code mag bekijken, gebruiken en aanpassen. Stopt de maker, dan kan een ander
+        verder. Het betekent niet dat het niets kost, vanzelf veiliger is of geen werk vraagt.
+      </p>
+      <p class="meta">
+        We rangschikken niet, raden niets aan en verdienen er niets aan. Wat over gegevens, prijzen en voorwaarden staat,
+        komt van de makers zelf. Voor wie iets past, is een inschatting van de redactie. We hebben deze middelen niet zelf
+        in een organisatie getest.
+      </p>
+      <ul>{middelen.map((m) => <li><a href={`#${m.slug}`}>{m.naam}</a></li>)}</ul>
+    </div>
+  </section>
+
+  {middelen.map((m) => (
+    <section class="rij sectie" id={m.slug} aria-labelledby={`${m.slug}-kop`}>
+      <div class="kantlijn"><p class="kantlijn-kop">Bijsluiter</p><p>{m.maker}</p></div>
+      <div>
+        <h2 id={`${m.slug}-kop`} style="margin-top:0">{m.naam}</h2>
+        <table class="bijsluiter">
+          <tbody>{VELDEN.map(([v, naam]) => <tr><th scope="row">{naam}</th><td>{m[v]}</td></tr>)}</tbody>
+        </table>
+        <p class="meta">Bronnen: {m.bronnen.map((b, i) => <>{i > 0 && " · "}<a href={b.url} rel="noopener">{b.naam}</a></>)}</p>
+      </div>
+    </section>
+  ))}
+
+  <section class="rij sectie" aria-labelledby="eerst">
+    <div class="kantlijn"><p class="kantlijn-kop">Voor je begint</p></div>
+    <div class="proza">
+      <h2 id="eerst" style="margin-top:0">Verander niet alles tegelijk</h2>
+      <p>
+        Kies één functie en een kleine groep. Een overstap die alles in één keer wil, struikelt vaak over de mensen en niet
+        over de techniek: zie <a href="/digitale-soevereiniteit#wie-stapt-over">wat anderen leerden</a>.
+      </p>
+      <ul>
+        <li><a href="/afhankelijkheidsscan">Afhankelijkheidsscan</a>: welke dienst vraagt het eerst een uitweg?</li>
+        <li><a href="/werkwijzen/zelf-bouwen-met-ai">Zelf bouwen met AI: wanneer wel, wanneer niet</a>, als geen enkel programma past.</li>
+        <li><a href="/materiaal/collegas-meenemen">Collega's meenemen</a>: een werksessie voor wie iets nieuws invoert.</li>
+      </ul>
+      <WerkteDit titel={titel} versie={stand.versie} pad="/bijsluiters/open-alternatieven" />
+    </div>
+  </section>
+</Basis>
+
+<style>
+  /* Lange teksten per veld: op een telefoon staan veld en uitleg onder elkaar. */
+  @media (max-width: 40rem) {
+    .bijsluiter tr, .bijsluiter th, .bijsluiter td { display: block; width: auto; }
+    .bijsluiter th { padding-bottom: 0; }
+    .bijsluiter td { padding-top: 0.1rem; }
+  }
+</style>

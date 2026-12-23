@@ -42,6 +42,7 @@ export function GET() {
     "- [Digitale soevereiniteit: kun je nog weg?](https://aiontcijferd.be/digitale-soevereiniteit): hoe afhankelijk Vlaamse gemeenten zijn van enkele grote leveranciers, wat kan misgaan, wat overstappen elders kostte, en zes vragen voor je eigen organisatie; elk kwartaal bijgewerkt",
     "- [Nieuwe profielen](https://aiontcijferd.be/profielen): elf rollen die AI in organisaties doet ontstaan of groeien, met waarom nu, voor wie, intern doorgroeien en Belgische vacatures als bewijs; elk kwartaal bijgewerkt",
     "- [Bijsluiters van AI-tools](https://aiontcijferd.be/bijsluiters): wat ChatGPT, Claude, Gemini, Copilot en Mistral Vibe met je invoer doen en wat ze kosten, met bron en datum",
+    "- [Bijsluiters van open alternatieven](https://aiontcijferd.be/bijsluiters/open-alternatieven): LibreOffice, Nextcloud, openDesk en AI-modellen op je eigen computer: gegevens, kost, wat het van je vraagt en voor wie het niet past, met bron en datum",
     "- [Neem het over](https://aiontcijferd.be/overnemen): alles staat onder CC BY 4.0; zo vermeld je de bron, met kant-en-klare teksten",
     "- [Pers](https://aiontcijferd.be/pers): aanspreekpunt, korte bio, de rol van AI, hoe je citeert, en kerncijfers over AI in België en Vlaanderen met de primaire bron",
     "- [Zoeken](https://aiontcijferd.be/zoeken): zoek in alle vragen, fiches, edities, dagbrieven, dossiers, taakkaarten en lespakketten",

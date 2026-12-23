@@ -14,6 +14,8 @@ verder:
   href: /digitale-soevereiniteit
 - tekst: 'Afhankelijkheidsscan: wat als een dienst wegvalt?'
   href: /afhankelijkheidsscan
+- tekst: 'Bijsluiters van open alternatieven'
+  href: /bijsluiters/open-alternatieven
 - tekst: 'Voorbeeld: waar wij zelf van afhangen'
   href: /zo-werken-we#afhankelijkheden
 bronnen:

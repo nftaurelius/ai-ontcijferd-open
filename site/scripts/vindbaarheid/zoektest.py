@@ -5,7 +5,7 @@ TESTS=[("ledenlijst",["plakcheck","persoonsgegevens-in-chatbot"]),("eindtermen",
 ("raadsleden",["briefing-raadsleden","raadsleden","tien-vragen"]),("AI Act",["ai-act"]),("phishing",["phishing"]),("afspraken school",["ai-afspraken-op-school"]),
 ("ouderavond",["ai-thuis"]),("kapper",["mijn-job/kapper"]),("boekhouder",["mijn-job/boekhouder"]),("wat doet AI met mijn job",["/mijn-job"]),("mijn job",["/mijn-job","wat-doet-ai-met-je-job","neemt-ai-mijn-job-over","/jobs"]),("Copilot",["bijsluiters","plakcheck","werkgegevens"]),("loopbaancheque",["wat-doet-ai-met-je-job"]),
 ("cyberveiligheid",["cyberveilig","cyberveiligheid","veilig-digitaal-werken"]),("valse factuur",["nieuw-rekeningnummer","oplichting-gericht-op-je-zaak","verdachte-factuur"]),("prompt schrijven",["goede-prompt"]),
-("niveau",["niveaucheck"]),("barometer",["barometer"]),("les volgen",["waar-les-volgen","wegwijzer"]),("lespakket",["materiaal"]),("soevereiniteit",["digitale-soevereiniteit"]),("afhankelijkheidsscan",["afhankelijkheidsscan"]),("open source",["jargon/open-source"]),("weg van Microsoft",["moeten-we-weg"])]
+("niveau",["niveaucheck"]),("barometer",["barometer"]),("les volgen",["waar-les-volgen","wegwijzer"]),("lespakket",["materiaal"]),("soevereiniteit",["digitale-soevereiniteit"]),("afhankelijkheidsscan",["afhankelijkheidsscan"]),("nextcloud",["open-alternatieven"]),("libreoffice",["open-alternatieven"]),("open source",["jargon/open-source"]),("weg van Microsoft",["moeten-we-weg"])]
 async def main():
   async with async_playwright() as p:
     b=await p.chromium.launch(executable_path=__import__("os").environ.get("CHROME","/usr/bin/google-chrome"))
