@@ -2,7 +2,7 @@
 titel: "Een open lespakket aanpassen aan je eigen organisatie"
 soort: prompt
 samenvatting: "De prompt die bij elk lespakket van AI Ontcijferd zit: geef de bestanden aan een AI-assistent en krijg een versie voor jouw publiek, zonder dat feiten of de naamsvermelding verloren gaan."
-voor: ["Bibliotheken", "Onderwijs", "Lokale overheden", "Werk", "Zelfstandigen"]
+voor: ["Bibliotheken", "Onderwijs", "Lokale overheden", "Werk", "Zelfstandigen", "Verenigingen"]
 niveau: "Instap"
 versie: "1.0"
 bijgewerkt: 2026-11-23

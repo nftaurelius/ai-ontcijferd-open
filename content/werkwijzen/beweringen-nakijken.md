@@ -2,7 +2,7 @@
 titel: "Beweringen in een tekst opsporen om na te kijken"
 soort: prompt
 samenvatting: "Laat een AI-assistent elke feitelijke bewering in een artikel, persbericht of rapport oplijsten, met wie het zegt en of er een bron bij staat. Het nakijken zelf doe je."
-voor: ["Burgers", "Onderwijs", "Werk", "Bibliotheken", "Lokale overheden"]
+voor: ["Burgers", "Onderwijs", "Werk", "Bibliotheken", "Lokale overheden", "Jongeren", "Makers"]
 niveau: "Instap"
 versie: "1.0"
 bijgewerkt: 2026-11-23

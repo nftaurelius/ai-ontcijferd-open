@@ -488,13 +488,16 @@ start (voorstellen, KlasCement, LinkedIn).
 - **Vorm:** gesprekskaart voor ouder en kind, gezinsafsprakenkaart (uit B03), een pagina voor een ouderavond op school.
 - **Wie:** agents. **Klaar als:** pakket online, Gezinsbond in het contactenboek met dit als aanbod.
 
-### B14 · De doelgroepportalen afmaken
+### B14 · De doelgroepportalen afmaken ✓ (23/12: werkwijzen per doelgroep)
 - **Voor wie:** alle zes doelgroepen.
 - **Vorm:** elke `/voor/<doelgroep>` toont bovenaan "Wat mensen hier vragen" (uit B02), daarna het pakket, de tool en
   de werkwijzen die passen, dan het nieuws en de wegwijzer. Een zevende portaal voor verenigingen overwegen na B11.
 - **Klaar als:** poort van fase "Naar buiten" uit de visie: elk portaal toont een pakket, een tool en werkwijzen.
 - **18/12:** vaste volgorde gebouwd en verenigingen (en ouders en jongeren) toegevoegd, zie "B14 (uitgebreid)" en B55
   bij Vindbaarheid. Werkwijzen staan nog niet per doelgroep.
+- **Stand 23/12:** prompts en skills staan nu op elke doelgroeppagina (`voor` in `content/werkwijzen/`). Nieuwe werkwijze
+  "Laat AI je overhoren" met de overhoorder en de hinthelper uit Studeren met AI. De werkwijzen zijn nog niet getest; dat
+  staat erbij.
 
 ### B15 · Verspreiding, stap 2 (uit het verspreidingsplan)
 - De Speurder, de Voorsteller, de maandelijkse samenvatting per doelgroep, de chatbot-test bij de chatbots zelf.
@@ -1049,7 +1052,7 @@ hier gewoon verder.
 14. ~~B31 · kennisbasis digitale transformatie en verandermanagement~~ (online 22/12, PR #88)
 15. ~~B37 · cyberveiligheid: de basis~~ (klaar 14/12); nog open: geven, feedback
 16. ~~B30 · AI-barometer~~ (gebouwd 14/12); nog open: Duncan keurt de drempels goed
-17. ~~B09 en B42~~ (klaar 14/12); B10 en B14 in januari
+17. ~~B09 en B42~~ (klaar 14/12); B14 klaar op 23/12; B10 in het andere project
 18. ~~B32 · collega's meenemen~~ (online 22/12, PR #89); nog open: geven, feedback
 19. ~~B38 · incidentkaart~~ (klaar 14/12); nog open: geven, feedback
 20. ~~B33 · organisatiescan~~ (online 22/12, PR #76)
@@ -1123,3 +1126,4 @@ hier gewoon verder.
 | 23/12/2026 | B17 | Delen (c) en (d): bijsluiters van vier open alternatieven op /bijsluiters/open-alternatieven en de werkwijze "Zelf bouwen met AI: wanneer wel, wanneer niet" | #98 |
 | 23/12/2026 | B18 | AI in gewone taal op /gewone-taal: vijf bladen van één A4, voorleesknop, taalcontrole in de bouw; tegels bij Burgers en Bibliotheken; cijfer over digitale kwetsbaarheid bijgewerkt | #99 |
 | 23/12/2026 | B49 | Deel (a): stand "Wat weten we echt over leren met AI?" op /leren-met-ai; vraag over leren met AI aangescherpt | #100 |
+| 23/12/2026 | B14 | Prompts en skills op elke doelgroeppagina; nieuwe werkwijze "Laat AI je overhoren" | #101 |

@@ -13,6 +13,7 @@ import { plusVoor, alleDossiers } from "../../lib/plus";
 import { wegwijzersVoor, prijsLeesbaar } from "../../lib/wegwijzer";
 import { vragenVoor } from "../../lib/vragen";
 import { jobsVoor } from "../../lib/jobs";
+import { beschikbareWerkwijzen, SOORT_NAAM } from "../../lib/werkwijzen";
 import { alleTools } from "../../lib/tools";
 import { beschikbarePakketten, niveauKort } from "../../lib/materiaal";
 import BarometerBlok from "../../components/BarometerBlok.astro";
@@ -33,6 +34,7 @@ const vragen = vragenVoor(d.slug);
 const tools = alleTools().filter((t) => t.voor.some(zelfde));
 const fiches = alleFiches().filter((f) => f.voor.some(zelfde));
 const jobs = jobsVoor(d.slug);
+const werkwijzen = beschikbareWerkwijzen().filter((w) => w.voor.some(zelfde));
 const pakketten = beschikbarePakketten().filter((p) => p.voor.some(zelfde) && p.soort !== "fundament");
 const elders = wegwijzersVoor(d.slug);
 
@@ -88,9 +90,9 @@ const naam = d.titel.toLowerCase();
     </section>
   )}
 
-  {(tools.length > 0 || fiches.length > 0 || jobs.length > 0) && (
+  {(tools.length > 0 || fiches.length > 0 || jobs.length > 0 || werkwijzen.length > 0) && (
     <section class="rij sectie">
-      <div class="kantlijn"><p class="kantlijn-kop">Tools, fiches en taakkaarten</p><p>Om meteen te gebruiken</p></div>
+      <div class="kantlijn"><p class="kantlijn-kop">Tools, fiches en prompts</p><p>Om meteen te gebruiken</p></div>
       <div>
         {tools.length > 0 && (
           <ul class="editielijst">
@@ -118,6 +120,17 @@ const naam = d.titel.toLowerCase();
           </div>
         ))}
         {jobs.length > 0 && <p class="meta"><a href="/jobs">Alle jobs</a></p>}
+        {werkwijzen.length > 0 && (
+          <>
+            <p class="meta" style="margin:1rem 0 0.3rem">Prompts en skills om over te nemen</p>
+            <ul class="editielijst">
+              {werkwijzen.map((w) => (
+                <li><a href={`/werkwijzen/${w.slug}`}>{w.titel}</a><p class="meta" style="margin:0.2rem 0 0">{SOORT_NAAM[w.soort]} · {inkorten(w.samenvatting, 160)}</p></li>
+              ))}
+            </ul>
+            <p class="meta"><a href="/werkwijzen">Alle werkwijzen</a></p>
+          </>
+        )}
       </div>
     </section>
   )}

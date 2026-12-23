@@ -1,6 +1,6 @@
 ---
 vraag: Leer ik nog iets als ik AI gebruik voor mijn schoolwerk?
-kort: 'Dat hangt af van hoe je het gebruikt. Wie AI laat uitleggen of zijn kennis laat testen, leert vaak meer. Wie een taak volledig laat maken, leert minder en scoort in onderzoek slechter op examens zonder AI. De vuistregel: AI mag helpen denken, niet in je plaats denken.'
+kort: 'Dat hangt af van hoe je het gebruikt. Wie eerst zelf probeert en AI daarna laat uitleggen of overhoren, blijft oefenen. Wie een taak volledig laat maken, leert minder en scoort in onderzoek slechter op examens zonder AI. De vuistregel: AI mag helpen denken, niet in je plaats denken.'
 doelgroepen:
 - Onderwijs
 - Ouders
@@ -8,6 +8,8 @@ doelgroepen:
 dwarsvraag: 5
 niveau: N1
 verder:
+- tekst: 'Werkwijze: laat AI je overhoren (twee prompts)'
+  href: /werkwijzen/laat-ai-je-overhoren
 - tekst: 'Stand: wat weten we echt over leren met AI?'
   href: /leren-met-ai
 - tekst: 'Pakket: Wanneer geen AI?'
@@ -24,7 +26,7 @@ bronnen:
 - naam: 'VRT NWS over imec.digimeter 2025: Gaan we er wel slim mee om? (6 maart 2026)'
   url: https://www.vrt.be/vrtnws/nl/2026/03/06/digimeter-2026-ai-in-vlaanderen-sterke-groei-vraagtekens/
 nagekeken: '2026-12-23'
-versie: '1.1'
+versie: '1.2'
 status: gecontroleerd
 getest: Antwoord nagekeken door de redactie; nog geen feedback van gebruikers.
 ---
@@ -34,7 +36,7 @@ Vlaanderen dat ze door AI minder zelf nadenken dan vroeger (imec.digimeter 2025)
 
 Het verschil zit in hoe je het gebruikt:
 
-| Helpt je leren | Leert je niets |
+| Houdt je aan het denken | Neemt het denken over |
 | --- | --- |
 | "Leg dit uit alsof ik twaalf ben." | "Schrijf mijn taak over de Franse Revolutie." |
 | "Stel me tien vragen over dit hoofdstuk." | De antwoorden overnemen zonder ze te lezen. |

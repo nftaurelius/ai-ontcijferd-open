@@ -2,7 +2,7 @@
 titel: "Een tekst herschrijven in klare taal"
 soort: prompt
 samenvatting: "Laat een AI-assistent een moeilijke tekst herschrijven op taalniveau B1, zonder feiten te verliezen, en laat hem zeggen wat hij wegliet."
-voor: ["Lokale overheden", "Bibliotheken", "Onderwijs", "Zelfstandigen", "Werk"]
+voor: ["Lokale overheden", "Bibliotheken", "Onderwijs", "Zelfstandigen", "Werk", "Verenigingen"]
 niveau: "Instap"
 versie: "1.0"
 bijgewerkt: 2026-11-23
