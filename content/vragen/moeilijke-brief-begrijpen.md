@@ -7,13 +7,15 @@ doelgroepen:
 dwarsvraag: 6
 niveau: N0
 verder:
+- tekst: 'In gewone taal: een moeilijke brief'
+  href: /gewone-taal/een-moeilijke-brief
 - tekst: Doe de Plakcheck
   href: /plakcheck
 - tekst: 'Vraag: Hoe controleer ik een antwoord van AI?'
   href: /vragen/antwoord-van-ai-controleren
 bronnen: []
 nagekeken: '2026-11-25'
-versie: '1.0'
+versie: '1.1'
 status: gecontroleerd
 getest: Antwoord nagekeken door de redactie; nog geen feedback van gebruikers.
 ---

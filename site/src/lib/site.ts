@@ -10,7 +10,7 @@ export const LINKEDIN = ""; // url van de LinkedIn-pagina van AI Ontcijferd, als
 export const MENU = [
   { href: "/vragen", tekst: "Vragen", kort: "met een antwoord", uitleg: "Mag ik dit in een chatbot plakken? Is die video echt? Echte vragen met een kort, nagekeken antwoord en wat je doet.", ook: [] as string[] },
   { href: "/volgen", tekst: "Volgen", kort: "nieuws en dagbrief", uitleg: "Wat gebeurt er? De Stand van AI, de dagbrief, dossiers en praktijkvoorbeelden.", ook: ["/edities", "/plus", "/wat-kan-ai", "/barometer", "/profielen", "/gemeenten-en-ai", "/digitale-transformatie", "/digitale-soevereiniteit", "/terugblik"] },
-  { href: "/leren", tekst: "Leren", kort: "uitleg, AI Act, cursus", uitleg: "Hoe werkt het? Begin hier, het AI Act-kompas, de cursus en de jargonfilter.", ook: ["/begin-hier", "/niveaucheck", "/leerpad", "/ai-act", "/jargon", "/naslag", "/wegwijzer", "/cursus"] },
+  { href: "/leren", tekst: "Leren", kort: "uitleg, AI Act, cursus", uitleg: "Hoe werkt het? Begin hier, het AI Act-kompas, de cursus en de jargonfilter.", ook: ["/begin-hier", "/gewone-taal", "/niveaucheck", "/leerpad", "/ai-act", "/jargon", "/naslag", "/wegwijzer", "/cursus"] },
   { href: "/doen", tekst: "Doen", kort: "tools en fiches", uitleg: "Wat kan ik ermee? De Plakcheck, de afsprakenkaart, bijsluiters van AI-tools, AI per job, prompts en fiches.", ook: ["/plakcheck", "/afsprakenkaart", "/organisatiescan", "/afhankelijkheidsscan", "/mijn-job", "/bijsluiters", "/werkwijzen", "/jobs", "/fiches", "/gratis"] },
   { href: "/lesgeven", tekst: "Lesgeven", kort: "zelf een sessie geven", uitleg: "Hoe geef ik het door? Open lespakketten om zelf een sessie te geven, en alles om over te nemen.", ook: ["/materiaal", "/overnemen"] },
   { href: "/onderzoek", tekst: "Onderzoek", kort: "cijfers en metingen", uitleg: "Wat meten we zelf? Het voorspellingsregister, de bevragingen, de AI-barometer en de modeltest, met methode, open data en citeerregel.", ook: ["/voorspellingen", "/bevraging", "/modeltest"] },
@@ -45,6 +45,7 @@ export const INGANGEN: Record<string, { titel: string; vraag: string; lead: stri
     lead: "Wat AI is, wat het kan en niet kan, en welke regels gelden. In gewoon Nederlands.",
     items: [
       { href: "/begin-hier", tekst: "Begin hier", uitleg: "Nieuw in AI? In tien minuten wat je moet weten, en waar je verder kunt." },
+      { href: "/gewone-taal", tekst: "AI in gewone taal", uitleg: "Korte zinnen en grote letters. Voor wie moeilijk leest of Nederlands leert, en voor wie helpt." },
       { href: "/vragen", tekst: "Vragen en antwoorden", uitleg: "Mag ik dit in een chatbot plakken? Is die video echt? Echte vragen met een nagekeken antwoord." },
       { href: "/niveaucheck", tekst: "Niveaucheck", uitleg: "Vijf vragen met ja of nee: op welk niveau sta je met AI, en wat leer je hierna?" },
       { href: "/leerpad", tekst: "AI voor je werk in vier weken", uitleg: "Een leerpad voor werknemers: een half uur in de eerste week, daarna in je eigen tempo." },
@@ -212,6 +213,7 @@ export const START_PER_DOELGROEP: Record<string, Tegelblok[]> = {
       tegels: [
         { href: "/materiaal/ai-proeverij", tekst: "Een eerste sessie voor bezoekers", uitleg: "De AI-proeverij: twee uur, voor wie nog nooit een chatbot gebruikte, zonder eigen toestel." },
         { href: "/fiches/is-dit-echt", tekst: "Aan de balie: is dit echt?", uitleg: "Wat je doet bij twijfel, op één A4 om mee te geven." },
+        { href: "/gewone-taal", tekst: "Voor wie moeilijk leest", uitleg: "Vijf bladen over AI in korte zinnen en grote letters, met een woordje voor wie helpt." },
         { href: "/vragen?voor=bibliotheken", tekst: "Vragen van bezoekers", uitleg: "Korte, nagekeken antwoorden op wat mensen aan de balie vragen." },
         { href: "/fiches/is-deze-foto-of-video-echt", tekst: "Aan de balie: een viraal beeld", uitleg: "Vijf stappen om samen na te gaan of een foto of video klopt." },
       ],
@@ -270,6 +272,7 @@ export const START_PER_DOELGROEP: Record<string, Tegelblok[]> = {
   burgers: [
     {
       tegels: [
+        { href: "/gewone-taal", tekst: "AI in gewone taal", uitleg: "Korte zinnen, grote letters. Vijf bladen om te lezen of af te drukken." },
         { href: "/fiches/is-dit-echt", tekst: "Is dit echt?", uitleg: "Een vreemd bericht, telefoontje of filmpje: wat je doet bij twijfel." },
         { href: "/vragen/stem-van-familielid-vraagt-geld", tekst: "Een bekende stem vraagt geld", uitleg: "Iemand belt met de stem van je kind of kleinkind. Wat doe je?" },
         { href: "/vragen/moeilijke-brief-begrijpen", tekst: "Een moeilijke brief begrijpen", uitleg: "Hoe AI helpt bij een brief van de overheid, en wat je beter niet doet." },

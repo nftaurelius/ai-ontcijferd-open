@@ -1,0 +1,86 @@
+---
+// Een blad in gewone taal (bouwplan B18): grote letters, voorleesknop, één A4.
+import Basis from "../../layouts/Basis.astro";
+import WerkteDit from "../../components/WerkteDit.astro";
+import { bladen, type Blad } from "../../lib/gewonetaal";
+import { datumLeesbaar } from "../../lib/edities";
+import { LICENTIE_URL, SITE_URL, uitgever } from "../../lib/seo";
+
+export function getStaticPaths() {
+  const alle = bladen();
+  return alle.map((b, i) => ({ params: { slug: b.slug }, props: { b, volgend: alle[i + 1] ?? null } }));
+}
+const { b, volgend } = Astro.props as { b: Blad; volgend: Blad | null };
+const url = `${SITE_URL}/gewone-taal/${b.slug}`;
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: b.titel,
+  description: b.kort,
+  dateModified: b.nagekeken,
+  inLanguage: "nl-BE",
+  url,
+  publisher: { "@id": uitgever["@id"], "@type": "NewsMediaOrganization", name: uitgever.name },
+  license: LICENTIE_URL,
+  isAccessibleForFree: true,
+};
+---
+
+<Basis titel={`${b.titel} (in gewone taal)`} beschrijving={b.kort} schema={schema} bron={`content/gewone-taal/${b.slug}.md`}>
+  <article class="gt">
+    <p class="gt-terug niet-printen"><a href="/gewone-taal">Alle bladen</a></p>
+    <header class="gt-kop">
+      <div class="gt-tekening" set:html={b.tekening} />
+      <div>
+        <h1>{b.titel}</h1>
+        <p class="gt-kort">{b.kort}</p>
+      </div>
+    </header>
+    <div class="gt-knoppen niet-printen">
+      <button type="button" class="knop knop-hoofd" data-lees hidden>Lees voor</button>
+      <button type="button" class="knop" onclick="window.print()">Druk af</button>
+    </div>
+    <div class="gt-tekst" set:html={b.html} />
+    <p class="gt-voet">AI Ontcijferd · aiontcijferd.be/gewone-taal · CC BY 4.0 · versie {b.versie} · nagekeken op {datumLeesbaar(b.nagekeken)}</p>
+    {volgend && <p class="gt-volgend niet-printen"><a class="knop" href={`/gewone-taal/${volgend.slug}`}>Volgend blad: {volgend.titel}</a></p>}
+  </article>
+  <section class="gt gt-achter niet-printen">
+    {b.meer.length > 0 && <><h2>Meer lezen</h2><ul>{b.meer.map((m) => <li><a href={m.href}>{m.tekst}</a></li>)}</ul></>}
+    <p class="meta">{b.getest}{b.bronnen.length > 0 && <> Bronnen: {b.bronnen.map((x, i) => <>{i > 0 && " · "}<a href={x.url} rel="noopener">{x.naam}</a></>)}</>}</p>
+    <WerkteDit titel={b.titel} versie={b.versie} pad={`/gewone-taal/${b.slug}`} />
+  </section>
+</Basis>
+
+<script>
+  // Voorlezen met een stem die op het toestel zelf staat. Is er geen Nederlandse stem op het toestel, dan blijft de knop weg:
+  // sommige browsers sturen de tekst anders naar een server.
+  const knop = document.querySelector<HTMLButtonElement>("[data-lees]");
+  const synth = window.speechSynthesis;
+  if (knop && synth) {
+    const stem = () => {
+      const nl = synth.getVoices().filter((s) => s.localService && /^nl/i.test(s.lang));
+      return nl.find((s) => /BE/i.test(s.lang)) ?? nl[0] ?? null;
+    };
+    const toon = () => { knop.hidden = !stem(); };
+    toon();
+    synth.addEventListener?.("voiceschanged", toon);
+    let bezig = false;
+    const stop = () => { bezig = false; synth.cancel(); knop.textContent = "Lees voor"; document.querySelectorAll(".gt-nu").forEach((e) => e.classList.remove("gt-nu")); };
+    knop.addEventListener("click", () => {
+      if (bezig) return stop();
+      const s = stem();
+      if (!s) return;
+      bezig = true;
+      knop.textContent = "Stop";
+      const delen = [...document.querySelectorAll<HTMLElement>(".gt h1, .gt-kort, .gt-tekst h2, .gt-tekst > p, .gt-tekst li, .gt-tekst blockquote p")].filter((e) => !/\.{6,}/.test(e.textContent ?? ""));
+      delen.forEach((e, i) => {
+        const u = new SpeechSynthesisUtterance((e.textContent ?? "").replace(/078 170 170/, "0 7 8, 1 70, 1 70").replace(/\b1700\b/, "17 honderd"));
+        u.voice = s; u.lang = s.lang; u.rate = 0.9;
+        u.onstart = () => { document.querySelectorAll(".gt-nu").forEach((x) => x.classList.remove("gt-nu")); e.classList.add("gt-nu"); };
+        if (i === delen.length - 1) u.onend = stop;
+        synth.speak(u);
+      });
+    });
+    window.addEventListener("pagehide", () => synth.cancel());
+  }
+</script>

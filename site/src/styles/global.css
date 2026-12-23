@@ -2401,3 +2401,37 @@ main:focus {
 
 /* Citeerregels bevatten lange adressen: laten afbreken op een smal scherm. */
 .on-citeer, .on-citeer code { overflow-wrap: anywhere; white-space: normal; min-width: 0; }
+
+/* AI in gewone taal (/gewone-taal): grote letters, veel wit, één A4 per blad */
+.gt { max-width: 42rem; margin: 2rem auto; font-size: 1.35rem; line-height: 1.6; }
+.gt h1 { font-size: clamp(2.1rem, 7vw, 3rem); margin: 0 0 0.4rem; }
+.gt h2 { font-size: 1.6rem; margin: 2.2rem 0 0.6rem; }
+.gt li { margin-bottom: 0.6rem; }
+.gt-kop { display: flex; flex-wrap: wrap; gap: 1.4rem; align-items: center; }
+.gt-kop > div:last-child { flex: 1 1 16rem; }
+.gt-kort { font-size: 1.35rem; margin: 0; }
+.gt-tekening { display: inline-block; flex: none; line-height: 0; }
+.gt-knoppen { display: flex; flex-wrap: wrap; gap: 0.8rem; margin: 1.6rem 0; }
+.gt-knoppen .knop { font-size: 1.15rem; min-height: 48px; }
+.gt-tekst { overflow-wrap: anywhere; }
+.gt-tekst blockquote { border-left: 6px solid var(--inkt); margin: 1rem 0; padding: 0.4rem 0 0.4rem 1.2rem; font-weight: 700; }
+.gt-tekst blockquote p { margin: 0; }
+.gt-nu { background: var(--markeer); }
+.gt-voet { font-family: var(--ui); font-size: 0.85rem; margin-top: 2rem; }
+.gt-achter { font-size: 1rem; border-top: 1px solid var(--lijn); padding-top: 1rem; }
+.gt-achter h2 { font-size: 1.2rem; margin-top: 0; }
+.gt-lijst { list-style: none; padding: 0; margin: 2rem 0; }
+.gt-lijst li { border: 1px solid var(--inkt); background: #fff; margin-bottom: 1rem; }
+.gt-lijst a { display: flex; gap: 1.2rem; align-items: center; padding: 1rem 1.2rem; text-decoration: none; }
+.gt-lijst a:hover strong { text-decoration: underline; }
+.gt-lijst svg { width: 84px; height: 63px; }
+@media print {
+  .gt { max-width: none; margin: 0; font-size: 17pt; line-height: 1.4; }
+  .gt h1 { font-size: 28pt; }
+  .gt-kop { margin-bottom: 4mm; }
+  .gt h2 { font-size: 20pt; margin: 5mm 0 1.5mm; }
+  .gt p, .gt ul, .gt ol { margin-bottom: 2mm; }
+  .gt li { margin-bottom: 1mm; }
+  .gt-kort { font-size: 17pt; }
+  .gt-voet { font-size: 8pt; margin-top: 5mm; }
+}

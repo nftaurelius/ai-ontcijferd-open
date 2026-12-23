@@ -880,9 +880,15 @@ de eerste bevraging (B11) loopt.
   testen in een los gesprek. (e) is een lespakket en wordt hier niet gebouwd.
 
 ### B18 · AI in gewone taal
-- **Voor wie:** laaggeletterden, senioren, wie digitaal kwetsbaar is (meer dan 70% van de laagopgeleiden).
+- **Voor wie:** laaggeletterden, senioren, wie digitaal kwetsbaar is (67% van wie een laag opleidingsniveau heeft; Barometer
+  Digitale Inclusie 2026).
 - **Vorm:** "Echt of nep" in klare taal (uit B05), "AI als hulp bij een moeilijke brief" met wat je er nooit in zet,
   papier- en luisterversies van de belangrijkste fiches. Samen met basiseducatie of Ligo testen.
+- **Stand 23/12:** gebouwd als `/gewone-taal`: vijf bladen (Wat is AI?, Is dit echt?, Een moeilijke brief, Wat vertel je
+  nooit aan AI?, Waar vind je hulp?), elk één A4 met grote letters, een tekening en een voorleesknop die alleen een stem op
+  het toestel zelf gebruikt. Gegevens en taalregels in `content/gewone-taal/` (README); de bouw stopt bij een zin van meer
+  dan twaalf woorden. Blok "voor wie helpt" op de overzichtspagina. **Nog open:** testen met lezers (Ligo of
+  basiseducatie, vanaf 4/1), en eventueel ingesproken audio.
 
 ### B19 · Getest in de praktijk
 - Elk pakket krijgt het label "Getest in de praktijk" (datum, plaats, aantal deelnemers) zodra iemand het gaf; opnames
@@ -1111,3 +1117,4 @@ hier gewoon verder.
 | 23/12/2026 | B17 | Deel (a): stand "Digitale soevereiniteit: kun je nog weg?" met tien bevindingen, zes vragen en een eerste stap per soort organisatie; nieuwe vraag over Microsoft en Google; links vanaf Volgen, het portaal Lokale overheden en Nieuwe profielen. Cijfer over mail bij gemeenten verbeterd | #96 |
 | 23/12/2026 | B17 | Deel (b): Afhankelijkheidsscan op /afhankelijkheidsscan, met acht vragen voor raadsleden; testpaneel 21 van 21; in TOOLS, /gratis, /doen, privacy, gelinkt vanaf de stand | #97 |
 | 23/12/2026 | B17 | Delen (c) en (d): bijsluiters van vier open alternatieven op /bijsluiters/open-alternatieven en de werkwijze "Zelf bouwen met AI: wanneer wel, wanneer niet" | #98 |
+| 23/12/2026 | B18 | AI in gewone taal op /gewone-taal: vijf bladen van één A4, voorleesknop, taalcontrole in de bouw; tegels bij Burgers en Bibliotheken; cijfer over digitale kwetsbaarheid bijgewerkt | #99 |

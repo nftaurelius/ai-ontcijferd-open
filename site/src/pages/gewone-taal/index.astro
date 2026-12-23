@@ -1,0 +1,58 @@
+---
+// AI in gewone taal (bouwplan B18): vijf bladen voor wie moeilijk leest, en een stuk voor wie helpt.
+import Basis from "../../layouts/Basis.astro";
+import { bladen } from "../../lib/gewonetaal";
+
+const alle = bladen();
+const beschrijving = "Vijf bladen over AI in korte zinnen en grote letters. Om te lezen, te laten voorlezen of af te drukken.";
+---
+
+<Basis titel="AI in gewone taal" beschrijving={beschrijving} bron="content/gewone-taal/README.md">
+  <div class="gt">
+    <h1>AI in gewone taal</h1>
+    <p class="gt-kort">Korte zinnen. Grote letters. Kies een blad.</p>
+    <ul class="gt-lijst">
+      {alle.map((b) => (
+        <li>
+          <a href={`/gewone-taal/${b.slug}`}>
+            <span class="gt-tekening" set:html={b.tekening} />
+            <span><strong>{b.titel}</strong><br />{b.kort}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <section class="rij sectie" id="voor-wie-helpt" aria-labelledby="h-helpt">
+    <div class="kantlijn"><p class="kantlijn-kop">Voor wie helpt</p></div>
+    <div class="proza">
+      <h2 id="h-helpt" style="margin-top:0">Werk je in een bibliotheek, OCMW, digipunt of klas?</h2>
+      <p>
+        De bladen zijn bedoeld om samen te lezen en mee te geven. Elk blad past op één A4. Je mag ze kopiëren, aanpassen en
+        je eigen contactgegevens toevoegen (<a href="/overnemen">CC BY 4.0</a>).
+      </p>
+      <ul>
+        <li><strong>Neem één blad per keer.</strong> Begin met wat iemand nu nodig heeft, vaak "Is dit echt?".</li>
+        <li><strong>Lees samen en doe het voor.</strong> Bij "Een moeilijke brief" oefen je met een verzonnen brief, nooit met een echte.</li>
+        <li><strong>Vul het laatste blad samen in.</strong> Een naam en een nummer van iemand die helpt, is vaak het nuttigst.</li>
+        <li><strong>Vraag wat er staat, niet of het duidelijk was.</strong> "Wat doe je als iemand je code vraagt?" toont meer dan "Begrijp je het?".</li>
+      </ul>
+      <p>
+        In 2025 was 39% van de Belgen tussen 16 en 74 jaar digitaal kwetsbaar. Bij mensen met een laag opleidingsniveau was
+        dat 67% (<a href="https://kbs-frb.be/nl/belgen-steeds-meer-digitaal-verbonden-maar-ongelijkheid-blijft" rel="noopener">Barometer Digitale Inclusie 2026</a>).
+      </p>
+      <h3>Hoe we schrijven</h3>
+      <p>
+        Geen zin is langer dan twaalf woorden, en elke zin zegt één ding. We volgen daarvoor de
+        <a href="https://www.vlaanderen.be/intern/werkplek/ondersteuning/heerlijk-helder/eenvoudige-taal" rel="noopener">kenmerken van eenvoudige taal</a> van de Vlaamse overheid.
+        De bladen zijn nog niet getest met mensen die moeilijk lezen. Probeer je ze uit met een groep? Dan horen we graag
+        <a href="/meedoen">welke zinnen niet werkten</a>.
+      </p>
+      <p class="meta">
+        De knop "Lees voor" gebruikt een Nederlandse stem die al op je toestel staat. Heeft je toestel er geen, dan zie je de knop niet.
+        Wil je een sessie geven? Zie <a href="/materiaal/echt-of-nep">Echt of nep?</a> en <a href="/materiaal/ai-proeverij">de AI-proeverij</a>.
+        Zelf iets herschrijven? Gebruik de werkwijze <a href="/werkwijzen/klare-taal">klare taal</a>.
+      </p>
+    </div>
+  </section>
+</Basis>

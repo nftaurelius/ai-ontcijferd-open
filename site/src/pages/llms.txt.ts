@@ -34,6 +34,7 @@ export function GET() {
     "- [De AI-cursus](https://aiontcijferd.be/cursus): een volledige, tool-onafhankelijke cursus om met AI te leren werken, online en als PDF",
     "- [Werkwijzen](https://aiontcijferd.be/werkwijzen): prompts, skills en agents om AI verstandig te gebruiken, met bijsluiter",
     "- [Begin hier](https://aiontcijferd.be/begin-hier): AI in tien minuten, voor wie nieuw is",
+    "- [AI in gewone taal](https://aiontcijferd.be/gewone-taal): vijf bladen over AI in eenvoudige taal (korte zinnen, grote letters, één A4) voor wie moeilijk leest of Nederlands leert",
     "- [Niveaucheck](https://aiontcijferd.be/niveaucheck): vijf vragen, een niveau van N0 (Nieuwsgierig) tot N4 (Bouwer), met wat je hierna leert",
     "- [Vragen over AI](https://aiontcijferd.be/vragen): echte vragen over AI (privacy, nepbeelden, afspraken, de AI Act, werk) met een kort, nagekeken antwoord en bronnen, elk op een eigen pagina",
     "- [Wegwijzer](https://aiontcijferd.be/wegwijzer): wat anderen in Vlaanderen al goed aanbieden over AI (richtlijnen, lesmateriaal, opleidingen, hulp), per doelgroep, met prijs, licentie en datum van controle",
