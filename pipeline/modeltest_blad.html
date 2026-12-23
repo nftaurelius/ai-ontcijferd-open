@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="nl-BE"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Invulblad modeltest</title>
+<style>
+:root{--papier:#F2F3EF;--inkt:#20262B;--geel:#FFD400;--lijn:#CDD0C8;--grijs:#59626A}
+*{box-sizing:border-box}body{margin:0;background:var(--papier);color:var(--inkt);font:16px/1.5 Arial,sans-serif}
+main{max-width:52rem;margin:0 auto;padding:1.5rem 1rem 6rem}h1,h2{font-family:Georgia,serif;line-height:1.2}h1{font-size:1.9rem;margin:0 0 .4rem}h2{font-size:1.35rem;margin:0}
+button{font:inherit;font-weight:700;border:1px solid var(--inkt);background:#fff;color:var(--inkt);padding:.55rem .9rem;cursor:pointer}button.geel{background:var(--geel)}button[aria-pressed=true]{background:var(--inkt);color:#fff}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--inkt);outline-offset:2px}
+.rij{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.8rem 0}.klein{color:var(--grijs);font-size:.92rem}
+.taak{background:#fff;border:1px solid var(--lijn);padding:1.1rem;margin:1rem 0}pre{white-space:pre-wrap;font:inherit;background:var(--papier);padding:.8rem;max-height:14rem;overflow:auto;margin:.6rem 0}
+textarea,input[type=text]{width:100%;font:inherit;border:1px solid var(--inkt);border-radius:0;padding:.6rem;background:#fff;color:var(--inkt)}textarea{min-height:11rem}
+.nrs button{min-width:2.8rem;padding:.4rem}.nrs .klaar{border-width:3px}.voet{position:fixed;inset:auto 0 0 0;background:var(--inkt);color:#fff;padding:.7rem 1rem}.voet .rij{max-width:52rem;margin:0 auto;justify-content:space-between}
+details{border-top:1px solid var(--lijn);border-bottom:1px solid var(--lijn);padding:.6rem 0}summary{cursor:pointer;font-weight:700}
+</style></head><body><main>
+<h1>Invulblad modeltest, ronde <span id="ronde"></span></h1>
+<p class="klein">Dit bestand is geheim tot de ronde gesloten is. Alles blijft op je computer; bewaar aan het einde het bestand met de antwoorden.</p>
+<details open><summary>Zo doe je het</summary><ol>
+<li>Kies een tool en open die in een ander venster, met de gratis versie.</li>
+<li>Zet geheugen en persoonlijke instructies uit, of gebruik een tijdelijk gesprek. Anders weet de tool wie je bent.</li>
+<li>Vul in welk model er staat. Staat er niets, schrijf dan "niet vermeld".</li>
+<li>Per taak: <strong>nieuw gesprek</strong>, opdracht plakken, versturen, het hele eerste antwoord hier plakken. Stuur niets bij en stel geen vervolgvraag.</li>
+<li>Weigert de tool of loopt ze vast? Schrijf dat als antwoord op.</li></ol></details>
+<div class="rij" id="tools" role="group" aria-label="Tool"></div>
+<label>Model en versie zoals de tool ze toont<input type="text" id="model" autocomplete="off"></label>
+<div class="rij"><label><input type="checkbox" id="web"> De tool zocht op het internet bij deze taak</label></div>
+<div class="rij"><span class="klein">Poging:</span><span id="pogingen" class="rij" style="margin:0"></span></div>
+<div class="rij nrs" id="nrs" role="group" aria-label="Taak"></div>
+<section class="taak"><h2 id="titel"></h2><p class="klein" id="soort"></p><pre id="opdracht" tabindex="0"></pre>
+<div class="rij"><button class="geel" id="kopieer">1. Kopieer de opdracht</button><span class="klein" id="meld" role="status"></span></div>
+<label for="antwoord"><strong>2. Plak hier het hele antwoord</strong></label><textarea id="antwoord"></textarea>
+<div class="rij"><button class="geel" id="volgende">3. Volgende taak</button></div></section>
+</main><div class="voet"><div class="rij"><span id="stand" role="status"></span><span class="rij" style="margin:0"><label class="klein" style="color:#fff">Verder werken: <input type="file" id="open" accept=".json"></label><button id="bewaar">Bewaar de antwoorden</button></span></div></div>
+<script>
+'use strict';
+const D=/*DATA*/,$=i=>document.getElementById(i),SL='ao-modeltest-'+D.ronde;
+let A={modellen:{},ant:{}},tool=D.tools[0],nr=1,pog=1;
+try{const x=JSON.parse(localStorage.getItem(SL));if(x&&x.ant)A=x}catch(e){}
+const k=(t=tool,n=nr,p=pog)=>t+'|'+n+'|'+p;
+function sla(){try{localStorage.setItem(SL,JSON.stringify(A))}catch(e){}stand()}
+const heeft=(t,n,p)=>!!(A.ant[k(t,n,p)]||{}).antwoord?.trim();
+function stand(){const v=D.tools.map(t=>t+' '+D.taken.filter(x=>heeft(t,x.nr,1)).length+'/15');$('stand').textContent=v.join(' · ')}
+function knoppen(){$('tools').replaceChildren(...D.tools.map(t=>{const b=document.createElement('button');b.textContent=t;b.setAttribute('aria-pressed',t===tool);b.onclick=()=>{tool=t;pog=1;nr=D.taken.find(x=>!heeft(t,x.nr,1))?.nr||1;toon()};return b}));
+ $('nrs').replaceChildren(...D.taken.filter(t=>pog===1||D.herhalen.includes(t.nr)).map(t=>{const b=document.createElement('button');b.textContent=t.nr+(heeft(tool,t.nr,pog)?' ✓':'');b.className=heeft(tool,t.nr,pog)?'klaar':'';b.setAttribute('aria-pressed',t.nr===nr);b.setAttribute('aria-label','Taak '+t.nr+(heeft(tool,t.nr,pog)?', ingevuld':''));b.onclick=()=>{nr=t.nr;toon()};return b}));
+ $('pogingen').replaceChildren(...[1,2,3].map(p=>{const b=document.createElement('button');b.textContent=p===1?'1 (alle taken)':p+' (vijf taken)';b.setAttribute('aria-pressed',p===pog);b.onclick=()=>{pog=p;if(p>1&&!D.herhalen.includes(nr))nr=D.herhalen[0];toon()};return b}))}
+function toon(){const t=D.taken.find(x=>x.nr===nr),a=A.ant[k()]||{};knoppen();$('titel').textContent=nr+'. '+t.titel;$('soort').textContent=t.soort+' · '+tool+' · poging '+pog;$('opdracht').textContent=t.opdracht;$('antwoord').value=a.antwoord||'';$('web').checked=!!a.internet;$('model').value=A.modellen[tool]||'';$('meld').textContent='';stand()}
+function noteer(){A.ant[k()]={antwoord:$('antwoord').value,internet:$('web').checked,datum:new Date().toISOString(),model:$('model').value};sla()}
+$('antwoord').oninput=noteer;$('web').onchange=noteer;$('model').oninput=()=>{A.modellen[tool]=$('model').value;if(A.ant[k()])A.ant[k()].model=$('model').value;sla()};
+$('kopieer').onclick=async()=>{const s=$('opdracht').textContent;let ok=false;try{await navigator.clipboard.writeText(s);ok=true}catch(e){const t=document.createElement('textarea');t.value=s;document.body.append(t);t.select();try{ok=document.execCommand('copy')}catch(f){}t.remove()}$('meld').textContent=ok?'Gekopieerd. Open een nieuw gesprek en plak.':'Kopiëren lukt niet. Selecteer de tekst zelf.'};
+$('volgende').onclick=()=>{const l=D.taken.filter(t=>pog===1||D.herhalen.includes(t.nr)).map(t=>t.nr);nr=l[(l.indexOf(nr)+1)%l.length];toon();$('titel').scrollIntoView({block:'center'})};
+function uitvoer(){return{ronde:D.ronde,bewaard:new Date().toISOString(),antwoorden:Object.entries(A.ant).filter(([,v])=>v.antwoord.trim()).map(([s,v])=>{const[t,n,p]=s.split('|');return{tool:t,taak:+n,poging:+p,...v}})}}
+$('bewaar').onclick=()=>{const u=URL.createObjectURL(new Blob([JSON.stringify(uitvoer(),null,1)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download='modeltest-ronde-'+D.ronde+'-antwoorden.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),5000)};
+function lees(o){for(const a of o.antwoorden){const{tool:t,taak,poging,...v}=a;A.ant[k(t,taak,poging)]=v;if(v.model)A.modellen[t]=v.model}sla();toon()}
+$('open').onchange=async e=>{try{lees(JSON.parse(await e.target.files[0].text()))}catch(f){$('meld').textContent='Dat bestand kan ik niet lezen.'}};
+$('ronde').textContent=D.ronde;toon();
+</script></body></html>

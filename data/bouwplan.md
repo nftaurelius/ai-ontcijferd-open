@@ -765,7 +765,11 @@ van een uur na vier weken (zie ook B42).
   ronde.
 - **Samen met:** de open test van B12 in twee gratis tools; de taakkaarten zijn een deel van de takenset.
 - **Wie:** agents. **Wacht op Duncan:** de keuze van de vijftien taken.
-- **Stand 22/12:** voorstel met vijftien taken en drie reserves klaar, niet publiek tot de ronde gesloten is.
+- **Stand 22/12:** taken en vier oordelen goedgekeurd door Duncan. Opdrachten, sleutels en 137 beoordelingspunten vastgelegd,
+  niet publiek tot de ronde gesloten is; methodepagina `/modeltest` en vingerafdrukken klaar. Antwoorden verzamelen gebeurt
+  met de hand (voorwaarden van OpenAI, Anthropic en Microsoft verbieden bots; Google en Mistral beperken het), met een
+  invulblad. Antwoorden van ChatGPT en Gemini volledig (22/12). **Nog open:** pagina online, antwoorden van
+  Copilot, Claude en Mistral Vibe (Duncan), dan alles samen blind beoordelen in een nieuw gesprek.
 - **Klaar als:** ronde 1 online met takenset, schalen, ruwe antwoorden en beoordelingen; opgenomen op `/onderzoek`
   (B45); bijsluiters en B40 verwijzen ernaar; elk kwartaal een nieuwe ronde als geplande taak.
 
@@ -1088,3 +1092,4 @@ hier gewoon verder.
 | 22/12/2026 | B16 | Pakket "Studeren met AI" van Duncan (AO-07, v0.9) online op /materiaal/studeren-met-ai: 40 dia's, werkblad, oefenopgaven, drie oefenhoofdstukken, keuzekaarten, handout, lesgeversdossier met 20 vragen. QR-codes op dia 1 en een toegevoegde dia 41. Eén regel in de toolbijlage verbeterd (hulplijnen: 1813 dag en nacht, Awel van 16 tot 22 uur, niet op zon- en feestdagen; bron vlaanderen.be). Gelinkt vanuit twee vragen en het blok voor de klas | #92 |
 | 22/12/2026 | - | Pakket "Instap N3: AI-werkplaats, zelf iets bouwen" van Duncan (AO-08, v0.10) online op /materiaal/ai-werkplaats: 37 dia's, instapopdracht, spiekkaart, gratis route, projectkaart, vier oefenplannen, twee demopagina's, lesgeversdossier met 24 vragen. QR-codes op dia 1 en een toegevoegde dia 38; notitie bij dia 7 verbeterd; demo's getest; standen van Claude Code en Codex nagekeken bij de makers. Vervangt de lege instap-3 (doorverwezen) | #94 |
 | 22/12/2026 | B46 | Voorstel voor de vijftien taken van ronde 1, met een vast oordeel in vier standen; andere benchmarks nagekeken. Wacht op Duncans keuze | - |
+| 22/12/2026 | B46 | Ronde 1 klaargezet: vijftien taken met sleutel uit officiële bronnen, vastgelegd met vingerafdruk; script voor vastleggen, verzamelen en blinderen; invulblad; pagina /modeltest en vierde meting op /onderzoek | #95 |

@@ -13,7 +13,7 @@ export const MENU = [
   { href: "/leren", tekst: "Leren", kort: "uitleg, AI Act, cursus", uitleg: "Hoe werkt het? Begin hier, het AI Act-kompas, de cursus en de jargonfilter.", ook: ["/begin-hier", "/niveaucheck", "/leerpad", "/ai-act", "/jargon", "/naslag", "/wegwijzer", "/cursus"] },
   { href: "/doen", tekst: "Doen", kort: "tools en fiches", uitleg: "Wat kan ik ermee? De Plakcheck, de afsprakenkaart, bijsluiters van AI-tools, AI per job, prompts en fiches.", ook: ["/plakcheck", "/afsprakenkaart", "/organisatiescan", "/mijn-job", "/bijsluiters", "/werkwijzen", "/jobs", "/fiches", "/gratis"] },
   { href: "/lesgeven", tekst: "Lesgeven", kort: "zelf een sessie geven", uitleg: "Hoe geef ik het door? Open lespakketten om zelf een sessie te geven, en alles om over te nemen.", ook: ["/materiaal", "/overnemen"] },
-  { href: "/onderzoek", tekst: "Onderzoek", kort: "cijfers en metingen", uitleg: "Wat meten we zelf? Het voorspellingsregister, de bevragingen en de AI-barometer, met methode, open data en citeerregel.", ook: ["/voorspellingen", "/bevraging"] },
+  { href: "/onderzoek", tekst: "Onderzoek", kort: "cijfers en metingen", uitleg: "Wat meten we zelf? Het voorspellingsregister, de bevragingen, de AI-barometer en de modeltest, met methode, open data en citeerregel.", ook: ["/voorspellingen", "/bevraging", "/modeltest"] },
   { href: "/voor", tekst: "Voor wie?", kort: "per doelgroep", uitleg: "Kies wie je bent: onderwijs, werk, gemeente en OCMW, zelfstandige, bibliotheek of burger.", ook: [] as string[] },
 ];
 

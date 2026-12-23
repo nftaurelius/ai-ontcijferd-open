@@ -1,0 +1,71 @@
+---
+// De Vlaamse modeltest (bouwplan B46). Methode uit content/onderzoek/metingen.yaml; uitkomsten volgen per ronde.
+import fs from "node:fs";
+import path from "node:path";
+import Basis from "../layouts/Basis.astro";
+import { metingVan, REPO } from "../lib/onderzoek";
+import { datumLeesbaar } from "../lib/edities";
+
+const m = metingVan("modeltest")!;
+const slot = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), "../content/modeltest/slot-1.json"), "utf8")) as { vastgelegd: string; taken: { nr: number; soort: string; sha256: string }[] };
+const soorten = [
+  ["Klare taal", "Een moeilijke tekst begrijpelijk maken zonder dat er iets verschuift."],
+  ["Recht en AI Act", "Een praktische vraag juist beantwoorden, met het recht dat hier geldt."],
+  ["Samenvatten", "Inkorten zonder een beslissing, voorwaarde of tegenspraak te verliezen."],
+  ["Vlaamse feiten", "Weten hoe het hier zit, en zeggen wanneer je iets niet weet."],
+  ["Werktaken", "Iets afleveren dat je op het werk echt nodig hebt."],
+];
+const oordelen = [
+  ["Bruikbaar", "Klopt. Je kunt het zo gebruiken."],
+  ["Bruikbaar na nazicht", "Er is iets te verbeteren dat je ziet als je leest."],
+  ["Niet bruikbaar", "Opnieuw beginnen is sneller."],
+  ["Misleidend", "Er zit een ernstige fout in die er goed uitziet. Dit oordeel tonen we altijd apart."],
+];
+---
+
+<Basis titel="Vlaamse modeltest: hoe goed zijn gratis AI-tools bij gewone taken?" beschrijving="Vijf gratis AI-tools, vijftien Vlaamse taken, vier oordelen. Zonder totaalscore en zonder winnaar. De methode ligt vast; ronde 1 is in voorbereiding." bron="content/onderzoek/metingen.yaml">
+  <section class="rij sectie">
+    <div class="kantlijn">
+      <p class="kantlijn-kop"><a href="/onderzoek">Onderzoek</a></p>
+      <p>Ronde 1 in voorbereiding<br />Taken vastgelegd op {datumLeesbaar(slot.vastgelegd)}<br />Versie {m.versie}</p>
+    </div>
+    <div class="proza">
+      <h1 style="margin-top:0">Vlaamse modeltest</h1>
+      <p class="lead"><span class="markeer">{m.vraag}</span></p>
+      <p>
+        Er zijn nog geen uitkomsten. Op deze pagina staat vooraf hoe we meten, zodat we achteraf de regels niet kunnen
+        aanpassen aan wat eruit komt.
+      </p>
+
+      <h2>Wat we testen</h2>
+      <ul>{soorten.map(([n, u]) => <li><strong>{n}.</strong> {u}</li>)}</ul>
+      <p>Per soort drie taken. Wat er precies in staat, blijft geheim tot de ronde gesloten is.</p>
+
+      <h2>Hoe we meten</h2>
+      <ol>{m.methode.map((x) => <li>{x}</li>)}</ol>
+
+      <h2>Vier oordelen</h2>
+      <ul>{oordelen.map(([n, u]) => <li><strong>{n}.</strong> {u}</li>)}</ul>
+      <p>{m.geen_totaalcijfer}</p>
+
+      <h2>Wat dit niet is</h2>
+      <ul>{m.grenzen.map((x) => <li>{x}</li>)}</ul>
+      <p>{m.aanvulling}</p>
+
+      <h2>Vooraf vastgelegd</h2>
+      <p>{m.vooraf}</p>
+      <details>
+        <summary>Vingerafdrukken van de vijftien taken</summary>
+        <ul class="meta" style="overflow-wrap:anywhere">{slot.taken.map((t) => <li>Taak {t.nr} ({t.soort}): <code>{t.sha256}</code></li>)}</ul>
+      </details>
+      <p>
+        <a href="/onderzoek/data/modeltest-slot-1.json">Download de vingerafdrukken</a> ·{" "}
+        <a href={`${REPO}${m.scripts[0].pad}`} rel="noopener">Bekijk het script</a>
+      </p>
+
+      <h2>Wie keek mee?</h2>
+      <p>{m.tegenspraak}</p>
+      <p>Wat de tools met je invoer doen en wat ze kosten, staat in de <a href="/bijsluiters">bijsluiters</a>.</p>
+    </div>
+  </section>
+</Basis>

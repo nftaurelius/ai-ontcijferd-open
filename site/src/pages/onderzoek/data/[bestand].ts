@@ -39,6 +39,7 @@ const BESTANDEN: Record<string, { type: string; maak: () => string }> = {
       );
     },
   },
+  "modeltest-slot-1.json": { type: "application/json", maak: () => lees("content/modeltest/slot-1.json") },
   "uitspraken.csv": {
     type: "text/csv",
     maak: () => csv(

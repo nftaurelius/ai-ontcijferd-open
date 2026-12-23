@@ -28,6 +28,7 @@ const VAST: Deelbeeld[] = [
   { pad: "/digitale-transformatie", soort: "Stand per thema", titel: "Digitale transformatie begint bij taken", onder: "Vier stappen · tien bevindingen · hoe zeker we het weten" },
   { pad: "/onderzoek", soort: "Onderzoek", titel: "Wat AI Ontcijferd zelf meet", onder: "Methode · grenzen · open data · citeerregel" },
   { pad: "/lab", soort: "Het lab", titel: "Wat konden modellen, en wanneer?", onder: "De opdracht · de uitkomst zoals ze was · wat niet werkte" },
+  { pad: "/modeltest", soort: "Onderzoek", titel: "Hoe goed zijn gratis AI-tools bij gewone Vlaamse taken?", onder: "Vijf tools · vijftien taken · geen winnaar" },
   { pad: "/voorspellingen", soort: "Voorspellingen", titel: "Wat verwachten we van AI in 2027, en hadden we gelijk?", onder: "Met kansen, vooraf vastgelegde criteria en een eerlijke afrekening" },
   { pad: "/wegwijzer", soort: "Wegwijzer", titel: "Waar kun je elders terecht met vragen over AI?", onder: "Richtlijnen, lesmateriaal, opleidingen en hulp in Vlaanderen" },
   { pad: "/begin-hier", soort: "Begin hier", titel: "AI in tien minuten", onder: "Wat het is, waar je op let, waar je verder kunt" },

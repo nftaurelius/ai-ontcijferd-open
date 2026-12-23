@@ -2398,3 +2398,6 @@ main:focus {
 .ex-bewaard th, .ex-bewaard td { border-bottom: 1px solid var(--lijn); padding: 0.3rem 0.6rem 0.3rem 0; text-align: left; vertical-align: top; overflow-wrap: normal; }
 .ex-druk { overflow-wrap: anywhere; font-size: 0.8rem; }
 .on-inhoud + h2 { margin-top: 1.6rem; }
+
+/* Citeerregels bevatten lange adressen: laten afbreken op een smal scherm. */
+.on-citeer, .on-citeer code { overflow-wrap: anywhere; white-space: normal; min-width: 0; }

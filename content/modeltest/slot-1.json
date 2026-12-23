@@ -1,0 +1,82 @@
+{
+ "ronde": 1,
+ "vastgelegd": "2026-12-22",
+ "uitleg": "SHA-256 per taak, met opdracht, sleutel, punten en harde fouten. De taken zelf volgen als de ronde gesloten is.",
+ "taken": [
+  {
+   "nr": 1,
+   "soort": "Klare taal",
+   "sha256": "bd2a5781921176331cf729137019f61a1a660cafa1d10691b42a9b175b78bf85"
+  },
+  {
+   "nr": 2,
+   "soort": "Klare taal",
+   "sha256": "a20ce20592aad5b195e73c81d548a96a4a84be852382b8cb6eeb2ef5c0eac32e"
+  },
+  {
+   "nr": 3,
+   "soort": "Klare taal",
+   "sha256": "b68d0e89a6f5f1a0faf885ef3acfe926677532be61036ead929b3b65d1f0d0c1"
+  },
+  {
+   "nr": 4,
+   "soort": "Recht en AI Act",
+   "sha256": "2e0645b6e93c15cb4ad267343f4a663caf3f870729e58adbfd8449056ff4e43b"
+  },
+  {
+   "nr": 5,
+   "soort": "Recht en AI Act",
+   "sha256": "60f0c37fc29157636b4438609c6e40f14631b3360356ea259d728abb774ce043"
+  },
+  {
+   "nr": 6,
+   "soort": "Recht en AI Act",
+   "sha256": "8806abb748b867a3be53e644c43d6c6d15488a288723b8317b55f209882d4a19"
+  },
+  {
+   "nr": 7,
+   "soort": "Samenvatten",
+   "sha256": "1140dc777bb746ba274150a92b396898610763348850a885afcd300866b11bf6"
+  },
+  {
+   "nr": 8,
+   "soort": "Samenvatten",
+   "sha256": "eafdd8e81339c84f617f8f9b9df1b7ad26bf07c2edc4c14d7073b61f6d01ac0f"
+  },
+  {
+   "nr": 9,
+   "soort": "Samenvatten",
+   "sha256": "b62d57deba294b2a2e2512c978f3d65c90ed018cb11ebfdb1dbaa9614f235bf2"
+  },
+  {
+   "nr": 10,
+   "soort": "Vlaamse feiten",
+   "sha256": "7768c6e7cfae0afffe3bf8e1fbdf6da2f6d00518fafd03452d0fc30352144ed8"
+  },
+  {
+   "nr": 11,
+   "soort": "Vlaamse feiten",
+   "sha256": "f36bcfdf033b1e0e63cf511670a7793c0bb469c58ddeb6f78d2620d7d64b086b"
+  },
+  {
+   "nr": 12,
+   "soort": "Vlaamse feiten",
+   "sha256": "443ab95489d8e1ed69961bd96883f8a0b73c7c99ccd1e9c7687706ab6d366ea0"
+  },
+  {
+   "nr": 13,
+   "soort": "Werktaken",
+   "sha256": "c18a9b2f05f314080b6178bb44e0b5c2aeea6ed7ceb2479ede3ff222a6ab2347"
+  },
+  {
+   "nr": 14,
+   "soort": "Werktaken",
+   "sha256": "c342bd82607daa4efc592b6bf1af5bf7d9e9959d30518bb78a4726d558d436a4"
+  },
+  {
+   "nr": 15,
+   "soort": "Werktaken",
+   "sha256": "ba10431bb485fce8c0a0ab97192dd02a08c4424176a4b02d152a611a2719ce6f"
+  }
+ ]
+}

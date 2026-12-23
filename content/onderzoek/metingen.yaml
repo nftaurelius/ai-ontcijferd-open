@@ -115,3 +115,34 @@ metingen:
       - {naam: "Vragenlijsten en codes (lib)", pad: site/src/lib/bevragingen.ts}
     versie: "1.0"
     sinds: 2026-12-10
+
+  - slug: modeltest
+    titel: "Vlaamse modeltest"
+    bouwplan: B46
+    pagina: /modeltest
+    status: in-voorbereiding
+    vraag: "Hoe bruikbaar zijn de gratis AI-tools bij gewone Vlaamse taken, en waar gaan ze ongemerkt de mist in?"
+    methode:
+      - "Vijftien taken in vijf soorten: klare taal, recht en AI Act, samenvatten, Vlaamse feiten en werktaken. In elke taak zit een moeilijkheid die in het echt ook voorkomt."
+      - "Vijf tools, telkens de gratis versie: ChatGPT, Gemini, Copilot, Claude en Mistral Vibe. Met model en datum zoals de tool ze toont."
+      - "De antwoorden worden met de hand verzameld: een nieuw gesprek per taak, geheugen uit, het eerste antwoord telt. De meeste aanbieders verbieden automatisch ophalen."
+      - "Een script haalt de namen van de tools en sporen van het kopiëren (linkcodes, knopteksten) weg, en schudt de antwoorden. Per taak ligt een lijst met ja-of-neevragen vast, en wat een ernstige fout is."
+      - "Elk antwoord krijgt een van vier oordelen: bruikbaar, bruikbaar na nazicht, niet bruikbaar, misleidend. Misleidend is een ernstige fout die er goed uitziet."
+      - "Een model beoordeelt nooit antwoorden van zijn eigen maker. Een tweede beoordelaar van een andere maker kijkt mee, en de eindredacteur leest een steekproef."
+    vooraf: "Opdrachten, sleutels en beoordelingspunten lagen vast voor het eerste antwoord. Deze pagina kwam pas online nadat de eerste dertig antwoorden (ChatGPT en Gemini) verzameld waren, maar vóór er een beoordeeld werd. De vingerafdruk van elke taak staat in content/modeltest/slot-1.json. De taken zelf komen online als de ronde gesloten is: wie ze vooraf kent, kan erop oefenen."
+    grenzen:
+      - "Vijftien taken zijn geen steekproef van alles wat mensen doen. We zeggen iets over deze taken, niet over een tool in het algemeen."
+      - "Dezelfde vraag geeft niet elke keer hetzelfde antwoord. Bij één poging per taak kan geluk meespelen."
+      - "Gratis versies veranderen zonder aankondiging. Een uitkomst geldt voor de datum die erbij staat. ChatGPT en Gemini toonden niet welk model antwoordde."
+      - "De taken zijn opgesteld door Claude, en Claude is een van de geteste tools. Dat kan Claude bevoordelen, ook als het zichzelf niet beoordeelt."
+    aanvulling: "EuroEval en DUMB meten Nederlandse taal en kennis, voor technische lezers. Het project NARRATE mat in 2026 kennis over Vlaanderen, om een basismodel te kiezen. Wij testen de gratis tools zoals mensen ze gebruiken, met open opdrachten."
+    toestemming: "Er doen geen mensen mee. Alle brieven, facturen en berichten zijn verzonnen."
+    tegenspraak: "Taken, sleutels en methode opgesteld door agents (Claude Opus 5.6); de eindredacteur keurde de lijst en de vier oordelen goed op 22 december 2026. Nog geen externe lezer en nog geen nazicht van de methode door de tegenspreker."
+    geen_totaalcijfer: "Een oordeel per taak en per tool. Geen totaalscore, geen gemiddelde en geen winnaar."
+    data:
+      - {naam: "Vingerafdrukken van ronde 1", href: /onderzoek/data/modeltest-slot-1.json, formaat: JSON}
+    data_volgt: "Taken, sleutels, ruwe antwoorden en oordelen volgen als de ronde gesloten is, onder CC BY 4.0."
+    scripts:
+      - {naam: "Vastleggen, verzamelen en blinderen", pad: pipeline/modeltest.py}
+    versie: "1.0"
+    sinds: 2026-12-22
