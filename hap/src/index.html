@@ -18,9 +18,11 @@
 <div id="boven">
   <div id="links" aria-hidden="true"><div id="punten">0</div><div id="plaats"></div>
     <div id="wens" hidden><span><small>Gevraagd</small><em></em></span><i><b></b></i></div>
+    <div id="doel" hidden><span></span><i><b></b></i><small></small></div>
     <div id="kracht" hidden><svg viewBox="0 0 24 24"><path class="koffie" d="M4 9h12v6q0 4-4 4H8q-4 0-4-4zM16 10.500h2q3 0 3 2.500t-3 2.500h-2M7.500 6.500q-1.500-1.500 0-3M12 6.500q-1.500-1.500 0-3"/><path class="magneet" d="M5 4v8a7 7 0 0 0 14 0V4h-4.500v8a2.500 2.500 0 0 1-5 0V4zM5 7.500h4.500M14.500 7.500H19"/><path class="gistbol" d="M12 3.500l7.500 8H15v8.500H9v-8.500H4.500z"/></svg><i><b></b></i></div></div>
   <svg id="klok" viewBox="0 0 64 64" role="img" aria-label="Tijd"><circle cx="32" cy="32" r="30" class="rand"/><circle cx="32" cy="32" r="12.5" class="taart" pathLength="100"/><path d="M32 6v5M32 53v5M6 32h5M53 32h5" class="streep"/><path id="wijzer" d="M32 34V13" class="wijzer"/><circle cx="32" cy="32" r="3.2" class="as"/></svg>
   <div id="knoppen">
+    <button id="k-kaart" aria-label="Kaart met levels"><svg viewBox="0 0 24 24"><path d="M2 5l6-2.500v16.500L2 21.500zM9.300 2.600l5.400 2.300v16.400l-5.400-2.300zM16 5l6-2.500V19l-6 2.500z"/></svg></button>
     <button id="k-samen" aria-label="Samen spelen"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="4"/><circle cx="17" cy="9" r="3"/><path d="M1 20q0-7 7-7t7 7zM16.500 20q0-3.500-2-6 1-.7 2.500-.7 6 0 6 6.700z"/></svg></button>
     <button id="k-geluid" aria-label="Geluid" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="golf" d="M16 9q2 3 0 6M18.5 6.5q4 5.5 0 11"/><path class="kruis" d="M16 9l6 6M22 9l-6 6"/></svg></button>
     <button id="k-pauze" aria-label="Pauze"><svg viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>
@@ -30,6 +32,7 @@
 <div id="duim" aria-hidden="true" hidden><i></i><b id="knop"></b></div>
 <div id="tel" aria-hidden="true"></div>
 <div id="borden" aria-hidden="true"></div>
+<div id="doelpijl" aria-hidden="true" hidden><svg viewBox="0 0 40 40"><path d="M20 3 33 27 20 21 7 27z"/></svg></div>
 <div id="roep" aria-hidden="true"></div>
 <div id="flarden" aria-hidden="true"></div>
 <div id="iris" aria-hidden="true"></div>
@@ -39,6 +42,7 @@
 <section id="pauze" class="blad" hidden aria-label="Pauze">
   <h2 id="p-kop">Pauze</h2>
   <button class="groot" id="p-verder">Verder</button>
+  <button class="groot licht" id="p-kaart">Kaart met levels</button>
   <label><input type="checkbox" id="p-geluid" checked> Geluid</label>
   <label><input type="checkbox" id="p-muziek" checked> Muziek</label>
   <label><input type="checkbox" id="p-rustig"> Minder beweging</label>
@@ -46,6 +50,7 @@
   <button class="klein" id="p-opnieuw">Opnieuw beginnen</button>
 </section>
 <section id="einde" class="blad" hidden aria-label="Einde van de ronde">
+  <div id="e-level" hidden><p id="l-kop"></p><div id="l-sterren" role="img"></div><p id="l-tekst"></p></div>
   <p id="e-nieuw" hidden>Nieuw in je verzameling</p>
   <h2 id="e-kop"></h2>
   <p id="e-punten"></p>
@@ -55,14 +60,21 @@
   <div id="e-dieet"></div>
   <ul id="e-spreuken"></ul>
   <button class="groot" id="e-weer">Nog een keer</button>
-  <div class="rij"><button class="klein" id="e-beeld">Bewaar als beeld</button><button class="klein" id="e-album">Verzameling</button><button class="klein" id="e-samen">Speel met vrienden</button></div>
+  <div class="rij"><button class="klein" id="e-anders" hidden></button><button class="klein" id="e-kaart">Kaart met levels</button><button class="klein" id="e-beeld">Bewaar als beeld</button><button class="klein" id="e-album">Verzameling</button><button class="klein" id="e-samen">Speel met vrienden</button></div>
   <p id="e-uitleg">Je beest is een heel klein taalmodel dat woorden telt, geen chatbot: het kent alleen wat het at. <a href="https://aiontcijferd.be/begin-hier" target="_blank" rel="noopener">En hoe zit dat bij echte AI?</a></p>
+</section>
+<section id="kaart" class="blad" hidden aria-label="Kaart met levels">
+  <h2>De tocht door het dorp</h2>
+  <p id="t-tel"></p>
+  <div id="t-lijst"></div>
+  <p class="fijn">Een level gaat open als je het vorige haalt. Lukt het twee keer niet, dan mag je ook verder.</p>
+  <div id="t-onder"><button class="groot" id="t-vrij">Vrij spelen</button><button class="groot licht" id="t-terug">Terug</button></div>
 </section>
 <section id="album" class="blad" hidden aria-label="Verzameling">
   <h2>Verzameling</h2>
   <p id="a-tel"></p>
   <ul id="a-lijst"></ul>
-  <button class="klein" id="a-wis">Wis mijn punten en verzameling</button>
+  <button class="klein" id="a-wis">Wis alles wat ik bewaarde</button>
   <button class="groot licht" id="a-terug">Terug</button>
 </section>
 <section id="kamer" class="blad" hidden aria-label="Samen spelen">

@@ -19,7 +19,7 @@ const samen = hapServer() !== "";
   bijsluiter={{
     voor: "Iedereen vanaf 10 jaar: thuis, in de klas, in de bibliotheek",
     niveau: "N0 · Nieuwsgierig",
-    duur: "Een ronde duurt twee minuten",
+    duur: "Een level of ronde duurt hoogstens twee minuten",
     getest: "Door de redactie, met honderden rondes van een computerspeler, en door de eindredacteur op zijn eigen gsm. Nog niet door kinderen of een klas.",
   }}
 >
@@ -43,7 +43,7 @@ const samen = hapServer() !== "";
     <div class="proza">
       <p>
         Je bent een klein, hongerig AI-beestje. Drie andere beesten eten mee uit hetzelfde dorp, en wie groter is, eet wie
-        kleiner is. Na twee minuten klimt je beest op het podium.
+        kleiner is. Op het einde klimt je beest op het podium en begint het te praten.
       </p>
       <ul>
         <li><strong>Lichte rand:</strong> dat kun je opeten.</li>
@@ -51,6 +51,11 @@ const samen = hapServer() !== "";
         <li><strong>Rood bordje met een uitroepteken:</strong> dat beest is groter. Wegwezen.</li>
         <li><strong>Toetsen:</strong> pijltjes of WASD om te bewegen, P voor pauze, M voor geluid. Bij pauze vind je ook "Minder beweging".</li>
       </ul>
+      <p>
+        <strong>Vierentwintig levels</strong> brengen je door het dorp, elk met een eigen doel: vijftien wielrenners
+        inhalen, Bibber vangen of geen enkel geheim dagboek opeten. Je verdient een tot drie sterren per level. Lukt een
+        level twee keer niet, dan mag je toch verder. Liever zonder doel? Kies op de kaart "Vrij spelen": rondes van twee minuten.
+      </p>
       <p>Elke ronde is anders: marktdag, kermis, koers, regen, nacht, sneeuw of een stoet met reuzen. Onderweg vallen er hapjes die je even sneller of groter maken, of die al het eten naar je toe trekken. En soms vraagt het dorp om een bepaald beest. En wat je eet, bepaalt hoe je beest eruitziet. Er zijn er zestien te vinden.</p>
       {samen && (
         <p>
@@ -91,7 +96,7 @@ const samen = hapServer() !== "";
     {samen
       ? "Wie alleen speelt, maakt geen enkele verbinding. Voor samen spelen laat een beveiligingsinstelling in de pagina één adres toe: ons doorgeefluik bij Cloudflare."
       : "Het spel doet geen enkel netwerkverzoek: een beveiligingsinstelling in de pagina blokkeert elke verbinding naar buiten."}
-    {" "}Je beste score, je verzameling en je instellingen blijven in je eigen browser (<a href="/privacy#hap">meer daarover</a>).
+    {" "}Je beste score, je levels, je verzameling en je instellingen blijven in je eigen browser (<a href="/privacy#hap">meer daarover</a>).
   </Fragment>
   <Fragment slot="gemaakt">
     <p>

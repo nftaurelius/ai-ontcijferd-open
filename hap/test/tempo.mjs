@@ -2,7 +2,7 @@
 import { createRequire } from "node:module";
 const { chromium } = createRequire(import.meta.url)("playwright");
 const b = await chromium.launch({ args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] }); const p = await b.newPage({ viewport: { width: 320, height: 240 } });
-await p.goto("file://" + new URL("../../site/public/hap/app/index.html", import.meta.url).pathname); await p.waitForFunction(() => window.hap);
+await p.goto("file://" + new URL("../../site/public/hap/app/index.html", import.meta.url).pathname); await p.waitForFunction(() => window.hap); await p.evaluate(() => hap.nieuw());
 console.log(JSON.stringify(await p.evaluate(() => {
   const uit = {}, r = hap.beeld.r, echt = r.render; let t = performance.now(); hap.nieuw(4); uit.nieuweRonde = +(performance.now() - t).toFixed(1);
   hap.bot("vlot"); hap.vooruit(0.1, false); const meet = (n, f) => { const l = []; for (let i = 0; i < n; i++) { const a = performance.now(); f(); l.push(performance.now() - a); } l.sort((x, y) => x - y); return `mediaan ${l[n >> 1].toFixed(2)} ms, p99 ${l[Math.floor(n * 0.99)].toFixed(2)} ms`; };

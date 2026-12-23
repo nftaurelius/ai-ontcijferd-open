@@ -8,7 +8,7 @@ async function open(opt) {
   const c = await b.newContext(opt), p = await c.newPage(); const net = [];
   p.on("pageerror", (e) => meld(false, "fout in de pagina", e.message)); p.on("console", (m) => { if (m.type() === "error") meld(false, "console", m.text()); });
   p.on("request", (r) => { if (!r.url().startsWith("file://")) net.push(r.url()); });
-  const t = Date.now(); await p.goto(url); await p.waitForFunction(() => window.hap); meld(true, "geladen in", `${Date.now() - t} ms`); p.net = net; await p.evaluate(() => { hap.beeld.kwaliteit = 3; hap.beeld.maat(innerWidth, innerHeight); }); return p;
+  const t = Date.now(); await p.goto(url); await p.waitForFunction(() => window.hap); meld(true, "geladen in", `${Date.now() - t} ms`); p.net = net; await p.evaluate(() => { hap.beeld.kwaliteit = 3; hap.beeld.maat(innerWidth, innerHeight); hap.nieuw(70); }); return p; // vrij spelen op een marktdag; de levels hebben hun eigen test
 }
 const staat = (p) => p.evaluate(() => ({ x: hap.spel.beest.x, z: hap.spel.beest.z, t: hap.spel.tijd, h: hap.spel.happen, k: hap.geluid.c?.state }));
 // Wacht in speltijd: op een trage testcomputer loopt de klok van het spel trager dan de echte.

@@ -18,7 +18,7 @@ export class Podium {
   start(spel) {
     this.spel = spel; this.bezig = true; this.t = 0; this.fase = "dicht"; this.publiek = []; this.nr = -1; this.lach = 0; this.klaar = false;
     this.dieet = dieet(spel.gegeten, SOORTEN); this.titel = titel(this.dieet); this.spreuken = [];
-    this.leer = () => { this.leer = null; if (!this.dieet.length) return; const m = new Taalmodel(this.dieet, spel.beest.geheimen || []); this.spreuken = m.kies(3); const i = this.spreuken.findIndex((q) => q.geheim); if (i >= 0) this.spreuken.push(...this.spreuken.splice(i, 1)); }; // een geheim komt als laatste
+    this.leer = () => { this.leer = null; if (!this.dieet.length || this.kort === "stil") return; const m = new Taalmodel(this.dieet, spel.beest.geheimen || []); this.spreuken = m.kies(3); const i = this.spreuken.findIndex((q) => q.geheim); if (i >= 0) this.spreuken.push(...this.spreuken.splice(i, 1)); if (this.kort) this.spreuken = i >= 0 ? this.spreuken.slice(-1) : this.spreuken.slice(0, 1); }; // een geheim komt als laatste
     setTimeout(() => { if (this.spel === spel) this.leer?.(); }, 60);
   }
   _opbouw() {

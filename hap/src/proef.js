@@ -7,6 +7,7 @@ import { RONDES, opWeg, stoetZaad, IJS } from "./ronde.js";
 import { Speler } from "./speler.js";
 import { rivalen } from "./rivalen.js";
 import { SERVER } from "./adres.js";
+import { LEVELS, voortgang, voorbij, sterren, isOpen, eerstvolgende, doelTekst, tip } from "./levels.js";
 
 // Woorden die in een ongelukkige combinatie niet voor kinderen geschikt zijn, of geen standaardtaal zijn.
 export const NIET = /\b(dood|doden|sterf\w*|bloed\w*|bier|wijn|jenever|dronken|snijd?\w*|mes|oven|schiet\w*|geweer|moord\w*|naakt|bloot|lichaam|broek|bed|seks\w*|kus|kusse?n?t?e?|kinderen|baby|leerling\w*|haat|dik|lelijk|idioot|god|sigaret\w*|nonkel|goesting|plezant|amai|ge|gij|uwen)\b/i;
@@ -45,5 +46,15 @@ export function draaiTests() {
   test("Het dorp vraagt in elke ronde alleen wat er genoeg te eten is", () => { for (let i = 0; i < RONDES.length; i++) { const h = haalbaar(new Spel(70 * RONDES.length + i).dingen, SOORTEN), ronde = RONDES[i]; if (h.length < 8 || (ronde === "koers" && !h.includes("koers")) || (ronde === "markt" && (h.includes("koers") || h.includes("kermis")))) return `${ronde}: ${h.join(" ")}`; } return true; });
   test("Op het ijs glijd je door", () => { const na = (x, z) => { const s = alleen(5); Object.assign(s.beest, { x, z, ox: x, oz: z, vx: 4 }); const b0 = s.beest.x; doe(s, 0.6); return s.beest.x - b0; }; return na(IJS.x - 3, IJS.z) > 2.2 * na(-30, 30); });
   test(`Een ronde duurt ${RONDE} seconden, en een gewone speler eet en groeit`, () => { const s = new Spel(77, { spelers: [{ nr: 0, van: "ik", naam: "Jij" }, ...rivalen(3, 77)] }), p = new Speler("gewoon", 3); for (let i = 0; i < 130 * 30 && !s.klaar; i++) { s.stapje(1 / 30, p.kies(s, 1 / 30)); s.gebeurd.length = 0; } return s.klaar && s.tijd >= RONDE - 0.1 && s.beest.happen > 60 && s.beest.stap >= 3 || `${s.tijd.toFixed(1)} s, ${s.beest.happen} happen, maat ${s.beest.stap}`; });
+  // --- De tocht ---
+  const zaadVan = (l, k = 5) => k * 70 * RONDES.length + RONDES.indexOf(l.ronde), inLevel = (l, k) => new Spel(zaadVan(l, k), { level: l, spelers: [{ nr: 0, van: "ik", naam: "Jij" }, ...rivalen(l.met, 7)] });
+  test("Vierentwintig levels, elk met een eigen naam, een bestaande ronde en een duidelijk doel", () => LEVELS.length === 24 && new Set(LEVELS.map((l) => l.id)).size === 24 && new Set(LEVELS.map((l) => l.naam)).size === 24 && LEVELS.every((l) => RONDES.includes(l.ronde) && l.zeg && l.duur >= 60 && l.duur <= RONDE && (l.doel.soort === "maat" || l.doel.soort === "dieet" || l.kort)));
+  test("In elk level is genoeg te vinden voor het doel", () => { for (const l of LEVELS) if (l.doel.ids) { const s = inLevel(l), n = s.dingen.filter((d) => l.doel.ids.includes(d.s.id)).length, groeit = l.doel.ids.some((id) => SOORTEN[id].stap <= 4 && SOORTEN[id].gedrag !== "renner"); if (!(groeit ? n > 0 : n >= l.doel.n)) return `${l.id}: ${n} van ${l.doel.n}`; } return true; });
+  test("Een level gaat open als je het vorige haalt, of na twee pogingen", () => isOpen(0, {}) && !isOpen(1, {}) && !isOpen(1, { "eerste-hap": { s: 0, n: 1 } }) && isOpen(1, { "eerste-hap": { s: 0, n: 2 } }) && isOpen(1, { "eerste-hap": { s: 1, n: 1 } }) && eerstvolgende({ "eerste-hap": { s: 1, n: 1 } }) === 1 && eerstvolgende(Object.fromEntries(LEVELS.map((l) => [l.id, { s: 1, n: 1 }]))) === 0);
+  test("Doel gehaald: het level stopt meteen, en wie sneller is, krijgt meer sterren", () => { const l = LEVELS[1], na = (tijd) => { const s = inLevel(l); s.tijd = tijd; s.beest.gegeten.puntzak = l.doel.n - 1; if (voorbij(s)) return -1; s.beest.gegeten.puntzak++; return voorbij(s) ? sterren(s) : -2; }; return na(l.ster[1] - 1) === 3 && na(l.ster[0] - 1) === 2 && na(l.ster[0] + 1) === 1; });
+  test("Drie fouten is niet gehaald, een of twee fouten kost sterren", () => { const l = LEVELS.find((q) => Array.isArray(q.mijd)), na = (f) => { const s = inLevel(l); s.beest.stap = l.doel.n; s.beest.gegeten.dagboek = f; return sterren(s); }; return [0, 1, 2, 3].map(na).join("") === "3210"; });
+  test("Bij elk level staat altijd hoe ver je bent en wat er nog beter kan", () => LEVELS.every((l) => { const s = inLevel(l), t = doelTekst(s), v = voortgang(s); return t.tekst && t.deel >= 0 && t.deel <= 1 && v.deel >= 0 && [1, 2].every((n) => tip(l, n) && !/undefined|NaN/.test(t.tekst + tip(l, n))) && !tip(l, 3); }));
+  test("Een gewone speler haalt het eerste level", () => { const s = inLevel(LEVELS[0]), p = new Speler("gewoon", 3); for (let i = 0; i < 80 * 30 && !s.klaar; i++) { s.stapje(1 / 30, p.kies(s, 1 / 30)); s.gebeurd.length = 0; } return sterren(s) > 0 || doelTekst(s).tekst; });
+  test("Vrij spelen en samen spelen kennen geen level en duren twee minuten", () => { const s = new Spel(9); return s.level === null && s.duur === RONDE && s.slot === 20; });
   return uit;
 }

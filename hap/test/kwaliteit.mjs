@@ -1,7 +1,7 @@
 // Kiest het spel de juiste kwaliteit? Voert verzonnen beeldtijden aan de regeling, zonder te tekenen.
 import { createRequire } from "node:module";
 const { chromium } = createRequire(import.meta.url)("playwright"); const b = await chromium.launch({ args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] }), p = await b.newPage({ viewport: { width: 320, height: 240 } });
-await p.goto("file://" + new URL("../../site/public/hap/app/index.html", import.meta.url).pathname); await p.waitForFunction(() => window.hap);
+await p.goto("file://" + new URL("../../site/public/hap/app/index.html", import.meta.url).pathname); await p.waitForFunction(() => window.hap); await p.evaluate(() => hap.nieuw());
 const u = await p.evaluate(() => { const w = hap.beeld, echt = Object.getPrototypeOf(w).meet, uit = {};
   const proef = (naam, wacht, reeks) => { const s = { kwaliteit: 0, b: 320, h: 240, maat() {} }; for (const dt of reeks) echt.call(s, dt); uit[naam] = [s.kwaliteit, wacht]; };
   const n = (s, fps) => Array(Math.round(s * fps)).fill(1 / fps);

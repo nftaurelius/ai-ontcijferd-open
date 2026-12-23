@@ -3,6 +3,7 @@ import { SOORTEN, AANVULLING, KRACHT, maakDing } from "./soorten.js";
 import { opWeg, opIjs, soortVan } from "./ronde.js";
 import { legDorpAan, STARTPLEKKEN, GRENS, VAART, GROND } from "./dorp.js";
 import { toeval } from "./toeval.js";
+import { telt, mijdt, voorbij } from "./levels.js";
 
 export const RONDE = 120;
 export const FINALE = 20;
@@ -34,7 +35,8 @@ export function maakBeest(nr, van, x, z, extra) {
 
 export class Spel {
   // spelers: [{ nr, van, naam, aard }]. Zonder lijst speel je alleen, zoals in de oefenrondes.
-  constructor(zaad = 1, { spelers = [{ nr: 0, van: "ik" }], baas = true, straf = 2, leeg = false } = {}) {
+  constructor(zaad = 1, { spelers = [{ nr: 0, van: "ik" }], baas = true, straf = 2, leeg = false, level = null } = {}) {
+    this.level = level; this.duur = level?.duur ?? RONDE; this.slot = level ? level.slot || 0 : FINALE; // een level heeft zijn eigen klok en doel
     this.zaad = zaad; this.ronde = soortVan(zaad);
     this.t = toeval(zaad);
     this.baas = baas; // één toestel beslist over bewoners, computerbeesten en wie wie opeet
@@ -56,7 +58,9 @@ export class Spel {
     }
     this.beesten = spelers.map((q, i) => maakBeest(q.nr, q.van, ...plek[i], q));
     this.beest = this.beesten.find((b) => b.van === "ik") || this.beesten[0];
+    if (level) for (const b of this.beesten) { b.stap = b.van === "ik" ? level.start : level.mstart ?? level.start; b.r = STRAAL[b.stap]; }
     if (!leeg) for (const b of this.beesten) this._welkom(b);
+    if (level?.strooi && !leeg) this._strooiRond(level.strooi);
   }
 
   kanVan(b) { return Math.min(LAATSTE_STAP, b.stap + (this.finale ? 1 : 0)); }
@@ -81,12 +85,18 @@ export class Spel {
   // De eerste seconde: vlak voor het beest ligt een spoor van frietjes.
   _welkom(b) {
     this.dingen = this.dingen.filter((d) => !((d.s.id === "parasol" || d.s.id === "boom") && Math.hypot(d.x - b.x, d.z - b.z) < 3.4) && ((d.s.stap > 2 && d.s.gedrag !== "mens") || Math.hypot(d.x - b.x, d.z - b.z) > (d.s.gedrag === "mens" ? 3.8 : d.s.stap ? 1.3 : 0.7))); // geen benen in het eerste beeld
+    if (b.stap) this.dingen = this.dingen.filter((d) => d.s.stap > b.stap || d.s.stap > 5 || Math.hypot(d.x - b.x, d.z - b.z) > b.r + d.s.rad);
     const a = this.t.tussen(-1.15, 1.15); // half naar de speler toe: je ziet meteen een gezicht
     b.koers = a;
-    for (let i = 0; i < 9; i++) {
-      const w = a + i * 0.13, d = 0.75 + i * 0.36;
-      this._leg(i === 8 ? "koek" : "friet", b.x + Math.sin(w) * d, b.z + Math.cos(w) * d);
+    const spoor = [["friet", "koek"], ["bal", "glas"], ["krat", "stoel"]][b.stap] || []; // wie groter begint, heeft geen kruimels nodig
+    for (let i = 0; i < (spoor.length && b.stap ? 5 : spoor.length && 9); i++) {
+      const w = a + i * 0.13, d = (0.75 + i * 0.36) * (b.stap ? 1.25 * 1.6 ** b.stap : 1);
+      this._leg(spoor[i === (b.stap ? 4 : 8) ? 1 : 0], b.x + Math.sin(w) * d, b.z + Math.cos(w) * d);
     }
+  }
+
+  _strooiRond({ ids, n, straal }) {
+    const t = this.t; for (let i = 0, k = 0; i < n && k < n * 6; k++) { const w = t.tussen(0, 6.28), v = straal * Math.sqrt(t.r()), x = this.beest.x + Math.sin(w) * v, z = this.beest.z + Math.cos(w) * v; if (Math.hypot(x - this.beest.x, z - this.beest.z) < 2.5 || this._bezet(x, z, 0.3)) continue; this._leg(ids[i++ % ids.length], x, z); }
   }
 
   _leg(id, x, z, extra) {
@@ -99,8 +109,8 @@ export class Spel {
   stapje(dt, stuur) {
     if (this.klaar) return;
     this.tijd += dt;
-    if (!this.finale && this.tijd >= RONDE - FINALE) { this.finale = true; this._meld("finale"); }
-    if (this.tijd >= RONDE) { this.klaar = true; this._meld("einde"); return; }
+    if (!this.finale && this.slot && this.tijd >= this.duur - this.slot) { this.finale = true; this._meld("finale"); }
+    if (this.tijd >= this.duur || (this.level && voorbij(this))) { this.klaar = true; this._meld("einde"); return; }
     this.beest.stuur = stuur;
     for (const b of this.beesten) {
       if (b.van === "bot" && this.baas) b.stuur = b.brein ? b.brein.kies(this, b, dt) : { x: 0, z: 0 };
@@ -124,7 +134,7 @@ export class Spel {
     this._veeg = (this._veeg || 0) - dt; if (this._veeg > 0) return; this._veeg = 0.2;
     const laagst = Math.min(...this.beesten.map((b) => b.stap)) - 4;
     let n = 0;
-    for (const d of this.dingen) if (d.staat !== "weg" && (d.s.stap >= laagst || d.s.kracht)) this.dingen[n++] = d;
+    for (const d of this.dingen) if (d.staat !== "weg" && (d.s.stap >= laagst || d.s.kracht || telt(this.level, d.s.id))) this.dingen[n++] = d;
     this.dingen.length = n;
   }
 
@@ -189,13 +199,14 @@ export class Spel {
   _uitgewerkt(b, na) { if (b.kracht === "gistbol") b.stap = Math.max(0, b.stap - 1); this._meld("op", { b, id: b.kracht, na }); b.kracht = null; b.krachtT = 0; }
   // Om de elf tot zestien tellen valt er een uit de lucht, in de buurt van iemand die speelt: wie achterstaat, het vaakst.
   _bezorg(dt) {
-    this._post = (this._post ?? 8) - dt; if (this._post > 0 || this.tijd > RONDE - 6 || !this.dingen.length) return;
+    const eigen = this.level?.kracht; if (eigen === false) return;
+    this._post = (this._post ?? (eigen ? 1.5 : 8)) - dt; if (this._post > 0 || this.tijd > this.duur - 6 || !this.dingen.length) return;
     this._post = 1; const t = this.t, wie = this.beesten.filter((b) => b.van !== "bot" && b.staat === "vrij"); if (!wie.length || this.dingen.reduce((n, d) => n + (d.s.kracht && d.staat === "vrij" ? 1 : 0), 0) > 1 + wie.length) return;
     const b = t.kans(0.5) ? wie.reduce((a, q) => (q.punten < a.punten ? q : a)) : t.kies(wie), z = this.zichtVan(b);
     for (let i = 0; i < 12; i++) {
       const w = t.tussen(0, 6.28), ver = z * t.tussen(0.45, 0.62), x = b.x + Math.sin(w) * ver, zz = b.z + Math.cos(w) * ver;
       if (Math.abs(x) > GRENS - 6 || Math.abs(zz) > GRENS - 6 || this._muur(x, zz, b) || this._inHuis(x, zz, b.r)) continue;
-      this._leg(t.kies(b.stap >= LAATSTE_STAP ? KRACHT.slice(0, 2) : KRACHT), x, zz); this._post = t.tussen(11, 16) / Math.sqrt(wie.length); return;
+      this._leg(t.kies(eigen ? eigen.wat : b.stap >= LAATSTE_STAP ? KRACHT.slice(0, 2) : KRACHT), x, zz); this._post = (eigen ? eigen.elke : t.tussen(11, 16)) / Math.sqrt(wie.length); return;
     }
   }
 
@@ -296,7 +307,7 @@ export class Spel {
       const voor = (dx * kx + dz * kz) / a; // 1 = recht voor de bek
       if (s.stap <= kan && !(d.immuun > 0)) {
         const bereik = s.kracht ? (d.act > 0.45 ? b.r * 1.9 : 0) : zuig ? b.r * 3.7 + s.rad * 0.55 : b.r * (voor > 0.35 ? 1.7 : 1.15) * gulp + s.rad * 0.55;
-        if (a < bereik) {
+        if (a < (this.level && mijdt(this.level, s.id) ? b.r * 0.8 + s.rad : bereik)) { // wat je moet laten liggen, eet je alleen als je er echt over loopt
           this.begin(d, b); this.net?.hap(d, b);
           bek = 1;
           continue;
@@ -362,7 +373,7 @@ export class Spel {
     const s = d.s;
     if (s.kracht) { b.gegeten[s.id] = (b.gegeten[s.id] || 0) + 1; b.sindsHap = 0; this._kracht(b, s.id); return; }
     // Kruimels: veel te klein om nog als hap te tellen, het beest veegt ze gewoon mee.
-    if (s.stap < b.stap - 2 && s.gedrag !== "mens" && s.gedrag !== "renner") { this._meld("kruimel", { b, ding: d }); return; }
+    if (s.stap < b.stap - 2 && s.gedrag !== "mens" && s.gedrag !== "renner" && !(b.van === "ik" && telt(this.level, s.id))) { this._meld("kruimel", { b, ding: d }); return; }
     b.sindsHap = 0;
     b.reeks++;
     b.besteReeks = Math.max(b.besteReeks, b.reeks);
@@ -463,20 +474,23 @@ export class Spel {
   _vulAan(b) {
     const kan = this.kanVan(b), z = this.zichtVan(b), kijk = b.van === "ik" ? this.kijk : { hw: 1.2, hn: 1.35, hz: 0.95 };
     let n = 0, vers = 0;
+    // Zoekt een level fietsen, dan zijn er altijd fietsen in de buurt. Wat een vaste weg volgt of te groot is om uit het niets te komen, niet.
+    let zoek = null; if (b.van === "ik" && this.level?.doel.ids) { const l = this.level.doel.ids.filter((id) => SOORTEN[id].stap <= Math.min(kan, 4) && SOORTEN[id].gedrag !== "renner"); if (l.length && this.dingen.reduce((q, d) => q + (d.staat === "vrij" && l.includes(d.s.id) && Math.hypot(d.x - b.x, d.z - b.z) < z * 1.6 ? 1 : 0), 0) < 3) zoek = this.t.kies(l); }
     const ruim = kan >= 4 && kan <= 6, honger = b.sindsHap > 1.2 ? 4 : 0, wilN = (ruim ? 17 : 11) + honger, wilV = (ruim ? 9 : 5) + honger / 2; // buiten het plein is er meer plaats
     for (const d of this.dingen) {
       if (d.staat !== "vrij" || d.s.stap > kan || d.s.stap < kan - 2) continue;
       if (Math.hypot(d.x - b.x, d.z - b.z) < z * 1.5) {
         if (this._muur(d.x, d.z, b)) continue; // achter een huis telt niet
         n += d.s.stap === kan ? 1 : 0.5; if (d.s.stap === kan) vers++;
-        if (n >= wilN && vers >= wilV) return;
+        if (n >= wilN && vers >= wilV && !zoek) return;
       }
     }
     const t = this.t;
-    if (kan >= 7 && vers >= 2) return; // grote gebouwen: alleen als er echt niets meer staat
+    if (kan >= 7 && vers >= 2 && !zoek) return; // grote gebouwen: alleen als er echt niets meer staat
     const stap = Math.min(vers < wilV ? kan : kan - (t.kans(0.4) ? 1 : 0), AANVULLING.length - 1);
     if (stap < 0) return;
     let id = t.kies(AANVULLING[stap]); if (t.kans(0.4)) id = EXTRA[this.ronde][stap] || id;
+    if (zoek) id = zoek;
     const s0 = SOORTEN[id];
     // Vooral in de looprichting, net buiten het zichtbare deel.
     let cx, cz, goed = false;
@@ -493,7 +507,7 @@ export class Spel {
     if (id === "auto" && !opVerharding(cx, cz)) id = "boom";
     const s = SOORTEN[id];
     // Klein spul ligt in sporen: dat geeft een reeks, en een spoor wijst ergens naartoe.
-    const spoor = stap <= 2 ? 6 : stap <= 4 ? 3 : 1;
+    const spoor = zoek ? (s0.stap <= 2 ? 3 : 1) : stap <= 2 ? 6 : stap <= 4 ? 3 : 1;
     const richting = Math.atan2(b.x - cx, b.z - cz) + t.tussen(-0.8, 0.8), bocht = t.tussen(-0.2, 0.2);
     for (let i = 0; i < spoor; i++) {
       const a = richting + Math.PI + bocht * i, d = i * Math.max(s.rad * 2.6, STRAAL[stap] * 1.1);

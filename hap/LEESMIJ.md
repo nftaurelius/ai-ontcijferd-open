@@ -2,7 +2,7 @@
 
 Een browserspel van AI Ontcijferd. Je bent een klein, hongerig beestje in een Vlaams dorp en eet alles wat kleiner is dan jij.
 
-**Stand:** versie 1.1. Versie, datum en het adres voor samen spelen staan in `site/src/tools/hap/config.json`; de landingspagina is `site/src/pages/hap.astro`. Bij elke wijziging: `meta.versie` en `meta.configBijgewerktOp` ophogen en opnieuw bouwen. Anders dan de andere tools bouwt de site Hap niet zelf: het resultaat van `node bouw.mjs` gaat mee in git.
+**Stand:** versie 1.2. Versie, datum en het adres voor samen spelen staan in `site/src/tools/hap/config.json`; de landingspagina is `site/src/pages/hap.astro`. Bij elke wijziging: `meta.versie` en `meta.configBijgewerktOp` ophogen en opnieuw bouwen. Anders dan de andere tools bouwt de site Hap niet zelf: het resultaat van `node bouw.mjs` gaat mee in git.
 
 ## Bouwen
 
@@ -29,12 +29,13 @@ Pas nooit `site/public/hap/app/index.html` met de hand aan: dat bestand wordt te
 | `src/main.js` | Besturing, schermen, opslag |
 | `src/rivalen.js` | De drie computerbeesten: Slokop (gulzig), Bibber (laf) en Loer (sluw) |
 | `src/ronde.js` | Welke ronde het is (markt, kermis, koers, regen, nacht, winter, stoet), het parcours van koers en stoet, en de ijsbaan |
+| `src/levels.js` | De tocht: vierentwintig levels, hun doelen, sterren en wat er open is |
 | `src/teksten.js` | Wat het beest leest: zestien soorten van elk een zestigtal zinnen, de geheimen, en welk ding welke tekst bevat |
 | `src/taal.js` | Het kleine taalmodel, het dieet en de titel |
 | `src/podium.js` | De apotheose: podium, publiek en het praten |
 | `src/tooi.js` | Je bent wat je eet: kleur en hoofddeksel volgens het dieet |
 | `src/kaart.js` | "Bewaar als beeld" |
-| `src/proef.js` | Het testpaneel (`/hap/app/#test`, moet "31 van 31" tonen) |
+| `src/proef.js` | Het testpaneel (`/hap/app/#test`, moet "39 van 39" tonen) |
 | `src/anderen.js` | Hun lijven, en kleur en hoed van medespelers |
 | `src/samen.js` | Samen spelen: wat toestellen elkaar vertellen |
 | `src/adres.js` | Het adres van de server; leeg = geen knop en geen netwerkverkeer |
@@ -54,6 +55,12 @@ Hoeveel tekst er per hap in een soort zit (`MAAT`), is zo gekozen dat alle zesti
 Om de elf tot zestien tellen valt er een krachthapje bij een speler in de buurt: koffie (anderhalve keer zo snel), een magneet (eten komt van verder naar je toe) of een gistbol (even een maat groter). De duur staat als `kracht` in `src/soorten.js`, wat het doet in `_kracht` in `src/spel.js`. Ook de computerbeesten gaan erop af.
 
 Wie alleen speelt, krijgt vanaf de tweede ronde een verzoek: "Het dorp wil een Burgemeester horen." Lukt het, dan is er applaus en een ster in de verzameling; punten of straf zijn er niet. Het dorp vraagt alleen wat er in die ronde genoeg te eten is (`haalbaar` in `src/taal.js`).
+
+## Levels
+
+Wie voor het eerst komt, begint met level 1 van "De tocht door het dorp": vierentwintig levels in vier streken, op een kaart als een ganzenbord. Elk level is één object in `LEVELS` in `src/levels.js`: de soort ronde, de duur, de maat waarmee je begint, welke computerbeesten meedoen, het doel en de grenzen voor twee en drie sterren. Een level stopt zodra het doel gehaald is. `voortgang` en `sterren` zeggen hoe ver je staat; `doelwit` zoekt waar de gele pijl naar wijst. Zoekt een level iets kleins of middelgroots, dan zorgt `_vulAan` in `src/spel.js` dat er altijd iets van in de buurt ligt.
+
+Een level gaat open als je het vorige haalt, of na twee mislukte pogingen: niemand blijft vastzitten. Er zijn geen levens, wachttijden of straffen. Na een level zegt het beest één zin in plaats van drie. "Vrij spelen" op de kaart geeft de gewone rondes van twee minuten; samen spelen kent geen levels. Wijzig je een level, meet dan opnieuw met `test/moeilijkheid.mjs`.
 
 ## Samen spelen
 
@@ -75,6 +82,8 @@ Online zetten: `npx wrangler deploy` in `server/`, het adres (`wss://...`) invul
 
     npm run rondes                       # 50 rondes per soort speler en scherm, in Node
     node test/spelen.mjs [laptop|telefoon|opslag]   # echte toetsen, muis en vinger in Chromium
+    node test/levels.mjs [laptop|telefoon]  # de tocht: halen, mislukken, overslaan, kaart, onthouden
+    node test/moeilijkheid.mjs 0 4 5     # hoe moeilijk is elk level? (deel 0 van 4, vijf keer per speler)
     node test/paneel.mjs                 # het testpaneel in Chromium, en wissen
     node test/taal.mjs 200 1             # 200 uitspraken om te lezen, en controle van de teksten
     node test/beesten.mjs 14             # welke beesten komen er uit echte rondes?

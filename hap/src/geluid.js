@@ -37,7 +37,7 @@ export class Geluid {
   tik(dt, spel) {
     if (!this._ok()) return; const c = this.c, b = spel.beest, mu = this.muziek;
     if (!mu.speelt && !spel.klaar) mu.start();
-    mu.laag = spel.finale ? 8 : b.stap; mu.bpm = 110 + b.stap * 1.5 + (spel.finale ? 14 + (spel.tijd - 100) * 0.9 : 0); if (!spel.klaar) mu.tik();
+    mu.laag = spel.finale ? 8 : b.stap; mu.bpm = 110 + b.stap * 1.5 + (spel.finale ? 14 + (spel.tijd - spel.duur + spel.slot) * 0.9 : 0); if (!spel.klaar) mu.tik();
     const bij = (x, z, ver, v) => v * Math.max(0, 1 - Math.hypot(b.x - x, b.z - z) / (ver + b.r * 3)) ** 2, zet = (n, v) => this.sfeer[n].setTargetAtTime(v, c.currentTime, 0.3), staat = (id) => spel.dingen.find((d) => d.s.id === id);
     this.sfeerT = (this.sfeerT ?? 0) - dt; if (this.sfeerT < 0) { this.sfeerT = 0.4; const p = staat("pomp"), v = staat("frituur"); zet("pomp", p ? bij(p.x, p.z, 11, 0.05) : 0); zet("vet", v ? bij(v.x, v.z, 13, 0.07) : 0); zet("volk", bij(0, 2, 45, 0.03)); zet("regen", spel.ronde === "regen" ? 0.045 : spel.ronde === "winter" ? 0.008 : 0);
       mu.bellen = spel.ronde === "winter"; let n = 0; if (spel.ronde === "stoet") for (const d of spel.dingen) if (d.s.id === "muzikant" && d.staat === "vrij") n = Math.max(n, bij(d.x, d.z, 24, 1)); mu.stoet = n; }

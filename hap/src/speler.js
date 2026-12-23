@@ -1,6 +1,7 @@
 // Een geautomatiseerde speler, om rondes te testen. Drie soorten mensen:
 // "vlot" speelt goed, "gewoon" reageert trager en mikt slordig, "beginner" dwaalt en laat soms los.
 import { toeval } from "./toeval.js";
+import { doelwit } from "./levels.js";
 
 const AARD = {
   vlot: { denk: 0.18, slordig: 0.12, duw: 1, dwaal: 0, let: 0.95 },
@@ -39,10 +40,13 @@ export class Speler {
         if (d === this.mijd || d.staat !== "vrij" || (d.s.kracht ? d.act < 0.5 : d.s.stap > spel.kan || d.s.stap < spel.kan - 2) || d.immuun > 0) continue;
         const dx = d.x - b.x, dz = d.z - b.z, z = spel.zicht;
         if (Math.abs(dx) > z * spel.kijk.hw || dz > z * spel.kijk.hz || dz < -z * spel.kijk.hn) continue; // alleen wat in beeld is
+        if (this.laat && this.laat(d.s.id)) continue; // wat in dit level niet mag
         if (spel._muur(d.x, d.z)) continue; // en niet achter een huis
         const p = ((d.s.kracht ? 4 : 0.6 ** (spel.kan - d.s.stap)) * (this.wens && this.wens(d.s.id) ? 4 : 1)) / (Math.hypot(dx, dz) / b.r + 1.5);
         if (p > hoog) { hoog = p; best = d; }
       }
+      // In een level wijst een pijl naar het doel: daar gaat ook deze speler op af als hij er geen ziet.
+      const q = spel.level && (spel.level.doel.soort === "snap" || (spel.level.doel.ids && !(best && spel.level.doel.ids.includes(best.s.id)))) ? doelwit(spel) : null; if (q && q !== this.mijd && t.kans(0.85)) best = q;
       this.op = best;
       w = best ? Math.atan2(best.x - b.x, best.z - b.z) + t.tussen(-1, 1) * a.slordig : Math.atan2(-b.x, -b.z) + t.tussen(-0.5, 0.5);
     }

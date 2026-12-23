@@ -64,4 +64,5 @@ export class Rivaal {
     return ga(best ? Math.atan2(best.x - b.x, best.z - b.z) + t.tussen(-1, 1) * a.slordig : Math.atan2(-b.x, -b.z) + t.tussen(-0.8, 0.8));
   }
 }
-export const rivalen = (n, zaad, vanaf = 1) => Object.keys(KARAKTER).slice(0, n).map((k, i) => ({ nr: vanaf + i, van: "bot", naam: KARAKTER[k].naam, aard: k, brein: new Rivaal(k, zaad + i * 7) }));
+// n: hoeveel, of een lijst van wie.
+export const rivalen = (n, zaad, vanaf = 1) => (Array.isArray(n) ? n : Object.keys(KARAKTER).slice(0, n)).map((k, i) => ({ nr: vanaf + i, van: "bot", naam: KARAKTER[k].naam, aard: k, brein: new Rivaal(k, zaad + i * 7) }));
