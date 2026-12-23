@@ -2,6 +2,7 @@
 import Basis from "../layouts/Basis.astro";
 import { HYPE_STANDEN, datumLeesbaar } from "../lib/edities";
 import { verbruik, leesbaarGetal } from "../lib/verbruik";
+import { hapServer } from "../lib/tools";
 
 const gebruik = verbruik();
 
@@ -15,7 +16,7 @@ const rollen = [
 ];
 
 // Waar AI Ontcijferd zelf van afhangt (bouwplan B04). Bij een nieuwe dienst of model: rij toevoegen en AFHANKELIJK_OP bijwerken.
-const AFHANKELIJK_OP = "2026-11-26";
+const AFHANKELIJK_OP = "2026-12-23";
 const afhankelijk = [
   { wie: "Vercel", waar: "Verenigde Staten", wat: "Zet de site online en telt bezoeken (zonder cookies).", weg: "De site is onbereikbaar. Wat al gepubliceerd is, blijft wel bestaan in de code.", uitweg: "De site is een map gewone HTML-bestanden. Elke webhost kan ze tonen; dan wijzen we het domein naar de nieuwe host." },
   { wie: "GitHub (Microsoft)", waar: "Verenigde Staten", wat: "Bewaart de code, de teksten en hun geschiedenis, en laat de keten elke dag en elke week draaien.", weg: "Er komen geen nieuwe dagbrieven en edities. De site zelf blijft online.", uitweg: "De keten is een reeks Python-scripts die op elke computer draaien. Alles staat ook in een publieke kopie en onder open licenties; een andere codeopslag kan het overnemen." },
@@ -24,6 +25,7 @@ const afhankelijk = [
   { wie: "Anthropic (Claude)", waar: "Verenigde Staten", wat: "De modellen die het nieuws sorteren en de edities, dagbrieven en dossiers schrijven. Ook de tools, fiches en pakketten maken we met Claude.", weg: "Er komen geen nieuwe edities, dagbrieven of dossiers tot we overschakelen. Alles wat al verscheen, blijft staan.", uitweg: "Welk model welke rol doet, staat in één instellingenbestand. Een model van een andere maker kan de rol overnemen; de instructies zijn gewone tekst." },
   { wie: "OpenAI (GPT)", waar: "Verenigde Staten", wat: "De tegenspreker: controleert elke bewering tegen haar bron.", weg: "De dagbrief verschijnt niet meer vanzelf, en de eindredacteur moet elke bewering zelf nakijken.", uitweg: "Een ander model kan tegenspreker worden, op voorwaarde dat het van een andere maker is dan de schrijver." },
   { wie: "xAI (Grok)", waar: "Verenigde Staten", wat: "Zoekt dagelijks signalen op X, de radar.", weg: "We missen signalen van X. Dat raakt de inhoud nauwelijks: X is radar, nooit bron.", uitweg: "De radar weglaten, of signalen zoeken via de bronnen die we al volgen." },
+  ...(hapServer() ? [{ wie: "Cloudflare", waar: "Verenigde Staten", wat: "Geeft berichten door tussen spelers die samen Hap spelen.", weg: "Samen spelen werkt niet. Alleen spelen wel, en de rest van de site merkt er niets van.", uitweg: "Het doorgeefluik is één klein, open bestand. Een andere dienst met websockets kan het na een aanpassing overnemen." }] : []),
 ];
 ---
 

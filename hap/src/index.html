@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="nl-BE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://aiontcijferd.be/hap">
+<title>Hap: eet een dorp op en hoor je beest praten | AI Ontcijferd</title>
+<meta name="description" content="Gratis browserspel van AI Ontcijferd. Je bent een klein, hongerig AI-beestje in een Vlaams dorp. Wat je eet, bepaalt wat je zegt.">
+<style>
+/*STIJL*/
+</style>
+</head>
+<body>
+<canvas id="doek" tabindex="0" role="application" aria-label="Hap: beweeg je beest met de pijltjes en eet alles wat kleiner is dan jij. P is pauze, M is geluid."></canvas>
+<div id="rand" aria-hidden="true"></div>
+<div id="boven">
+  <div id="links" aria-hidden="true"><div id="punten">0</div><div id="plaats"></div></div>
+  <svg id="klok" viewBox="0 0 64 64" role="img" aria-label="Tijd"><circle cx="32" cy="32" r="30" class="rand"/><circle cx="32" cy="32" r="12.5" class="taart" pathLength="100"/><path d="M32 6v5M32 53v5M6 32h5M53 32h5" class="streep"/><path id="wijzer" d="M32 34V13" class="wijzer"/><circle cx="32" cy="32" r="3.2" class="as"/></svg>
+  <div id="knoppen">
+    <button id="k-samen" aria-label="Samen spelen"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="4"/><circle cx="17" cy="9" r="3"/><path d="M1 20q0-7 7-7t7 7zM16.500 20q0-3.500-2-6 1-.7 2.500-.7 6 0 6 6.700z"/></svg></button>
+    <button id="k-geluid" aria-label="Geluid" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="golf" d="M16 9q2 3 0 6M18.5 6.5q4 5.5 0 11"/><path class="kruis" d="M16 9l6 6M22 9l-6 6"/></svg></button>
+    <button id="k-pauze" aria-label="Pauze"><svg viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>
+  </div>
+</div>
+<div id="wenk" aria-hidden="true"><svg viewBox="0 0 120 80"><path class="baan" d="M22 44q38-34 76 0"/><g class="hand"><circle cx="0" cy="0" r="11"/><path d="M-6 3V26q-9-7-13-3l12 21q3 5 9 5h12q9 0 10-9V21q0-6-6-6l-5-1q-1-4-6-3V3a6 6 0 0 0-13 0z"/></g></svg></div>
+<div id="duim" aria-hidden="true" hidden><i></i><b id="knop"></b></div>
+<div id="tel" aria-hidden="true"></div>
+<div id="borden" aria-hidden="true"></div>
+<div id="roep" aria-hidden="true"></div>
+<div id="flarden" aria-hidden="true"></div>
+<div id="iris" aria-hidden="true"></div>
+<div id="ballon" aria-hidden="true" hidden></div>
+<button id="over" hidden>Overslaan</button>
+<div id="buik" hidden aria-hidden="true"><span id="b-wie"></span><b id="b-tel"></b></div>
+<section id="pauze" class="blad" hidden aria-label="Pauze">
+  <h2 id="p-kop">Pauze</h2>
+  <button class="groot" id="p-verder">Verder</button>
+  <label><input type="checkbox" id="p-geluid" checked> Geluid</label>
+  <label><input type="checkbox" id="p-muziek" checked> Muziek</label>
+  <label><input type="checkbox" id="p-rustig"> Minder beweging</label>
+  <button class="klein" id="p-album">Verzameling</button>
+  <button class="klein" id="p-opnieuw">Opnieuw beginnen</button>
+</section>
+<section id="einde" class="blad" hidden aria-label="Einde van de ronde">
+  <p id="e-nieuw" hidden>Nieuw in je verzameling</p>
+  <h2 id="e-kop"></h2>
+  <p id="e-punten"></p>
+  <p id="e-plaats"></p>
+  <ol id="e-stand" hidden></ol>
+  <div id="e-dieet"></div>
+  <ul id="e-spreuken"></ul>
+  <button class="groot" id="e-weer">Nog een keer</button>
+  <div class="rij"><button class="klein" id="e-beeld">Bewaar als beeld</button><button class="klein" id="e-album">Verzameling</button><button class="klein" id="e-samen">Speel met vrienden</button></div>
+  <p id="e-uitleg">Je beest is een heel klein taalmodel dat woorden telt, geen chatbot: het kent alleen wat het at. <a href="https://aiontcijferd.be/begin-hier" target="_blank" rel="noopener">En hoe zit dat bij echte AI?</a></p>
+</section>
+<section id="album" class="blad" hidden aria-label="Verzameling">
+  <h2>Verzameling</h2>
+  <p id="a-tel"></p>
+  <ul id="a-lijst"></ul>
+  <button class="klein" id="a-wis">Wis mijn punten en verzameling</button>
+  <button class="groot licht" id="a-terug">Terug</button>
+</section>
+<section id="kamer" class="blad" hidden aria-label="Samen spelen">
+  <h2>Samen spelen</h2>
+  <p>Stuur deze link naar je vrienden. Jullie kunnen met twee tot zes spelen, op telefoon of computer.</p>
+  <input id="s-link" readonly aria-label="Link om samen te spelen">
+  <button class="groot licht" id="s-deel">Deel de link</button>
+  <ul id="s-lijst" aria-label="Wie meespeelt" aria-live="polite"></ul>
+  <p id="s-fout" role="status"></p>
+  <button class="groot" id="s-start">Start</button>
+  <p id="s-wacht"></p>
+  <button class="klein" id="s-naam">Andere naam</button>
+  <button class="klein" id="s-terug">Terug naar alleen spelen</button>
+</section>
+<div id="melding" class="alleen-lezer" role="status"></div>
+<section id="testpaneel" class="blad" hidden aria-labelledby="t-kop">
+  <h2 id="t-kop" tabindex="-1">Testpaneel</h2>
+  <p>Verborgen paneel voor de redactie: #test achter het adres.</p>
+  <p id="t-stand" role="status"></p>
+  <ul id="t-uit"></ul>
+  <button class="groot licht" id="t-sluit">Sluiten</button>
+</section>
+<noscript>Dit spel heeft JavaScript nodig.</noscript>
+<script type="application/json" id="ao-config">/*CONFIG*/</script>
+<script>
+/*CODE*/
+</script>
+</body>
+</html>

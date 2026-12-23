@@ -1,0 +1,131 @@
+---
+// Landingspagina van Hap, het spel. De bron van het spel staat in hap/ (eigen bouwscript); versie en datum in
+// src/tools/hap/config.json. Het spel start pas na een klik: op een groot scherm in een kader, op een gsm schermvullend.
+import ToolPagina from "../layouts/ToolPagina.astro";
+import { hapServer, tool } from "../lib/tools";
+
+const t = tool("hap");
+const samen = hapServer() !== "";
+---
+
+<ToolPagina
+  t={t}
+  titel="Hap: eet een dorp op en hoor je beest praten"
+  beschrijving="Gratis browserspel van AI Ontcijferd, vanaf 10 jaar. Je bent een hongerig AI-beestje in een Vlaams dorp. Na twee minuten praat het, met een heel klein taalmodel dat alleen kent wat het at."
+  bron="hap/LEESMIJ.md"
+  kop="Hap"
+  insluitnaam="Hap"
+  bijsluiterOnder
+  bijsluiter={{
+    voor: "Iedereen vanaf 10 jaar: thuis, in de klas, in de bibliotheek",
+    niveau: "N0 · Nieuwsgierig",
+    duur: "Een ronde duurt twee minuten",
+    getest: "Door de redactie, met honderden rondes van een computerspeler, en door de eindredacteur op zijn eigen gsm. Nog niet door kinderen of een klas.",
+  }}
+>
+  <Fragment slot="lead">
+    <span class="markeer">Een taalmodel is wat het eet.</span>{" "}
+    Hier eet het een Vlaams dorp op, van frietje tot kerktoren. Dan begint het te praten.
+  </Fragment>
+  <Fragment slot="intro">
+    <p>Eet alles wat kleiner is dan jij en groei. Speel met je duim, je muis of de pijltjes.</p>
+  </Fragment>
+
+  <div slot="kader" class="hap-kader">
+    <a id="speel" href="/hap/app/">
+      <img src="/hap/plein.webp" width="1600" height="900" alt="Een blauwgroen beest met grote ogen op een marktplein, tussen een kleiner oranje beest met een groen bordje en een groter paars beest met een open muil." fetchpriority="high" />
+      <span class="knop knop-hoofd knop-groot">Speel Hap</span>
+    </a>
+  </div>
+
+  <section class="rij sectie">
+    <div class="kantlijn"><p class="kantlijn-kop">Zo speel je</p></div>
+    <div class="proza">
+      <p>
+        Je bent een klein, hongerig AI-beestje. Drie andere beesten eten mee uit hetzelfde dorp, en wie groter is, eet wie
+        kleiner is. Na twee minuten klimt je beest op het podium.
+      </p>
+      <ul>
+        <li><strong>Lichte rand:</strong> dat kun je opeten.</li>
+        <li><strong>Groen bordje "Eet ...!":</strong> dat beest is kleiner dan jij. Grijp je kans.</li>
+        <li><strong>Rood bordje met een uitroepteken:</strong> dat beest is groter. Wegwezen.</li>
+        <li><strong>Toetsen:</strong> pijltjes of WASD om te bewegen, P voor pauze, M voor geluid. Bij pauze vind je ook "Minder beweging".</li>
+      </ul>
+      <p>Elke ronde is anders: marktdag, kermis, koers, regen of nacht. En wat je eet, bepaalt hoe je beest eruitziet. Er zijn er zestien te vinden.</p>
+      {samen && (
+        <p>
+          <strong>Samen spelen</strong> kan met twee tot zes, op gsm of laptop. Tik in het spel op het icoon met de twee
+          figuurtjes en stuur de link door.
+        </p>
+      )}
+    </div>
+  </section>
+
+  <section class="rij sectie">
+    <div class="kantlijn"><p class="kantlijn-kop">Wat je ziet</p></div>
+    <div class="proza">
+      <h2>Waarom je beest zo praat</h2>
+      <p>
+        Alles wat eetbaar is in het dorp, bevat tekst: een frituurkaart, een weerbericht, een klachtenbrief. Je beest telt welk
+        woord daarin op welke woorden volgt. Zo maakt het zinnen die niemand schreef. Het is een heel klein taalmodel dat
+        woorden telt, geen chatbot.
+      </p>
+      <img src="/hap/podium.webp" width="1400" height="817" loading="lazy" style="width:100%;height:auto" alt="Het beest staat op een podium voor publiek. Ernaast de uitslag: De Knipperende Klager, 32 procent klachtenbrief, 14 procent handleiding, met drie grappige uitspraken." />
+      <p>Drie dingen gelden ook voor grote modellen:</p>
+      <ul>
+        <li><strong>Het kent alleen wat het at.</strong> Wie vooral klachtenbrieven eet, klaagt.</li>
+        <li><strong>Vlot is niet hetzelfde als waar.</strong> De zinnen klinken bijna goed, en toch kloppen ze niet.</li>
+        <li><strong>Wat erin gaat, kan eruit komen.</strong> Er liggen een paar geheimen in het dorp. Eet er een op en luister.</li>
+      </ul>
+      <p>
+        Eén ding doen we zelf: het model maakt per ronde een paar honderd zinnen, en een vaste regel kiest er drie. Aan de
+        zinnen verandert niets. Alle namen en geheimen in het spel zijn verzonnen.
+      </p>
+      <p>Hoe het bij echte AI zit, lees je in <a href="/begin-hier">Begin hier</a>. Wat je er beter niet in stopt, zegt de <a href="/plakcheck">Plakcheck</a>.</p>
+    </div>
+  </section>
+
+  <Fragment slot="insluiten">Scholen, bibliotheken en verenigingen</Fragment>
+  <Fragment slot="ingesloten">{samen ? "Het spel maakt alleen verbinding als iemand kiest voor samen spelen." : "Ook ingesloten verstuurt het niets."}</Fragment>
+  <Fragment slot="netwerk">
+    {samen
+      ? "Wie alleen speelt, maakt geen enkele verbinding. Voor samen spelen laat een beveiligingsinstelling in de pagina één adres toe: ons doorgeefluik bij Cloudflare."
+      : "Het spel doet geen enkel netwerkverzoek: een beveiligingsinstelling in de pagina blokkeert elke verbinding naar buiten."}
+    {" "}Je beste score, je verzameling en je instellingen blijven in je eigen browser (<a href="/privacy#hap">meer daarover</a>).
+  </Fragment>
+  <Fragment slot="gemaakt">
+    <p>
+      Het spel, de teksten, de beelden en de muziek zijn gemaakt door een AI-model, {t.gebouwdMet}, in opdracht van de
+      eindredacteur. Alles ontstaat in code; er zitten geen foto's, opnames of modellen van anderen in. Voor het tekenen in 3D
+      gebruikt het <a href="https://threejs.org">three.js</a> (MIT-licentie). Onze code is MIT, de teksten zijn CC BY 4.0. De
+      eindredacteur las de spelteksten nog niet allemaal na. Meer over onze werkwijze lees je in <a href="/zo-werken-we">Zo werken we</a>.
+    </p>
+  </Fragment>
+</ToolPagina>
+
+<style>
+  .hap-kader { position: relative; }
+  .hap-kader a { display: block; position: relative; }
+  .hap-kader img { display: block; width: 100%; height: auto; }
+  .hap-kader .knop { position: absolute; left: 50%; bottom: 6%; transform: translateX(-50%); }
+  .hap-kader :global(iframe) { height: min(80vh, 46rem); }
+  @media (max-width: 40rem) {
+    .hap-kader img { aspect-ratio: 4 / 5; object-fit: cover; object-position: 42% 50%; }
+  }
+</style>
+
+<script>
+  // Groot scherm: het spel in het kader. Gsm: schermvullend, want daar is elke pixel nodig. Een link om samen te spelen start meteen.
+  const link = document.getElementById("speel") as HTMLAnchorElement, app = "/hap/app/";
+  const groot = matchMedia("(min-width: 60rem) and (pointer: fine)").matches;
+  const speel = () => {
+    const f = document.createElement("iframe");
+    f.id = "tool"; f.title = "Hap"; f.allow = "clipboard-write; autoplay; web-share"; f.src = `${app}?embed=1${location.hash}`;
+    f.addEventListener("load", () => f.focus());
+    link.replaceWith(f);
+  };
+  const samen = /^#samen=[a-z0-9]{8,16}$/.test(location.hash);
+  if (samen && !groot) location.replace(app + location.hash);
+  else if (samen) speel();
+  if (groot) link.addEventListener("click", (e) => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); speel(); });
+</script>

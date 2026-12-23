@@ -14,6 +14,8 @@ export type Tool = {
   vraag: string;
   uitleg: string;
   voor: string[];
+  /** Zelf gebouwd, buiten toolbouw.ts: het bestand staat al in public/<slug>/app/ (Hap, zie hap/bouw.mjs). */
+  eigenBouw?: boolean;
   /** Hoogte van het kader tot de tool zelf zijn hoogte meldt. */
   hoogte: number;
   versie: string;
@@ -84,9 +86,25 @@ const TOOLS: Basis[] = [
       "Zoek je job en zie je taken in vijf zones, van \"Nu al\" tot \"Blijft van ons\". Met wat je kunt leren en wat onzeker is, zonder percentage. Alles draait in je browser.",
     voor: ["Werk", "Burgers", "Onderwijs", "Zelfstandigen", "Lokale overheden"],
   },
+  {
+    slug: "hap",
+    eigenBouw: true,
+    hoogte: 720,
+    naam: "Hap",
+    korteNaam: "Hap",
+    knop: "Speel Hap",
+    vraag: "Wat zegt een AI-beest dat een dorp opat?",
+    uitleg:
+      "Een spel van twee minuten: eet een Vlaams dorp op en hoor je beest praten met een heel klein taalmodel dat alleen kent wat het at. Vanaf 10 jaar.",
+    voor: ["Burgers", "Ouders", "Onderwijs", "Bibliotheken"],
+  },
 ];
 
-export const SLUGS = TOOLS.map((t) => t.slug);
+/** De tools die toolbouw.ts in elkaar zet. */
+export const SLUGS = TOOLS.filter((t) => !t.eigenBouw).map((t) => t.slug);
+
+/** Adres van het doorgeefluik voor samen spelen in Hap; leeg zolang er geen is. */
+export const hapServer = (): string => leesConfig("hap").samenSpelen.adres;
 
 export const leesConfig = (slug: string): Record<string, any> =>
   slug === "mijn-job" ? mijnJobConfig() : JSON.parse(fs.readFileSync(path.resolve(process.cwd(), "src/tools", slug, "config.json"), "utf-8"));

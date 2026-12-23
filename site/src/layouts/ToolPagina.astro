@@ -1,6 +1,7 @@
 ---
 // Landingspagina van een tool. De tool zelf (src/tools/<slug>/) staat in een kader; deellinks (#...) gaan mee naar het kader.
-// Slots: lead, intro, "voor" (boven de tool), standaard (onder de tool), insluiten en gemaakt.
+// Slots: lead, intro, "voor" (boven de tool), standaard (onder de tool), insluiten en gemaakt; kader, netwerk en
+// ingesloten alleen als de tool anders werkt (Hap).
 import Basis from "./Basis.astro";
 import Inschrijven from "../components/Inschrijven.astro";
 import WerkteDit from "../components/WerkteDit.astro";
@@ -15,8 +16,10 @@ type Props = {
   /** Hoe de tool heet in "Zet ... op je eigen site". */
   insluitnaam: string;
   bijsluiter?: { voor: string; niveau: string; duur: string; getest: string };
+  /** De bijsluiter onder de tool in plaats van erboven (Hap: eerst spelen). */
+  bijsluiterOnder?: boolean;
 };
-const { t, titel, beschrijving, kop, insluitnaam, bijsluiter: b, bron = `site/src/tools/${Astro.props.t.slug}/tool.js` } = Astro.props;
+const { t, titel, beschrijving, kop, insluitnaam, bijsluiter: b, bijsluiterOnder = false, bron = `site/src/tools/${Astro.props.t.slug}/tool.js` } = Astro.props;
 const app = `/${t.slug}/app/`;
 const rijen = b && [
   ["Voor wie", b.voor], ["Niveau", b.niveau], ["Duur", b.duur], ["Versie", t.versie],
@@ -45,7 +48,7 @@ const schema = paginaSchema("WebApplication", `/${t.slug}`, {
     <div class="proza">
       <h1 style="margin-top:0" set:html={kop} />
       <p class="lead"><slot name="lead" /></p>
-      {rijen && <table class="bijsluiter"><tbody>{rijen.map(([k, v]) => <tr><th scope="row">{k}</th><td>{v}</td></tr>)}</tbody></table>}
+      {rijen && !bijsluiterOnder && <table class="bijsluiter"><tbody>{rijen.map(([k, v]) => <tr><th scope="row">{k}</th><td>{v}</td></tr>)}</tbody></table>}
       <slot name="intro" />
     </div>
   </section>
@@ -53,14 +56,23 @@ const schema = paginaSchema("WebApplication", `/${t.slug}`, {
   <slot name="voor" />
 
   <section class="tool-kader" aria-label="De tool">
-    <iframe id="tool" src={`${app}?embed=1`} title={t.naam} allow="clipboard-write" height={t.hoogte}></iframe>
-    <script is:inline>
-      // Een deellink (#...) meteen doorgeven aan het kader, voor het laadt.
-      if (location.hash) document.getElementById("tool").src += location.hash;
-    </script>
+    <slot name="kader">
+      <iframe id="tool" src={`${app}?embed=1`} title={t.naam} allow="clipboard-write" height={t.hoogte}></iframe>
+      <script is:inline>
+        // Een deellink (#...) meteen doorgeven aan het kader, voor het laadt.
+        if (location.hash) document.getElementById("tool").src += location.hash;
+      </script>
+    </slot>
     <noscript><p class="meta">Deze tool heeft JavaScript nodig. <a href={app}>Open de tool apart</a>.</p></noscript>
     <p class="meta tool-apart">Werkt het kader niet goed? <a href={app}>Open de tool op een aparte pagina</a>.</p>
   </section>
+
+  {rijen && bijsluiterOnder && (
+    <section class="rij sectie">
+      <div class="kantlijn"><p class="kantlijn-kop">Bijsluiter</p></div>
+      <div class="proza"><table class="bijsluiter"><tbody>{rijen.map(([k, v]) => <tr><th scope="row">{k}</th><td>{v}</td></tr>)}</tbody></table></div>
+    </section>
+  )}
 
   <slot />
 
@@ -78,7 +90,7 @@ const schema = paginaSchema("WebApplication", `/${t.slug}`, {
     <div class="kantlijn"><p class="kantlijn-kop">Op je eigen site</p></div>
     <div class="proza">
       <h2>Zet <Fragment set:html={insluitnaam} /> op je eigen site</h2>
-      <p><slot name="insluiten">Scholen, besturen, bibliotheken, bedrijven en verenigingen</slot> mogen de tool gratis op hun eigen site of intranet zetten. Ook ingesloten verstuurt hij niets. Kopieer deze code:</p>
+      <p><slot name="insluiten">Scholen, besturen, bibliotheken, bedrijven en verenigingen</slot> mogen de tool gratis op hun eigen site of intranet zetten. <slot name="ingesloten">Ook ingesloten verstuurt hij niets.</slot> Kopieer deze code:</p>
       <div class="codeblok">
         <pre id="code-kader">{insluitCode(t)}</pre>
         <button type="button" class="knop knop-klein" data-kopieer="code-kader">Kopieer de code</button>
@@ -96,7 +108,7 @@ const schema = paginaSchema("WebApplication", `/${t.slug}`, {
     <div class="proza">
       <slot name="gemaakt" />
       <p>
-        De tool zelf doet geen enkel netwerkverzoek: een beveiligingsinstelling in de pagina blokkeert elke verbinding naar buiten.
+        <slot name="netwerk">De tool zelf doet geen enkel netwerkverzoek: een beveiligingsinstelling in de pagina blokkeert elke verbinding naar buiten.</slot>
         Deze pagina eromheen telt bezoeken zoals de rest van aiontcijferd.be. <slot name="voorbehoud" />
       </p>
     </div>
@@ -105,16 +117,16 @@ const schema = paginaSchema("WebApplication", `/${t.slug}`, {
 
 <script>
   import { koppelKopieerknoppen } from "../scripts/kopieer";
-  const kader = document.getElementById("tool") as HTMLIFrameElement;
+  const kader = document.getElementById("tool") as HTMLIFrameElement | null;
   // Het kader laten meegroeien (en krimpen) met de inhoud van de tool. We vragen de hoogte ook zelf:
   // de tool kan al klaar zijn voor deze pagina luistert.
   window.addEventListener("message", (e) => {
-    if (e.source === kader.contentWindow && /^ao-.+-hoogte$/.test(e.data?.type) && typeof e.data.hoogte === "number") kader.height = String(Math.ceil(e.data.hoogte));
+    if (kader && e.source === kader.contentWindow && /^ao-.+-hoogte$/.test(e.data?.type) && typeof e.data.hoogte === "number") kader.height = String(Math.ceil(e.data.hoogte));
   });
-  kader.contentWindow?.postMessage({ type: "ao-hoogte-vraag" }, "*");
+  kader?.contentWindow?.postMessage({ type: "ao-hoogte-vraag" }, "*");
   // Een nieuwe deellink in de adresbalk ook in het kader openen.
   window.addEventListener("hashchange", () => {
-    if (location.hash) kader.src = kader.src.split("#")[0] + location.hash;
+    if (kader && location.hash) kader.src = kader.src.split("#")[0] + location.hash;
   });
   koppelKopieerknoppen();
 </script>

@@ -1,0 +1,16 @@
+{
+  "name": "hap",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Hap, een browserspel van AI Ontcijferd. Bouwt één zelfstandig HTML-bestand.",
+  "scripts": {
+    "bouw": "node bouw.mjs",
+    "rondes": "node test/rondes.mjs",
+    "beelden": "node test/beelden.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "three": "^0.180.0"
+  }
+}

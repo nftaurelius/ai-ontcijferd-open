@@ -40,6 +40,7 @@ export const INGANGEN: Record<"volgen" | "leren" | "doen" | "lesgeven" | "onderz
           { href: "/leerpad", tekst: "AI voor je werk in vier weken", uitleg: "Een leerpad voor werknemers: een half uur in de eerste week, daarna in je eigen tempo." },
           { href: "/ai-act", tekst: "AI Act-kompas", uitleg: "Wat de Europese AI-wet betekent voor jou, en wat wanneer geldt." },
           { href: "/jargon", tekst: "Jargonfilter", uitleg: "AI-termen in gewoon Nederlands." },
+          { href: "/hap", tekst: "Hap, het spel", uitleg: "Eet in twee minuten een dorp op en hoor wat je beest ervan leerde. Een taalmodel is wat het eet." },
           { href: "/cursus", tekst: "AI-cursus", uitleg: "Leren werken met AI door het te doen: vier delen, zeven modules, online, als PDF of als Word." },
           { href: "/wegwijzer", tekst: "Wegwijzer", uitleg: "Waar je elders in Vlaanderen terechtkunt: richtlijnen, lesmateriaal, opleidingen en hulp, nagekeken." },
         ],

@@ -2,6 +2,9 @@
 import BevragingPrivacy from "../components/BevragingPrivacy.astro";
 import Basis from "../layouts/Basis.astro";
 import { CONTACT_EMAIL } from "../lib/site";
+import { hapServer } from "../lib/tools";
+
+const samen = hapServer() !== "";
 
 // Pas deze datum aan bij elke inhoudelijke wijziging van de tekst hieronder.
 const BIJGEWERKT = "23 december 2026";
@@ -54,7 +57,7 @@ const BIJGEWERKT = "23 december 2026";
     <div class="proza">
       <h2>Bezoekcijfers zonder cookies</h2>
       <p>
-        De site plaatst geen cookies en bewaart niets in je browser. We tellen bezoeken met Vercel Web Analytics. Dat
+        De site plaatst geen cookies en bewaart niets in je browser, met één uitzondering: het <a href="#hap">spel Hap</a>. We tellen bezoeken met Vercel Web Analytics. Dat
         noteert de bezochte pagina, de site waar je vandaan kwam, het land, het soort toestel, het besturingssysteem en
         de browser. Bezoekers worden geteld met een code die uit het verzoek wordt afgeleid en na een dag vervalt. Je
         bent dus niet te volgen van dag tot dag of van site tot site, en wij zien alleen totalen.{" "}
@@ -104,6 +107,27 @@ const BIJGEWERKT = "23 december 2026";
         niet en wordt nergens bewaard. Maak je een deellink, dan zitten je keuzes en cijfers in die link zelf: wie de
         link krijgt, ziet ze. Bij de Afsprakenkaart staat ook wat je zelf intikte in de link, zoals de naam van het aanspreekpunt. Bij de Organisatiescan en de Afhankelijkheidsscan staan alleen je antwoorden in de link, geen namen.
       </p>
+      <h2 id="hap">Hap, het spel</h2>
+      <p>
+        Het spel <a href="/hap">Hap</a> onthoudt in je browser je beste score, je verzameling en je instellingen (geluid,
+        muziek, minder beweging). Dat blijft op je toestel en gaat niet naar ons. Wissen kan in het spel zelf: Pauze,
+        Verzameling, "Wis mijn punten en verzameling". Het spel werkt ook als je browser niets mag bewaren.
+        {!samen && " Het spel maakt met geen enkele server verbinding."}
+      </p>
+      {samen && (
+        <>
+          <p>
+            <strong>Alleen als je kiest voor "Samen spelen"</strong>, of een link daarvoor opent, maakt je toestel verbinding
+            met een doorgeefluik bij Cloudflare, een Amerikaans bedrijf. Dat werkt voor ons als verwerker. Het geeft door waar elk
+            beest is en wat het at. Je typt niets in: je krijgt een verzonnen naam. Je medespelers zien je IP-adres niet.
+          </p>
+          <ul>
+            <li><strong>Wat Cloudflare ziet:</strong> je IP-adres, omdat er anders geen verbinding mogelijk is.</li>
+            <li><strong>Wat wij bewaren:</strong> een willekeurige code per toestel met een plaatsnummer, zodat je na een haperende verbinding terug kunt. Hoogstens twee uur. Geen logboek, geen scores, geen adressen.</li>
+            <li><strong>Waar:</strong> de speelkamer draait en bewaart alleen binnen de Europese Unie. Alleen het technische nummer van de kamer houdt Cloudflare voor zijn facturatie ook daarbuiten bij.</li>
+          </ul>
+        </>
+      )}
       <h2>Zoeken</h2>
       <p>
         De <a href="/zoeken">zoekfunctie</a> werkt met een index die bij het bouwen van de site op onze eigen server

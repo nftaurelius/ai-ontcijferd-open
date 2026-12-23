@@ -16,6 +16,9 @@ Content Security Policy: geen netwerkverkeer, geen opslag. `site/src/lib/toolbou
 
 "Wat doet AI met mijn job?" haalt zijn gegevens uit `content/mijn-job/` (`site/src/lib/mijnjob.ts`) en heeft daarom geen `config.json`.
 
+**Hap** is een spel met een eigen bouwscript: de bron staat in `hap/` (lees `LEESMIJ.md` daar), hier staat alleen `hap/config.json`.
+Het gebouwde bestand staat in `site/public/hap/app/`. Hap bewaart als enige iets in de browser: score, verzameling en instellingen.
+
 ## Regels voor config.json
 
 - Elk gegeven heeft een bron, `laatstGecontroleerd` en `status`: `gecontroleerd` (op die datum nagekeken) of `TE CONTROLEREN`
@@ -28,7 +31,7 @@ Content Security Policy: geen netwerkverkeer, geen opslag. `site/src/lib/toolbou
 ## Nakijken
 
 Testpaneel: `/<slug>/app/#test` of Ctrl+Shift+T. Verwacht: Plakcheck 38, Afsprakenkaart 42, Organisatiescan 17,
-Afhankelijkheidsscan 21, Wat doet AI met mijn job? 85 (één meer per nieuwe job).
+Afhankelijkheidsscan 21, Hap 21, Wat doet AI met mijn job? 85 (één meer per nieuwe job).
 
 ## Een nieuwe tool
 

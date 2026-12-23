@@ -16,6 +16,7 @@ export type Deelbeeld = { pad: string; soort: string; titel: string; onder: stri
 const datumBarometer = () => { const [j, m, d] = huidigeStand().datum.split("-"); return `${Number(d)}/${Number(m)}/${j}`; };
 const VAST: Deelbeeld[] = [
   { pad: "/plakcheck", soort: "Gratis tool", titel: "Mag dit in een chatbot? En loont het dan nog?", onder: "Plakcheck en Urenrekening · draait in je browser" },
+  { pad: "/hap", soort: "Spel", titel: "Hap: eet een dorp op en hoor je beest praten", onder: "Twee minuten · gsm of laptop · vanaf 10 jaar" },
   { pad: "/organisatiescan", soort: "Gratis tool", titel: "Waar staat je organisatie met AI?", onder: "Mensen · afspraken · data · tools · proeven" },
   { pad: "/afhankelijkheidsscan", soort: "Gratis tool", titel: "Wat als een dienst morgen wegvalt?", onder: "Mail · documenten · aanmelden · ledenlijst · AI" },
   { pad: "/mijn-job", soort: "Gratis tool", titel: "Wat doet AI met mijn job?", onder: "Je taken in vijf zones · zonder percentage" },

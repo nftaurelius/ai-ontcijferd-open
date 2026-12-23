@@ -1,0 +1,29 @@
+{
+  "meta": {
+    "tool": "Hap",
+    "versie": "1.0",
+    "configBijgewerktOp": "2026-12-23",
+    "canonicalUrl": "https://aiontcijferd.be/hap",
+    "insluitUrl": "https://aiontcijferd.be/hap/app/",
+    "toegestaneStatussen": ["gecontroleerd", "TE CONTROLEREN"],
+    "toegestaneControleurs": ["model", "eindredacteur"]
+  },
+  "redactie": {
+    "uitgever": "AI Ontcijferd",
+    "site": "https://aiontcijferd.be/",
+    "eindredacteur": "Duncan Panis",
+    "nagekekenDoorEindredacteurOp": null,
+    "gebouwdMet": "Claude van Anthropic",
+    "gebouwdOp": "2026-12-23"
+  },
+  "regels": {
+    "uitleg": "De zestien soorten tekst, welk ding welke tekst bevat, hoe zwaar elke soort telt en de regel die per ronde drie zinnen kiest, zijn keuzes van de redactie.",
+    "status": "TE CONTROLEREN",
+    "nagekekenDoorEindredacteurOp": null
+  },
+  "samenSpelen": {
+    "uitleg": "Adres van het doorgeefluik voor samen spelen (hap/server). Leeg = de knop is er niet en het spel maakt nooit verbinding. Na een wijziging: node bouw.mjs in hap/.",
+    "adres": "wss://hap.aiontcijferd.workers.dev"
+  },
+  "feiten": []
+}
