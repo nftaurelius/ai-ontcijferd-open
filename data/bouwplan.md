@@ -502,7 +502,9 @@ start (voorstellen, KlasCement, LinkedIn).
 ### B15 · Verspreiding, stap 2 (uit het verspreidingsplan)
 - De Speurder, de Voorsteller, de maandelijkse samenvatting per doelgroep, de chatbot-test bij de chatbots zelf.
 - **Stand 23/12:** maandoverzicht per doelgroep op `/voor/<doelgroep>/<jjjj-mm>`, zonder model, met overneemblok
-  (`site/src/lib/maand.ts`). Speurder, Voorsteller en chatbot-test: zie de pijplijn-PR van dezelfde dag.
+  (`site/src/lib/maand.ts`). Speurder (Grok, vijf kansen), Voorsteller (drie concepten, zonder
+  model) en chatbot-test (acht vragen aan Claude, GPT en Grok via de API) in `pipeline/verspreiders.py`; de workflow
+  start vanzelf op 4 januari en verstuurt niets. Getest in een proefdraai, nog niet met echte modellen.
 
 ### B28 · "Wat doet AI met mijn job?": de zoeker per job ✓ (22/12: online met 62 jobs)
 - **Toegevoegd door Duncan op 29/11.** Bouwt verder op B12: de taakkaarten zijn de bouwstenen, de zoeker is de ingang.
@@ -789,6 +791,9 @@ van een uur na vier weken (zie ook B42).
   "Welke taken verschoven?"; de taakkaarten en de zoeker tonen "laatst gemeten". Eén keer per jaar een rapport "AI en
   werk in Vlaanderen". Voorstel: het taakpanel wordt een eigen indicator in meter 1 van de barometer.
 - **Wie:** agents; de uitvoering loopt samen met B46. **Wacht op Duncan:** opname als indicator in de barometer.
+- **Stand 23/12:** voorstel van dertig taken in `content/taakpanel/taken.yaml` (de vijftien taakkaarten en vijftien proeven
+  van /mijn-job), schaal, script `pipeline/taakpanel.py` en invulblad klaar. Eén ronde van Duncan in ChatGPT en Copilot
+  dient meteen voor B12 en B28. **Wacht op Duncan:** akkoord op de taken (dan vastleggen) en de antwoorden.
 - **Klaar als:** nulmeting (eerste kwartaal 2027) online op `/onderzoek`, geplande taak per kwartaal, taakkaarten
   tonen "laatst gemeten".
 
@@ -835,6 +840,9 @@ van een uur na vier weken (zie ook B42).
 - **Klaar als:** archief online met minstens tien experimenten van Duncan en een eerste ronde ijkproeven bij de
   huidige frontiermodellen; drie manieren om te kijken werken; elk experiment met volledige gegevens of een eerlijk
   label; geplande taak die bij een nieuw frontiermodel de ijkproeven opnieuw uitvoert (als PR).
+- **Stand 23/12:** `pipeline/ijkproeven.py` en de workflow "IJkproeven" voeren negen van de tien proeven uit in een schone
+  API-oproep, bij drie modellen (27 uitvoeringen). Kost geld, dus alleen na akkoord van Duncan. De strip is een beeld en
+  gaat met de hand. Daarna beoordelen in een nieuw gesprek; de gesloten proeven met de sleutel.
 - **Stand 22/12:** formaat in `content/experimenten/` (uitleg in de README), lib `site/src/lib/experimenten.ts`, vastleggen
   met `pipeline/experimenten.py` (vingerafdruk per experiment; de bouw stopt bij een wijziging achteraf). Pagina's per
   experiment, model, soort en ijkproef. Tools die een model bouwde, draaien in een afgeschermd kader. Elf losse
@@ -1140,3 +1148,4 @@ hier gewoon verder.
 | 23/12/2026 | B14 | Prompts en skills op elke doelgroeppagina; nieuwe werkwijze "Laat AI je overhoren" | #101 |
 | 23/12/2026 | B20 | Stand "Wat weten we echt over AI en werk?" op /ai-en-werk: negen bevindingen, tegenstrijdige studies naast elkaar | #102 |
 | 23/12/2026 | B15, B19, B22, B24, B25, B47 | Maandoverzicht per doelgroep, claimcheck en veld `praktijk`, draaiboek AI-week, redactie in een doos, luisterversie van edities, voorlopig overzicht AI in Vlaanderen in cijfers | #103 |
+| 23/12/2026 | B15, B48, B50 | Verspreidingsagents (vanaf 4/1), taakpanel met invulblad, uitvoerder van de ijkproeven | #104 |

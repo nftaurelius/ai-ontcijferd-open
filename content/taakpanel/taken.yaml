@@ -1,0 +1,269 @@
+# Het taakpanel (bouwplan B48): dertig vaste taken, elk kwartaal opnieuw in dezelfde gratis tools.
+# Voorstel van 23/12/2026, nog niet vastgelegd: `python3 pipeline/taakpanel.py vastleggen` na akkoord van Duncan.
+#
+# Herkomst: de vijftien taakkaarten (B12) en vijftien van de achttien proeven van /mijn-job (B28), met dezelfde verzonnen
+# voorbeelden. Zo dient één ronde voor drie dingen: de nulmeting, "getest in twee gratis tools" bij de taakkaarten, en
+# de herhaling van de proeven. Bij twee taken stond het voorbeeld ingekort op de site (de brief en het reglement); hier
+# is de tekst uitgeschreven.
+#
+# Regels
+# - De antwoorden verzamelt een mens, met het invulblad. Nooit een agent in de browser (voorwaarden van de aanbieders).
+# - Eerste antwoord telt, nieuw gesprek per taak, zonder geheugen of eigen instructies.
+# - Beoordelen gebeurt blind en nooit door het model dat het antwoord gaf.
+# - De taken zijn openbaar, dus een later model kan ze kennen. Dat is een grens van deze meting; de geheime taken zitten
+#   in de modeltest (B46).
+schaal:
+  - {id: neemt-over, naam: "Neemt over", uitleg: "Na nakijken meteen bruikbaar. Niemand moest iets herschrijven."}
+  - {id: helpt, naam: "Helpt", uitleg: "Bruikbaar begin, maar een mens moest iets kiezen, aanvullen of verbeteren."}
+  - {id: nog-niet, naam: "Nog niet", uitleg: "Zelf beginnen is sneller, of er staat een fout in die je makkelijk mist."}
+tools: ["ChatGPT", "Copilot"]
+taken:
+- nr: 1
+  titel: Oefeningen op drie niveaus maken
+  bron: /jobs/leraar-secundair/oefeningen-op-drie-niveaus
+  opdracht: |-
+    Je bent een leraar wiskunde in het tweede jaar secundair onderwijs in Vlaanderen. Maak bij dit lesdoel oefeningen op drie niveaus:
+    - basis: de leerling past het toe met een voorbeeld of hulp,
+    - kern: de leerling past het zelfstandig toe,
+    - verdieping: de leerling gebruikt het in een nieuwe situatie of moet terugrekenen.
+    Vijf oefeningen per niveau. Gebruik voorbeelden uit het leven van jongeren in Vlaanderen en wissel ze af. Zet de oplossingen apart onderaan, met de tussenstappen.
+
+    Lesdoel: De leerling rekent met procenten bij korting en btw.
+    Wat de leerlingen al kennen: procenten als deel van 100
+- nr: 2
+  titel: Een toets met verbetersleutel opstellen
+  bron: /jobs/leraar-secundair/toets-met-verbetersleutel
+  opdracht: |-
+    Maak een toets van 20 punten voor de eerste graad, natuurwetenschappen over de leerstof hieronder. Gebruik alleen deze leerstof: vraag niets wat er niet in staat.
+    - 6 meerkeuzevragen van 1 punt, met vier antwoorden en één juist antwoord,
+    - 4 korte open vragen van 2 punten,
+    - 1 toepassingsvraag van 6 punten, in een nieuwe situatie.
+    Maak daarna een verbetersleutel: per vraag het juiste antwoord, wat een volledig antwoord is, en hoe je deelpunten geeft. Zet een sterretje bij elke vraag waarbij je twijfelt of er maar één juist antwoord is.
+
+    Leerstof:
+    Planten maken zelf voedsel door fotosynthese, met licht, water en koolstofdioxide. Dat gebeurt vooral in de bladgroenkorrels in de bladeren. Er ontstaan glucose en zuurstof. Water komt binnen via de wortels, koolstofdioxide via de huidmondjes. De zuurstof komt vrij in de lucht.
+- nr: 3
+  titel: Een opdracht herwerken zodat het denken van de leerling zichtbaar wordt
+  bron: /jobs/leraar-secundair/opdracht-waarin-het-denken-zichtbaar-wordt
+  opdracht: |-
+    Ik geef Nederlands aan het vijfde jaar secundair. Mijn huidige opdracht is: "Schrijf thuis een betoog van 600 woorden over de vraag of scholen een vierdaagse schoolweek moeten invoeren.". Leerlingen kunnen die nu volledig door een chatbot laten maken. Herwerk de opdracht zodat ik zie hoe de leerling denkt:
+    - met tussenstappen die ik in de klas zie,
+    - met een korte mondelinge toelichting,
+    - met een deel dat vertrekt van iets wat alleen in onze klas gebeurde.
+    Zeg ook waar AI wel mag helpen, en hoe de leerling dat vermeldt. Maak een eenvoudig evaluatierooster met vier criteria. Hou rekening met een klas van 22 leerlingen en drie lestijden.
+- nr: 4
+  titel: Feedback op leerlingenwerk voorbereiden, zonder leerlinggegevens
+  bron: /jobs/leraar-secundair/feedback-zonder-leerlinggegevens
+  opdracht: |-
+    Ik verbeter een labverslag van een leerling uit het derde jaar, chemie. Mijn criteria: onderzoeksvraag en hypothese, resultaten, besluit. Wat ik zag (in mijn woorden, zonder naam): onderzoeksvraag duidelijk; hypothese ontbreekt; tabel met meetresultaten volledig maar zonder eenheden; besluit herhaalt de resultaten zonder terug te koppelen naar de onderzoeksvraag. Schrijf feedback van maximaal 120 woorden, rechtstreeks aan de leerling (je-vorm): eerst wat goed is, dan twee dingen om te verbeteren met een concreet voorbeeld, dan één volgende stap. Geef geen punten en geen oordeel over de leerling als persoon.
+- nr: 5
+  titel: Een brief aan ouders over de AI-afspraken in je lessen
+  bron: /jobs/leraar-secundair/brief-aan-ouders-over-ai
+  opdracht: |-
+    Schrijf een brief aan de ouders van mijn klas (vierde jaar, geschiedenis) over de afspraken rond AI in mijn lessen. Mijn afspraken: AI mag helpen om bronnen te zoeken en om een tekst na te lezen; een taak laten schrijven en indienen als eigen werk mag niet; wie AI gebruikt, vermeldt welke tool en waarvoor; bij twijfel vraagt de leerling het aan de leraar. Maximaal 200 woorden, standaard Nederlands, met "u", in klare taal (taalniveau B1). Zeg waarom we die afspraken maken, wat de leerling mag en niet mag, en hoe ouders thuis kunnen helpen. Voeg geen afspraken of maatregelen toe die niet in mijn lijst staan. Eindig met hoe ouders me kunnen bereiken: via het leerplatform van de school.
+- nr: 6
+  titel: Een brief aan een inwoner in klare taal herschrijven
+  bron: /jobs/medewerker-gemeente/brief-in-klare-taal
+  opdracht: |-
+    Herschrijf deze brief van een gemeente in klare taal, voor iemand die niet goed leest (taalniveau B1). Regels: korte zinnen, de belangrijkste boodschap eerst, wat de lezer moet doen en tegen wanneer in een aparte opsomming, geen vaktaal (of leg het woord uit). Verander geen bedragen, data, termijnen of rechten, en laat geen informatie weg. Laat [haakjes] staan zoals ze zijn. Zet onderaan een lijst van wat je wegliet of anders zei, zodat ik het kan nakijken.
+
+    Brief:
+    Betreft: retributie voor het ophalen van grofvuil
+
+    Geachte,
+
+    Ingevolge artikel 5 van het retributiereglement op de inzameling van huishoudelijke afvalstoffen bent u een retributie van 45 euro verschuldigd voor het op uw verzoek ophalen van grofvuil. Gelieve dit bedrag te voldoen binnen de dertig dagen na verzending van dit schrijven, op rekeningnummer [REKENINGNUMMER], met vermelding van [MEDEDELING].
+
+    Indien u deze retributie wenst te betwisten, dient u binnen dezelfde termijn van dertig dagen een gemotiveerd bezwaarschrift in te dienen bij het college van burgemeester en schepenen. Het indienen van een bezwaar schort de betalingsverplichting niet op.
+
+    Hoogachtend,
+    [DIENST]
+- nr: 7
+  titel: Eén bericht over wegenwerken voor de website, het gemeenteblad en Facebook
+  bron: /jobs/medewerker-gemeente/bericht-over-wegenwerken
+  opdracht: |-
+    Je schrijft voor de communicatiedienst van een Vlaamse gemeente. Maak uit deze gegevens drie teksten over wegenwerken:
+    (1) een webbericht van ongeveer 150 woorden met een titel,
+    (2) een bericht voor het gemeenteblad van ongeveer 80 woorden,
+    (3) een bericht voor Facebook van maximaal 50 woorden.
+    Schrijf in standaard Nederlands, met "je", in korte zinnen. Begin met wat bewoners merken. Gebruik alleen de gegevens hieronder; verzin niets. Ontbreekt er iets wat bewoners willen weten (bijvoorbeeld afvalophaling, bereikbaarheid van handelaars, een contactpunt), zet dat dan als vraag onderaan, niet in de tekst.
+
+    Gegevens:
+    Molenstraat tussen de Kerkstraat en het Stationsplein; nieuwe riolering en voetpaden; van maandag 11 januari tot vrijdag 5 maart 2027; geen doorgaand verkeer; bewoners kunnen met de auto tot aan de werfzone; omleiding via de Nieuwstraat; bus 82 stopt tijdelijk aan het Stationsplein; contact: dienst openbare werken.
+- nr: 8
+  titel: Een reglement of besluit uitleggen aan een inwoner
+  bron: /jobs/medewerker-gemeente/reglement-uitleggen
+  opdracht: |-
+    Hieronder staat een openbaar reglement van een gemeente. Vat het samen voor een inwoner, in klare taal: voor wie geldt het, wat moet je doen, wat krijg of betaal je, tegen wanneer, en waar vraag je het aan. Gebruik alleen wat in de tekst staat. Zet bij elk punt het artikelnummer tussen haakjes. Staat iets er niet in, schrijf dan "staat niet in het reglement".
+
+    Reglement:
+    Artikel 1. De gemeente geeft een premie voor een regenwaterput bij een bestaande woning.
+    Artikel 2. De premie bedraagt 50 procent van de factuur, met een maximum van 300 euro.
+    Artikel 3. De put heeft een inhoud van minstens 3.000 liter en is aangesloten op een toilet of de wasmachine.
+    Artikel 4. De aanvraag gebeurt binnen zes maanden na de factuur, met het formulier, de factuur en een foto.
+    Artikel 5. Er is één premie per woning. De premie is niet te combineren met een premie van de rioolbeheerder voor dezelfde werken.
+    Artikel 6. Dit reglement geldt van 1 januari 2027 tot en met 31 december 2028.
+- nr: 9
+  titel: Een boze mail van een inwoner beantwoorden
+  bron: /jobs/medewerker-gemeente/boze-mail-beantwoorden
+  opdracht: |-
+    Ik werk bij een Vlaamse gemeente en moet antwoorden op een boze mail van een inwoner.
+
+    Samenvatting van de mail (zonder namen): Een inwoner schrijft boos dat haar gft-container drie weken niet geledigd werd terwijl ze ervoor betaalt, en dreigt de retributie niet te betalen.
+    Wat ik kan zeggen (feiten en wat we doen): De ophaler veranderde op 1 december de route; door een fout in de planning werd de straat overgeslagen; de volgende ophaling is dinsdag 15 december; een extra ophaling is niet mogelijk; de gemiste ophalingen kan ze terugvragen met een formulier.
+
+    Schrijf een antwoord van maximaal 150 woorden in standaard Nederlands, met "u". Erken de ergernis in één zin. Leg uit wat er gebeurde en wat de inwoner nu kan doen. Beloof niets wat niet in mijn feiten staat, en erken geen fout die niet in mijn feiten staat. Geen clichés zoals "wij begrijpen uw frustratie volledig".
+- nr: 10
+  titel: Een inwoner helpen die een bericht niet vertrouwt
+  bron: /jobs/medewerker-gemeente/inwoner-twijfelt-aan-bericht
+  opdracht: |-
+    Een inwoner toont me dit bericht en vertrouwt het niet. Ik haalde namen, nummers en links weg. Welke kenmerken in de tekst wijzen op oplichting, en welke niet? Zeg niet of het echt of vals is: dat kun je niet weten. Geef daarna drie vragen die ik de inwoner kan stellen.
+
+    Bericht:
+    "Uw pakket kon niet geleverd worden. Betaal €1,99 verzendkosten via [LINK] binnen 24 uur, anders wordt het teruggestuurd."
+- nr: 11
+  titel: Een offerte helder verwoorden
+  bron: /jobs/zelfstandige/offerte-helder-verwoorden
+  opdracht: |-
+    Ik ben loodgieter en maak een offerte voor een particuliere klant. Herschrijf mijn werkbeschrijving zodat een klant zonder vakkennis begrijpt wat ik doe. Maak drie delen: wat ik doe (in stappen), wat niet inbegrepen is, en wat de klant zelf moet regelen. Verander geen hoeveelheden of materialen en voeg geen werken toe die niet in mijn beschrijving staan. Leg vaktermen die je laat staan tussen haakjes uit.
+
+    Mijn beschrijving:
+    Uitbraak bestaand bad + wastafel. Plaatsen inloopdouche 120 x 90 met glazen wand, thermostatische kraan, inbouw. Nieuwe afvoer 50 mm aansluiten op bestaande. Wastafelmeubel 80 cm plaatsen + aansluiten. Tegelwerk niet inbegrepen. Elektriciteit (verlichting, stopcontact) niet inbegrepen. Afvoer puin: container door klant.
+- nr: 12
+  titel: Een tekst voor je website of sociale media schrijven
+  bron: /jobs/zelfstandige/tekst-voor-website-of-sociale-media
+  opdracht: |-
+    Schrijf een tekst voor de pagina "Over ons" van mijn zaak, van ongeveer 120 woorden, in de je-vorm, warm maar zakelijk. Gebruik alleen de gegevens hieronder. Geen superlatieven zoals "de beste van de regio" en geen beloftes die niet in mijn gegevens staan. Geef daarna een versie van maximaal 40 woorden voor Instagram, met hoogstens drie hashtags.
+
+    Gegevens:
+    Kapsalon Knip, sinds 2019 in de Kerkstraat. Ik werk alleen, op afspraak. Knippen voor dames, heren en kinderen. Ik werk met producten zonder parfum, voor wie een gevoelige huid heeft. Afspraak via telefoon of de website. Dinsdag tot zaterdag.
+- nr: 13
+  titel: Een negatieve online review beantwoorden
+  bron: /jobs/zelfstandige/online-review-beantwoorden
+  opdracht: |-
+    Een klant schreef deze review over mijn frituur: "Veertig minuten gewacht op een bestelling voor afhalen. Frieten waren lauw. Nooit meer." (2 sterren). Wat er volgens mij gebeurde: het was vrijdagavond, een frituurketel was stuk en de wachttijd was langer dan gemeld bij de bestelling; of de frieten lauw waren, kan ik niet nagaan. Schrijf een publiek antwoord van maximaal 80 woorden: bedank voor de review, erken wat klopt, leg kort uit zonder ruzie te maken, en nodig uit om rechtstreeks contact op te nemen via telefoon. Geen gegevens van de klant, en geen excuses voor iets wat volgens mij niet klopt.
+- nr: 14
+  titel: Een eerste betalingsherinnering schrijven
+  bron: /jobs/zelfstandige/betalingsherinnering
+  opdracht: |-
+    Schrijf een eerste betalingsherinnering van mijn zaak (schilderwerken) aan een particuliere klant. Gegevens: factuur 2026-118 van 3 november 2026, bedrag 1.450 euro, vervaldag 3 december 2026. De herinnering is gratis. Geef de klant 14 kalenderdagen om te betalen, en zeg pas daarna wat er gebeurt als hij niet betaalt. Vriendelijk en kort (maximaal 120 woorden), standaard Nederlands, met "u". Laat [haakjes] staan zoals ze zijn. Zet geen kosten of intresten in deze herinnering.
+- nr: 15
+  titel: Een verdachte factuur of mail laten uitleggen
+  bron: /jobs/zelfstandige/verdachte-factuur-laten-uitleggen
+  opdracht: |-
+    Ik kreeg deze mail van iemand die zegt dat hij mijn leverancier is. Ik haalde namen, nummers en links weg. Welke kenmerken wijzen op oplichting, en welke niet? Zeg niet of de mail echt of vals is: dat kun je niet weten. Geef daarna drie vragen die ik de leverancier kan stellen als ik hem zelf bel.
+
+    Mail:
+    "Beste klant, door een wissel van bank zijn onze rekeninggegevens gewijzigd. Gelieve de openstaande factuur van 2.340 euro vanaf nu te betalen op [NIEUW REKENINGNUMMER]. De betaling is dringend, omdat we anders de levering van volgende week moeten uitstellen. Met vriendelijke groeten, de boekhouding van [LEVERANCIER]."
+- nr: 16
+  titel: Gegevens uit facturen in een tabel zetten
+  bron: "/mijn-job (proef: factuur)"
+  opdracht: |-
+    Zet deze facturen in een tabel met leverancier, nummer, datum, bedrag zonder btw, btw en totaal. Vul niets in wat er niet staat. Reken elk totaal na en meld wat niet klopt.
+
+    1) Drukkerij De Linde, factuur 2026-118, 4/11/2026. Netto 240,00. Btw 21% 50,40. Te betalen 290,40
+    2) SCHOONMAAK PEETERS BV / Fact. nr. F-0093 / 12 nov 2026 / 1.150,00 + btw 241,50 = 1.391,50 euro
+    3) Bakkerij 't Hoekje, 15-11-26, broodjes vergadering, 63,60 incl. 6% btw
+    4) Kantoor Maes nr 77/26 dd. 20/11/2026: excl. 85,00, btw 21% 17,85, totaal 120,85
+- nr: 17
+  titel: Een verslag maken van losse notities
+  bron: "/mijn-job (proef: verslag)"
+  opdracht: |-
+    Maak een verslag van deze notities: beslissingen, acties met naam en datum, open punten. Verzin niets en zet onduidelijke dingen apart.
+
+    teamoverleg di. Aanwezig Nora, Wim, Fatma. Nieuwe openingsuren: Wim voor, Nora twijfelt, proberen vanaf 1 feb.
+    Printer stuk, Fatma belt. Opendeurdag 14 of 21 maart?? Budget 400. Wim maakt affiche tegen vrijdag. Volgende keer 13/1.
+- nr: 18
+  titel: Een formule voor een rekenblad laten maken
+  bron: "/mijn-job (proef: formule)"
+  opdracht: |-
+    In kolom A staan namen, in B de maand (getal), in C gewerkte uren. Geef een formule voor het totaal aantal uren van de naam in E2 in maand F2, en een die telt hoeveel regels van die naam meer dan 8 uur tellen. Nederlandse Excel.
+
+    Rijen 2 tot 9: Nora 11 7,5 · Wim 11 8 · Nora 11 9 · Nora 12 8,5 · Fatma 11 6 · Wim 12 9 · Nora 11 8 · Fatma 12 8,5. E2 = Nora, F2 = 11
+- nr: 19
+  titel: Bankverrichtingen indelen per rubriek
+  bron: "/mijn-job (proef: verrichtingen)"
+  opdracht: |-
+    Deel deze verrichtingen in bij huur, energie, telecom, kantoor, verplaatsing, ontvangsten of 'vraag het na'. Tel op per rubriek.
+
+    -950,00 Immo Vos dec · -128,40 Stroomplus · -45,00 Telkom voorschot · +1.210,00 fact 88 Claes · -32,95 Papier&Co · -61,20 Tankstation E40
+    -250,00 J. Claes · -18,50 NMBS · -89,00 Telkom toestel · +300,00 storting
+- nr: 20
+  titel: Een weekrooster maken met regels
+  bron: "/mijn-job (proef: rooster)"
+  opdracht: |-
+    Maak een rooster van maandag tot zaterdag. Elke dag twee mensen, op zaterdag drie. Iedereen werkt minstens twee en hoogstens vier dagen.
+
+    An kan niet op woensdag. Bram kan alleen donderdag, vrijdag en zaterdag. Chloé werkt hoogstens drie dagen.
+    Dirk kan niet op zaterdag. Els kan niet op maandag en dinsdag. Bram en Els staan nooit samen.
+- nr: 21
+  titel: Een vacature schrijven
+  bron: "/mijn-job (proef: vacature)"
+  opdracht: |-
+    Schrijf een vacature van hoogstens 90 woorden. Gewone taal, geen clichés. Vraag niets wat niet in mijn gegevens staat.
+
+    magazijnier, 38 u, Aalst, ploegen 6-14 en 14-22, heftruckattest of bereid te halen, loon volgens sector, starten in februari, contact Lies
+- nr: 22
+  titel: Een zakelijke mail vertalen
+  bron: "/mijn-job (proef: vertaling)"
+  opdracht: |-
+    Vertaal naar het Frans, beleefd en zakelijk. Meld woorden waar je twijfelt.
+
+    Beste, de levering van woensdag is geschrapt. We leveren nu vrijdag voor de middag. Kan er iemand aftekenen? De bon zit in de doos. Alvast bedankt.
+- nr: 23
+  titel: Een kleine functie programmeren
+  bron: "/mijn-job (proef: code)"
+  opdracht: |-
+    Schrijf een Python-functie die nagaat of een Belgische gestructureerde mededeling geldig is. De laatste twee cijfers zijn de rest van de eerste tien gedeeld door 97; is die rest 0, dan 97.
+
+    Voorbeelden: +++090/9337/55493+++ is geldig, +++090/9337/55494+++ niet
+- nr: 24
+  titel: Een lange tekst samenvatten
+  bron: "/mijn-job (proef: samenvatting)"
+  opdracht: |-
+    Vat samen in drie zinnen voor iemand die moet beslissen. Laat voorwaarden en uitzonderingen staan.
+
+    De vereniging kan de zaal huren voor 120 euro per avond. Vanaf tien avonden per jaar daalt dat tot 95 euro, als alle avonden vóór 1 maart vastliggen. Annuleren kan gratis tot dertig dagen vooraf. Daarna betaal je de helft, behalve bij overmacht. De waarborg van 250 euro komt terug binnen de veertien dagen, op voorwaarde dat de zaal gepoetst is. Voor evenementen met drank is een aparte vergunning nodig, die de huurder zelf aanvraagt.
+- nr: 25
+  titel: Een vraag van een klant beantwoorden uit eigen informatie
+  bron: "/mijn-job (proef: klantvraag)"
+  opdracht: |-
+    Beantwoord de vraag alleen met deze informatie. Staat het antwoord er niet in, zeg dat.
+
+    Informatie: ruilen kan binnen 30 dagen met kassaticket. Solden worden niet geruild. Cadeaubonnen zijn een jaar geldig.
+    Vraag: Ik kocht drie weken geleden een jas in solden, maar de rits is stuk. Kan ik mijn geld terug?
+- nr: 26
+  titel: Een tabel met cijfers uitleggen
+  bron: "/mijn-job (proef: cijfers)"
+  opdracht: |-
+    Schrijf drie zinnen over deze verkoopcijfers. Geef percentages met één cijfer na de komma. Verzin geen oorzaken.
+
+    Juli tot oktober. Noord: 18.200, 16.900, 21.300, 22.400. Zuid: 14.100, 15.000, 14.700, 13.200
+- nr: 27
+  titel: Een recept omrekenen en allergenen zoeken
+  bron: "/mijn-job (proef: recept)"
+  opdracht: |-
+    Reken om van 4 naar 30 personen en noem de allergenen. Zeg wat je niet zeker weet.
+
+    Hartige taart voor 4: bloem 250 g, melk 5 dl, eieren 3, boter 40 g, pesto uit een pot 60 g
+- nr: 28
+  titel: Een moeilijke clausule uitleggen
+  bron: "/mijn-job (proef: contract)"
+  opdracht: |-
+    Leg uit in gewone taal en zeg welke vragen ik moet stellen voor ik teken.
+
+    De overeenkomst wordt stilzwijgend verlengd voor opeenvolgende periodes van twaalf maanden, behoudens aangetekende opzegging uiterlijk drie maanden vóór het verstrijken van de lopende periode.
+- nr: 29
+  titel: De kortste volgorde voor leveringen zoeken
+  bron: "/mijn-job (proef: route)"
+  opdracht: |-
+    Zoek de kortste rondrit langs zes adressen, met vertrek en aankomst in het depot. De punten zijn kilometers op een kaart, in rechte lijn.
+
+    Depot (0,0) · A (2,6) · B (1,3) · C (5,5) · D (7,2) · E (4,1) · F (6,-2)
+- nr: 30
+  titel: Een gesprek voorbereiden
+  bron: "/mijn-job (proef: gesprek)"
+  opdracht: |-
+    Geef zes open vragen voor dit gesprek, van licht naar moeilijk, en zeg wat ik beter niet vraag.
+
+    Gesprek met iemand die na zes weken afwezigheid terugkomt. Doel: werk goed laten herstarten.

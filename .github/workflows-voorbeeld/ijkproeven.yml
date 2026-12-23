@@ -1,0 +1,59 @@
+name: IJkproeven — ronde uitvoeren
+
+# Voert de ijkproeven van het lab uit, elk in een schone API-oproep (pipeline/ijkproeven.py). Alleen met de hand: dit kost geld.
+# Uitvoer: data/ijkronden/<ronde>/ (privé). Beoordelen en online zetten gebeurt daarna apart.
+
+on:
+  workflow_dispatch:
+    inputs:
+      doe:
+        description: "Eerst tonen wat er zou gebeuren, of echt uitvoeren"
+        type: choice
+        options: [toon, voer-uit]
+        default: toon
+      model:
+        description: "Optioneel: één model (claude-opus-5-6, gpt-6-astra, grok-4.7)"
+        required: false
+        default: ""
+      proef:
+        description: "Optioneel: één proef (alleen samen met een model)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pijplijn
+  cancel-in-progress: false
+
+jobs:
+  uitvoeren:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Uitvoeren
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
+          DOE: ${{ inputs.doe }}
+          MODEL: ${{ inputs.model }}
+          PROEF: ${{ inputs.proef }}
+        run: python -m pipeline.ijkproeven "$DOE" "$MODEL" "$PROEF"
+      - name: Bewaren
+        if: always()
+        run: |
+          [ -d data/ijkronden ] || exit 0
+          git config user.name "ai-ontcijferd-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/ijkronden
+          git diff --cached --quiet && exit 0
+          git commit -m "IJkproeven: uitvoer $(date +%F)"
+          git pull --rebase --autostash origin main
+          git push

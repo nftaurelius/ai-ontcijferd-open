@@ -49,5 +49,7 @@ Geen persoonsgegevens, geen beelden van echte personen, geen werk van anderen zo
    vingerafdruk die de pagina toont bij `AO_CONCEPTEN=1`. Daarna stopt de bouw bij elke wijziging aan het materiaal.
 2. Voer elke proef uit in een nieuw gesprek, zonder geheugen of eigen instructies, met alleen de opdracht en de bijlagen.
    Noteer model, versie, tool, instellingen en het aantal pogingen. De eerste poging telt.
+   Sinds 23/12/2026 doet `pipeline/ijkproeven.py` dit via de API, zonder systeemprompt en zonder hulpmiddelen; dat staat bij
+   de uitvoer. Alleen de strip (een beeld) gaat met de hand.
 3. Wie de proef maakte of de sleutel kent, voert ze niet zelf uit. Dat geldt ook voor het gesprek waarin ze ontworpen is.
 4. Een gesloten proef krijgt `opdracht: gesloten`. Toon geen stuk uitvoer dat de opdracht of het antwoord verklapt.

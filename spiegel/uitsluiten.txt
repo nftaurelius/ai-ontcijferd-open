@@ -24,5 +24,7 @@ data/indexnow-gemeld.txt
 data/feedback.md
 # Gesloten ijkproeven van het lab: materiaal en sleutels blijven geheim tot een proef met pensioen gaat.
 data/ijkproeven/
+# Ruwe uitvoer van een ronde ijkproeven: kan opdrachten en antwoorden van gesloten proeven verklappen.
+data/ijkronden/
 # Taken van de Vlaamse modeltest (B46): geheim tot een ronde gesloten is, dan verhuist die ronde naar content/.
 data/modeltest/

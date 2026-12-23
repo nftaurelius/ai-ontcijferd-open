@@ -1,0 +1,56 @@
+name: Verspreiders — kansen, voorstellen en chatbot-test
+
+# Bouwplan B15. Elke maandag: vijf kansen (Grok) en drie voorstellen (zonder model). Elke 5e van de maand: de chatbot-test.
+# Alles komt privé in data/verspreiding/. Er wordt niets verstuurd. Voor 4 januari 2027 doet het script niets.
+
+on:
+  schedule:
+    - cron: "47 6 * * 1"
+    - cron: "13 7 5 * *"
+  workflow_dispatch:
+    inputs:
+      taak:
+        type: choice
+        options: [voorsteller, speurder, chatbottest]
+        default: voorsteller
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pijplijn
+  cancel-in-progress: false
+
+jobs:
+  voorbereiden:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Voorstellen
+        if: github.event.schedule == '47 6 * * 1' || inputs.taak == 'voorsteller'
+        run: python -m pipeline.verspreiders voorsteller
+      - name: Kansen
+        if: github.event.schedule == '47 6 * * 1' || inputs.taak == 'speurder'
+        run: python -m pipeline.verspreiders speurder
+      - name: Chatbot-test
+        if: github.event.schedule == '13 7 5 * *' || inputs.taak == 'chatbottest'
+        run: python -m pipeline.verspreiders chatbottest
+      - name: Bewaren
+        if: always()
+        run: |
+          git config user.name "ai-ontcijferd-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/verspreiding
+          git diff --cached --quiet && exit 0
+          git commit -m "Verspreiders $(date +%F)"
+          git pull --rebase --autostash origin main
+          git push
