@@ -41,8 +41,8 @@ export class Podium {
   verder() { if (this.fase === "praat") { for (const s of this.ballon.children) s.className = "op"; this.woord = this.woorden.length; this.wacht = 0; } else if (this.fase === "reactie") this.wacht = 0; }
   tik(dt) {
     if (!this.bezig) return; this.t += dt; const w = this.beeld, g = this.geluid, spel = this.spel;
-    if (this.fase === "dicht") { if (this.t > 0.85) this.iris.className = "dicht"; if (this.t > 1.25) { this._opbouw(); this.iris.className = "open"; this.knop(true); this.fase = "aan"; this.wacht = 1.15; g.fanfare(); } }
-    else if (this.fase === "aan") { this.lach = 0.6; if ((this.wacht -= dt) <= 0) { if (this.spreuken.length) this._zeg(0); else this._uit(); } }
+    if (this.fase === "dicht") { if (this.t > 0.85) this.iris.className = "dicht"; if (this.t > 1.25) { this._opbouw(); this.iris.className = "open"; this.knop(true); this.fase = "aan"; this.wacht = 1.15; g.fanfare(); this.applaus = this.gevraagd?.() === this.dieet[0]?.id && !!this.dieet.length; if (this.applaus) { for (const k of [0, 1]) setTimeout(() => { if (this.bezig) { w.confetti(PX + (k ? 1 : -1) * this.r, this.r * 3, PZ, this.r); g.lach(); } }, 350 + k * 450); } } }
+    else if (this.fase === "aan") { this.lach = this.applaus ? 1 : 0.6; if ((this.wacht -= dt) <= 0) { if (this.spreuken.length) this._zeg(0); else this._uit(); } }
     else if (this.fase === "praat") {
       if ((this.wacht -= dt) <= 0) {
         if (this.woord < this.woorden.length) { const q = this.woorden[this.woord]; this.ballon.children[this.woord++].className = "op"; this.wacht = 0.09 + q.length * 0.028 + (/[.,!?:]$/.test(q) ? 0.18 : 0); w.beest.praat = 0.5 + Math.random() * 0.5; g.brabbel(this.r, q, spel.beest.stap); }

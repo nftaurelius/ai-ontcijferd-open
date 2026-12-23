@@ -1050,4 +1050,5 @@ export const INHOUD = {
   fiets: "koers", auto: "handleiding", camion: "handleiding", hooibaal: "boer", koe: "boer", schuur: "boer", kapel: "parochie", kerk: "parochie", toren: "parochie", boompje: "sprookje", pomp: "sprookje", huisA: "sprookje", kasteel: "sprookje", huisB: "klacht", huisC: "klacht",
   suikerspin: "kermis", ballonnen: "kermis", botsauto: "kermis", draaimolen: "kermis", reuzenrad: "kermis", kaas: "recept", kip: "boer", kikker: "sprookje", paraplu: "weer", drinkbus: "koers", renner: "koers", boog: "koers", lampion: "sprookje",
   gans: "vaart", boot: "vaart", sluis: "vaart", orgel: "kermis", tent: "kermis", boom: "weer", populier: "weer", molen: "weer", watertoren: "weer",
+  koffie: "roddel", magneet: "handleiding", gistbol: "recept", peperkoek: "recept", kerstbal: "kermis", cadeau: "liefde", sneeuwpop: "weer", schaatser: "koers", kerstboom: "boer", spar: "parochie", snoep: "kermis", muzikant: "kermis", wagen: "kermis", reus: "sprookje",
 };

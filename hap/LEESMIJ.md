@@ -2,7 +2,7 @@
 
 Een browserspel van AI Ontcijferd. Je bent een klein, hongerig beestje in een Vlaams dorp en eet alles wat kleiner is dan jij.
 
-**Stand:** versie 1.0. Versie, datum en het adres voor samen spelen staan in `site/src/tools/hap/config.json`; de landingspagina is `site/src/pages/hap.astro`. Bij elke wijziging: `meta.versie` en `meta.configBijgewerktOp` ophogen en opnieuw bouwen. Anders dan de andere tools bouwt de site Hap niet zelf: het resultaat van `node bouw.mjs` gaat mee in git.
+**Stand:** versie 1.1. Versie, datum en het adres voor samen spelen staan in `site/src/tools/hap/config.json`; de landingspagina is `site/src/pages/hap.astro`. Bij elke wijziging: `meta.versie` en `meta.configBijgewerktOp` ophogen en opnieuw bouwen. Anders dan de andere tools bouwt de site Hap niet zelf: het resultaat van `node bouw.mjs` gaat mee in git.
 
 ## Bouwen
 
@@ -28,13 +28,13 @@ Pas nooit `site/public/hap/app/index.html` met de hand aan: dat bestand wordt te
 | `src/geluid.js` | Alle andere klanken met Web Audio |
 | `src/main.js` | Besturing, schermen, opslag |
 | `src/rivalen.js` | De drie computerbeesten: Slokop (gulzig), Bibber (laf) en Loer (sluw) |
-| `src/ronde.js` | Welke ronde het is (markt, kermis, koers, regen, nacht) en het parcours van de koers |
+| `src/ronde.js` | Welke ronde het is (markt, kermis, koers, regen, nacht, winter, stoet), het parcours van koers en stoet, en de ijsbaan |
 | `src/teksten.js` | Wat het beest leest: zestien soorten van elk een zestigtal zinnen, de geheimen, en welk ding welke tekst bevat |
 | `src/taal.js` | Het kleine taalmodel, het dieet en de titel |
 | `src/podium.js` | De apotheose: podium, publiek en het praten |
 | `src/tooi.js` | Je bent wat je eet: kleur en hoofddeksel volgens het dieet |
 | `src/kaart.js` | "Bewaar als beeld" |
-| `src/proef.js` | Het testpaneel (`/hap/app/#test`, moet "21 van 21" tonen) |
+| `src/proef.js` | Het testpaneel (`/hap/app/#test`, moet "31 van 31" tonen) |
 | `src/anderen.js` | Hun lijven, en kleur en hoed van medespelers |
 | `src/samen.js` | Samen spelen: wat toestellen elkaar vertellen |
 | `src/adres.js` | Het adres van de server; leeg = geen knop en geen netwerkverkeer |
@@ -48,6 +48,12 @@ Alles wat eetbaar is, bevat tekst van een soort. Het model in `src/taal.js` telt
 Eerlijk over de werkwijze: per ronde maakt het model een paar honderd zinnen en kiest een vaste regel er drie uit. Die regel laat zinnen vallen die letterlijk in de teksten staan, die blijven hangen of waarvan de bouw duidelijk breekt, en verkiest zinnen die soorten mengen. Aan de zinnen zelf verandert niets. Wie een geheim dagboek of briefje at, krijgt dat bijna letterlijk terug: zo werkt onthouden bij een model.
 
 Hoeveel tekst er per hap in een soort zit (`MAAT`), is zo gekozen dat alle zestien beesten haalbaar zijn. Verandert het dorp of komt er iets eetbaars bij, draai dan `node test/beesten.mjs 14 --pas`.
+
+## Krachthapjes en verzoeken
+
+Om de elf tot zestien tellen valt er een krachthapje bij een speler in de buurt: koffie (anderhalve keer zo snel), een magneet (eten komt van verder naar je toe) of een gistbol (even een maat groter). De duur staat als `kracht` in `src/soorten.js`, wat het doet in `_kracht` in `src/spel.js`. Ook de computerbeesten gaan erop af.
+
+Wie alleen speelt, krijgt vanaf de tweede ronde een verzoek: "Het dorp wil een Burgemeester horen." Lukt het, dan is er applaus en een ster in de verzameling; punten of straf zijn er niet. Het dorp vraagt alleen wat er in die ronde genoeg te eten is (`haalbaar` in `src/taal.js`).
 
 ## Samen spelen
 

@@ -54,7 +54,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#e6c79f;font-family:va
 .bord svg{display:none;width:30px;height:30px;flex:none}
 .bord path{fill:var(--k);stroke:var(--inkt);stroke-width:3;stroke-linejoin:round}
 .bord.rand{flex-direction:column;gap:0}.bord.rand svg{display:block}.bord.rand b{font-size:12px;padding:0 6px;border-width:2px}
-#roep{position:fixed;left:50%;top:21%;transform:translate(-50%,-50%) scale(.6);opacity:0;transition:opacity .15s,transform .25s cubic-bezier(.2,1.6,.5,1);pointer-events:none;width:92vw;text-align:center;font-weight:800;font-size:clamp(26px,6vmin,44px);color:var(--room);-webkit-text-stroke:8px var(--inkt);paint-order:stroke fill}
+#roep{position:fixed;left:50%;top:21%;transform:translate(-50%,-50%) scale(.6);opacity:0;transition:opacity .15s,transform .25s cubic-bezier(.2,1.6,.5,1);pointer-events:none;width:92vw;white-space:pre-line;text-align:center;font-weight:800;font-size:clamp(26px,6vmin,44px);color:var(--room);-webkit-text-stroke:8px var(--inkt);paint-order:stroke fill}
 #roep.op{opacity:1;transform:translate(-50%,-50%)}
 #buik{position:fixed;inset:0;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:16vh;color:var(--room);font-weight:800;font-size:22px;background:radial-gradient(ellipse at 50% 45%,rgba(90,20,30,0) 34%,rgba(90,20,30,.88) 74%)}
 #buik b{font-size:96px;line-height:1}
@@ -97,3 +97,15 @@ html,body{margin:0;height:100%;overflow:hidden;background:#e6c79f;font-family:va
 .slot #klok,.slot #links,.slot #wenk{visibility:hidden}
 #over{position:fixed;right:calc(16px + env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));min-height:48px;padding:8px 20px;font:800 18px var(--sans);color:var(--inkt);background:var(--room);border:4px solid var(--inkt);border-radius:16px;box-shadow:0 4px 0 var(--inkt);cursor:pointer}#over[hidden]{display:none}
 #testpaneel{top:12px;width:min(720px,calc(100vw - 24px));max-height:calc(100vh - 24px);overflow:auto;text-align:left}#t-uit{list-style:none;padding:0;font-size:16px;line-height:1.35}#t-uit li{padding:4px 0;border-top:2px dashed rgba(43,32,36,.25)}
+
+/* Wat je even extra kunt, en wat het dorp vandaag wil horen. */
+#kracht,#wens{display:flex;align-items:center;gap:7px;width:max-content;margin-top:7px;padding:3px 9px 3px 5px;background:var(--room);border:3px solid var(--inkt);border-radius:12px}#kracht[hidden],#wens[hidden]{display:none}
+#kracht{animation:pof2 .3s cubic-bezier(.2,1.7,.5,1)}@keyframes pof2{from{transform:scale(.4)}}
+#kracht svg{width:28px;height:28px;fill:none;stroke:var(--inkt);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}#kracht path{display:none}#kracht[data-k=koffie] .koffie,#kracht[data-k=magneet] .magneet,#kracht[data-k=gistbol] .gistbol{display:block;fill:#f4c542}
+#kracht i,#wens i{display:block;height:11px;border:2px solid var(--inkt);border-radius:7px;overflow:hidden;background:#fff}#kracht i{width:64px}#kracht i b,#wens i b{display:block;height:100%;width:100%;transform-origin:0 50%;background:var(--rood)}
+#wens{flex-direction:column;align-items:stretch;gap:3px;padding:3px 9px 5px}#wens span{font-size:15px;line-height:1.2}#wens small{display:block;font-size:12px}#wens em{font-style:normal;font-weight:800}#wens i b{background:var(--k,#e6a62e);transform:scaleX(0);transition:transform .4s}#wens.goed{background:#dcefc9}
+#roep.lang{font-size:clamp(19px,4.200vmin,30px);-webkit-text-stroke-width:6px;line-height:1.25}
+.blad #e-wens{font-size:16px;font-weight:700;margin-top:8px}
+#a-lijst li{position:relative}#a-lijst .ster{position:absolute;right:-4px;top:-6px;width:30px;height:30px;fill:#f4c542;stroke:var(--inkt);stroke-width:2;stroke-linejoin:round}
+.slot #kracht,.slot #wens{display:none}
+@media (max-width:460px){#roep{top:28%}#wens small{display:none}}

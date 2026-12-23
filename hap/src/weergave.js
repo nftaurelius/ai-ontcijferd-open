@@ -3,6 +3,7 @@ import * as THREE from "three";
 import { SOORTEN } from "./soorten.js";
 import { GROND, GRENS } from "./dorp.js";
 import { STRAAL, blik } from "./spel.js";
+import { IJS } from "./ronde.js";
 import { maakVormen, TINT, K } from "./vormen.js";
 import { dorpMateriaal, randMateriaal, prooiMateriaal, zachteNormalen, grondMateriaal, doek, TAFEL, Lens } from "./stoffen.js";
 import { Beest } from "./beest.js";
@@ -24,7 +25,7 @@ export class Weergave {
     this.sc.add(this.hemel, this.zon, this.zon.target);
     this.rustig = false; this.kwaliteit = 0;
 
-    this.gat = { uTijd: { value: 0 }, uAvond: { value: 0 }, uGat: { value: new THREE.Vector4() }, uDoek: { value: new THREE.Vector2(1, 1) }, uBeest: { value: new THREE.Vector4() }, uDik: { value: 0 } };
+    this.gat = { uTijd: { value: 0 }, uAvond: { value: 0 }, uSneeuw: { value: 0 }, uGat: { value: new THREE.Vector4() }, uDoek: { value: new THREE.Vector2(1, 1) }, uBeest: { value: new THREE.Vector4() }, uDik: { value: 0 } };
     this._grond();
     this.vormen = maakVormen();
     const mat = dorpMateriaal(this.gat);
@@ -44,7 +45,7 @@ export class Weergave {
     this.alle = Object.values(this.inst).flat();
     // Een lichte omtrek rond wat je kunt eten: hetzelfde model, iets opgeblazen en binnenstebuiten.
     this.pm = prooiMateriaal(this.gat); const rm = randMateriaal(this.gat);
-    for (const [id, l] of Object.entries(this.inst)) for (const m of l) { zachteNormalen(m.geometry); const o = new THREE.InstancedMesh(m.geometry, rm, 1); o.instanceMatrix = m.instanceMatrix; o.frustumCulled = false; o.visible = false; m.userData.rand = o; m.userData.stap = SOORTEN[id].stap; this.sc.add(o); }
+    for (const [id, l] of Object.entries(this.inst)) for (const m of l) { zachteNormalen(m.geometry); const o = new THREE.InstancedMesh(m.geometry, rm, 1); o.instanceMatrix = m.instanceMatrix; o.frustumCulled = false; o.visible = false; m.userData.rand = o; m.userData.stap = SOORTEN[id].stap; m.userData.kracht = !!SOORTEN[id].kracht; this.sc.add(o); }
     this.lijven = new Map(); this.anderen = []; // elk soort beest wordt één keer gemaakt en daarna hergebruikt
 
     // Kruimels
@@ -59,6 +60,10 @@ export class Weergave {
     // Een ring rond elk ander beest: getand = groter dan jij, glad = jij kunt het opeten, stippels = even groot.
     this.ringA = [...Array(6)].map(() => { const m = new THREE.Mesh(new THREE.RingGeometry(1.25, 1.9, 96, 1), ringMat("uniform float vol; varying vec2 p; void main(){float d=length(p), h=atan(p.x,p.y)/6.2831853; float t=abs(fract(h*18.)-.5)*2.; vec4 c; if(vol>.5){ if(d>1.36+.46*(1.-t)) discard; c=vec4(.86,.16,.1,.95);} else if(vol<-.5){ if(d>1.5+.16*(-vol-1.)) discard; c=vec4(d>1.31?vec3(.07,.42,.05):vec3(1.,.97,.85),1.);} else { if(d>1.42||fract(h*14.)>.5) discard; c=vec4(.2,.16,.16,.7);} gl_FragColor=c;\n#include <colorspace_fragment>\n}")); m.visible = false; return m; });
     for (const o of [this.ring, this.golf, ...this.ringA]) { o.rotation.x = -Math.PI / 2; o.renderOrder = 20; this.sc.add(o); }
+    // Onder een krachthapje draait een ster van licht; rond een beest met een magneet lopen kringen naar binnen.
+    this.krans = new THREE.InstancedMesh(new THREE.PlaneGeometry(2, 2).rotateX(-Math.PI / 2), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -30, polygonOffsetUnits: -100, uniforms: { t: { value: 0 } }, vertexShader: "varying vec2 p; void main(){p=uv*2.-1.; gl_Position=projectionMatrix*viewMatrix*modelMatrix*instanceMatrix*vec4(position,1.);}", fragmentShader: "uniform float t; varying vec2 p; void main(){ float r=length(p), h=atan(p.y,p.x)/6.2831853+t*.08; if(r>1.) discard; float s=abs(fract(h*9.)-.5)*2.; float a=smoothstep(.35,.5,s*(1.25-r*.55))*(1.-smoothstep(.75,1.,r)); float k=1.-smoothstep(.03,.06,abs(r-.42)); gl_FragColor=vec4(mix(vec3(1.,.93,.7),vec3(.13,.09,.08),k*.8),max(a*.8,k*.9));\n#include <colorspace_fragment>\n}" }), 14); this.krans.frustumCulled = false; this.krans.renderOrder = 3; this.sc.add(this.krans);
+    this.velden = [...Array(6)].map(() => { const m = new THREE.Mesh(new THREE.CircleGeometry(1, 48), ringMat("uniform float a; varying vec2 p; void main(){ float r=length(p), g=fract(r*2.2+a), s=smoothstep(0.,.12,g)*(1.-smoothstep(.12,.3,g)); if(r<.24) discard; gl_FragColor=vec4(.81,.27,.19,s*.85*(1.-r*.35));\n#include <colorspace_fragment>\n}")); m.visible = false; return m; });
+    for (const o of this.velden) { o.rotation.x = -Math.PI / 2; o.renderOrder = 19; this.sc.add(o); }
     this.golfT = 9;
     const ster = new THREE.Shape(); for (let i = 0; i < 16; i++) { const a = (i * Math.PI) / 8, q = i % 2 ? 0.28 : i % 4 ? 0.7 : 1; ster[i ? "lineTo" : "moveTo"](Math.sin(a) * q, Math.cos(a) * q); }
     this.flitsen = [0, 1, 2, 3].map(() => { const m = new THREE.Mesh(new THREE.ShapeGeometry(ster), new THREE.MeshBasicMaterial({ color: "#fffdf2", depthTest: false, side: THREE.DoubleSide })); m.visible = false; m.renderOrder = 30; m.userData = { t: 0, r: 1 }; this.sc.add(m); return m; });
@@ -136,7 +141,7 @@ export class Weergave {
 
   // Het licht en het weer van deze ronde.
   _weer(ronde) {
-    const L = (this.licht = { regen: ["#e4e6e2", 1.9, "#c6d3da", 2.05, "#8f8a80", "#8d8073"], nacht: ["#a9c2f2", 1.75, "#6f8fd0", 1.35, "#3d3a5c", "#332f45"], kermis: ["#ffcf96", 3.35, "#dfe0ea", 1.75, "#b98a66", "#c99566"] }[ronde] || ["#ffd29a", 3.3, "#d5e2ee", 1.75, "#b98a66", "#c99566"]);
+    const L = (this.licht = { regen: ["#e4e6e2", 1.9, "#c6d3da", 2.05, "#8f8a80", "#8d8073"], nacht: ["#a9c2f2", 1.75, "#6f8fd0", 1.35, "#3d3a5c", "#332f45"], kermis: ["#ffcf96", 3.35, "#dfe0ea", 1.75, "#b98a66", "#c99566"], winter: ["#ffc692", 2.35, "#b9cdf3", 1.95, "#8d93b5", "#8a7f86"], stoet: ["#ffdba6", 3.5, "#dde8f2", 1.8, "#b98a66", "#cf9d6c"] }[ronde] || ["#ffd29a", 3.3, "#d5e2ee", 1.75, "#b98a66", "#c99566"]);
     this.zon.intensity = L[1]; this.hemel.intensity = L[3]; this.hemel.groundColor.set(L[4]); this.sc.background.set(L[5]);
     if (!this.regen) {
       const g = new THREE.PlaneGeometry(1, 1); this.regen = new THREE.InstancedMesh(g, new THREE.MeshBasicMaterial({ color: "#eef4f6", transparent: true, opacity: 0.34, depthWrite: false, side: THREE.DoubleSide }), 260); this.regen.frustumCulled = false; this.regen.renderOrder = 25; this.sc.add(this.regen);
@@ -144,9 +149,36 @@ export class Weergave {
       this.plas = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), this.plasM, 70); this.plas.frustumCulled = false; this.plas.renderOrder = 1; this.sc.add(this.plas); let z = 7; const kans = () => (z = (z * 16807) % 2147483647) / 2147483647;
       for (let i = 0; i < 70; i++) { const dicht = i < 26, m = this._m.compose(this._p.set((kans() - 0.5) * (dicht ? 44 : 260), 0.01, (kans() - 0.5) * (dicht ? 40 : 260)), this._q.setFromAxisAngle(this._y, kans() * 6), this._s.set(1.6 + kans() * 3.4, 1, 1.2 + kans() * 2.4)); this.plas.setMatrixAt(i, m); }
       // Een plas licht onder elke lamp, alleen 's nachts.
-      this.schijn = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, polygonOffset: true, polygonOffsetFactor: -30, polygonOffsetUnits: -100, vertexShader: "varying vec2 p; void main(){p=uv*2.-1.; gl_Position=projectionMatrix*viewMatrix*modelMatrix*instanceMatrix*vec4(position,1.);}", fragmentShader: "varying vec2 p; void main(){ float r=length(p); if(r>1.) discard; float a=pow(1.-r,2.); gl_FragColor=vec4(vec3(1.,.58,.22)*a*.75,1.); }" }), 160); this.schijn.frustumCulled = false; this.schijn.renderOrder = 2; this.sc.add(this.schijn);
+      this.schijn = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, polygonOffset: true, polygonOffsetFactor: -30, polygonOffsetUnits: -100, vertexShader: "varying vec2 p; void main(){p=uv*2.-1.; gl_Position=projectionMatrix*viewMatrix*modelMatrix*instanceMatrix*vec4(position,1.);}", uniforms: { uAvond: this.gat.uAvond }, fragmentShader: "uniform float uAvond; varying vec2 p; void main(){ float r=length(p); if(r>1.) discard; float a=pow(1.-r,2.); gl_FragColor=vec4(vec3(1.,.58,.22)*a*.75*uAvond,1.); }" }), 160); this.schijn.frustumCulled = false; this.schijn.renderOrder = 2; this.sc.add(this.schijn);
     }
-    this.regen.visible = this.plas.visible = ronde === "regen"; this.schijn.visible = ronde === "nacht"; this.schijn.count = 0; this.nat = ronde === "regen";
+    if (!this.vlok) {
+      // Vlokken in de winter, confetti bij de stoet: dezelfde snippers in een andere kleur.
+      this.vlok = new THREE.InstancedMesh(new THREE.CircleGeometry(1, 12), new THREE.MeshBasicMaterial({ transparent: true, opacity: 0.92, depthWrite: false, side: THREE.DoubleSide }), 240); this.vlok.setColorAt(0, new THREE.Color(1, 1, 1)); this.vlok.frustumCulled = false; this.vlok.renderOrder = 25; this.sc.add(this.vlok);
+      // De ijsbaan, met een wal van sneeuw errond.
+      const g = (this.ijs = new THREE.Group()), t = new THREE.CanvasTexture(doek(1024, (x, p) => { x.fillStyle = "#a9cfe0"; x.fillRect(0, 0, p, p); for (let i = 0; i < 40; i++) { x.globalAlpha = 0.12; x.fillStyle = i % 2 ? "#c9e4ee" : "#8fbdd2"; x.beginPath(); x.ellipse(Math.random() * p, Math.random() * p, 40 + Math.random() * 110, 30 + Math.random() * 60, Math.random() * 3, 0, 7); x.fill(); } x.strokeStyle = "#f4fbff"; for (let i = 0; i < 90; i++) { x.globalAlpha = 0.3 + Math.random() * 0.4; x.lineWidth = 1 + Math.random() * 2.2; const a = Math.random() * 6.3; x.beginPath(); x.arc(p / 2 + (Math.random() - 0.5) * 160, p / 2 + (Math.random() - 0.5) * 160, 90 + Math.random() * 330, a, a + 0.3 + Math.random() * 1.3); x.stroke(); } })); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+      const vlak = new THREE.Mesh(new THREE.CircleGeometry(IJS.r + 0.1, 56).rotateX(-Math.PI / 2), new THREE.MeshLambertMaterial({ map: t, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -24, polygonOffsetUnits: -88 })), wal = new THREE.Mesh(new THREE.TorusGeometry(IJS.r + 0.2, 0.34, 7, 64).rotateX(-Math.PI / 2).scale(1, 0.55, 1), new THREE.MeshLambertMaterial({ color: "#e9eff8" })); { const q = wal.geometry.attributes.position; for (let i = 0; i < q.count; i++) { const h = Math.atan2(q.getX(i), q.getZ(i)); q.setY(i, q.getY(i) * (1 + 0.35 * Math.sin(h * 9) + 0.25 * Math.sin(h * 23))); } wal.geometry.computeVertexNormals(); }
+      vlak.receiveShadow = wal.receiveShadow = true; g.position.set(IJS.x, 0, IJS.z); g.add(vlak, wal); this.sc.add(g);
+      // Wie door de sneeuw loopt, laat een spoor na.
+      this.spoor = new THREE.InstancedMesh(new THREE.CircleGeometry(1, 14).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: "#7f93b8", transparent: true, opacity: 0.3, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -26, polygonOffsetUnits: -92 }), 420); this.spoor.frustumCulled = false; this.spoor.renderOrder = 1; this.sc.add(this.spoor);
+    }
+    const winter = (this.winter = ronde === "winter"); this.vlok.visible = winter || ronde === "stoet"; this.vlok.count = winter ? 240 : 70; for (let i = 0; i < 240; i++) this.vlok.setColorAt(i, winter ? this._c.set("#ffffff") : this.snipper[i % 5]); this.vlok.instanceColor.needsUpdate = true;
+    this.ijs.visible = this.spoor.visible = winter; this.spoor.count = 0; this.spoorN = 0; this.gat.uSneeuw.value = winter ? 1 : 0; this.avond = ronde === "nacht" ? 1 : winter ? 0.6 : 0;
+    this.regen.visible = this.plas.visible = ronde === "regen"; this.schijn.visible = ronde === "nacht" || winter; this.schijn.count = 0; this.nat = ronde === "regen";
+  }
+  _sneeuwt(spel, hh) {
+    this.vlok.visible = !this.rustig && (this.winter || spel.ronde === "stoet"); if (this.winter) {
+      const m = this.spoor, max = 420; for (const b of spel.beesten) { if (b.staat !== "vrij" || (b.spX !== undefined && Math.hypot(b.x - b.spX, b.z - b.spZ) < b.r * 0.3)) continue; b.spX = b.x; b.spZ = b.z; const k = (b.spK = -(b.spK || 1)), c = Math.cos(b.koers) * b.r * 0.36 * k, s = -Math.sin(b.koers) * b.r * 0.36 * k; this._m.compose(this._p.set(b.x + c, 0.013, b.z + s), this._q.setFromAxisAngle(this._y, b.koers), this._s.set(b.r * 0.24, 1, b.r * 0.36)); m.setMatrixAt(this.spoorN++ % max, this._m); m.count = Math.min(max, this.spoorN); m.instanceMatrix.needsUpdate = true; }
+    }
+    if (!this.vlok.visible) return; const n = this.vlok.count, w = this.winter, b = hh * this.cam.aspect * 1.3, H = hh * 1.7, frac = (v) => v - Math.floor(v), q = this._q.copy(this.cam.quaternion);
+    // Vlokken hangen vast aan het dorp en niet aan je scherm: loop je, dan schuiven ze mee voorbij.
+    for (let i = 0; i < n; i++) { const a = frac(i * 0.618 - this.kx / (2 * b)), c = frac(i * 0.7548 - this.kz / (hh * 3)), v = frac(i * 0.291 + this.klok * (w ? 0.13 + frac(i * 0.37) * 0.09 : 0.2)), z = hh * (w ? 0.0055 + 0.008 * frac(i * 0.83) : 0.0105); if (!w) q.setFromAxisAngle(this._as.set(0.6, 0.64, 0.48), this.klok * 4 + i); this._m.compose(this._p.set(this.kx + (a - 0.5) * 2 * b + Math.sin(this.klok * 1.1 + i) * hh * 0.05, (1 - v) * H, this.kz + (c - 0.55) * hh * 3), q, this._s.set(z, w ? z : z * 1.6, z)); this._m.toArray(this.vlok.instanceMatrix.array, i * 16); } this.vlok.instanceMatrix.needsUpdate = true;
+  }
+  // Wat een krachthapje met je doet, zie je: stof achter je voeten, of kringen die eten naar je toe trekken.
+  _krachten(dt, spel) {
+    this.krans.material.uniforms.t.value = this.rustig ? 0 : this.klok;
+    spel.beesten.forEach((b, i) => { const o = this.velden[i], aan = b.staat === "vrij" && !this.eind; if (!o) return; o.visible = aan && b.kracht === "magneet"; if (o.visible) { o.position.set(b.x, 0.03 * b.r, b.z); o.scale.setScalar(b.r * 3.7); o.material.uniforms.a.value = this.rustig ? 0.3 : (this.klok * 1.5) % 1; }
+      if (aan && b.kracht === "koffie" && !this.rustig && Math.hypot(b.vx, b.vz) > 0.3 && this.kruimels.length < 230) { b.stof = (b.stof || 0) - dt; if (b.stof <= 0) { b.stof = 0.035; const a = Math.random() * 6.28, r = b.r * 0.5; this.kruimels.push({ x: b.x - Math.sin(b.koers) * b.r * 0.8 + Math.sin(a) * r, y: b.r * 0.15, z: b.z - Math.cos(b.koers) * b.r * 0.8 + Math.cos(a) * r, vx: -b.vx * 0.12, vz: -b.vz * 0.12, vy: b.r * 2.2, g: b.r * 3, m: b.r * (0.14 + Math.random() * 0.16), t: 0, d: 0.45, k: this.snipper[3], w: Math.random() * 6 }); } } });
+    for (let i = spel.beesten.length; i < 6; i++) this.velden[i].visible = false;
   }
   _regent(dt, kv, hh) {
     if (!this.nat) return; this.plasM.uniforms.t.value = this.rustig ? 0.3 : this.klok; this.regen.visible = !this.rustig; if (this.rustig) return;
@@ -160,6 +192,8 @@ export class Weergave {
   meld(g, spel) {
     const b = g.b, ik = b === spel.beest, w = this._van(b); if (!w) return;
     if (g.wat === "snap") { w.hap(1.4); if (ik) { this.tril = 0.5; this.golfT = 0; this.sprong = { t: this.klok - 9, x: b.x, z: b.z, stap: -1, v: 1 }; } this._kruimel(b, [this._c.clone().set("#fff0cf"), this._c.clone().set("#e6a62e")], 16, 0.09); return; }
+    if (g.wat === "kracht") { w.spring(); this._kruimel(b, this.snipper, 12, 0.1); if (ik) { this.golfT = 0; this.sprong = { t: this.klok, x: b.x, z: b.z, stap: g.id === "gistbol" ? b.stap : -1, v: spel.zicht * 3.2 }; } return; }
+    if (g.wat === "op") { if (g.id === "gistbol") w.platV -= 7; return; }
     if (g.wat === "spuugBeest") { const u = this._van(g.uit); if (u) u.platV -= 6; return; }
     if (g.wat === "land") { w.platV += 8; w.schrik = 0.8; return; }
     if (!ik) { if (g.wat === "hap") w.hap(klem(g.ding.s.rad / b.r, 0.1, 1.2)); else if (g.wat === "groei") w.spring(); else if (g.wat === "bonk") w.bonk(); if (g.wat === "hap" && Math.hypot(b.x - this.kx, b.z - this.kz) < this.kijkV * 1.5) this._kruimel(b, this.vormen[g.ding.s.id][0].kruimels, 4, 0.08); return; }
@@ -203,7 +237,7 @@ export class Weergave {
     Object.assign(sh.camera, { left: -sm, right: sm, top: sm, bottom: -sm, near: 1, far: sm * 5 + 120 }); sh.camera.updateProjectionMatrix(); sh.normalBias = sm * 0.0022; sh.bias = -0.0004;
     // De laatste twintig seconden kleurt de avond.
     this.gloed += ((spel.finale ? 1 : 0) - this.gloed) * (1 - Math.exp(-dt * 0.8));
-    const L = this.licht, nacht = spel.ronde === "nacht"; this.zon.color.set(L[0]).lerp(this._c.set(nacht ? "#b9a8ff" : "#ff9a5a"), this.gloed * (nacht ? 0.4 : 1)); this.hemel.color.set(L[2]).lerp(this._c.set("#c3b4d0"), this.gloed * (nacht ? 0.2 : 1)); this.gat.uAvond.value = nacht ? 1 : this.gloed; if (nacht) { const spot = this.schuif ? 1 : 0; this.spot = (this.spot || 0) + (spot - (this.spot || 0)) * (1 - Math.exp(-dt * 3)); this.zon.color.lerp(this._c.set("#ffd9a0"), this.spot * 0.85); this.zon.intensity = L[1] + this.spot * 1.3; } this._regent(dt, kv, hh); this.gat.uTijd.value = this.rustig ? 0 : klok;
+    const L = this.licht, nacht = spel.ronde === "nacht"; this.zon.color.set(L[0]).lerp(this._c.set(nacht ? "#b9a8ff" : "#ff9a5a"), this.gloed * (nacht ? 0.4 : 1)); this.hemel.color.set(L[2]).lerp(this._c.set("#c3b4d0"), this.gloed * (nacht ? 0.2 : 1)); this.gat.uAvond.value = Math.max(this.avond, this.gloed); if (nacht) { const spot = this.schuif ? 1 : 0; this.spot = (this.spot || 0) + (spot - (this.spot || 0)) * (1 - Math.exp(-dt * 3)); this.zon.color.lerp(this._c.set("#ffd9a0"), this.spot * 0.85); this.zon.intensity = L[1] + this.spot * 1.3; } this._regent(dt, kv, hh); this._sneeuwt(spel, hh); this._krachten(dt, spel); this.gat.uTijd.value = this.rustig ? 0 : klok;
 
     this._dingen(spel, kv, stil);
     this.beest.beeld(dt, spel.door(b), klok, this.rustig, this.eind); this.beest.trek = false;
@@ -238,13 +272,13 @@ export class Weergave {
 
   _dingen(spel, kv, stil) {
     const b = spel.beest, klok = this.klok, hh = this._halveHoogte(kv), hb = hh * this.cam.aspect * 1.5 + 2, hn = hh * 2.6, hz = hh * 1.45, kan = spel.kan;
-    for (const m of this.alle) m.count = 0; const nat = this.nat, pl = this.inst.paraplu[0], sj = this.schijn, nacht = sj.visible; sj.count = 0;
+    for (const m of this.alle) m.count = 0; const nat = this.nat, pl = this.inst.paraplu[0], sj = this.schijn, nacht = sj.visible, kr = this.krans; sj.count = 0; kr.count = 0; kr.visible = !this.eind;
     const sp = this.sprong;
     for (const d of spel.dingen) {
-      const s = d.s, dx = d.x - this.kx, dz = d.z - this.kz, ruim = s.rad + s.h * 0.8;
+      const s = d.s, dx = d.x - this.kx, dz = d.z - this.kz, ruim = s.kracht ? kv * 0.2 : s.rad + s.h * 0.8;
       if (dx > hb + ruim || dx < -hb - ruim || dz > hz + ruim || dz < -hn - ruim) continue;
       // Wat te klein wordt om te zien, krimpt weg.
-      const zichtbaar = klem((Math.max(s.h * 0.55, s.rad) / kv - 0.011) / 0.008, 0, 1);
+      const zichtbaar = s.kracht ? (kv * 0.15) / s.h : klem((Math.max(s.h * 0.55, s.rad) / kv - 0.011) / 0.008, 0, 1);
       if (!zichtbaar) continue;
       const vr = this.inst[s.id], mens = s.id === "mens", m = vr[vr.length > 1 ? (d.vr >= 0 ? d.vr : (d.vr = (this.beurt[s.id] = (this.beurt[s.id] ?? (d.zaad * 97 | 0)) + 1) % (mens ? 4 : vr.length))) + (mens && d.kijk > 0 ? 4 : 0) : 0]; if (m.count >= m.userData.max) continue;
       let x = d.x, y = d.y, z = d.z, sch = zichtbaar, sy = 1, hoek = 0, ax = 0, az = 1, draai = d.draai;
@@ -275,8 +309,16 @@ export class Weergave {
         }
         if (d.rol) { hoek = d.rol; ax = Math.cos(draai); az = -Math.sin(draai); }
       }
+      // Een krachthapje valt uit de lucht, zweeft, draait en is voor elk beest even groot in beeld.
+      if (s.kracht && d.staat !== "hap") {
+        const val = Math.max(0, 1 - d.act / 0.45), einde = d.act > 20 ? Math.sin(klok * 16) > -0.2 : true; if (!einde && !this.rustig) continue;
+        hoek = 0; y = kv * (0.035 + (this.rustig ? 0 : 0.014 * Math.sin(klok * 3 + d.zaad * 9)) + val * val * 1.6); draai = this.rustig ? 0.4 : klok * 1.8 + d.zaad * 6;
+        if (kr.count < 14) { const g = kv * 0.15 * (1 - val * 0.6); this._m.compose(this._p.set(d.x, 0.02, d.z), this._q.identity(), this._s.set(g, 1, g)); this._m.toArray(kr.instanceMatrix.array, kr.count++ * 16); }
+      }
+      // De stoet danst en de schaatsers leunen in de bocht.
+      if (s.gedrag === "renner" && s.id !== "renner" && d.staat !== "hap" && !this.rustig) { const [sn, le, ho] = { reus: [1.7, 0.07, 0.14], wagen: [2.2, 0.018, 0.04], muzikant: [6.2, 0.06, 0.1], schaatser: [2.6, 0.2, 0] }[s.id], f = klok * sn + d.zaad * 700; hoek = Math.sin(f) * le; ax = Math.sin(draai); az = Math.cos(draai); y += Math.abs(Math.cos(f)) * ho; if (s.id === "reus") draai += Math.sin(f * 0.5) * 0.35; }
       if (s.id === "draaimolen" && !this.rustig) draai += klok * 0.7; else if (s.id === "ballonnen" && !hoek && !this.rustig) { hoek = Math.sin(klok * 1.6 + d.zaad * 9) * 0.07; }
-      if (nacht && d.staat !== "hap" && sj.count < 160 && (s.id === "lantaarn" || s.id === "lampion" || s.id === "frituur" || s.id === "draaimolen")) { const g = s.id === "lampion" ? 3.4 : s.id === "lantaarn" ? 9 : 14; this._m.compose(this._p.set(d.x, 0.012, d.z + (s.id === "frituur" ? 3 : 0)), this._q.identity(), this._s.set(g, 1, g)); this._m.toArray(sj.instanceMatrix.array, sj.count++ * 16); }
+      if (nacht && d.staat !== "hap" && sj.count < 160 && (s.id === "lantaarn" || s.id === "lampion" || s.id === "frituur" || s.id === "draaimolen" || s.id === "spar" || s.id === "kerstboom")) { const g = s.id === "spar" ? 16 : s.id === "kerstboom" ? 5 : s.id === "lampion" ? 3.4 : s.id === "lantaarn" ? 9 : 14; this._m.compose(this._p.set(d.x, 0.012, d.z + (s.id === "frituur" ? 3 : 0)), this._q.identity(), this._s.set(g, 1, g)); this._m.toArray(sj.instanceMatrix.array, sj.count++ * 16); }
       this._q.setFromAxisAngle(this._y, draai);
       if (hoek) this._q.premultiply(this._q2.setFromAxisAngle(this._as.set(ax, 0, az), hoek));
       const sw = sch / Math.sqrt(sy);
@@ -288,9 +330,9 @@ export class Weergave {
       const h = 0.9 + 0.2 * ((d.zaad * 7.3) % 1), c = tint ? tint[(d.zaad * tint.length) | 0] : null;
       m.instanceColor.array[i * 3] = c ? c.r : h; m.instanceColor.array[i * 3 + 1] = c ? c.g : h; m.instanceColor.array[i * 3 + 2] = c ? c.b : h * 0.98;
     }
-    if (nacht) sj.instanceMatrix.needsUpdate = true;
+    if (kr.count) kr.instanceMatrix.needsUpdate = true; if (nacht) sj.instanceMatrix.needsUpdate = true;
     this.gat.uBeest.value.set(b.x, b.z, this.schuif ? 0 : b.r, kv); this.gat.uDik.value = this.eind ? 0 : this.klein ? 0.0052 : 0.0036;
-    for (const m of this.alle) { const o = m.userData.rand, st = m.userData.stap; o.count = m.count; o.visible = !this.eind && m !== this.inst.friet[0] && m.count > 0 && st <= kan && st >= kan - 2; m.visible = m.count > 0; if (m.count) { m.instanceMatrix.needsUpdate = true; m.instanceColor.needsUpdate = true; m.instanceMatrix.clearUpdateRanges(); m.instanceMatrix.addUpdateRange(0, m.count * 16); m.instanceColor.clearUpdateRanges(); m.instanceColor.addUpdateRange(0, m.count * 3); } }
+    for (const m of this.alle) { const o = m.userData.rand, st = m.userData.stap; o.count = m.count; o.visible = !this.eind && m !== this.inst.friet[0] && !m.userData.kracht && m.count > 0 && st <= kan && st >= kan - 2; m.visible = m.count > 0; if (m.count) { m.instanceMatrix.needsUpdate = true; m.instanceColor.needsUpdate = true; m.instanceMatrix.clearUpdateRanges(); m.instanceMatrix.addUpdateRange(0, m.count * 16); m.instanceColor.clearUpdateRanges(); m.instanceColor.addUpdateRange(0, m.count * 3); } }
   }
 
   // Te traag? Dan minder scherp, en pas daarna kleinere schaduwen.

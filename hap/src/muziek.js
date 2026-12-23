@@ -43,6 +43,8 @@ export class Muziek {
     if (p === 0 || p === 4) this._bas(t, p ? (ak[0] >= 41 ? ak[0] - 5 : ak[0] + 7) : ak[0], 0.2, L >= 6 ? 0.42 : 0.34, L >= 5);
     if (L >= 1 && (p === 2 || p === 6)) for (const m of ak.slice(1)) this._noot(t, m, zest * 1.1, L >= 3 ? 0.05 : 0.035);
     if (L >= 3 && (p === 2 || p === 6)) this._ruis(t, 3400, 0.05, 0.1); if (L >= 3 && p % 2 === 1 && L >= 6) this._ruis(t, 7000, 0.025, 0.035);
+    if (this.bellen && p % 2 === 0) { this._ruis(t, 9000, 0.05, p ? 0.045 : 0.075); this._ruis(t + 0.02, 11000, 0.04, 0.03); } // arrenbellen
+    if (this.stoet > 0.02) { const v = this.stoet; if (p === 0 || p === 4) this._trom(t, 0.9 * v); if (p % 2 === 0 || (i & 15) > 12) this._ruis(t, 2100, 0.045, 0.16 * v * (p === 2 || p === 6 ? 1 : 0.45)); if (n && n.l > 1) this._osc(this.tuba, hz(n.m - 12), t, t + n.l * zest + 0.06, this._env(t, 0.1 * v, 0.02, n.l * zest * 0.8, 0.05)); } // de fanfare komt dichterbij
     if (L >= 4 && p === 0) this._trom(t, 0.6); if (L >= 7 && p === 0 && !(i & 31)) this._ruis(t, 6500, 0.7, 0.1);
   }
   _env(t, vol, op, duur, af) { const g = this.c.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + op); g.gain.setValueAtTime(vol, t + Math.max(op, duur)); g.gain.exponentialRampToValueAtTime(0.0008, t + Math.max(op, duur) + af); g.connect(this.uit); return g; }

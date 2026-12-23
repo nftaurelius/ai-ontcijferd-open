@@ -36,11 +36,11 @@ export class Speler {
     } else {
       let best = null, hoog = 0;
       for (const d of spel.dingen) {
-        if (d === this.mijd || d.staat !== "vrij" || d.s.stap > spel.kan || d.s.stap < spel.kan - 2 || d.immuun > 0) continue;
+        if (d === this.mijd || d.staat !== "vrij" || (d.s.kracht ? d.act < 0.5 : d.s.stap > spel.kan || d.s.stap < spel.kan - 2) || d.immuun > 0) continue;
         const dx = d.x - b.x, dz = d.z - b.z, z = spel.zicht;
         if (Math.abs(dx) > z * spel.kijk.hw || dz > z * spel.kijk.hz || dz < -z * spel.kijk.hn) continue; // alleen wat in beeld is
         if (spel._muur(d.x, d.z)) continue; // en niet achter een huis
-        const p = 0.6 ** (spel.kan - d.s.stap) / (Math.hypot(dx, dz) / b.r + 1.5);
+        const p = ((d.s.kracht ? 4 : 0.6 ** (spel.kan - d.s.stap)) * (this.wens && this.wens(d.s.id) ? 4 : 1)) / (Math.hypot(dx, dz) / b.r + 1.5);
         if (p > hoog) { hoog = p; best = d; }
       }
       this.op = best;

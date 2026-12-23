@@ -1,6 +1,6 @@
 // De spelregels: bewegen, happen, groeien. Geen beeld, geen geluid. Wat er gebeurt, komt in `gebeurd`.
-import { SOORTEN, AANVULLING, maakDing } from "./soorten.js";
-import { opParcours, soortVan } from "./ronde.js";
+import { SOORTEN, AANVULLING, KRACHT, maakDing } from "./soorten.js";
+import { opWeg, opIjs, soortVan } from "./ronde.js";
 import { legDorpAan, STARTPLEKKEN, GRENS, VAART, GROND } from "./dorp.js";
 import { toeval } from "./toeval.js";
 
@@ -18,8 +18,8 @@ export const blik = (stap) => 9 - 0.48 * stap;
 
 // Wat je opzij kunt duwen als het nog te groot is om te eten.
 // Wat er vandaag extra te vinden is, per maat.
-const EXTRA = { markt: { 1: "kip" }, kermis: { 1: "suikerspin", 2: "ballonnen", 4: "botsauto" }, koers: { 1: "drinkbus" }, regen: { 1: "kikker", 2: "paraplu" }, nacht: { 2: "lampion" } };
-const LOS = new Set(["suikerspin", "kaas", "kikker", "kip", "drinkbus", "ballonnen", "paraplu", "lampion", "botsauto", "puntzak", "glas", "bal", "stoel", "krat", "bloembak", "bord", "bank", "tafel", "fiets", "vuilnisbak", "hooibaal", "duif", "gans", "mens", "koe", "parasol", "auto", "kraam", "camion", "boompje"]);
+const EXTRA = { markt: { 1: "kip" }, kermis: { 1: "suikerspin", 2: "ballonnen", 4: "botsauto" }, koers: { 1: "drinkbus" }, regen: { 1: "kikker", 2: "paraplu" }, nacht: { 2: "lampion" }, winter: { 0: "peperkoek", 1: "kerstbal", 2: "cadeau", 3: "sneeuwpop", 4: "kerstboom" }, stoet: { 0: "snoep" } };
+const LOS = new Set(["kerstbal", "cadeau", "sneeuwpop", "kerstboom", "suikerspin", "kaas", "kikker", "kip", "drinkbus", "ballonnen", "paraplu", "lampion", "botsauto", "puntzak", "glas", "bal", "stoel", "krat", "bloembak", "bord", "bank", "tafel", "fiets", "vuilnisbak", "hooibaal", "duif", "gans", "mens", "koe", "parasol", "auto", "kraam", "camion", "boompje"]);
 
 const opVerharding = (x, z) => GROND.some((g) => g.soort !== "water" && g.soort !== "aarde" && g.soort !== "sport" && Math.abs(x - g.x) < g.b / 2 && Math.abs(z - g.z) < g.d / 2);
 
@@ -29,7 +29,7 @@ const klem = (v, a, b) => Math.max(a, Math.min(b, v));
 export function maakBeest(nr, van, x, z, extra) {
   return { nr, van, naam: "", x, z, y: 0, vx: 0, vz: 0, koers: 0, stap: 0, r: STRAAL[0], bek: 0, smal: 0.88, klem: 0, tempo: 0, ox: x, oz: z,
     vol: 0, punten: 0, happen: 0, reeks: 0, besteReeks: 0, sindsHap: 9, gegeten: {}, grootste: null, doel: null,
-    staat: "vrij", weg: 0, door: null, immuun: 0, adem: 1, geheimen: [], gesnapt: 0, snapte: 0, snapT: -99, stuur: { x: 0, z: 0 }, _vul: 0, _bonk: 0, ...extra };
+    staat: "vrij", weg: 0, door: null, immuun: 0, adem: 1, kracht: null, krachtT: 0, geheimen: [], gesnapt: 0, snapte: 0, snapT: -99, stuur: { x: 0, z: 0 }, _vul: 0, _bonk: 0, ...extra };
 }
 
 export class Spel {
@@ -49,7 +49,7 @@ export class Spel {
     this.dingen = leeg ? [] : legDorpAan(this.t, this.ronde);
     for (const d of this.dingen) d.nr = this.nr++;
     // Iedereen begint op het plein, zo ver mogelijk uit elkaar.
-    const over = [...STARTPLEKKEN], eerste = this.t.kies(over), plek = [];
+    const over = STARTPLEKKEN.filter(([x, z]) => !this.dingen.some((d) => (d.s.id === "reus" || d.s.id === "wagen" || d.s.id === "muzikant") && Math.hypot(d.x - x, d.z - z) < 4)), eerste = this.t.kies(over), plek = [];
     for (let i = 0; i < spelers.length; i++) {
       const p = i ? over.reduce((a, q) => (plek.reduce((m, o) => Math.min(m, Math.hypot(o[0] - q[0], o[1] - q[1])), 99) > plek.reduce((m, o) => Math.min(m, Math.hypot(o[0] - a[0], o[1] - a[1])), 99) ? q : a)) : eerste;
       over.splice(over.indexOf(p), 1); plek.push(p);
@@ -107,6 +107,7 @@ export class Spel {
       if (this.hier(b)) this._beweeg(b, dt); else this._volg(b, dt);
     }
     this._leef(dt);
+    if (this.baas) this._bezorg(dt);
     for (const b of this.beesten) if (this.hier(b) && b.staat === "vrij") this._hap(b, dt);
     if (this.net) this._slikAnder(dt);
     if (this.beesten.length > 1) this._elkaar();
@@ -123,7 +124,7 @@ export class Spel {
     this._veeg = (this._veeg || 0) - dt; if (this._veeg > 0) return; this._veeg = 0.2;
     const laagst = Math.min(...this.beesten.map((b) => b.stap)) - 4;
     let n = 0;
-    for (const d of this.dingen) if (d.staat !== "weg" && d.s.stap >= laagst) this.dingen[n++] = d;
+    for (const d of this.dingen) if (d.staat !== "weg" && (d.s.stap >= laagst || d.s.kracht)) this.dingen[n++] = d;
     this.dingen.length = n;
   }
 
@@ -137,21 +138,22 @@ export class Spel {
       let dh = b.naar.koers - b.koers; dh = Math.atan2(Math.sin(dh), Math.cos(dh)); b.koers += dh * (1 - Math.exp(-dt / 0.06));
       b.bek += (b.naar.bek - b.bek) * (1 - Math.exp(-dt / 0.05));
     }
-    b.immuun = Math.max(0, b.immuun - dt);
+    b.immuun = Math.max(0, b.immuun - dt); b.krachtT = Math.max(0, b.krachtT - dt); if (!b.krachtT) b.kracht = null;
     b.r += (STRAAL[b.stap] - b.r) * (1 - Math.exp(-dt / 0.12));
   }
 
   _beweeg(b, dt) {
     if (b.staat !== "vrij") return this._uitBuik(b, dt);
     b.immuun = Math.max(0, b.immuun - dt);
+    if (b.kracht && (b.krachtT -= dt) <= 0) this._uitgewerkt(b);
     // Bewegen: meteen reageren, met een beetje gewicht dat meegroeit.
     const zicht = this.zichtVan(b), stuur = b.stuur;
-    let top = zicht * (0.98 - 0.045 * b.stap) * (this.finale ? 1.15 : 1);
+    let top = zicht * (0.98 - 0.045 * b.stap) * (this.finale ? 1.15 : 1) * (b.kracht === "koffie" ? 1.5 : 1);
     // Zit er een grotere achter je aan? Dan geeft de schrik je even vleugels. Lang duurt dat niet.
     const jager = this._jager(b);
     if (jager && b.adem > 0) { b.adem -= dt / 2.6; top = Math.max(top, this.zichtVan(jager) * (0.98 - 0.045 * jager.stap) * 1.02); } else if (!jager) b.adem = Math.min(1, b.adem + dt / 6);
     b.jager = jager;
-    const traag = 0.085 + 0.011 * b.stap;
+    const traag = (0.085 + 0.011 * b.stap) * (this.ronde === "winter" && b.stap < 7 && opIjs(b.x, b.z) ? 5 : 1); // op ijs glijd je door
     const f = 1 - Math.exp(-dt / traag);
     const m = Math.min(1, Math.hypot(stuur.x, stuur.z));
     b.vx += (stuur.x * top - b.vx) * f;
@@ -175,6 +177,26 @@ export class Spel {
     if (b.klem > 1.2) b.klem = 1.2;
     b.smal = 0.88 - 0.42 * klem((b.klem - 0.25) / 0.5, 0, 1);
     b._top = top;
+  }
+
+  // --- Krachthapjes ---
+  // Een gistbol maakt je echt een maat groter, zolang het duurt. Al de rest van het spel hoeft dat niet te weten.
+  _kracht(b, id) {
+    if (b.kracht) this._uitgewerkt(b, id);
+    if (id === "gistbol" && b.stap >= LAATSTE_STAP) id = "magneet";
+    b.kracht = id; b.krachtT = SOORTEN[id].kracht; this._meld("kracht", { b, id }); if (id === "gistbol") b.stap++;
+  }
+  _uitgewerkt(b, na) { if (b.kracht === "gistbol") b.stap = Math.max(0, b.stap - 1); this._meld("op", { b, id: b.kracht, na }); b.kracht = null; b.krachtT = 0; }
+  // Om de elf tot zestien tellen valt er een uit de lucht, in de buurt van iemand die speelt: wie achterstaat, het vaakst.
+  _bezorg(dt) {
+    this._post = (this._post ?? 8) - dt; if (this._post > 0 || this.tijd > RONDE - 6 || !this.dingen.length) return;
+    this._post = 1; const t = this.t, wie = this.beesten.filter((b) => b.van !== "bot" && b.staat === "vrij"); if (!wie.length || this.dingen.reduce((n, d) => n + (d.s.kracht && d.staat === "vrij" ? 1 : 0), 0) > 1 + wie.length) return;
+    const b = t.kans(0.5) ? wie.reduce((a, q) => (q.punten < a.punten ? q : a)) : t.kies(wie), z = this.zichtVan(b);
+    for (let i = 0; i < 12; i++) {
+      const w = t.tussen(0, 6.28), ver = z * t.tussen(0.45, 0.62), x = b.x + Math.sin(w) * ver, zz = b.z + Math.cos(w) * ver;
+      if (Math.abs(x) > GRENS - 6 || Math.abs(zz) > GRENS - 6 || this._muur(x, zz, b) || this._inHuis(x, zz, b.r)) continue;
+      this._leg(t.kies(b.stap >= LAATSTE_STAP ? KRACHT.slice(0, 2) : KRACHT), x, zz); this._post = t.tussen(11, 16) / Math.sqrt(wie.length); return;
+    }
   }
 
   // De dichtste grotere die op je afkomt.
@@ -216,7 +238,7 @@ export class Spel {
   snap(a, b) {
     if (b.staat !== "vrij") return;
     const buit = Math.round(b.punten * 0.25);
-    b.staat = "weg"; b.weg = b.van === "bot" ? 3 : this.straf; b.door = a; b.snapT = this.tijd; b.gesnapt++; a.snapte++; b.vx = b.vz = 0; b.reeks = 0;
+    b.staat = "weg"; b.weg = b.van === "bot" ? 3 : this.straf; b.door = a; b.snapT = this.tijd; b.gesnapt++; a.snapte++; b.vx = b.vz = 0; b.reeks = 0; if (b.kracht) { if (this.hier(b)) this._uitgewerkt(b); else b.kracht = null; }
     if (this.hier(b)) { b.punten -= buit; b.stap = Math.max(0, b.stap - 1); b.vol = 0; }
     if (this.hier(a)) {
       a.punten += buit + 50; a.sindsHap = 0;
@@ -255,6 +277,7 @@ export class Spel {
 
   _hap(b, dt) {
     const kan = this.kanVan(b), gulp = 1 + klem((b.sindsHap - 1) / 5, 0, 0.45) + (b.van === "bot" ? 0 : klem((b.sindsHap - 1.8) / 1.2, 0, 1.4)); // wie even niets vindt, hapt wat ruimer
+    const zuig = b.kracht === "magneet";
     const kx = Math.sin(b.koers), kz = Math.cos(b.koers);
     let bek = 0, doel = null, doelScore = 1e9;
     for (let i = 0; i < this.dingen.length; i++) {
@@ -272,7 +295,7 @@ export class Spel {
       const a = Math.hypot(dx, dz) || 1e-6;
       const voor = (dx * kx + dz * kz) / a; // 1 = recht voor de bek
       if (s.stap <= kan && !(d.immuun > 0)) {
-        const bereik = b.r * (voor > 0.35 ? 1.7 : 1.15) * gulp + s.rad * 0.55;
+        const bereik = s.kracht ? (d.act > 0.45 ? b.r * 1.9 : 0) : zuig ? b.r * 3.7 + s.rad * 0.55 : b.r * (voor > 0.35 ? 1.7 : 1.15) * gulp + s.rad * 0.55;
         if (a < bereik) {
           this.begin(d, b); this.net?.hap(d, b);
           bek = 1;
@@ -280,7 +303,7 @@ export class Spel {
         }
         const nabij = 1 - klem((a - bereik) / (b.r * 1.7), 0, 1);
         if (voor > 0.1) bek = Math.max(bek, nabij);
-        const score = a / b.r - 1.6 * voor - 0.5 * (s.stap - kan);
+        const score = a / b.r - 1.6 * voor - (s.kracht ? 3 : 0.5 * (s.stap - kan));
         if (score < doelScore) { doelScore = score; doel = d; }
       } else {
         // Te groot: ertegen botsen en eromheen glijden.
@@ -337,6 +360,7 @@ export class Spel {
 
   _slik(b, d) {
     const s = d.s;
+    if (s.kracht) { b.gegeten[s.id] = (b.gegeten[s.id] || 0) + 1; b.sindsHap = 0; this._kracht(b, s.id); return; }
     // Kruimels: veel te klein om nog als hap te tellen, het beest veegt ze gewoon mee.
     if (s.stap < b.stap - 2 && s.gedrag !== "mens" && s.gedrag !== "renner") { this._meld("kruimel", { b, ding: d }); return; }
     b.sindsHap = 0;
@@ -347,7 +371,7 @@ export class Spel {
     if (!b.grootste || s.h * s.rad > b.grootste.h * b.grootste.rad) b.grootste = s;
     b.punten += Math.round(10 * 1.55 ** s.stap * (1 + Math.min(b.reeks, 20) * 0.05));
     this._meld("hap", { b, ding: d, reeks: b.reeks, vers: s.stap >= b.stap });
-    if (s.gedrag === "mens" || s.gedrag === "renner") this._spuug(b, d);
+    if (s.gedrag === "mens" || (s.gedrag === "renner" && s.stap < 6)) this._spuug(b, d);
     const achter = klem((this.tijd - SCHEMA[b.stap]) / (6 + 0.2 * SCHEMA[b.stap]), 0, 1);
     this._vulMet(b, (0.55 ** (b.stap - s.stap) / NODIG[b.stap]) * (1 + 1.4 * achter) * (b.brein ? b.brein.eetlust(this, b) : 1));
   }
@@ -369,6 +393,7 @@ export class Spel {
   _leef(dt) {
     for (const d of this.dingen) {
       if (d.wiebel > 0) d.wiebel -= dt * 1.8;
+      if (d.s.kracht) { d.act += dt; if (d.act > 24 && d.staat === "vrij") d.staat = "weg"; continue; } // act = hoe lang het er al ligt
       if (d.rx || d.rz) { // een bal die rolt
         d.x += d.rx * dt; d.z += d.rz * dt; d.rol = (d.rol || 0) + Math.hypot(d.rx, d.rz) * dt / d.s.rad;
         d.draai = Math.atan2(d.rx, d.rz); d.rx *= 1 - 1.6 * dt; d.rz *= 1 - 1.6 * dt;
@@ -384,7 +409,7 @@ export class Spel {
         continue;
       }
       if (d.staat !== "vrij") continue;
-      if (g === "renner") { const p = opParcours(d.zaad, this.tijd), f = 1 - Math.exp(-dt / 0.25); if (Math.abs(p.x - d.x) + Math.abs(p.z - d.z) > 9) { d.x = p.x; d.z = p.z; } d.x += (p.x - d.x) * f; d.z += (p.z - d.z) * f; const w = p.draai - d.draai; d.draai += Math.atan2(Math.sin(w), Math.cos(w)) * f; continue; }
+      if (g === "renner") { if (d.s.id === "reus" && this.baas) this._strooi(d, dt); const p = opWeg(d.s.id, d.zaad, this.tijd), f = 1 - Math.exp(-dt / 0.25); if (Math.abs(p.x - d.x) + Math.abs(p.z - d.z) > 9) { d.x = p.x; d.z = p.z; } d.x += (p.x - d.x) * f; d.z += (p.z - d.z) * f; const w = p.draai - d.draai; d.draai += Math.atan2(Math.sin(w), Math.cos(w)) * f; continue; }
       if (d.kijk > 0) d.kijk -= dt;
       if (d.boos > 0) { d.boos -= dt; d.draai = Math.atan2(d.uit.x - d.x, d.uit.z - d.z); continue; }
       if (!this.baas) { if (d.naar) { const f = 1 - Math.exp(-dt / 0.12), w = d.naar[2] - d.draai; d.x += (d.naar[0] - d.x) * f; d.z += (d.naar[1] - d.z) * f; d.draai += Math.atan2(Math.sin(w), Math.cos(w)) * f; } continue; }
@@ -415,6 +440,12 @@ export class Spel {
         if (Math.abs(nx) < GRENS && Math.abs(nz) < GRENS && !this._inHuis(nx, nz)) { d.x = nx; d.z = nz; } else d.denk = 0;
       }
     }
+  }
+
+  // De reuzen gooien snoep. Wie klein is, loopt dus best een eindje mee.
+  _strooi(d, dt) {
+    if ((d.actT -= dt) > 0) return; d.actT = this.t.tussen(0.7, 1.6); if (!this.beesten.some((b) => b.van !== "bot" && b.stap < 4 && Math.hypot(b.x - d.x, b.z - d.z) < 26)) return;
+    for (let i = 0; i < 3; i++) { const w = this.t.tussen(0, 6.28), v = this.t.tussen(1.6, 4); this._leg("snoep", d.x + Math.sin(w) * v, d.z + Math.cos(w) * v); }
   }
 
   _inHuis(x, z, rad = 0.4) {

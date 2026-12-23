@@ -11,16 +11,17 @@ export function dorpMateriaal(uni) {
   m.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, uni);
     s.vertexShader = s.vertexShader.replace("#include <common>", `#include <common>
-attribute float verf; attribute vec2 stof; uniform float uTijd; varying vec3 vL; varying vec3 vN; varying float vH; flat varying float vS; flat varying float vZ;`)
+attribute float verf; attribute vec2 stof; uniform float uTijd; varying vec3 vL; varying vec3 vN; varying float vU; varying float vH; flat varying float vS; flat varying float vZ;`)
       .replace("#include <color_vertex>", "vColor = vec3(1.0);\n#ifdef USE_INSTANCING_COLOR\nvColor = color * mix(vec3(1.0), instanceColor, verf);\n#else\nvColor = color;\n#endif")
       .replace("#include <begin_vertex>", `#include <begin_vertex>
-vL = position; vN = normal; vS = stof.x; vH = stof.y; vZ = 0.;
+vL = position; vN = normal; vS = stof.x; vH = stof.y; vZ = 0.; vU = normal.y;
 #ifdef USE_INSTANCING
+vU = normalize(mat3(instanceMatrix) * normal).y;
 vZ = fract(instanceMatrix[3].x * .37 + instanceMatrix[3].z * .71);
 if (vS > 3.5 && vS < 4.5) transformed.xz += sin(uTijd * 1.7 + vZ * 40. + position.y * .8) * .018 * position.y;
 #endif`);
     s.fragmentShader = s.fragmentShader.replace("#include <common>", `#include <common>
-uniform vec4 uGat; uniform vec2 uDoek; uniform float uAvond; uniform float uTijd; varying vec3 vL; varying vec3 vN; varying float vH; flat varying float vS; flat varying float vZ;${RUIS}`)
+uniform vec4 uGat; uniform vec2 uDoek; uniform float uAvond; uniform float uSneeuw; uniform float uTijd; varying vec3 vL; varying vec3 vN; varying float vU; varying float vH; flat varying float vS; flat varying float vZ;${RUIS}`)
       .replace("#include <clipping_planes_fragment>", `
 vec2 sp = gl_FragCoord.xy / uDoek * 2.0 - 1.0; vec2 dd = sp - uGat.xy; dd.x *= uDoek.x / uDoek.y;
 if (vViewPosition.z < uGat.z) { float q = length(dd) / uGat.w; float n = fract(52.9829189 * fract(dot(floor(gl_FragCoord.xy), vec2(0.06711056, 0.00583715)))); if (n > max(smoothstep(0.62, 1.0, q), smoothstep(uGat.z * .955, uGat.z, vViewPosition.z)) * 1.002 - 0.001) discard; }`)
@@ -46,6 +47,8 @@ if (vViewPosition.z < uGat.z) { float q = length(dd) / uGat.w; float n = fract(5
   } else if (vS > 5.5 && vS < 6.5) { // glas: een stukje avondlucht
     float g = smoothstep(0., 1., fract((q.x * .6 + q.y) * .42 + vZ)); k = mix(k * .8, vec3(.62, .74, .76), .42 * smoothstep(.45, .5, g) * (1. - smoothstep(.72, .78, g))); 
   }
+  // Sneeuw blijft liggen op wat hoog is en naar boven kijkt: daken, kramen, bomen. Klein eten blijft herkenbaar.
+  if (uSneeuw > .5 && vS < 6.5) { float bl = vS > 3.5 && vS < 4.5 ? .2 : 0., sn = smoothstep(.34 + bl, .6 + bl, vU + (ruis2(vL.xz * 1.4 + vZ * 20.) - .5) * .4) * smoothstep(1.95, 2.3, vH); if (k.g > k.r * 1.15 && k.g > k.b * 1.1) sn *= .2 + .8 * smoothstep(.5, .64, ruis2(vL.xz * 1.1 + vL.y * .9 + vZ * 20.)); k = mix(k, vec3(.9, .93, .98), sn * .96); }
   // Onderaan is alles een tikje donkerder: zo staat het echt op de grond.
   k *= 1. - .42 * exp(-max(vL.y, 0.) / max(vH * .09, .012));
   diffuseColor.rgb = k;
@@ -120,14 +123,15 @@ export function grondMateriaal(g, i, tex, uni) {
   m.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, uni);
     s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nvarying vec2 vW; varying vec2 vP;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvP = position.xz; vW = (modelMatrix * vec4(position, 1.)).xz;");
-    s.fragmentShader = s.fragmentShader.replace("#include <common>", `#include <common>\nuniform float uTijd; varying vec2 vW; varying vec2 vP;${RUIS}`).replace("#include <map_fragment>", `
+    s.fragmentShader = s.fragmentShader.replace("#include <common>", `#include <common>\nuniform float uTijd; uniform float uSneeuw; varying vec2 vW; varying vec2 vP;${RUIS}`).replace("#include <map_fragment>", `
 vec2 hf = vec2(${(g.b / 2).toFixed(2)}, ${(g.d / 2).toFixed(2)}); vec2 dq = abs(vP) - hf; float rd = max(dq.x, dq.y);
 vec4 mt = texture2D(map, ${rond ? "vP / 11. + .5" : `vW / ${tegel.toFixed(2)}`}); diffuseColor *= mt;
 float vlek = ruis2(vW * .22) * .6 + ruis2(vW * .9) * .4;
 ${soort === "gras" ? "diffuseColor.rgb = mix(diffuseColor.rgb * vec3(.86, .94, .84), diffuseColor.rgb * vec3(1.16, 1.08, .92), smoothstep(.25, .75, vlek)); diffuseColor.rgb *= .94 + .1 * step(.5, fract((vW.x + vW.y) * .09));" : soort === "water" ? "" : "diffuseColor.rgb *= .87 + .26 * vlek;"}
 ${band ? "float kr = rd + .34; if (kr > 0.) { float lg = fract((dq.x > dq.y ? vP.y : vP.x) / .95); diffuseColor.rgb = mix(vec3(.62, .56, .48), vec3(.47, .42, .37), smoothstep(.45, .5, abs(lg - .5))) * (.9 + .2 * vlek); diffuseColor.rgb *= 1. - .35 * (1. - smoothstep(0., .05, kr)); } diffuseColor.a *= 1. - smoothstep(-.02, .02, rd); if (rd > 0.) { diffuseColor = vec4(.16, .11, .08, .42 * (1. - smoothstep(0., .35, rd))); }" : ""}
 ${zacht ? "float rr = rd + (ruis2(vW * 2.2) - .5) * .5 + (ruis2(vW * 7.) - .5) * .2; diffuseColor.rgb *= 1. - .22 * smoothstep(-.9, -.2, rr); diffuseColor.a *= 1. - smoothstep(-.08, .1, rr);" : ""}
-${rond ? "" : soort === "water" ? `float g1 = ruis2(vW * vec2(.9, .5) + vec2(uTijd * .22, uTijd * .5)), g2 = ruis2(vW * vec2(1.7, 1.1) - vec2(uTijd * .3, uTijd * .25)); diffuseColor.rgb *= .88 + .24 * g1; float g3 = abs(ruis2(vW * vec2(.8, 1.5) + vec2(uTijd * .3, -uTijd * .4)) - ruis2(vW * vec2(1.3, .8) - vec2(uTijd * .25, uTijd * .2) + 7.)); float dun = 1. - smoothstep(.05, .35, fwidth(vW.x)); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.72, .84, .78), (1. - smoothstep(.0, .035, g3)) * smoothstep(.52, .8, g2) * (.15 + .5 * dun)); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.55, .5, .43), smoothstep(-.6, -.55, rd)); diffuseColor.rgb *= 1. - .5 * smoothstep(-1.5, -.6, rd) * (1. - step(-.6, rd)); diffuseColor.a = 1. - smoothstep(-.02, .02, rd);` : ""}`);
+${rond ? "" : soort === "water" ? `float g1 = ruis2(vW * vec2(.9, .5) + vec2(uTijd * .22, uTijd * .5)), g2 = ruis2(vW * vec2(1.7, 1.1) - vec2(uTijd * .3, uTijd * .25)); diffuseColor.rgb *= .88 + .24 * g1; float g3 = abs(ruis2(vW * vec2(.8, 1.5) + vec2(uTijd * .3, -uTijd * .4)) - ruis2(vW * vec2(1.3, .8) - vec2(uTijd * .25, uTijd * .2) + 7.)); float dun = 1. - smoothstep(.05, .35, fwidth(vW.x)); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.72, .84, .78), (1. - smoothstep(.0, .035, g3)) * smoothstep(.52, .8, g2) * (.15 + .5 * dun)); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.55, .5, .43), smoothstep(-.6, -.55, rd)); diffuseColor.rgb *= 1. - .5 * smoothstep(-1.5, -.6, rd) * (1. - step(-.6, rd)); diffuseColor.a = 1. - smoothstep(-.02, .02, rd);` : ""}
+if (uSneeuw > .5) { float fl = ruis2(vW * .55 + 40.) * .6 + mix(ruis2(vW * 2.3), .5, smoothstep(.1, .4, fwidth(vW.x))) * .4; vec3 wit = mix(vec3(.8, .86, .95), vec3(.95, .96, .98), smoothstep(.2, .8, fl)); ${soort === "water" ? "if (rd < -.6) { float ba = abs(ruis2(vW * .8 + 9.) - ruis2(vW * vec2(1.1, .7) + 3.)); diffuseColor.rgb = mix(mix(vec3(.56, .73, .83), vec3(.74, .86, .92), fl), vec3(.93, .97, 1.), (1. - smoothstep(0., .03, ba)) * .7); diffuseColor.rgb = mix(diffuseColor.rgb, wit, smoothstep(-1.7, -.8, rd + fl * .7)); } else diffuseColor.rgb = wit;" : `float dek = ${{ gras: ".96", aarde: ".9", straat: "smoothstep(.34, .62, fl) * .8", brug: ".8", ster: "smoothstep(.42, .66, fl) * .75" }[soort] || "smoothstep(.36, .62, fl) * .72 + .1"}; dek = mix(dek, max(dek, .62), smoothstep(.05, .22, fwidth(vW.x))); fl = mix(fl, .5, smoothstep(.2, .8, fwidth(vW.x))); ${band ? "if (rd < 0.) " : ""}diffuseColor.rgb = mix(diffuseColor.rgb, wit, dek);`} }`);
   };
   m.customProgramCacheKey = () => `grond${soort}${g.b}x${g.d}`;
   return m;

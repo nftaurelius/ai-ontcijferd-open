@@ -53,10 +53,10 @@ export class Rivaal {
     const trek = dicht && dv > dicht.r * 6 && this.aard !== "bibber" ? 0.9 : 0;
     let best = null, hoog = 0;
     for (const d of spel.dingen) {
-      if (d === this.mijd || d.staat !== "vrij" || d.s.stap > kan || d.s.stap < kan - 2 || d.immuun > 0) continue;
+      if (d === this.mijd || d.staat !== "vrij" || (d.s.kracht ? d.act < 1.5 : d.s.stap > kan || d.s.stap < kan - 2) || d.immuun > 0) continue;
       const dx = d.x - b.x, dz = d.z - b.z; if (Math.abs(dx) > zicht * 1.5 || Math.abs(dz) > zicht * 1.5) continue;
       if (spel._muur(d.x, d.z, b)) continue;
-      const e = Math.hypot(dx, dz) || 1, p = (0.6 ** (kan - d.s.stap) / (e / b.r + 1.5)) * (1 + (trek ? (trek * (dx * (dicht.x - b.x) + dz * (dicht.z - b.z))) / (e * dv) : 0)); if (p > hoog) { hoog = p; best = d; }
+      const e = Math.hypot(dx, dz) || 1, p = ((d.s.kracht ? 2 : 0.6 ** (kan - d.s.stap)) / (e / b.r + 1.5)) * (1 + (trek ? (trek * (dx * (dicht.x - b.x) + dz * (dicht.z - b.z))) / (e * dv) : 0)); if (p > hoog) { hoog = p; best = d; }
     }
     this.op = best;
     // Loer kiest zijn eten het liefst in jouw buurt.

@@ -12,7 +12,7 @@ import { NAAM, RONDES } from "./ronde.js";
 import { Podium } from "./podium.js";
 import { maakKaart } from "./kaart.js";
 import { kleed } from "./tooi.js";
-import { dieet } from "./taal.js";
+import { dieet, haalbaar } from "./taal.js";
 import { SOORT, INHOUD } from "./teksten.js";
 import { draaiTests } from "./proef.js";
 
@@ -25,7 +25,7 @@ const bewaard = kast.lees();
 let beeld; const geluid = new Geluid();
 try { beeld = new Weergave(doek); } catch { document.body.insertAdjacentHTML("beforeend", '<section class="blad" style="top:30%"><h2>Dit lukt hier niet</h2><p>Hap tekent in 3D en dat kan deze browser niet. Probeer een andere browser of een ander toestel.</p></section>'); throw new Error("geen WebGL"); }
 
-const podium = new Podium(beeld, geluid, $("ballon"), $("iris"), $("over"), (t) => ($("melding").textContent = t)); podium.af = uitslag;
+const podium = new Podium(beeld, geluid, $("ballon"), $("iris"), $("over"), (t) => ($("melding").textContent = t)); podium.af = uitslag; podium.gevraagd = () => wens?.id;
 let bron = "", anker = null, los = null, muis = null; const toets = new Set();
 let uit = { x: 0, z: 0 };
 let samen = null, getoond = "";
@@ -34,15 +34,31 @@ const stuur = { x: 0, z: 0 };
 
 // Nooit twee keer na elkaar dezelfde soort ronde, en de allereerste is marktdag.
 let zak = [];
-function volgende() { const eerst = !spel; if (!zak.length) { zak = [0, 1, 2, 3, 4].filter((i) => !spel || RONDES[i] !== spel.ronde).sort(() => Math.random() - 0.5); if (eerst && !bewaard.best) zak = [1, 2, 3, 4].sort(() => Math.random() - 0.5).concat(0); } return ((Math.random() * 2e8) | 0) * 5 + zak.pop(); }
+function volgende() { const eerst = !spel; if (!zak.length) { zak = RONDES.map((_, i) => i).filter((i) => !spel || RONDES[i] !== spel.ronde).sort(() => Math.random() - 0.5); if (eerst && !bewaard.best) zak = RONDES.map((_, i) => i).slice(1).sort(() => Math.random() - 0.5).concat(0); } return ((Math.random() * 1e8) | 0) * RONDES.length + zak.pop(); }
 function nieuw(zaad = volgende()) {
-  klaarzetten(new Spel(zaad, { spelers: [{ nr: 0, van: "ik", naam: "Jij", kleur: 0 }, ...rivalen(3, zaad)] })); setTimeout(() => roep(NAAM[spel.ronde]), 350);
+  klaarzetten(new Spel(zaad, { spelers: [{ nr: 0, van: "ik", naam: "Jij", kleur: 0 }, ...rivalen(3, zaad)] })); kiesWens(); setTimeout(() => roep(NAAM[spel.ronde]), 350);
 }
 function klaarzetten(s) {
-  podium.stop(); document.documentElement.classList.remove("slot"); $("album").hidden = true; spel = s; spel.kijk = beeld.kijk(); beeld.nieuw(spel); getoond = "";
+  podium.stop(); document.documentElement.classList.remove("slot"); $("album").hidden = true; spel = s; spel.kijk = beeld.kijk(); beeld.nieuw(spel); getoond = ""; wens = null; toonWens(); toonKracht();
   bezig = !!samen; bron = ""; muis = null; anker = null; los = null; duim(); toets.clear(); eindT = 0; traagT = 0; gelui = 0; tel = 99; puntenBeeld = 0;
   $("einde").hidden = $("kamer").hidden = $("pauze").hidden = true; pauze = false; $("buik").hidden = true; document.documentElement.classList.toggle("samen", !!samen); $("klok").classList.remove("haast"); doek.focus({ preventScroll: true });
 }
+
+// --- Wat het dorp vandaag wil horen ---
+// Geen opdracht en geen punten: wie het verzoek inwilligt, krijgt applaus en een ster in de verzameling. De eerste ronde is er geen.
+let wens = null, wensT = 0;
+const eetNamen = (id) => { const er = new Set(spel.dingen.map((d) => d.s.id)); return Object.keys(INHOUD).filter((q) => INHOUD[q] === id && er.has(q) && !SOORTEN[q].kracht).sort((a, b) => SOORTEN[a].stap - SOORTEN[b].stap).map((q) => SOORTEN[q].naam); };
+function kiesWens() {
+  if (!best) return; const l = haalbaar(spel.dingen, SOORTEN), nieuwe = l.filter((id) => !album[id]), zonder = l.filter((id) => !album[id]?.ster), uit = nieuwe.length && Math.random() < 0.7 ? nieuwe : zonder.length ? zonder : l;
+  const eet = eetNamen((wens = { id: uit[(Math.random() * uit.length) | 0], gezegd: false, goed: false }).id), n = Math.min(4, eet.length); wens.eet = Array.from({ length: n }, (_, i) => eet[Math.floor((i * (eet.length - 1)) / Math.max(1, n - 1))]);
+  toonWens();
+}
+function toonWens() {
+  const w = $("wens"); w.hidden = !wens; if (!wens) return; const d = dieet(spel.gegeten, SOORTEN), q = d.find((o) => o.id === wens.id)?.deel || 0, goed = d[0]?.id === wens.id && spel.happen > 5;
+  if (goed && !wens.goed && spel.tijd > 12) geluid.lust(); wens.goed = goed; w.classList.toggle("goed", goed); w.style.setProperty("--k", SOORT[wens.id].kleur); w.querySelector("em").textContent = `${goed ? "✓ " : ""}${SOORT[wens.id].kop}`; w.querySelector("i b").style.transform = `scaleX(${Math.min(1, q * 1.6)})`;
+}
+const KREET = { koffie: "Koffie! Rennen maar!", magneet: "Een magneet! Alles komt naar je toe!", gistbol: "Een gistbol! Even een maat groter!" };
+function toonKracht() { const b = spel.beest, k = $("kracht"), aan = b.kracht && b.staat === "vrij"; if (k.hidden === !!aan) k.hidden = !aan; if (!aan) return; if (k.dataset.k !== b.kracht) k.dataset.k = b.kracht; k.querySelector("i b").style.transform = `scaleX(${Math.max(0, b.krachtT / SOORTEN[b.kracht].kracht)})`; }
 
 // --- Besturing: vinger, muis of toetsen; wat je het laatst gebruikte, telt ---
 const RICHTING = { ArrowUp: [0, -1], KeyW: [0, -1], ArrowDown: [0, 1], KeyS: [0, 1], ArrowLeft: [-1, 0], KeyA: [-1, 0], ArrowRight: [1, 0], KeyD: [1, 0] };
@@ -113,6 +129,8 @@ function verwerk() {
     const b = spel.beest, ik = g.b === b;
     if (g.wat === "foto") { if (Math.hypot(g.ding.x - b.x, g.ding.z - b.z) < spel.zicht * 1.3) { beeld.flits(g.ding.x, g.ding.s.h * 0.86, g.ding.z, 0.4 + b.r * 0.25); geluid.klik(); } continue; }
     if (g.wat === "snap") { const p = g.prooi; if (ik) { geluid.snap(false); traagT = 0.25; roep(`Je at ${p.naam} op!`); } else if (p === b) { geluid.snap(true); roep(`${g.b.naam} at jou op!`); } else if (Math.hypot(g.b.x - b.x, g.b.z - b.z) < spel.zicht * 2) geluid.bonk(); continue; }
+    if (g.wat === "kracht") { if (ik) { geluid.kracht(g.id); roep(KREET[g.id]); traagT = 0.2; } continue; }
+    if (g.wat === "op") { if (ik && !g.na) geluid.op(); continue; }
     if (g.wat === "spuugBeest") { if (ik) geluid.spuug(); continue; }
     if (g.wat === "land") { if (ik) geluid.bonk(); continue; }
     if (!ik) continue; // wat de anderen eten, zie je maar hoor je niet
@@ -137,14 +155,16 @@ function uitslag() {
   $("e-dieet").replaceChildren(...d.slice(0, 4).map((q) => { const rij = el("div"), balk = el("i"), p = Math.round(q.deel * 100); balk.style.cssText = `background:${SOORT[q.id].kleur};width:${Math.max(4, (q.deel / d[0].deel) * 100)}%`; const s = el("span"); s.append(balk); rij.append(el("b", `${p}% ${SOORT[q.id].naam}`), s); return rij; }));
   $("e-spreuken").replaceChildren(...podium.spreuken.map((q) => el("li", `“${q.tekst}”`)));
   $("e-nieuw").hidden = true; $("e-beeld").hidden = !d.length;
-  if (d.length) { const v = kast.lees().verzameling || {}, id = d[0].id, nieuw = !v[id]; try { beeld.portret(132, 132, (doek) => { v[id] = { titel: podium.titel, beeld: doek.toDataURL("image/jpeg", 0.8) }; }); } catch { v[id] = { titel: podium.titel }; } album = v; kast.zet({ verzameling: v }); $("e-nieuw").hidden = !nieuw; }
+  const gelukt = !!wens && d[0]?.id === wens.id; $("e-wens").hidden = !wens || !d.length;
+  if (wens && d.length) $("e-wens").textContent = gelukt ? `Het dorp vroeg een ${SOORT[wens.id].kop} en kreeg er een! Je beest krijgt een ster.` : `Het dorp vroeg een ${SOORT[wens.id].kop}. Het kreeg een ${SOORT[d[0].id].kop}.`;
+  if (d.length) { const v = kast.lees().verzameling || {}, id = d[0].id, nieuw = !v[id]; try { beeld.portret(132, 132, (doek) => { v[id] = { ...v[id], titel: podium.titel, beeld: doek.toDataURL("image/jpeg", 0.8) }; }); } catch { v[id] = { ...v[id], titel: podium.titel }; } if (gelukt) v[id].ster = true; album = v; kast.zet({ verzameling: v }); $("e-nieuw").hidden = !nieuw; }
   $("melding").textContent = `${$("e-kop").textContent}. ${$("e-punten").textContent}. ${$("e-plaats").textContent}`; $("einde").hidden = false; $("einde").scrollTop = 0; $("e-weer").focus({ preventScroll: true });
 }
 // De verzameling: zestien soorten beesten, één per soort eten.
 let album = bewaard.verzameling || {}, uitAlbum = null;
 function toonAlbum(van) {
-  uitAlbum = van; $(van).hidden = true; $("a-wis").textContent = "Wis mijn punten en verzameling"; const n = Object.keys(SOORT).filter((id) => album[id]).length; $("a-tel").textContent = `${n} van 16. Wat je het meest eet, bepaalt wie je wordt.`;
-  $("a-lijst").replaceChildren(...Object.values(SOORT).map((s) => { const li = el("li"), q = album[s.id], eet = Object.keys(INHOUD).find((id) => INHOUD[id] === s.id); li.style.setProperty("--k", s.kleur); if (q) { if (q.beeld) { const i = el("img"); i.src = q.beeld; i.alt = ""; li.append(i); } else li.append(el("i", "", "vol")); li.append(el("b", q.titel)); } else { li.className = "leeg"; li.append(el("i", "?"), el("b", `Eet: ${SOORTEN[eet].naam}`)); } return li; }));
+  uitAlbum = van; $(van).hidden = true; $("a-wis").textContent = "Wis mijn punten en verzameling"; const n = Object.keys(SOORT).filter((id) => album[id]).length; $("a-tel").textContent = `${n} van 16. Wat je het meest eet, bepaalt wie je wordt.${Object.values(album).some((q) => q.ster) ? " Een ster: op verzoek van het dorp." : ""}`;
+  $("a-lijst").replaceChildren(...Object.values(SOORT).map((s) => { const li = el("li"), q = album[s.id], eet = Object.keys(INHOUD).find((id) => INHOUD[id] === s.id); li.style.setProperty("--k", s.kleur); if (q) { if (q.beeld) { const i = el("img"); i.src = q.beeld; i.alt = ""; li.append(i); } else li.append(el("i", "", "vol")); li.append(el("b", q.titel)); if (q.ster) li.insertAdjacentHTML("beforeend", '<svg class="ster" viewBox="0 0 24 24" role="img" aria-label="Op verzoek van het dorp"><path d="M12 2l3 6.500 7 .8-5.200 4.800 1.400 7L12 17.600 5.800 21.100l1.400-7L2 9.300l7-.8z"/></svg>'); } else { li.className = "leeg"; li.append(el("i", "?"), el("b", `Eet: ${SOORTEN[eet].naam}`)); } return li; }));
   $("album").hidden = false; $("album").scrollTop = 0; $("a-terug").focus({ preventScroll: true });
 }
 $("e-album").onclick = () => toonAlbum("einde"); $("p-album").onclick = () => toonAlbum("pauze"); $("a-terug").onclick = () => { $("album").hidden = true; $(uitAlbum).hidden = false; };
@@ -178,6 +198,8 @@ function stap(dt) {
     const s = Math.ceil(RONDE - spel.tijd); if (s <= 5 && s < tel) { tel = s; const t = $("tel"); t.textContent = s; t.classList.remove("op"); void t.offsetWidth; t.classList.add("op"); }
   }
   verwerk();
+  if (wens) { if (!wens.gezegd && spel.tijd > 2.6) { wens.gezegd = true; roep(`Het dorp wil een ${SOORT[wens.id].kop} horen.\nEet: ${wens.eet.join(", ")}.`, 5200, true); } if ((wensT -= dt) <= 0) { wensT = 0.5; toonWens(); } }
+  toonKracht();
   return dt * f;
 }
 function balk(dt) {
@@ -188,7 +210,7 @@ function balk(dt) {
 }
 
 // Eén korte kreet in beeld, bijvoorbeeld als je iemand opeet.
-let roepT; function roep(t) { const r = $("roep"); r.textContent = t; r.classList.add("op"); clearTimeout(roepT); roepT = setTimeout(() => r.classList.remove("op"), 1700); $("melding").textContent = t; }
+let roepT; function roep(t, duur = 1700, lang = false) { const r = $("roep"); r.textContent = t; r.classList.toggle("lang", lang); r.classList.add("op"); clearTimeout(roepT); roepT = setTimeout(() => r.classList.remove("op"), duur); $("melding").textContent = t; }
 
 // Naambordjes boven de anderen, en een pijl aan de rand voor wie buiten beeld is.
 let prooien = new Set();
@@ -205,7 +227,7 @@ function wijzers() {
     d.hidden = false; const groter = o.stap > ik.stap, eet = spel.magEten(ik, o), soort = groter ? "groter" : eet ? "kleiner" : "gelijk"; if (d.soort !== soort + binnen) { d.soort = soort + binnen; d.className = `bord ${soort} ${binnen ? "" : "rand"}`; }
     const naam = groter ? `${o.naam} !` : eet ? `Eet ${o.naam}!` : o.naam; if (d.naam !== naam) { d.naam = naam; d.lastChild.textContent = naam; } d.style.setProperty("--k", kleurVan(o));
     if (binnen) d.style.transform = `translate(${p.x}px,${p.y}px) translate(-50%,-100%)`;
-    else { const w = Math.atan2(o.z - ik.z, o.x - ik.x), c = Math.cos(w), s = Math.sin(w), rx = W / 2 - 34, ry = H / 2 - 90, k = Math.min(rx / Math.max(0.01, Math.abs(c)), ry / Math.max(0.01, Math.abs(s))); const px = W / 2 + c * k; let py = H / 2 + s * k + 20; for (const q of rand) if (Math.abs(q[0] - px) < 90 && Math.abs(q[1] - py) < 46) py = q[1] + (q[1] > H / 2 ? -48 : 48); rand.push([px, py]); d.style.transform = `translate(${px}px,${py}px) translate(-50%,-50%)`; d.firstChild.style.transform = `rotate(${(w * 180) / Math.PI + 90}deg)`; }
+    else { const w = Math.atan2(o.z - ik.z, o.x - ik.x), c = Math.cos(w), s = Math.sin(w), rx = W / 2 - 34, ry = H / 2 - 90, k = Math.min(rx / Math.max(0.01, Math.abs(c)), ry / Math.max(0.01, Math.abs(s))); const px = W / 2 + c * k; let py = H / 2 + s * k + 20; for (const q of rand) if (Math.abs(q[0] - px) < 90 && Math.abs(q[1] - py) < 46) py = q[1] + (q[1] > H / 2 ? -48 : 48); if (px < 150 && py < 215 && (wens || ik.kracht)) py = 215; rand.push([px, py]); d.style.transform = `translate(${px}px,${py}px) translate(-50%,-50%)`; d.firstChild.style.transform = `rotate(${(w * 180) / Math.PI + 90}deg)`; }
   });
   const weg = ik.staat === "weg" && !eindT; if ($("buik").hidden === weg) $("buik").hidden = !weg; if (weg) { $("b-tel").textContent = Math.max(1, Math.ceil(ik.weg)); $("b-wie").textContent = `In de buik van ${ik.door?.naam || "iemand"}`; }
   if (spel.beesten.length > 1) { const t = `${spel.stand().indexOf(ik) + 1}e van ${spel.beesten.length}`; if ($("plaats").textContent !== t) $("plaats").textContent = t; }

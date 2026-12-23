@@ -16,7 +16,9 @@
 <canvas id="doek" tabindex="0" role="application" aria-label="Hap: beweeg je beest met de pijltjes en eet alles wat kleiner is dan jij. P is pauze, M is geluid."></canvas>
 <div id="rand" aria-hidden="true"></div>
 <div id="boven">
-  <div id="links" aria-hidden="true"><div id="punten">0</div><div id="plaats"></div></div>
+  <div id="links" aria-hidden="true"><div id="punten">0</div><div id="plaats"></div>
+    <div id="wens" hidden><span><small>Gevraagd</small><em></em></span><i><b></b></i></div>
+    <div id="kracht" hidden><svg viewBox="0 0 24 24"><path class="koffie" d="M4 9h12v6q0 4-4 4H8q-4 0-4-4zM16 10.500h2q3 0 3 2.500t-3 2.500h-2M7.500 6.500q-1.500-1.500 0-3M12 6.500q-1.500-1.500 0-3"/><path class="magneet" d="M5 4v8a7 7 0 0 0 14 0V4h-4.500v8a2.500 2.500 0 0 1-5 0V4zM5 7.500h4.500M14.500 7.500H19"/><path class="gistbol" d="M12 3.500l7.500 8H15v8.500H9v-8.500H4.500z"/></svg><i><b></b></i></div></div>
   <svg id="klok" viewBox="0 0 64 64" role="img" aria-label="Tijd"><circle cx="32" cy="32" r="30" class="rand"/><circle cx="32" cy="32" r="12.5" class="taart" pathLength="100"/><path d="M32 6v5M32 53v5M6 32h5M53 32h5" class="streep"/><path id="wijzer" d="M32 34V13" class="wijzer"/><circle cx="32" cy="32" r="3.2" class="as"/></svg>
   <div id="knoppen">
     <button id="k-samen" aria-label="Samen spelen"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="4"/><circle cx="17" cy="9" r="3"/><path d="M1 20q0-7 7-7t7 7zM16.500 20q0-3.500-2-6 1-.7 2.500-.7 6 0 6 6.700z"/></svg></button>
@@ -49,6 +51,7 @@
   <p id="e-punten"></p>
   <p id="e-plaats"></p>
   <ol id="e-stand" hidden></ol>
+  <p id="e-wens" hidden></p>
   <div id="e-dieet"></div>
   <ul id="e-spreuken"></ul>
   <button class="groot" id="e-weer">Nog een keer</button>

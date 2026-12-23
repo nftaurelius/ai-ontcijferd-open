@@ -26,6 +26,13 @@ export function dieet(gegeten, soorten) {
   return Object.entries(g).map(([id, v]) => ({ id, deel: v / som })).sort((a, b) => b.deel - a.deel);
 }
 
+// Welke soorten beest in dit dorp echt haalbaar zijn: het dorp vraagt nooit iets wat er nauwelijks ligt.
+export function haalbaar(dingen, soorten) {
+  const n = {}, g = {}; for (const { s } of dingen) if (INHOUD[s.id] && !s.kracht) n[s.id] = (n[s.id] || 0) + 1;
+  for (const q in n) { const s = INHOUD[q]; g[s] = (g[s] || 0) + (n[q] * 0.35) ** 0.7 * (1 + soorten[q].stap * 0.35) * (MAAT[s] || 1); }
+  return Object.keys(g).filter((s) => g[s] >= 22 && Object.keys(n).filter((q) => INHOUD[q] === s).length > 1);
+}
+
 export class Taalmodel {
   // dieet: [{ id, deel }], geheimen: ["dagboek", ...]
   constructor(dieet, geheimen = [], kans = Math.random) {

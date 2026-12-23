@@ -1,7 +1,7 @@
 // Legt het dorp aan: welke dingen staan waar. Meters, x = oost, z = zuid (naar de camera toe).
 // Het plein ligt in het midden, de kerk erboven, de straten lopen naar buiten, de vaart ligt in het oosten.
 import { SOORTEN, maakDing } from "./soorten.js";
-import { naastParcours } from "./ronde.js";
+import { naastParcours, opWeg, STOET, stoetZaad, IJS } from "./ronde.js";
 
 export const GRENS = 150; // zo ver kan het beest van het midden
 export const PLEIN = { x: 24, zn: -20, zz: 24 };
@@ -47,7 +47,7 @@ export function legDorpAan(t, ronde = "markt") {
     return Math.hypot(d.x - x, d.z - z) > ruim + rad;
   });
   const probeer = (id, x, z, draai, ruimte = 0.05) =>
-    !(ronde === "koers" && SOORTEN[id].stap > 1 && id !== "mens" && naastParcours(x, z, SOORTEN[id].rad * 0.6 + 1.6)) && vrij(x, z, SOORTEN[id].rad + ruimte) ? zet(id, x, z, draai ?? t.tussen(0, 6.28)) : null;
+    !((ronde === "koers" || ronde === "stoet") && SOORTEN[id].stap > 1 && id !== "mens" && naastParcours(x, z, SOORTEN[id].rad * 0.6 + 1.6, ronde === "stoet")) && vrij(x, z, SOORTEN[id].rad + ruimte) ? zet(id, x, z, draai ?? t.tussen(0, 6.28)) : null;
 
   // --- De grote stukken staan vast, zodat je het dorp leert kennen ---
   zet("kerk", 0, -47, 0);
@@ -105,8 +105,20 @@ export function legDorpAan(t, ronde = "markt") {
     for (let i = 0; i < 16; i++) probeer("ballonnen", t.tussen(-22, 22), t.tussen(-18, 22)); for (let i = 0; i < 44; i++) probeer("suikerspin", t.tussen(-21, 21), t.tussen(-18, 21));
   }
   if (ronde === "koers") {
-    zet("boog", 0, 27.6, Math.PI / 2); zet("boog", 0, -22.6, Math.PI / 2); for (let i = 0; i < 60; i++) zet("renner", 0, 0, 0);
+    zet("boog", 0, 27.6, Math.PI / 2); zet("boog", 0, -22.6, Math.PI / 2); for (let i = 0; i < 60; i++) { const d = zet("renner", 0, 0, 0); Object.assign(d, opWeg("renner", d.zaad, 0)); }
     for (let i = 0; i < 34; i++) probeer("drinkbus", t.tussen(-23, 23), t.tussen(-20, 25)); for (let i = 0; i < 46; i++) { const k = i % 4, a = t.tussen(-22, 24); k < 2 ? probeer("mens", a, k ? 25.2 : -20.2, k ? 0 : Math.PI) : probeer("mens", k === 2 ? 24.4 : -24.4, a, k === 2 ? 1.57 : -1.57); }
+  }
+  if (ronde === "stoet") {
+    for (const lus of [0, 1]) STOET.forEach(([id], i) => { const zaad = stoetZaad(lus, i), p = opWeg(id, zaad, 0); zet(id, p.x, p.z, p.draai, { zaad }); });
+    for (let i = 0; i < 52; i++) { const k = i % 4, a = t.tussen(-12, 14), b = t.kies([-1, 1]) * t.tussen(2.4, 3.4); k < 2 ? probeer("mens", a, (k ? 18.6 : -14.6) + b, b > 0 ? Math.PI : 0) : probeer("mens", (k === 2 ? 12.5 : -12.5) + b, a, b > 0 ? -1.57 : 1.57); } // het volk staat langs de kant
+    for (let i = 0; i < 60; i++) { const p = opWeg("reus", stoetZaad(0, i % 20), t.tussen(0, 60)); probeer("snoep", p.x + t.tussen(-2.5, 2.5), p.z + t.tussen(-2.5, 2.5)); } for (let i = 0; i < 10; i++) probeer("ballonnen", t.tussen(-22, 22), t.tussen(-18, 22));
+  }
+  if (ronde === "winter") {
+    zet("spar", -10.5, -6.5, 0); zet("spar", 0, 118, 0); zet("spar", 116, 4, 0); for (let i = 0; i < 9; i++) { const d = zet("schaatser", IJS.x, IJS.z, 0); Object.assign(d, opWeg("schaatser", d.zaad, 0)); }
+    for (let i = 0; i < 13; i++) probeer("sneeuwpop", t.tussen(-23, 23), t.tussen(-19, 23)); for (let i = 0; i < 26; i++) probeer("sneeuwpop", t.tussen(-100, 100), t.tussen(-100, 100));
+    for (let i = 0; i < 22; i++) { const w = t.tussen(0, 6.28), v = t.tussen(2.4, 5); probeer("cadeau", -10.5 + Math.sin(w) * v, -6.5 + Math.cos(w) * v); }
+    for (let i = 0; i < 26; i++) probeer("kerstbal", t.tussen(-22, 22), t.tussen(-18, 22)); for (let i = 0; i < 44; i++) probeer("peperkoek", t.tussen(-22, 22), t.tussen(-18, 22));
+    for (let i = 0; i < 26; i++) probeer("kerstboom", t.tussen(-26, 26), t.tussen(-21, 27));
   }
   if (ronde === "regen") { for (let i = 0; i < 40; i++) probeer("kikker", t.tussen(-23, 23), t.tussen(-19, 23)); for (let i = 0; i < 26; i++) probeer("paraplu", t.tussen(-23, 23), t.tussen(-19, 23)); for (let i = 0; i < 3; i++) { const x = t.tussen(-16, 16), z = t.tussen(-10, 18); for (let k = 0; k < 4; k++) probeer("gans", x + t.tussen(-1.6, 1.6), z + t.tussen(-1.6, 1.6)); } }
   if (ronde === "nacht") { for (let i = 0; i < 40; i++) probeer("lampion", t.tussen(-24, 24), t.tussen(-20, 24)); for (const [px, pz] of [[-14, -122], [116, 4], [0, 118], [-124, 4]]) for (let i = 0; i < 9; i++) probeer("lampion", px + t.tussen(-14, 14), pz + t.tussen(-9, 9)); }
@@ -209,6 +221,8 @@ export function legDorpAan(t, ronde = "markt") {
   if (t.kans(0.7)) klein("dagboek", 1, -24, 24, -14, 26); if (t.kans(0.7)) klein("brief", 1, -24, 24, -14, 26); // zeldzaam: wie ze eet, praat ze straks na
   klein("koek", 60, -22, 22, -18, 22);
   klein("friet", 130, -20, 23, -18, 20);
+  if (ronde === "winter") return dingen.filter((d) => d.s.stap < 3 || d.s.id === "schaatser" || Math.hypot(d.x - IJS.x, d.z - IJS.z) > IJS.r + (d.s.voet ?? d.s.rad) * 0.8); // de ijsbaan blijft vrij
+  if (ronde === "stoet") return dingen.filter((d) => d.s.stap < 3 || d.s.stap > 6 || d.s.gedrag || d.s.id === "orgel" || !naastParcours(d.x, d.z, (d.s.voet ?? d.s.rad) * 0.7 + 1.5, true)); // de weg moet vrij zijn
   return dingen;
 }
 

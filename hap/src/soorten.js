@@ -4,6 +4,7 @@
 // rad     straal op de grond, in meter        h     hoogte in meter
 // doos    [halve breedte, halve diepte] voor wat hoekig is (huizen, wagens)
 // gedrag  "duif" (hipt weg), "mens" (wandelt, vlucht, wordt weer uitgespuwd), "dier" (graast)
+// kracht  een krachthapje: even snel (koffie), een zuigende bek (magneet) of een maat groter (gistbol). Voor elke maat eetbaar.
 // vast    staat stevig: het beest botst ertegen tot het groot genoeg is
 
 export const SOORTEN = {
@@ -79,7 +80,23 @@ export const SOORTEN = {
   toren:      { stap: 8, rad: 4.50, h: 44.0, doos: [4.2, 4.2], naam: "kerktoren" },
   gemeentehuis:{ stap: 8, rad: 7.50, h: 17.0, doos: [7.5, 5.0], naam: "gemeentehuis" },
   molen:      { stap: 8, rad: 4.60, h: 19.0, naam: "molen" },
+  // Nieuw sinds v1.1. Altijd achteraan toevoegen: bij samen spelen reist het volgnummer over het net.
+  koffie:     { stap: 0, rad: 0.20, h: 0.30, naam: "kop koffie", kracht: 6 },
+  magneet:    { stap: 0, rad: 0.20, h: 0.34, naam: "magneet", kracht: 7 },
+  gistbol:    { stap: 0, rad: 0.20, h: 0.30, naam: "gistbol", kracht: 8 },
+  peperkoek:  { stap: 0, rad: 0.13, h: 0.05, naam: "peperkoeken mannetje" },
+  kerstbal:   { stap: 1, rad: 0.19, h: 0.42, naam: "kerstbal" },
+  cadeau:     { stap: 2, rad: 0.34, h: 0.52, naam: "cadeau" },
+  sneeuwpop:  { stap: 3, rad: 0.48, h: 1.60, naam: "sneeuwpop" },
+  schaatser:  { stap: 3, rad: 0.36, h: 1.75, naam: "schaatser", gedrag: "renner", snel: 4 },
+  kerstboom:  { stap: 4, rad: 0.95, h: 2.60, naam: "kerstboom", voet: 0.4 },
+  spar:       { stap: 6, rad: 2.60, h: 9.00, naam: "grote kerstboom", voet: 1.1 },
+  snoep:      { stap: 0, rad: 0.11, h: 0.08, naam: "snoepje" },
+  muzikant:   { stap: 3, rad: 0.40, h: 1.80, naam: "muzikant", gedrag: "renner", snel: 2 },
+  wagen:      { stap: 6, rad: 2.60, h: 4.20, doos: [1.5, 2.6], naam: "praalwagen", gedrag: "renner", snel: 2 },
+  reus:       { stap: 6, rad: 1.60, h: 6.60, naam: "reus", gedrag: "renner", snel: 2 },
 };
+export const KRACHT = ["koffie", "magneet", "gistbol"];
 for (const [id, s] of Object.entries(SOORTEN)) s.id = id;
 
 // Waaruit wordt bijgevuld als er te weinig eetbaars in de buurt is.

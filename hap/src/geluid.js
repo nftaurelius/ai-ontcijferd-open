@@ -39,10 +39,11 @@ export class Geluid {
     if (!mu.speelt && !spel.klaar) mu.start();
     mu.laag = spel.finale ? 8 : b.stap; mu.bpm = 110 + b.stap * 1.5 + (spel.finale ? 14 + (spel.tijd - 100) * 0.9 : 0); if (!spel.klaar) mu.tik();
     const bij = (x, z, ver, v) => v * Math.max(0, 1 - Math.hypot(b.x - x, b.z - z) / (ver + b.r * 3)) ** 2, zet = (n, v) => this.sfeer[n].setTargetAtTime(v, c.currentTime, 0.3), staat = (id) => spel.dingen.find((d) => d.s.id === id);
-    this.sfeerT = (this.sfeerT ?? 0) - dt; if (this.sfeerT < 0) { this.sfeerT = 0.4; const p = staat("pomp"), v = staat("frituur"); zet("pomp", p ? bij(p.x, p.z, 11, 0.05) : 0); zet("vet", v ? bij(v.x, v.z, 13, 0.07) : 0); zet("volk", bij(0, 2, 45, 0.03)); zet("regen", spel.ronde === "regen" ? 0.045 : 0); }
+    this.sfeerT = (this.sfeerT ?? 0) - dt; if (this.sfeerT < 0) { this.sfeerT = 0.4; const p = staat("pomp"), v = staat("frituur"); zet("pomp", p ? bij(p.x, p.z, 11, 0.05) : 0); zet("vet", v ? bij(v.x, v.z, 13, 0.07) : 0); zet("volk", bij(0, 2, 45, 0.03)); zet("regen", spel.ronde === "regen" ? 0.045 : spel.ronde === "winter" ? 0.008 : 0);
+      mu.bellen = spel.ronde === "winter"; let n = 0; if (spel.ronde === "stoet") for (const d of spel.dingen) if (d.s.id === "muzikant" && d.staat === "vrij") n = Math.max(n, bij(d.x, d.z, 24, 1)); mu.stoet = n; }
     // Het draaiorgel opgegeten? Dan speelt het voort in de buik, en hoor je het pas goed als de bek opengaat.
     this.buik.frequency.setTargetAtTime(spel.gegeten.orgel && !spel.klaar ? 420 + b.bek ** 1.5 * 7000 : 9000, c.currentTime, 0.04);
-    this.vogelT -= dt; if (this.vogelT < 0 && b.stap < 6) { this.vogelT = 2.5 + Math.random() * 6; spel.ronde === "nacht" ? this._krekel() : this._vogel(); }
+    this.vogelT -= dt; if (this.vogelT < 0 && b.stap < 6) { this.vogelT = 2.5 + Math.random() * 6; spel.ronde === "nacht" ? this._krekel() : spel.ronde !== "winter" && this._vogel(); }
   }
   _krekel() { const t = this.c.currentTime + 0.02, p = Math.random() * 1.6 - 0.8; for (let k = 0; k < 3; k++) for (let i = 0; i < 4; i++) this._toon(t + k * 0.42 + i * 0.045, 4300, 4250, 0.03, 0.02, "sine", 0.004, p); }
   _vogel() { const t = this.c.currentTime + 0.02, p = Math.random() * 1.6 - 0.8, f = 2600 + Math.random() * 1400, n = 2 + ((Math.random() * 4) | 0); for (let i = 0; i < n; i++) this._toon(t + i * 0.11, f * (1 + 0.12 * (i % 2)), f * 0.82, 0.07, 0.022, "sine", 0.01, p); }
@@ -95,6 +96,14 @@ export class Geluid {
     if (stap > 3) this._toon(t, 66, 30, 0.6, 0.45);
   }
   // Een ander beest in je bek, of jij in die van een ander.
+  // Een krachthapje: slurpen, een zoem die aanzwelt, of deeg dat rijst.
+  kracht(id) {
+    if (!this._ok()) return; const t = this.c.currentTime; this.muziek.demp(0.5, 0.4);
+    if (id === "koffie") { this._ruis(t, 900, 3, 0.28, 0.4, "bandpass", 0, 3400); [0, 1, 2, 3, 4].forEach((i) => this._toon(t + 0.24 + i * 0.05, 523 * 1.189 ** i, 523 * 1.189 ** i, 0.09, 0.2, "triangle")); }
+    else if (id === "magneet") { this._toon(t, 90, 420, 0.5, 0.28, "sawtooth", 0.2); this._toon(t, 181, 846, 0.5, 0.18, "square", 0.25); this._toon(t + 0.48, 1568, 1560, 0.35, 0.2); }
+    else { this._stem(t, 150, 420, 0.5, 0.5, 420, 1100, 9); this._toon(t, 70, 240, 0.5, 0.5, "triangle", 0.1); this._ruis(t + 0.48, 500, 1, 0.12, 0.5); }
+  }
+  op() { if (!this._ok()) return; const t = this.c.currentTime; this._toon(t, 620, 190, 0.32, 0.25, "triangle"); this._ruis(t, 1600, 1.5, 0.3, 0.12, "bandpass", 0, 400); }
   lust() { if (!this._ok()) return; const t = this.c.currentTime; [523, 659, 784].forEach((f, i) => this._toon(t + i * 0.09, f, f, 0.13, 0.22, "triangle")); }
   snap(ik) { if (!this._ok()) return; const t = this.c.currentTime; this._toon(t, ik ? 140 : 420, ik ? 520 : 60, 0.35, 0.5, "triangle"); this._ruis(t, 700, 1, 0.12, 0.4, "bandpass", 0, 260); this._stem(t + 0.05, ik ? 520 : 620, ik ? 300 : 170, 0.35, 0.4, 650, 1300, 11); if (ik) this.boer(0.5); }
   // De brabbelstem: per lettergreep één klank, laag voor een groot beest en hoog voor een klein.

@@ -23,7 +23,55 @@ function mens(v, kijkt) {
 }
 const kruin = (k1, k2, y, r) => [klomp(k1, 0, y, 0, r, r * 0.92, r, 3), klomp(k2, r * 0.5, y + r * 0.45, r * 0.3, r * 0.66, r * 0.6), klomp(k1, -r * 0.55, y + r * 0.2, -r * 0.2, r * 0.68, r * 0.6, r * 0.68), klomp(k2, -r * 0.2, y + r * 0.55, r * 0.45, r * 0.5, r * 0.45, r * 0.5)];
 
+// Een reus uit de stoet: een kop op een rok van stof, met de voeten van de drager eronder. Drie verschillende.
+function reus(v) {
+  const kl = [K.petrol, K.rood, K.mosterd][v], rand = [K.mosterd, K.wit, K.rood][v], l = [];
+  for (const s of [-1, 1]) l.push(bol(K.zwart, s * 0.3, 0.12, 0.25, 0.2, 0.12, 0.32, 8), rol(K.lei, s * 0.3, 0.1, 0.1, 0.12, 0.12, 0.5, 8));
+  l.push(rol(kl, 0, 0.45, 0, 0.78, 1.5, 2.6, 24), rol(rand, 0, 0.42, 0, 1.53, 1.56, 0.2, 24), rol(rand, 0, 0.95, 0, 1.36, 1.4, 0.1, 24), rol(kl, 0, 3.0, 0, 0.92, 0.74, 1.1, 20), bol(kl, 0, 4.1, 0, 0.95, 0.42, 0.72, 16), rol(K.houtD, 0, 2.98, 0, 0.8, 0.8, 0.16, 20), blok(K.zwart, 0, 1.75, 1.1, 0.46, 0.24, 0.16, { rx: -0.28 }));
+  for (const s of [-1, 1]) { const h = v === 1 && s > 0 ? [1.42, 3.3, 0.75] : [s * 1.36, 2.6, 0.45]; l.push(staaf(kl, [s * 0.85, 3.95, 0], h, 0.25, 10), rol(rand, h[0], h[1] - 0.1, h[2], 0.26, 0.26, 0.16, 12), bol(K.huid, h[0], h[1] - 0.2, h[2] + 0.05, 0.24, 0.24, 0.24, 10)); }
+  l.push(bol(K.huid, 0, 5.05, 0, 0.82, 0.88, 0.78, 20), bol(K.huid, 0, 4.95, 0.8, 0.17, 0.17, 0.2, 10));
+  for (const s of [-1, 1]) l.push(bol(K.wit, s * 0.3, 5.24, 0.64, 0.17, 0.2, 0.12, 12), bol(K.zwart, s * 0.29, 5.22, 0.75, 0.085, 0.11, 0.05, 10), bol(K.roze, s * 0.48, 4.86, 0.6, 0.17, 0.13, 0.08, 10), bol(K.huid, s * 0.82, 5.05, 0, 0.13, 0.2, 0.15, 8), blok(v ? K.houtD : K.grijs, s * 0.3, 5.5, 0.66, 0.34, 0.08, 0.1, { rz: -s * 0.14, r: 0.03 }));
+  l.push(bol(K.rood, 0, 4.62, 0.68, 0.24, 0.08, 0.08, 10));
+  if (v === 0) l.push(bol(K.grijs, -0.27, 4.76, 0.76, 0.3, 0.1, 0.12, 10), bol(K.grijs, 0.27, 4.76, 0.76, 0.3, 0.1, 0.12, 10), rol(K.lei, 0, 5.6, 0, 0.72, 0.86, 0.42, 20), bol(K.lei, 0, 6.0, 0, 0.73, 0.2, 0.73, 16), blok(K.lei, 0, 5.6, 0.75, 1.1, 0.09, 0.62, { r: 0.04 }), plaats(kleur(new THREE.ConeGeometry(0.3, 0.7, 14), K.wit), 1.36, 2.75, 0.7, Math.PI), ...[-1, 0, 1].map((i) => blok(K.geel, 1.36 + i * 0.12, 2.95, 0.7 + (i % 2) * 0.06, 0.09, 0.5, 0.09, { rz: -i * 0.15 })));
+  if (v === 1) l.push(bol(K.mosterd, 0, 5.4, -0.18, 0.9, 0.72, 0.78, 16), bol(K.mosterd, 0, 6.1, -0.2, 0.42, 0.4, 0.42, 12), ...[-1, 1].map((s) => bol(K.mosterd, s * 0.74, 4.75, -0.1, 0.28, 0.6, 0.32, 10)), blok(K.wit, 0, 0.7, 1.28, 1.3, 2.3, 0.08, { rx: -0.27, r: 0.03 }), staaf(K.hout, [1.42, 2.7, 0.8], [1.5, 4.5, 0.9], 0.06), bol(K.hout, 1.5, 4.6, 0.92, 0.22, 0.28, 0.12, 10));
+  if (v === 2) { l.push(klomp(K.houtD, 0, 4.45, 0.36, 0.72, 0.62, 0.55, 2), bol(K.rood, 0, 4.66, 0.9, 0.2, 0.07, 0.06, 8), rol(K.geel, 0, 5.62, 0, 0.72, 0.66, 0.4, 20)); for (let i = 0; i < 7; i++) { const a = (i * 6.283) / 7; l.push(kegel(K.geel, Math.sin(a) * 0.62, 5.95, Math.cos(a) * 0.62, 0.17, 0.5, 4), bol(K.rood, Math.sin(a) * 0.62, 6.48, Math.cos(a) * 0.62, 0.09)); } l.push(rol(K.wit, 0, 3.98, 0, 0.72, 1.0, 0.34, 20)); }
+  return l;
+}
+// Een praalwagen: bovenop een reusachtige puntzak friet, of een gans met een strik.
+function wagen(v) {
+  const l = [...wielen([-1.05, 1.05], [-1.7, 1.7], 0.38, 0.3), blok(K.hout, 0, 0.7, 0, 2.9, 0.25, 5.2), blok(v ? K.petrol : K.rood, 0, 0.3, 0, 2.7, 0.5, 5), blok(v ? K.petrolL : K.mosterd, 0, 0.95, 0, 2.7, 0.12, 5), blok(v ? K.mosterd : K.rood, 0, 1.0, 0, 2.2, 0.11, 4.4, { r: 0.03 })];
+  for (let i = 0; i < 9; i++) for (const s of [-1, 1]) l.push(bol([K.geel, K.wit, K.rood][i % 3], s * 1.48, 0.82, -2.4 + i * 0.6, 0.17, 0.17, 0.17, 7)); for (let i = 0; i < 5; i++) for (const s of [-1, 1]) l.push(bol([K.geel, K.wit, K.rood][i % 3], -1.2 + i * 0.6, 0.82, s * 2.62, 0.17, 0.17, 0.17, 7));
+  if (!v) { l.push(plaats(kleur(new THREE.ConeGeometry(1.15, 2.3, 20), K.mosterd), 0, 2.15, 0, Math.PI), rol(K.wit, 0, 3.05, 0, 1.24, 1.06, 0.36, 20), rol(K.wit, 0, 1.05, 0, 0.7, 0.9, 0.35, 16)); for (let i = 0; i < 13; i++) l.push(blok(i % 2 ? K.geel : K.stro, Math.sin(i * 2.4) * 0.24 * Math.sqrt(i), 2.9, Math.cos(i * 2.4) * 0.24 * Math.sqrt(i), 0.22, 1 + (i % 4) * 0.16, 0.22, { rx: Math.cos(i * 2.4) * 0.13, rz: -Math.sin(i * 2.4) * 0.13 })); }
+  else { l.push(bol(K.wit, 0, 2.0, -0.4, 1.1, 1.0, 1.65, 18), kegel(K.wit, 0, 2.1, -2.0, 0.5, 1.2, 10, { rx: -0.9 }), staaf(K.wit, [0, 2.3, 0.7], [0, 3.7, 1.25], 0.34, 12), bol(K.wit, 0, 3.85, 1.35, 0.46, 0.46, 0.56, 14), kegel(K.mosterd, 0, 3.6, 2.0, 0.24, 0.62, 10, { rx: Math.PI / 2 }), ...[-1, 1].flatMap((s) => [bol(K.zwart, s * 0.35, 3.98, 1.68, 0.09, 0.11, 0.09, 8), bol(K.room, s * 1.02, 2.15, -0.5, 0.2, 0.6, 1.1, 12), bol(K.rood, s * 0.36, 2.75, 1.12, 0.36, 0.22, 0.16, 10)]), bol(K.rood, 0, 2.75, 1.2, 0.16)); }
+  return l;
+}
+// Een muzikant: wit uniform, rode pet, en een trom, een tuba of een trompet.
+const muzikant = (v) => [...mens(0, false), rol(K.rood, 0, 1.62, 0, 0.21, 0.2, 0.15, 14), rol(K.mosterd, 0, 1.61, 0, 0.214, 0.206, 0.045, 14), blok(K.zwart, 0, 1.61, 0.19, 0.24, 0.025, 0.14, { r: 0.01 }), staaf(K.rood, [-0.2, 1.25, 0.17], [0.2, 0.75, 0.22], 0.035), ...[
+  () => [plaats(kleur(new THREE.CylinderGeometry(0.3, 0.3, 0.3, 18), K.rood), 0, 0.92, 0.42, 0, 0, Math.PI / 2), ...[-1, 1].map((s) => plaats(kleur(new THREE.CylinderGeometry(0.31, 0.31, 0.04, 18), K.room), s * 0.16, 0.92, 0.42, 0, 0, Math.PI / 2)), staaf(K.hout, [0.36, 0.95, 0.2], [0.24, 1.18, 0.5], 0.02), bol(K.wit, 0.24, 1.2, 0.5, 0.055)],
+  () => [plaats(kleur(new THREE.TorusGeometry(0.27, 0.075, 8, 18), K.mosterd), 0.12, 1.02, 0.28, 0, 0.3), staaf(K.mosterd, [0.36, 1.0, 0.25], [0.3, 1.75, 0.2], 0.08, 10), plaats(kleur(new THREE.CylinderGeometry(0.34, 0.09, 0.32, 16, 1, false), K.geel), 0.29, 1.9, 0.22, 0.25)],
+  () => [staaf(K.mosterd, [0, 1.42, 0.2], [0, 1.46, 0.72], 0.03, 8), plaats(kleur(new THREE.CylinderGeometry(0.15, 0.035, 0.2, 14), K.geel), 0, 1.47, 0.8, Math.PI / 2), blok(K.mosterd, 0, 1.34, 0.44, 0.05, 0.1, 0.22, { r: 0.02 }), staaf(K.wit, [0.2, 1.2, 0], [0.04, 1.38, 0.42], 0.06, 7), staaf(K.wit, [-0.2, 1.2, 0], [-0.04, 1.38, 0.42], 0.06, 7)],
+][v]()];
+const schaatser = (v) => { const m = [K.rood, K.mosterd, K.petrol, K.groen][v]; return [...mens(v, false).map((g) => g.translate(0, 0.07, 0)), ...[-1, 1].map((s) => blok(K.arduin, s * 0.1, 0, 0.06, 0.03, 0.07, 0.42)), rol(m, 0, 1.33, 0, 0.17, 0.19, 0.12, 12), blok(m, 0.1, 0.98, 0.21, 0.11, 0.4, 0.05, { rz: 0.1 }), bol(m, 0, 1.72, -0.02, 0.225, 0.17, 0.215, 12), bol(K.wit, 0, 1.92, -0.02, 0.08)]; };
+// Een kerstboom van `n` verdiepingen, met lichtjes die echt branden.
+function kerstboom(n, r, h, pot, lamp) {
+  const l = [rol(pot, 0, 0, 0, r * 0.42, r * 0.34, h * 0.11, 12), rol(K.houtD, 0, h * 0.08, 0, r * 0.1, r * 0.12, h * 0.16, 8)], hoog = h * 0.84;
+  for (let i = 0; i < n; i++) { const q = r * (1 - i / (n + 0.25)), y = h * 0.16 + (i * hoog * 0.8) / n; l.push(kegel(i % 2 ? K.groen : K.groenD, 0, y, 0, q, (hoog / n) * 1.55, 14, { s: 4 })); const m = Math.max(4, Math.round(lamp * (1 - i / n))); for (let j = 0; j < m; j++) { const a = (j * 6.283) / m + i * 0.7, b = q * 0.93; l.push(j % 2 ? plaats(kleur(new THREE.SphereGeometry(r * 0.055, 6, 5), "#ffd277", STOF.lamp), Math.sin(a) * b, y + h * 0.012, Math.cos(a) * b) : bol([K.rood, K.geel, K.petrolL][(i + j) % 3], Math.sin(a) * b, y - h * 0.004, Math.cos(a) * b, r * 0.075, r * 0.075, r * 0.075, 8)); } }
+  const s = new THREE.Shape(); for (let i = 0; i < 10; i++) { const a = (i * Math.PI) / 5, q = r * (i % 2 ? 0.09 : 0.21); s[i ? "lineTo" : "moveTo"](Math.sin(a) * q, Math.cos(a) * q); }
+  l.push(kleur(new THREE.ExtrudeGeometry(s, { depth: r * 0.06, bevelEnabled: false }), K.geel, STOF.lamp).translate(0, h * 1.0, -r * 0.03)); return l;
+}
+
 const MAAK = {
+  koffie: () => [rol(K.wit, 0, 0, 0, 0.2, 0.13, 0.025, 18), rol(K.rood, 0, 0.025, 0, 0.13, 0.09, 0.15, 18), rol(K.wit, 0, 0.16, 0, 0.135, 0.13, 0.022, 18), rol(K.houtD, 0, 0.17, 0, 0.115, 0.115, 0.016, 16), plaats(kleur(new THREE.TorusGeometry(0.05, 0.016, 7, 14), K.rood), 0.145, 0.1, 0), ...[-1, 1].flatMap((s) => [staaf(K.wit, [s * 0.04, 0.22, 0], [s * 0.04 + 0.025, 0.29, 0], 0.012), staaf(K.wit, [s * 0.04 + 0.025, 0.29, 0], [s * 0.04 - 0.01, 0.37, 0], 0.01)])],
+  magneet: () => [plaats(kleur(new THREE.TorusGeometry(0.12, 0.048, 10, 18, Math.PI), K.rood), 0, 0.2, 0), ...[-1, 1].flatMap((s) => [rol(K.rood, s * 0.12, 0.09, 0, 0.048, 0.048, 0.12, 12), rol(K.wit, s * 0.12, 0, 0, 0.05, 0.05, 0.095, 12)])],
+  gistbol: () => [rol(K.petrol, 0, 0, 0, 0.17, 0.1, 0.11, 18), rol(K.wit, 0, 0.1, 0, 0.18, 0.175, 0.025, 18), bol("#f3d9a4", 0, 0.17, 0, 0.165, 0.13, 0.165, 18), bol("#f7e4bb", 0.05, 0.25, 0.02, 0.08, 0.06, 0.08, 12), bol("#f7e4bb", -0.06, 0.22, 0.06, 0.05, 0.04, 0.05, 10), bol("#f3d9a4", 0.15, 0.12, 0.06, 0.045, 0.06, 0.05, 10)],
+  peperkoek: () => { const k = "#b9783f", w = K.wit; return [bol(k, 0, 0.025, -0.1, 0.055, 0.02, 0.055, 12), blok(k, 0, 0, 0.0, 0.09, 0.035, 0.14, { r: 0.015 }), blok(k, 0, 0, -0.02, 0.22, 0.032, 0.045, { r: 0.015 }), ...[-1, 1].map((s) => blok(k, s * 0.045, 0, 0.09, 0.048, 0.034, 0.12, { r: 0.015, ry: s * 0.3 })), bol(w, -0.018, 0.045, -0.11, 0.009), bol(w, 0.018, 0.045, -0.11, 0.009), bol(K.rood, 0, 0.037, -0.02, 0.012), bol(K.rood, 0, 0.037, 0.03, 0.012), blok(w, 0, 0.034, -0.078, 0.05, 0.004, 0.008)]; },
+  kerstbal: [K.rood, K.petrol, K.mosterd].map((k) => () => [bol(k, 0, 0.19, 0, 0.19, 0.19, 0.19, 18), rol(K.wit, 0, 0.165, 0, 0.192, 0.192, 0.045, 18), rol(K.geel, 0, 0.36, 0, 0.05, 0.055, 0.05, 10), plaats(kleur(new THREE.TorusGeometry(0.028, 0.008, 6, 12), K.geel), 0, 0.43, 0)]),
+  cadeau: [[K.rood, K.wit], [K.groenD, K.geel], [K.mosterd, K.rood]].map(([k, s]) => () => [blok(k, 0, 0, 0, 0.5, 0.36, 0.42, { r: 0.02 }), blok(k, 0, 0.31, 0, 0.54, 0.08, 0.46, { r: 0.02 }), blok(s, 0, 0, 0, 0.09, 0.395, 0.47), blok(s, 0, 0, 0, 0.55, 0.395, 0.09), bol(s, -0.1, 0.45, 0, 0.12, 0.06, 0.06, 9), bol(s, 0.1, 0.45, 0, 0.12, 0.06, 0.06, 9), bol(s, 0, 0.43, 0, 0.05)]),
+  sneeuwpop: () => [bol("#eef3fa", 0, 0.36, 0, 0.44, 0.38, 0.44, 16), bol("#f3f7fc", 0, 0.88, 0, 0.31, 0.3, 0.31, 16), bol("#f8fafd", 0, 1.27, 0, 0.22, 0.22, 0.22, 16), plaats(kleur(new THREE.ConeGeometry(0.04, 0.26, 8), "#e8842e"), 0, 1.27, 0.32, Math.PI / 2), ...[-1, 1].flatMap((s) => [bol(K.zwart, s * 0.08, 1.34, 0.19, 0.03), staaf(K.houtD, [s * 0.26, 0.95, 0], [s * 0.62, 1.2, 0.1], 0.02), staaf(K.houtD, [s * 0.52, 1.13, 0.07], [s * 0.6, 1.02, 0.14], 0.014)]), bol(K.zwart, 0, 0.98, 0.29, 0.03), bol(K.zwart, 0, 0.84, 0.305, 0.03), rol(K.rood, 0, 1.07, 0, 0.22, 0.24, 0.08, 14), blok(K.rood, 0.12, 0.78, 0.29, 0.1, 0.32, 0.05, { rz: 0.12 }), rol(K.zwart, 0, 1.44, 0, 0.26, 0.26, 0.03, 16), rol(K.zwart, 0, 1.46, 0, 0.165, 0.165, 0.22, 16), rol(K.rood, 0, 1.48, 0, 0.17, 0.17, 0.05, 16)],
+  schaatser: [0, 1, 2, 3].map((v) => () => schaatser(v)),
+  kerstboom: () => kerstboom(4, 0.92, 2.45, K.rood, 7), spar: () => kerstboom(7, 2.7, 8.6, K.hout, 16),
+  snoep: [K.rood, K.petrolL, K.mos].map((k) => () => [bol(k, 0, 0.045, 0, 0.055, 0.045, 0.045, 10), ...[-1, 1].map((s) => plaats(kleur(new THREE.ConeGeometry(0.045, 0.07, 8), K.wit), s * 0.08, 0.045, 0, 0, 0, s * Math.PI / 2))]),
+  muzikant: [0, 1, 2].map((v) => () => muzikant(v)), wagen: [0, 1].map((v) => () => wagen(v)), reus: [0, 1, 2].map((v) => () => reus(v)),
   friet: () => [-1, 0, 1].map((i) => blok(i ? K.geel : K.mosterd, i * 0.045, i ? 0 : 0.035, 0, 0.035, 0.035, 0.2, { ry: i * 0.35 })),
   koek: () => [rol(K.hout, 0, 0, 0, 0.09, 0.1, 0.035, 10), bol(K.houtD, 0.03, 0.04, 0.02, 0.018, 0.012, 0.018, 6), bol(K.houtD, -0.04, 0.04, -0.01, 0.018, 0.012, 0.018, 6), bol(K.houtD, 0.01, 0.04, -0.05, 0.018, 0.012, 0.018, 6)],
   menukaart: () => [blok(K.petrol, 0, 0, -0.05, 0.22, 0.27, 0.012, { rx: -0.28 }), blok(K.room, 0, 0, 0.05, 0.22, 0.27, 0.012, { rx: 0.28 }), ...[0.17, 0.12, 0.08].map((y, i) => blok(K.houtD, 0, y, 0.056 + (0.17 - y) * 0.28 - 0.006, i ? 0.14 : 0.1, 0.014, 0.012, { rx: 0.28 }))],
@@ -89,7 +137,7 @@ const MAAK = {
 
 // Welke kleuren rondvliegen als je erin bijt, en welke tinten per stuk wisselen.
 export const TINT = {
-  auto: ["#d3412f", "#2b6f80", "#f3e3c0", "#e6a62e", "#5f8a45", "#6d6570"], mens: ["#d3412f", "#2b6f80", "#e6a62e", "#5f8a45", "#d98b6a", "#5fa3a8"], renner: ["#d3412f", "#2b6f80", "#e6a62e", "#5f8a45", "#fbf4e4", "#5fa3a8"], botsauto: ["#d3412f", "#2b6f80", "#e6a62e", "#5f8a45"], kip: ["#fbf4e4", "#fbf4e4", "#b5703c", "#4b4a58"],
+  schaatser: ["#d3412f", "#2b6f80", "#e6a62e", "#5f8a45", "#d98b6a", "#5fa3a8"], auto: ["#d3412f", "#2b6f80", "#f3e3c0", "#e6a62e", "#5f8a45", "#6d6570"], mens: ["#d3412f", "#2b6f80", "#e6a62e", "#5f8a45", "#d98b6a", "#5fa3a8"], renner: ["#d3412f", "#2b6f80", "#e6a62e", "#5f8a45", "#fbf4e4", "#5fa3a8"], botsauto: ["#d3412f", "#2b6f80", "#e6a62e", "#5f8a45"], kip: ["#fbf4e4", "#fbf4e4", "#b5703c", "#4b4a58"],
 };
 
 export function maakVormen() {

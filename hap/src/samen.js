@@ -1,6 +1,6 @@
 // Samen spelen: elk toestel rekent zijn eigen beest uit en vertelt de rest wat het deed. Zo voelt sturen nooit traag.
 // Eén toestel, de baas, beslist over bewoners, computerbeesten, de klok en wie wie opeet. Valt het weg, dan neemt het volgende over.
-import { SOORTEN, maakDing } from "./soorten.js";
+import { SOORTEN, KRACHT, maakDing } from "./soorten.js";
 import { Spel, maakBeest } from "./spel.js";
 import { rivalen, Rivaal } from "./rivalen.js";
 import { SERVER } from "./adres.js";
@@ -110,7 +110,7 @@ export class Samen {
     const s = this.spel; if (!s || this.nr < 0) return; const baas = this.baas;
     if (baas !== s.baas) { s.baas = baas; for (const b of s.beesten) if (b.van === "bot") b.naar = null; }
     this.wacht -= dt; if (this.wacht > 0 || (s.klaar && this.slot)) return; this.wacht = RITME; this.slot = s.klaar;
-    const o = { k: "s", b: s.beesten.filter((b) => s.hier(b)).map((b) => [b.nr, r2(b.x), r2(b.z), r2(b.koers), r2(b.vx), r2(b.vz), b.stap, r2(b.vol), b.punten, r2(b.bek), b.staat === "vrij" ? 0 : b.staat === "weg" ? 1 : 2, r2(b.y), r2(b.immuun), b.happen]) };
+    const o = { k: "s", b: s.beesten.filter((b) => s.hier(b)).map((b) => [b.nr, r2(b.x), r2(b.z), r2(b.koers), r2(b.vx), r2(b.vz), b.stap, r2(b.vol), b.punten, r2(b.bek), b.staat === "vrij" ? 0 : b.staat === "weg" ? 1 : 2, r2(b.y), r2(b.immuun), b.happen, b.kracht ? KRACHT.indexOf(b.kracht) + 1 : 0, r2(b.krachtT)]) };
     for (const d of this.geschoven.values()) this.uit.push(["v", d.nr, r2(d.x), r2(d.z), r2(d.rx || 0), r2(d.rz || 0)]); this.geschoven.clear();
     if (this.uit.length) { o.e = this.uit; this.uit = []; }
     if (baas) { o.t = r3(s.tijd);
@@ -122,11 +122,11 @@ export class Samen {
   _stand(m, van) {
     const s = this.spel; if (!s) return; const wie = (nr) => s.beesten.find((b) => b.nr === nr);
     if (m.t !== undefined && !this.baas && van === this.baasNr) { const v = m.t + 0.04 - s.tijd; s.tijd += Math.abs(v) > 0.8 ? v : v * 0.1; }
-    for (const [nr, x, z, koers, vx, vz, stap, vol, punten, bek, staat, y, immuun, happen] of m.b || []) {
+    for (const [nr, x, z, koers, vx, vz, stap, vol, punten, bek, staat, y, immuun, happen, kracht, krachtT] of m.b || []) {
       let b = wie(nr); if (!b) { if (nr < 10) this._erbij(nr, this.leden.get(nr)?.naam || ""); b = wie(nr); if (!b) continue; }
       if (b.van === "bot" && nr < 10 && nr === van) { b.van = "ver"; b.brein = null; b.naam = this.leden.get(nr)?.naam || b.naam; } // de speler is terug
       if (s.hier(b)) continue;
-      b.naar = { x, z, y, koers, bek }; b.vx = vx; b.vz = vz; b.vol = vol; b.punten = punten; b.happen = happen; if (!(b.snapT > s.tijd - 0.8)) b.immuun = immuun;
+      b.naar = { x, z, y, koers, bek }; b.vx = vx; b.vz = vz; b.vol = vol; b.punten = punten; b.happen = happen; { const w = KRACHT[kracht - 1] || null; if (w && w !== b.kracht) s._meld("kracht", { b, id: w }); b.kracht = w; b.krachtT = krachtT || 0; } if (!(b.snapT > s.tijd - 0.8)) b.immuun = immuun;
       if (stap > b.stap) { b.stap = stap; s._meld("groei", { b, stap }); } else b.stap = stap;
       if (staat === 1) { if (b.staat === "vrij") b.staat = "weg"; } else if (staat === 2) { if (b.staat !== "vlucht") { b.staat = "vlucht"; b.t = 0; b.r = 0.3 * 1.6 ** stap; const uit = b.door || b; b.x = uit.x; b.z = uit.z; b.door = null; s._meld("spuugBeest", { b, uit }); } b.t = Math.min(1, (b.t || 0) + 0.1); }
       else if (b.staat !== "vrij" && !(b.snapT > s.tijd - 0.8)) { b.staat = "vrij"; b.door = null; s._meld("land", { b }); }
