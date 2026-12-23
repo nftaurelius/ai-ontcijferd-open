@@ -1,0 +1,126 @@
+# Wat weten we echt over leren met AI? (bouwplan B49 a, 23/12/2026)
+# Een "stand per thema" (formaat B20). Pagina: /leren-met-ai, lib: site/src/lib/leren.ts.
+#
+# Regels
+# - Gaat over leren: wat iemand daarna zelf kan, zonder AI. Een betere taak mét AI telt niet als leren.
+# - Elke bevinding krijgt een label voor de soort bewijs, een beperking, een gevolg en een bron.
+# - Zeg erbij of een studie al door vakgenoten beoordeeld is, als we dat weten.
+# - Lazen we alleen een samenvatting of een persbericht, dan staat dat er.
+# - Elk kwartaal nakijken: `versie`, `nagekeken`, `volgende` en `wijzigingen` bijwerken.
+
+stand:
+  titel: "Wat weten we echt over leren met AI?"
+  versie: "1.0"
+  nagekeken: 2026-12-23
+  volgende: 2027-03-23
+  kort: "Met AI maken leerlingen betere taken. Of ze er ook van leren, hangt af van hoe je het gebruikt. Tien bevindingen uit onderzoek, met hoe sterk het bewijs is en wat je ermee doet in de klas."
+  wijzigingen:
+    - datum: 2026-12-23
+      wat: "Eerste stand: tien bevindingen, vier vuistregels en wat nog niemand onderzocht."
+
+labels:
+  loting: { naam: "Proef met loting", uitleg: "Het toeval bepaalde wie AI kreeg. Dat is het sterkste bewijs dat AI het verschil maakte." }
+  verband: { naam: "Verband", uitleg: "Onderzoekers volgden wat gebeurde, zonder loting. Andere oorzaken zijn moeilijker uit te sluiten." }
+  overzicht: { naam: "Overzicht", uitleg: "Een samenvatting van veel studies. Zo sterk als de studies erin." }
+  bevraging: { naam: "Bevraging", uitleg: "Mensen vertelden het zelf. Dat zegt wat ze doen, niet wat ze leren." }
+  mythe: { naam: "Klopt zo niet", uitleg: "Je hoort het vaak, maar het onderzoek zegt minder." }
+
+vuistregels:
+  - regel: "Eerst zelf, dan AI."
+    uitleg: "Laat leerlingen eerst iets proberen, noteren of schrijven. Daarna mag AI vragen stellen of commentaar geven."
+  - regel: "Hints, geen antwoorden."
+    uitleg: "Een AI die de oplossing geeft, neemt het oefenen over. Vraag om een volgende stap, een vraag of een tegenvoorbeeld."
+  - regel: "Meet zonder AI."
+    uitleg: "Een mooie taak bewijst weinig. Een korte toets, een gesprek of een oefening op papier toont wat iemand zelf kan."
+  - regel: "Kijk naar de tijd."
+    uitleg: "Is het huiswerk plots in de helft van de tijd klaar? Dan is er waarschijnlijk ook minder geleerd."
+
+groepen:
+  - slug: gevaar
+    naam: "Wanneer leren leerlingen minder?"
+    bevindingen:
+      - kop: "Beter oefenen met AI, slechter op het examen"
+        wat: "Bijna duizend Turkse leerlingen oefenden wiskunde. Met een gewone chatbot maakten ze de oefeningen 48% beter. Op het examen zonder AI scoorden ze 17% slechter dan wie nooit AI had. Een versie die hints gaf in plaats van antwoorden, had dat nadeel niet, maar leverde op het examen ook geen winst op."
+        label: loting
+        beperking: "Eén vak, in één land, met een ouder model. Beoordeeld door vakgenoten."
+        dus: "Kies een instelling die hints geeft, of vraag er zelf om. De leerlingen dachten trouwens dat ze meer geleerd hadden dan ze echt deden."
+        bronnen:
+          - { naam: "Bastani e.a., PNAS, 2025", url: "https://doi.org/10.1073/pnas.2422633122" }
+          - { naam: "Wharton, samenvatting door de universiteit", url: "https://knowledge.wharton.upenn.edu/article/without-guardrails-generative-ai-can-harm-education" }
+      - kop: "Beter huiswerk, slechtere examens"
+        wat: "Onderzoekers volgden 26.811 Chinese scholieren dertig maanden lang. Wie AI begon te gebruiken, haalde 18% meer op huiswerk en was er sneller mee klaar. Na zes maanden lagen de examenresultaten 20% lager. Ongeveer een op de vijf gebruikers besteedde evenveel tijd aan huiswerk als wie geen AI gebruikte. Bij hen was er geen verschil op het examen."
+        label: verband
+        beperking: "Geen loting, en de leerlingen gaven zelf op wanneer ze begonnen. Eén regio in China. Werkdocument, dus nog niet door vakgenoten beoordeeld bij ons weten."
+        dus: "Het lijkt minder om de AI te gaan dan om het oefenen dat wegvalt."
+        bronnen:
+          - { naam: "Strömberg, Lei en Wu, CEPR, 2026", url: "https://cepr.org/voxeu/columns/generative-ai-learning-penalty-secondary-school" }
+      - kop: "Leerlingen kiezen graag AI, maar onthouden meer van notities"
+        wat: "In Engeland studeerden 405 leerlingen van 14 en 15 jaar twee teksten. Wie notities maakte, met of zonder AI erbij, begreep en onthield na drie dagen meer dan wie alleen een chatbot gebruikte. Toch vonden de meesten de chatbot fijner en nuttiger."
+        label: loting
+        beperking: "Korte teksten, één test na drie dagen. Microsoft werkte mee aan het onderzoek. Beoordeeld door vakgenoten."
+        dus: "Laat AI de notities niet vervangen. Wat makkelijk aanvoelt, is niet altijd wat blijft hangen."
+        bronnen:
+          - { naam: "Kreijkes e.a., Computers and Education, 2026 (via Microsoft Research)", url: "https://www.microsoft.com/en-us/research/?p=1143413" }
+
+  - slug: helpt
+    naam: "Wanneer helpt het wel?"
+    bevindingen:
+      - kop: "Door de docent ontworpen AI hielp, ook op examens zonder AI"
+        wat: "Aan 19 universiteiten kregen klassen AI die hun eigen docent voor het vak had ingericht. Samen ging het om 7.200 studenten. Ze scoorden beter op examens zonder AI, meestal op papier. Gemiddeld ging het om 0,32 standaardafwijking, maar de marge is ruim: van bijna niets (0,06) tot veel (0,59)."
+        label: loting
+        beperking: "Studenten, geen scholieren, en vooral technische vakken. De studenten waren niet tevredener over het vak. We weten niet of het artikel al beoordeeld is; Google werkte mee aan een van de tools."
+        dus: "Niet de tool maakt het verschil, wel wat de lesgever ermee opzet."
+        bronnen:
+          - { naam: "Instructor-designed AI improves learning, arXiv, 2026", url: "https://arxiv.org/pdf/2611.19099" }
+      - kop: "Een geduldige AI-coach helpt weinig als niemand ermee praat"
+        wat: "In 18 Amerikaanse scholen oefenden leerlingen twee jaar wiskunde met een programma met een AI-coach. Ze gingen licht vooruit, ongeveer evenveel als in eerder onderzoek met hetzelfde programma zonder AI. De meeste berichten aan de coach waren losse antwoorden of kliks op een voorstel, geen gesprek over wiskunde."
+        label: loting
+        beperking: "Bijspijkerlessen wiskunde, in één Amerikaanse staat. De vergelijking met de versie zonder AI komt niet uit dezelfde proef. Werkdocument."
+        dus: "Reken er niet op dat leerlingen vanzelf goede vragen stellen. Dat moet je oefenen, samen."
+        bronnen:
+          - { naam: "Oreopoulos en Low, One Click Away, 2026", url: "https://edworkingpapers.com/ai26-1551" }
+      - kop: "AI die de begeleider helpt, kan werken"
+        wat: "In een andere proef kreeg niet de leerling maar de bijlesgever tips van AI, tijdens het gesprek. Leerlingen beheersten het onderwerp daarna 4 procentpunten vaker. Bij bijlesgevers met een lagere beoordeling was dat tot 9 procentpunten."
+        label: loting
+        beperking: "Alleen wiskunde. De pagina van Stanford zegt niet hoe en wanneer de kennis gemeten werd."
+        dus: "Denk ook aan AI voor wie begeleidt: een collega, een vrijwilliger in de huiswerkklas."
+        bronnen:
+          - { naam: "Stanford, Tutor CoPilot, 2025", url: "https://nssa.stanford.edu/studies/tutor-copilot-human-ai-approach-scaling-real-time-expertise" }
+
+  - slug: hoe-zeker
+    naam: "Hoe betrouwbaar is al dat onderzoek?"
+    bevindingen:
+      - kop: "Veel studies vinden een groot effect, maar de meeste zijn zwak"
+        wat: "Een overzicht van ruim vijftig samenvattende studies vindt meestal een flink positief effect. Bijna negen op de tien daarvan kregen de laagste score voor kwaliteit. In één geval bleef van een groot effect bijna niets over na een correctie voor studies die nooit verschenen. Het effect werd ook kleiner als leerlingen zonder AI getest werden."
+        label: overzicht
+        beperking: "Eén auteur, en nog niet door vakgenoten beoordeeld. Het overzicht noemt zelf op twee plaatsen een ander aantal studies."
+        dus: "Leest iemand een groot effect voor? Vraag of de test met of zonder AI was."
+        bronnen:
+          - { naam: "Çetin, Large Effects, Fragile Evidence, Research Square, 2026", url: "https://www.researchsquare.com/article/rs-11962728/v1" }
+      - kop: "\"Bewezen: ChatGPT maakt je dom\""
+        wat: "Die kop ging in 2025 de wereld rond, over een studie van MIT. Daarin schreven 54 volwassenen korte teksten terwijl hun hersenactiviteit gemeten werd. Wie ChatGPT gebruikte, toonde minder verbindingen in die meting en kon vaak niet citeren uit de eigen tekst. Of hun denkvermogen erop achteruitging, is niet onderzocht."
+        label: mythe
+        beperking: "Voor het laatste deel bleven 18 mensen over. Andere onderzoekers vinden de groep te klein, en zeggen dat minder verbindingen niet hetzelfde is als zwakkere hersenactiviteit."
+        dus: "De vraag is terecht, het antwoord is er nog niet. Gebruik de studie niet als bewijs."
+        bronnen:
+          - { naam: "Kosmyna e.a., Your Brain on ChatGPT, arXiv, 2025", url: "https://arxiv.org/abs/2506.08872" }
+          - { naam: "Stanković e.a., commentaar, arXiv, 2026", url: "https://arxiv.org/pdf/2601.00856" }
+
+  - slug: vlaanderen
+    naam: "En in Vlaanderen?"
+    bevindingen:
+      - kop: "Zeven op de tien scholieren gebruiken AI om leerstof te begrijpen"
+        wat: "Dat zeggen ze zelf in een bevraging van de Vlaamse Scholierenkoepel. 14% laat het volledige schoolwerk door AI maken, en 35% kijkt zelden na wat AI zegt. 62% zegt dat de afspraken verschillen per leraar."
+        label: bevraging
+        beperking: "Bijna 20.000 scholieren, voorjaar 2026. Hoe ze gekozen werden, staat niet op de pagina. Het zegt niets over wat ze leren."
+        dus: "Begin bij wat al gebeurt: vraag je klas hoe ze AI gebruiken om te studeren."
+        bronnen:
+          - { naam: "Vlaamse Scholierenkoepel, AI in de klas (2026)", url: "https://www.scholierenkoepel.be/kennisbank/pers-ai-in-de-klas-2026" }
+      - kop: "Leraren gebruiken AI vaak zonder afspraken"
+        wat: "De eerste grote meting in Vlaamse scholen, MAIVO, bevroeg mensen uit 482 scholen. Bijna de helft van de leraren gebruikt soms AI zonder dat de school er formele afspraken over heeft. In het secundair voelt 39% zich maar in beperkte mate bekwaam."
+        label: bevraging
+        beperking: "586 leraren en 636 leerlingen. We lazen korte samenvattingen en fragmenten uit de pers, niet het rapport zelf. Het meet gebruik, geen leerwinst."
+        dus: "Maak eerst afspraken als team. De Afsprakenkaart helpt daarbij."
+        bronnen:
+          - { naam: "MAIVO, eindrapport 2026 (KennisWest)", url: "https://www.kenniswest.be/publicatie/monitoring-ai-integratie-en-percepties-in-het-vlaamse-onderwijs-eindrapport-maivo-2026-nulmeting-van-ai/300885" }
+          - { naam: "Knack over MAIVO (12 november 2026, via KU Leuven)", url: "https://ppw.kuleuven.be/onderwijskunde/publicaties/belgapress-knack-ai-op-school-leerkrachten.pdf" }

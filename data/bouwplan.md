@@ -959,6 +959,10 @@ de eerste bevraging (B11) loopt.
 - **Wie:** agents. Een lerarenopleiding of universiteit als partner is welkom, nooit een voorwaarde.
 - **Klaar als:** stand online, pakket op `/materiaal`, doorlopen door de redactie (niet met leerlingen), B08 en B16
   verwijzen ernaar.
+- **Stand 23/12:** (a) gebouwd als stand per thema op `/leren-met-ai`: tien bevindingen met soort bewijs, vier
+  vuistregels, Vlaamse cijfers (Scholierenkoepel, MAIVO) en wat niemand onderzocht; gegevens in `content/leren/stand.yaml`,
+  volgende stand 23/3/2027. De vraag `leer-ik-nog-iets-met-ai` aangescherpt met onderzoek. (b) is een lespakket en wordt
+  hier niet gebouwd; (c) volgt na (b).
 
 ---
 
@@ -1118,3 +1122,4 @@ hier gewoon verder.
 | 23/12/2026 | B17 | Deel (b): Afhankelijkheidsscan op /afhankelijkheidsscan, met acht vragen voor raadsleden; testpaneel 21 van 21; in TOOLS, /gratis, /doen, privacy, gelinkt vanaf de stand | #97 |
 | 23/12/2026 | B17 | Delen (c) en (d): bijsluiters van vier open alternatieven op /bijsluiters/open-alternatieven en de werkwijze "Zelf bouwen met AI: wanneer wel, wanneer niet" | #98 |
 | 23/12/2026 | B18 | AI in gewone taal op /gewone-taal: vijf bladen van één A4, voorleesknop, taalcontrole in de bouw; tegels bij Burgers en Bibliotheken; cijfer over digitale kwetsbaarheid bijgewerkt | #99 |
+| 23/12/2026 | B49 | Deel (a): stand "Wat weten we echt over leren met AI?" op /leren-met-ai; vraag over leren met AI aangescherpt | #100 |

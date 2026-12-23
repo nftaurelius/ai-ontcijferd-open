@@ -9,7 +9,7 @@ export const LINKEDIN = ""; // url van de LinkedIn-pagina van AI Ontcijferd, als
 // zeiden bezoekers niet wat erachter zit). Sinds 17/12 ook "Vragen" (de vragenbank) als eigen ingang in het menu.
 export const MENU = [
   { href: "/vragen", tekst: "Vragen", kort: "met een antwoord", uitleg: "Mag ik dit in een chatbot plakken? Is die video echt? Echte vragen met een kort, nagekeken antwoord en wat je doet.", ook: [] as string[] },
-  { href: "/volgen", tekst: "Volgen", kort: "nieuws en dagbrief", uitleg: "Wat gebeurt er? De Stand van AI, de dagbrief, dossiers en praktijkvoorbeelden.", ook: ["/edities", "/plus", "/wat-kan-ai", "/barometer", "/profielen", "/gemeenten-en-ai", "/digitale-transformatie", "/digitale-soevereiniteit", "/terugblik"] },
+  { href: "/volgen", tekst: "Volgen", kort: "nieuws en dagbrief", uitleg: "Wat gebeurt er? De Stand van AI, de dagbrief, dossiers en praktijkvoorbeelden.", ook: ["/edities", "/plus", "/wat-kan-ai", "/barometer", "/profielen", "/gemeenten-en-ai", "/digitale-transformatie", "/digitale-soevereiniteit", "/leren-met-ai", "/terugblik"] },
   { href: "/leren", tekst: "Leren", kort: "uitleg, AI Act, cursus", uitleg: "Hoe werkt het? Begin hier, het AI Act-kompas, de cursus en de jargonfilter.", ook: ["/begin-hier", "/gewone-taal", "/niveaucheck", "/leerpad", "/ai-act", "/jargon", "/naslag", "/wegwijzer", "/cursus"] },
   { href: "/doen", tekst: "Doen", kort: "tools en fiches", uitleg: "Wat kan ik ermee? De Plakcheck, de afsprakenkaart, bijsluiters van AI-tools, AI per job, prompts en fiches.", ook: ["/plakcheck", "/afsprakenkaart", "/organisatiescan", "/afhankelijkheidsscan", "/mijn-job", "/bijsluiters", "/werkwijzen", "/jobs", "/fiches", "/gratis"] },
   { href: "/lesgeven", tekst: "Lesgeven", kort: "zelf een sessie geven", uitleg: "Hoe geef ik het door? Open lespakketten om zelf een sessie te geven, en alles om over te nemen.", ook: ["/materiaal", "/overnemen"] },
@@ -33,6 +33,7 @@ export const INGANGEN: Record<string, { titel: string; vraag: string; lead: stri
       { href: "/gemeenten-en-ai", tekst: "Gemeenten en AI", uitleg: "Wat doen Vlaamse steden en gemeenten met AI, en wat bewust nog niet? Voorbeelden per thema, elk met bron.", ritme: "Elk kwartaal" },
       { href: "/digitale-transformatie", tekst: "Digitale transformatie", uitleg: "Waarom je bij taken begint en niet bij een tool, en wat onderzoek zegt over mensen meenemen. Met hoe zeker we het weten.", ritme: "Elk kwartaal" },
       { href: "/digitale-soevereiniteit", tekst: "Digitale soevereiniteit", uitleg: "Hoe afhankelijk zijn we van enkele grote leveranciers, wat kan er misgaan en kun je nog weg? Met zes vragen voor je eigen organisatie.", ritme: "Elk kwartaal" },
+      { href: "/leren-met-ai", tekst: "Leren met AI", uitleg: "Leren leerlingen meer of minder met AI? Wat onderzoek zegt, hoe sterk het bewijs is en vier vuistregels voor de klas.", ritme: "Elk kwartaal" },
       { href: "/lab", tekst: "Het lab", uitleg: "Wat konden modellen, en wanneer? Echte opdrachten met de uitkomst zoals ze was, ook wat niet werkte." },
       { href: "/terugblik", tekst: "Terugblik", uitleg: "Klopte onze hype-meter achteraf? Elk kwartaal kijken we terug." },
       { href: "/voorspellingen", tekst: "Voorspellingen", uitleg: "Wat verwachten we van AI in 2027? Elke voorspelling met een kans en een vooraf vastgelegd criterium, en eind 2027 de afrekening.", ritme: "Afrekening eind 2027" },
@@ -130,6 +131,7 @@ export const START_PER_DOELGROEP: Record<string, Tegelblok[]> = {
       tegels: [
         { href: "/materiaal/ai-in-het-zesde-leerjaar", tekst: "Een les voor het zesde leerjaar", uitleg: "Twee lessen van 50 minuten met draaiboek, gekoppeld aan de minimumdoelen. Ook zonder schermen." },
         { href: "/jobs/leraar-secundair/opdracht-waarin-het-denken-zichtbaar-wordt", tekst: "Taken die leerlingen met AI maken", uitleg: "Waarom AI-detectie niet werkt, en hoe je een opdracht herwerkt zodat het denken zichtbaar wordt." },
+        { href: "/leren-met-ai", tekst: "Leren leerlingen iets met AI?", uitleg: "Wat onderzoek echt zegt, met hoe sterk het bewijs is en vier vuistregels voor de klas." },
         { href: "/fiches/ai-afspraken-op-school", tekst: "Afspraken op school", uitleg: "Het kader op één pagina, met de Afsprakenkaart om klasafspraken op te stellen." },
         { href: "/fiches/artikel-4-na-de-omnibus", tekst: "Wat moet je school volgens de AI Act?", uitleg: "Artikel 4 na de Omnibus: wat nog moet, wat niet, en vijf stappen." },
       ],
