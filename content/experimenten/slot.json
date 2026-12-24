@@ -56,6 +56,10 @@
     "2026-12-23-takeoff": {
       "datum": "2026-12-24",
       "sha256": "106b47ddd3f11b71410a80f8a08f92010ff6f028f61e67a39897fd712e9347ae"
+    },
+    "2026-12-23-klokkengieterij": {
+      "datum": "2026-12-24",
+      "sha256": "d37f1f2998d23c5442fdc98d4d38b8a51ae504d6fa4070069dbc74e21d6654b7"
     }
   }
 }

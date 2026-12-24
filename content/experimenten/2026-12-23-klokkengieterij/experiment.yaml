@@ -1,0 +1,37 @@
+titel: "Een klokkengieterij die haar klank zelf berekent"
+kort: "Je slaat op een bronzen klok, stemt haar op een draaibank, laat een nieuwe vorm zoeken en speelt een beiaard van 46 klokken. Er zit geen geluidsopname in: je browser berekent hoe het brons trilt."
+soort: "code"
+type: "los"
+datum: 2026-12-23
+datum_zeker: true
+modellen:
+- "claude-opus-5-6"
+tool: "Claude Code, in de cloud"
+toegang: "betaald"
+wie: "Gebouwd door een agent, in opdracht van Duncan Panis"
+opdracht: "exact"
+opdracht_noot: "Drie opdrachten in één gesprek. De regels tussen [haakjes] zijn van de redactie. Het onderwerp koos het model zelf."
+invoer: "geen"
+invoer_noot: ""
+pogingen: "Eén gesprek met drie rondes, waarvan de laatste twee alleen muziek toevoegden. Je ziet het resultaat na de derde. Het model testte en verbeterde onderweg zelf."
+tijd: "Ongeveer een halfuur: twintig minuten voor de eerste versie op 23 december 2026, tien voor de muziek op 24 december"
+nabewerking: "Geen mens paste iets aan. Voor het lab zette het model alles in één bestand, met de lettertypes erin. De pagina onthoudt de tekst op je klok niet meer, en onderaan kwam een link naar het lab."
+werkte: "De klank volgt uit een berekening van hoe de wand van de klok trilt (de eindige-elementenmethode: je verdeelt een vorm in kleine stukjes en rekent die samen door). Bij een eenvoudige ring week die berekening 0,14 procent af van de formule uit het handboek. In een test vond de vormzoeker na 249 proefklokken een klok met een grote terts, op minder dan een tiende cent na. Een cent is een honderdste van een halve toon. Onderaan de pagina draaien zulke controles opnieuw, op jouw toestel. De rekenkern, het 3D-beeld en het geluid zijn geschreven zonder bibliotheken."
+werkte_niet: "De eerste klok leek van chroom en had een haak aan de rand; het model zag dat op schermbeelden en verbeterde het. Het kan niet luisteren: of het mooi klinkt, is bij het bouwen niet nagegaan. De galm, het uitsterven en de metaaltik zijn benaderingen, geen berekening. De pagina is niet getest op een echte telefoon, en niemand met kennis van klokken keek ze na. De historische zinnen, zoals die over de gebroeders Hemony, staan er zonder bron. De noten van de Dans van de kleine zwanen komen uit een transcriptie die niet met een partituur is vergeleken, en de baslijn eronder schreef het model grotendeels zelf."
+uitvoer:
+- "bestand": "uitvoer.html"
+  "naam": "De klokkengieterij, zoals ze op 24 december online kwam"
+  "vorm": "html"
+  "volledig": true
+  "noot": "Alles in één bestand: code, opmaak en lettertypes. De noten van het vioolconcert van Tsjaikovski komen uit een vrije partituur (Mutopia, CC0), die van de zwanen uit een transcriptie van Aravinth Panchadcharam (Apache-licentie)."
+  "eigen_pagina":
+    "href": "/klokkengieterij/app/"
+    "knop": "Open de klokkengieterij"
+    "beeld": "/klokkengieterij/klok.webp"
+    "alt": "Een bronzen klok in 3D aan een houten balk, met een sierrand en de tekst Vivos voco erop, tegen een kopergroene achtergrond."
+    "uitleg": "Met geluid, op computer, tablet of gsm. De pagina verstuurt niets en bewaart niets."
+verder:
+- "tekst": "Scherventij: een ruimteveldslag uit één zin"
+  "href": "/lab/2026-12-23-scherventij"
+- "tekst": "Hoe deze site zelf gebouwd werd"
+  "href": "/lab/2026-12-22-zo-werd-deze-site-gebouwd"

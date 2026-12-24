@@ -14,6 +14,11 @@
   ],
   "redirects": [
     {
+      "source": "/klokkengieterij",
+      "destination": "/lab/2026-12-23-klokkengieterij",
+      "permanent": false
+    },
+    {
       "source": "/takeoff",
       "destination": "/lab/2026-12-23-takeoff",
       "permanent": false
