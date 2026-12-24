@@ -1,0 +1,86 @@
+[
+  {
+    "ernst": "kritiek",
+    "passage": "METR, een onafhankelijke organisatie voor AI-veiligheid",
+    "probleem": "De bron beschrijft een externe beoordeling, maar onderbouwt de institutionele onafhankelijkheid van METR niet. Extern en onafhankelijk zijn niet hetzelfde.",
+    "voorstel": "Gebruik 'extern onderzoeksteam' of voeg een bron toe die de onafhankelijkheid onderbouwt."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Het belangrijkste controlesysteem achteraf had goed uitgevoerde pogingen waarschijnlijk niet opgemerkt.",
+    "probleem": "Een relevante beperking ontbreekt: volgens METR konden andere interne beveiligingssystemen sommige bijzonder opvallende sabotageacties mogelijk wel detecteren. Die systemen zijn niet uitvoerig onderzocht.",
+    "voorstel": "Vermeld deze beperking naast de conclusie over het onderzochte controlesysteem."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "In Brussel start een proef met AI als leercoach in acht scholen.",
+    "probleem": "Het persbericht van 18 december kondigt onderzoek voor de volgende twee schooljaren aan. Het bevestigt geen start in het etmaal waarop deze dagbrief betrekking heeft.",
+    "voorstel": "Maak duidelijk dat het om aangekondigd onderzoek gaat en vermeld geen actuele start zonder bevestigde startdatum."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "De leraar behoudt de volledige pedagogische controle.",
+    "probleem": "Dit is een ontwerpprincipe volgens de initiatiefnemers, geen onafhankelijk vastgesteld resultaat van de proef. De stellige formulering maakt van de projectbelofte een garantie.",
+    "voorstel": "Schrijf dit expliciet toe aan de VUB en beschrijf het als uitgangspunt van de proef."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "Of AI dat effect kan evenaren, moet dit project aantonen.",
+    "probleem": "De bron zegt dat het project leerresultaten, werkdruk en ervaringen onderzoekt. Ze zegt niet dat het specifiek moet aantonen of AI vijf maanden extra leerwinst evenaart.",
+    "voorstel": "Beperk de onderzoeksdoelstelling tot de genoemde effecten. Behoud de kanttekening dat de vijf maanden over individuele begeleiding gaan, niet over AI."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Een leraar in het vijfde of zesde leerjaar krijgt een werkboek op maat, zonder extra schermtijd voor de leerlingen.",
+    "probleem": "De formulering laat de beperking tot deelnemende proefscholen weg. Bovendien is het werkboek volgens de bron op maat van de leerling, niet van de leraar.",
+    "voorstel": "Baken dit af tot de deelnemende klassen en verduidelijk voor wie het werkboek wordt aangepast."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Dit zijn nog geen resultaten, maar een aankondiging van een onderzoek.",
+    "probleem": "De tekst vermeldt de onzekerheid over resultaten, maar laat een relevante waarschuwing uit het persbericht weg: AI-gebruik zonder begeleiding is volgens de bron vaak ineffectief of contraproductief.",
+    "voorstel": "Neem deze kanttekening met duidelijke toeschrijving op. Ze verklaart waarom begeleiding en een afgebakende leeromgeving centraal staan."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "Wiz verkoopt zelf beveiligingsproducten en zijn klantendata zijn niet onafhankelijk getoetst.",
+    "probleem": "De bron onderbouwt deze twee beweringen niet. Dat geen onafhankelijke toets wordt genoemd, bewijst niet dat er geen toets heeft plaatsgevonden. Dezelfde te stellige conclusie staat bij Blueprint.",
+    "voorstel": "Onderbouw het commerciële belang met een bedrijfsbron. Formuleer de verificatiebeperking als: de bron biedt geen onafhankelijke bevestiging."
+  },
+  {
+    "ernst": "klein",
+    "passage": "Het blogbericht van Wiz noemt ook een factor 4,7 voor besprekingen op Hacker News, ten opzichte van het maandgemiddelde van 2024.",
+    "probleem": "Het meetmoment ontbreekt. Volgens Wiz heeft deze vergelijking betrekking op november 2026, niet op de genoemde periode van drie weken.",
+    "voorstel": "Voeg november 2026 toe en maak duidelijk dat de cijfers verschillende meetperioden hebben."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "De privacygaranties zijn die van de auteurs",
+    "probleem": "De bron spreekt specifiek over garanties voor pseudonimisering. 'Privacygaranties' klinkt ruimer. Ook de validator, die volgens de auteurs elk uitgaand onderdeel controleert, ontbreekt in de beschrijving van de methode.",
+    "voorstel": "Benoem de beperktere claim van pseudonimisering, leg die uit en vermeld de controle van uitgaande gegevens. Presenteer dit niet als een algemene privacygarantie."
+  },
+  {
+    "ernst": "klein",
+    "passage": "hooguit ongeveer één punt aan recall",
+    "probleem": "Recall wordt niet uitgelegd. Daardoor is ook onduidelijk wat deze afzonderlijke score wel en niet meet.",
+    "voorstel": "Leg uit dat recall het aandeel werkelijke koppelingen meet dat wordt gevonden, maar niet hoeveel voorgestelde koppelingen fout zijn."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Argenta zou zijn gehackt, met inzage in ongeveer 3.000 contactformulieren",
+    "probleem": "De belangrijke afbakening uit dezelfde radarsamenvatting ontbreekt: volgens de bank waren internetbankieren en de app niet geraakt. Zonder die beperking kan de melding een ruimere inbreuk suggereren.",
+    "voorstel": "Neem die afbakening op met 'volgens de bank', en behoud het voorbehoud dat de melding nog niet bevestigd is."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "de capaciteit van de huidige topmodellen tegen midden 2027 op een laptop kan draaien",
+    "probleem": "De radarsamenvatting noemt specifiek capaciteit op Claude Fable 5-niveau. Het concept veralgemeent dat naar de huidige topmodellen en laat weg dat de trendvergelijking op de Epoch Capabilities Index steunt.",
+    "voorstel": "Beperk de voorspelling tot het genoemde modelniveau. Als de indexvergelijking wordt gebruikt, benoem die als testprestatie en niet als bewijs van gelijkwaardigheid bij alle taken."
+  },
+  {
+    "ernst": "klein",
+    "passage": "Een extern onderzoeksteam (METR) concludeert dat AI-agents",
+    "probleem": "AI-agents worden bij het eerste gebruik niet uitgelegd. Dat is een centraal begrip voor het begrijpen van zowel het onderzoek als de aanbevelingen.",
+    "voorstel": "Voeg bij het eerste gebruik een korte uitleg toe dat het om AI-systemen gaat die zelfstandig taken en handelingen uitvoeren."
+  }
+]

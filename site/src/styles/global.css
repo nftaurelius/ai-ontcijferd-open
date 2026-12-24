@@ -2388,6 +2388,13 @@ main:focus {
 .ex-bewaard table { border-collapse: collapse; font-size: var(--m-ui); width: 100%; }
 .ex-bewaard th, .ex-bewaard td { border-bottom: 1px solid var(--lijn); padding: 0.3rem 0.6rem 0.3rem 0; text-align: left; vertical-align: top; overflow-wrap: normal; }
 .ex-druk { overflow-wrap: anywhere; font-size: var(--m-klein); }
+/* Een spel in het lab: vult op vraag het hele venster (boven de kop en het menu) */
+.ex-spel { display: flex; flex-direction: column; }
+.ex-spel-balk { display: flex; justify-content: flex-end; padding: 0.3rem 0; }
+.ex-spel iframe { flex: 1; background: var(--inkt); }
+.ex-spel-vol { position: fixed; inset: 0; z-index: 200; background: var(--papier); }
+.ex-spel-vol .ex-spel-balk { padding: max(0.3rem, env(safe-area-inset-top)) 0.5rem 0.3rem; }
+.ex-spel-vol iframe { min-height: 0; border: 0; }
 .on-inhoud + h2 { margin-top: 1.6rem; }
 
 /* Citeerregels bevatten lange adressen: laten afbreken op een smal scherm. */

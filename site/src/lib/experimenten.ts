@@ -26,7 +26,7 @@ export const INVOER = { letterlijk: "Letterlijk bewaard", samengevat: "Samengeva
 const VORMEN = ["tekst", "html", "beeld"] as const;
 const VRIJ = ["verder", "noten"]; // mag nog veranderen na vastlegging; gelijk houden met pipeline/experimenten.py
 
-export type Uitvoer = { bestand: string; naam: string; vorm: (typeof VORMEN)[number]; volledig: boolean; noot?: string; alt?: string };
+export type Uitvoer = { bestand: string; naam: string; vorm: (typeof VORMEN)[number]; volledig: boolean; noot?: string; alt?: string; /** Een spel: muis vastzetten mag, en er komt een knop voor het volledige scherm. */ schermvullend?: boolean };
 export type Model = { id: string; naam: string; maker: string };
 export type Proef = { id: string; naam: string; soort: Soort; vastgesteld: string | null; toegang: "open" | "gesloten"; hulpmiddelen: string; wat: string; opdracht: string | null; vingerafdruk: string | null; bekijken: string[] };
 export type Experiment = {

@@ -47,9 +47,9 @@ const lees = (f: string) => fs.readFileSync(path.join(e.map, f), "utf8");
         {u.vorm === "tekst" && <div class="ex-bewaard ex-uitvoer" set:html={md(lees(u.bestand))} />}
         {u.vorm === "beeld" && <img src={bestandAdres(e, u)} alt={u.alt} loading="lazy" style="max-width:100%;height:auto" />}
         {u.vorm === "html" && (
-          <div class="tool-kader" data-ex-html={bestandAdres(e, u)} data-ex-titel={`${e.titel}: ${u.naam}`}>
-            <button type="button" class="knop">Open het resultaat hier</button>
-            <p class="meta">Het draait afgeschermd: het kan niets versturen en niet bij de rest van deze site. Kopiëren, printen en deellinks kunnen daardoor weigeren.</p>
+          <div class="tool-kader" data-ex-html={bestandAdres(e, u)} data-ex-titel={`${e.titel}: ${u.naam}`} data-ex-scherm={u.schermvullend ? "ja" : undefined}>
+            <button type="button" class="knop">{u.schermvullend ? "Speel het hier" : "Open het resultaat hier"}</button>
+            <p class="meta">Het draait afgeschermd: het kan niets versturen en niet bij de rest van deze site. {u.schermvullend ? "Het kan daardoor ook niets bewaren." : "Kopiëren, printen en deellinks kunnen daardoor weigeren."}</p>
             <noscript><p class="meta">Om het resultaat hier te openen, is JavaScript nodig.</p></noscript>
           </div>
         )}
@@ -88,6 +88,26 @@ const lees = (f: string) => fs.readFileSync(path.join(e.map, f), "utf8");
     });
     pre.after(knop);
   });
+  // Een spel: balk met een knop voor het volledige scherm. Kan de browser dat niet (iPhone), dan vult het kader het venster.
+  function volledigScherm(kader, knop, f) {
+    const vak = document.createElement("div"), balk = document.createElement("div"), wissel = document.createElement("button");
+    vak.className = "ex-spel"; balk.className = "ex-spel-balk"; wissel.type = "button"; wissel.className = "knop";
+    const zet = (aan) => {
+      vak.classList.toggle("ex-spel-vol", aan);
+      document.documentElement.style.overflow = aan ? "hidden" : "";
+      wissel.textContent = aan ? "Sluit volledig scherm" : "Volledig scherm";
+    };
+    wissel.addEventListener("click", async () => {
+      const aan = !vak.classList.contains("ex-spel-vol");
+      if (aan && vak.requestFullscreen) { try { await vak.requestFullscreen(); } catch { /* dan vult het kader het venster */ } }
+      if (!aan && document.fullscreenElement) await document.exitFullscreen();
+      zet(aan);
+      f.focus();
+    });
+    document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement) zet(false); });
+    balk.append(wissel); vak.append(balk, f); knop.replaceWith(vak);
+    zet(matchMedia("(pointer: coarse)").matches || innerWidth < 960);
+  }
   document.querySelectorAll("[data-ex-html]").forEach((kader) => {
     const knop = kader.querySelector("button");
     knop.addEventListener("click", async () => {
@@ -97,12 +117,13 @@ const lees = (f: string) => fs.readFileSync(path.join(e.map, f), "utf8");
         if (!antwoord.ok) throw new Error(String(antwoord.status));
         const html = await antwoord.text();
         const f = document.createElement("iframe");
-        f.setAttribute("sandbox", "allow-scripts");
+        const spel = kader.dataset.exScherm === "ja";
+        f.setAttribute("sandbox", spel ? "allow-scripts allow-pointer-lock" : "allow-scripts");
         f.title = kader.dataset.exTitel;
         const csp = '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; img-src data: blob:; font-src data:; base-uri \'none\'; form-action \'none\'">';
         const doc = /<head[^>]*>/i.test(html) ? html.replace(/<head[^>]*>/i, (m) => m + csp) : csp + html;
         f.srcdoc = doc;
-        knop.replaceWith(f);
+        if (spel) volledigScherm(kader, knop, f); else knop.replaceWith(f);
         f.focus();
       } catch { knop.disabled = false; knop.textContent = "Dat lukte niet. Probeer opnieuw"; }
     });

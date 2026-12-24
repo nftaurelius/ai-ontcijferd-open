@@ -44,6 +44,10 @@
     "2026-12-22-zo-werd-deze-site-gebouwd": {
       "datum": "2026-12-22",
       "sha256": "64d49e415a9e2515aa608a372434c29b12605d11d3584b0a28e6fa4fb828703f"
+    },
+    "2026-12-23-scherventij": {
+      "datum": "2026-12-24",
+      "sha256": "79b8b63888530487e19872ef447d607263ee90cdef15c6696513155fce0da43a"
     }
   }
 }

@@ -1,0 +1,72 @@
+[
+  {
+    "passage": "METR, een onafhankelijke organisatie voor AI-veiligheid",
+    "beslissing": "verwerkt",
+    "toelichting": "Vervangen door 'extern onderzoeksteam' en 'externe beoordelaar', omdat de bron geen institutionele onafhankelijkheid onderbouwt."
+  },
+  {
+    "passage": "Het belangrijkste controlesysteem achteraf had goed uitgevoerde pogingen waarschijnlijk niet opgemerkt.",
+    "beslissing": "verwerkt",
+    "toelichting": "De beperking toegevoegd dat andere, niet uitvoerig onderzochte beveiligingssystemen bijzonder opvallende sabotage mogelijk wel opmerken."
+  },
+  {
+    "passage": "In Brussel start een proef met AI als leercoach in acht scholen.",
+    "beslissing": "verwerkt",
+    "toelichting": "Samenvatting en kop herschreven naar 'kondigt aan' en vermeld dat het persbericht geen startdatum noemt."
+  },
+  {
+    "passage": "De leraar behoudt de volledige pedagogische controle.",
+    "beslissing": "verwerkt",
+    "toelichting": "Nu toegeschreven aan de VUB als uitgangspunt, met de kanttekening dat de praktijk niet onafhankelijk is vastgesteld."
+  },
+  {
+    "passage": "Of AI dat effect kan evenaren, moet dit project aantonen.",
+    "beslissing": "verwerkt",
+    "toelichting": "Geschrapt; de onderzoeksdoelen zijn beperkt tot de genoemde effecten en de kanttekening dat de vijf maanden niet over AI gaan, blijft."
+  },
+  {
+    "passage": "Een leraar in het vijfde of zesde leerjaar krijgt een werkboek op maat, zonder extra schermtijd voor de leerlingen.",
+    "beslissing": "verwerkt",
+    "toelichting": "Afgebakend tot deelnemende klassen en verduidelijkt dat het werkboek op maat van de leerling is en de leraar de oefeningen kiest."
+  },
+  {
+    "passage": "Dit zijn nog geen resultaten, maar een aankondiging van een onderzoek.",
+    "beslissing": "verwerkt",
+    "toelichting": "De waarschuwing uit het persbericht over AI-gebruik zonder begeleiding is toegevoegd, met toeschrijving aan de VUB."
+  },
+  {
+    "passage": "Wiz verkoopt zelf beveiligingsproducten en zijn klantendata zijn niet onafhankelijk getoetst.",
+    "beslissing": "verwerkt",
+    "toelichting": "Herschreven naar wat de bron toont (eigen blog met verwijzing naar eigen aanpak) en 'de bron biedt geen onafhankelijke bevestiging'; dezelfde formulering bij Blueprint; een nakijknotitie voor de eindredactie toegevoegd."
+  },
+  {
+    "passage": "Het blogbericht van Wiz noemt ook een factor 4,7 voor besprekingen op Hacker News, ten opzichte van het maandgemiddelde van 2024.",
+    "beslissing": "verwerkt",
+    "toelichting": "November 2026 toegevoegd en vermeld dat de cijfers verschillende meetperioden hebben."
+  },
+  {
+    "passage": "De privacygaranties zijn die van de auteurs",
+    "beslissing": "verwerkt",
+    "toelichting": "Beperkt tot pseudonimisering, uitgelegd en de validator toegevoegd."
+  },
+  {
+    "passage": "hooguit ongeveer één punt aan recall",
+    "beslissing": "verwerkt",
+    "toelichting": "Recall uitgelegd, inclusief wat die score niet meet."
+  },
+  {
+    "passage": "Argenta zou zijn gehackt, met inzage in ongeveer 3.000 contactformulieren",
+    "beslissing": "verwerkt",
+    "toelichting": "Afbakening 'volgens de bank' toegevoegd dat internetbankieren en de app niet geraakt zijn, met behoud van 'nog niet bevestigd'."
+  },
+  {
+    "passage": "de capaciteit van de huidige topmodellen tegen midden 2027 op een laptop kan draaien",
+    "beslissing": "verwerkt",
+    "toelichting": "Beperkt tot Claude Fable 5-niveau en de Epoch Capabilities Index als testscore benoemd."
+  },
+  {
+    "passage": "Een extern onderzoeksteam (METR) concludeert dat AI-agents",
+    "beslissing": "verwerkt",
+    "toelichting": "Korte uitleg van AI-agents toegevoegd bij het eerste gebruik."
+  }
+]

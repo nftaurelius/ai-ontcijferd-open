@@ -34,7 +34,7 @@ van het archief, `ARCHIEF_NAAM`).
 | `pogingen`, `tijd` | Hoeveel, en of dit de eerste of de beste is. Weet je het niet: "niet genoteerd". |
 | `nabewerking` | Wat een mens daarna aanpaste |
 | `werkte`, `werkte_niet` | Altijd allebei |
-| `uitvoer` | Lijst van `{bestand, naam, vorm, volledig, noot, alt}`; vorm `tekst`, `html` of `beeld`. Niet volledig = zeg wat ontbreekt. |
+| `uitvoer` | Lijst van `{bestand, naam, vorm, volledig, noot, alt, schermvullend}`; vorm `tekst`, `html` of `beeld`. Niet volledig = zeg wat ontbreekt. `schermvullend: true` is voor een spel: het kader mag dan de muis vastzetten en krijgt een knop voor het volledige scherm (op een telefoon opent het meteen zo). |
 | `verder`, `noten` | Links en latere noten; liggen niet vast |
 
 HTML draait op de site in een afgeschermd kader zonder netwerkverkeer, en is te downloaden als platte tekst.

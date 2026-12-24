@@ -1,0 +1,30 @@
+titel: "Een ruimteveldslag met zeven planeten, uit één zin"
+kort: "Scherventij: een 3D-actiespel in de browser. Je vecht de slagen zelf en verovert planeet na planeet op een sterrenkaart."
+soort: "code"
+type: "los"
+datum: 2026-12-23
+datum_zeker: true
+modellen:
+- "claude-opus-5-6"
+tool: "Claude Code, in de cloud"
+toegang: "betaald"
+wie: "Gebouwd door een agent, in opdracht van Duncan Panis"
+opdracht: "exact"
+opdracht_noot: "De agent koos zelf voor een eigen wereld: zonder namen, ontwerpen of muziek uit Star Wars. Het spel heeft geen band met de makers van Star Wars Battlefront."
+invoer: "geen"
+invoer_noot: ""
+pogingen: "Eén opdracht, zonder bijsturing door een mens. De agent testte en verbeterde onderweg zelf."
+tijd: "Ongeveer een halfuur"
+nabewerking: "Geen mens paste iets aan. Voor het lab zette de agent het spel in één bestand, met three.js en de lettertypes erbij. Aan het spel zelf veranderde niets."
+werkte: "Er zijn zeven werelden, vijf klassen, voertuigen, een winkel en een veldtocht met tegenaanvallen. Werelden, figuren, geluid en muziek ontstaan in code; er zitten geen beelden of opnames in. In nagespeelde veldslagen zonder beeld bleef bijna geen soldaat vastzitten, en een slag duurde drie tot vijf minuten. Met toetsen en muis liep een automatische test van de landing tot de winst en de winkel."
+werkte_niet: "De eerste versie had fouten die de agent zelf vond: één wereld liep vast, de planeten op de sterrenkaart werden niet getekend en slagen waren na twee minuten voorbij. Niet gemeten: hoe vlot het draait op een echte computer of telefoon. Het geluid is bij het bouwen niet beluisterd. In dit kader bewaart het spel niets: sluit je de pagina, dan begint je veldtocht opnieuw."
+uitvoer:
+- "bestand": "uitvoer.html"
+  "naam": "Scherventij, speelbaar"
+  "vorm": "html"
+  "volledig": true
+  "schermvullend": true
+  "noot": "Op een computer speel je met toetsenbord en muis, op een telefoon met je duimen. De uitleg staat in het spel onder \"Besturing\"."
+verder:
+- "tekst": "Hap, een ander spel van de redactie"
+  "href": "/hap"
