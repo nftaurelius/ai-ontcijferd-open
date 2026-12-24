@@ -1,0 +1,27 @@
+titel: "Een product bedenken dat nog niet bestaat"
+kort: "Peripetie: een roman die zich met brieven en telefoontjes in je eigen leven afspeelt. Een ontwerp op papier, geen product dat je kunt kopen."
+soort: "agent"
+type: "los"
+datum: 2026-12-24
+datum_zeker: true
+modellen:
+- "claude-opus-5-6"
+tool: "Claude Code in de desktop-app, met een zoekfunctie op het web"
+toegang: "niet genoteerd"
+wie: "Duncan Panis gaf de opdracht, het model zocht en schreef"
+opdracht: "exact"
+opdracht_noot: "Twee berichten uit hetzelfde gesprek, met tikfout. De regels tussen [haakjes] zijn van de redactie. Het gesprek liep in een omgeving met eigen instructies en geheugen van Duncan. Met dezelfde opdracht krijg je dus wellicht iets anders."
+invoer: "geen"
+invoer_noot: ""
+pogingen: "Het tweede voorstel uit het gesprek. Het eerste, een databank over hoe overheden offertes scoren, wees Duncan af."
+tijd: "niet genoteerd"
+nabewerking: "Geen. De tekst staat hier zoals het model hem schreef, met de fouten erin."
+werkte: "Het model zocht bij elk idee eerst of het al bestond. Zo schrapte het er zelf drie: een controle van milieuclaims, een biografie van je huis en een bibliotheek die patenten blokkeert. Het zette naast de rekensom van een miljoen ook een voorzichtiger bedrag van ongeveer 150.000 euro."
+werkte_niet: "De opdracht vroeg een product dat gemakkelijk een miljoen omzet haalt. Dat is dit niet, en dat zegt het ontwerp zelf ook. Er is niets gebouwd en niemand kreeg een brief of een telefoontje. In de tekst staat dat er vier gerichte zoekopdrachten waren naar bestaande producten, maar het waren er drie. Veel cijfers komen uit samenvattingen van zoekresultaten: het model opende niet elke bron. De 95 procent automatisering, de kosten per brief en de lezersaantallen zijn schattingen van het model. De regels rond kansspelen zijn niet nagekeken door een jurist."
+uitvoer:
+- "bestand": "uitvoer.md"
+  "naam": "Het ontwerp"
+  "vorm": "tekst"
+  "volledig": true
+  "noot": "De brief en het telefoongesprek op dag 1 zijn verzonnen, net als bibliothecaris Moerman. Omzetcijfers van andere bedrijven komen vaak van die bedrijven zelf."
+verder: []
