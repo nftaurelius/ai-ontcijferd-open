@@ -1,0 +1,12 @@
+{
+  "name": "strijd-om-olympus",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": { "bouw": "node bouw.mjs" },
+  "devDependencies": {
+    "@fontsource/alegreya-sans": "^5.0.0",
+    "@fontsource/gfs-neohellenic": "^5.0.0",
+    "three": "0.160.0"
+  }
+}

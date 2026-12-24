@@ -34,6 +34,11 @@
       "permanent": false
     },
     {
+      "source": "/olympus",
+      "destination": "/lab/2026-12-24-olympus",
+      "permanent": false
+    },
+    {
       "source": "/jargon/tokens",
       "destination": "/jargon/token",
       "permanent": true

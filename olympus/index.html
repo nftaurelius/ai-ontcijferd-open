@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Strijd om Olympus</title>
+<meta name="claude:search" content="Een godgame in het Nederlands waarin je als een van zestien Griekse goden een beschaving opbouwt en om de troon van Olympus strijdt. Je vormt het land, bouwt steden en tempels, doet wonderen, stuurt legers en onderhandelt met rivaliserende goden. Kleurrijke 3D-archipel met portretten in de stijl van Grieks vaaswerk. Realtime strategie en god sim, verwant aan Populous en Black & White.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&family=GFS+Neohellenic:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="c" aria-label="Speelwereld"></canvas>
+<div id="labels"></div>
+
+<main id="title" class="scr">
+  <div class="ttl"><h1>Strijd om Olympus</h1><p>Word een Griekse god. Vorm het land, laat steden in jouw naam opstaan en neem de troon.</p>
+  <div class="row" id="tbtn"><p id="loading">De wereld wordt geschapen</p></div></div>
+</main>
+
+<section id="pick" class="scr" hidden></section>
+
+<div id="hud" hidden>
+  <header id="top">
+    <button id="me" data-a="olympus" aria-label="Olympus en de andere goden"></button>
+    <div id="res"></div>
+    <div id="tempo"></div>
+    <button id="dom" data-a="olympus" aria-label="Heerschappij per god"></button>
+  </header>
+  <div id="mode" hidden></div>
+  <aside id="side"><div id="goal"></div><div id="quest"></div><div id="pray"></div><div id="feed" aria-live="polite"></div></aside>
+  <section id="panel" hidden></section>
+  <nav id="bar"></nav>
+</div>
+<div id="tip" hidden></div>
+<div id="modal" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/art.js"></script>
+<script src="js/sim.js"></script>
+<script src="js/guide.js"></script>
+<script src="js/models.js"></script>
+<script src="js/render.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
