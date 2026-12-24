@@ -1,0 +1,38 @@
+titel: "Een vliegspel boven een verdronken wereld"
+kort: "Stormvogel: een 3D-vliegspel met vijf missies, golven vijanden en vrije vlucht. Het model koos zelf het genre en het verhaal. Speelbaar in je browser, in het Nederlands."
+soort: "code"
+type: "los"
+datum: 2026-12-23
+datum_zeker: true
+modellen:
+- "claude-opus-5-6"
+tool: "Claude Code, in een bouwsessie in de cloud"
+toegang: "betaald"
+wie: "Gebouwd door een agent, in opdracht van Duncan Panis"
+opdracht: "exact"
+opdracht_noot: "Vier berichten uit één gesprek, met de tikfouten erin. De regels tussen [haakjes] zijn van de redactie."
+invoer: "samengevat"
+invoer_noot: "De schermafdruk toont gegevens van een privétoestel, daarom staat ze hier niet."
+pogingen: "Eén gesprek met drie versies. Je speelt de derde."
+tijd: "Ongeveer anderhalf uur werk van het model, in drie rondes op 23 en 24 december 2026. De opdracht gaf 24 uur."
+nabewerking: "Geen regel code door een mens geschreven. Duncan reageerde op elke versie. Voor deze site maakte het model de vijf landkaarten kleiner, zonder verlies, en zette het licenties en een afscherming bij het spel."
+werkte: "Alle vijf de missies zijn uit te spelen: een automatische piloot voltooide ze twee keer na elkaar zonder neer te storten. De zee, de wolken, de eilanden, de toestellen, de explosies en het geluid ontstaan in code, zonder beelden of opnames van anderen. Ook de landkaarten berekende het model zelf."
+werkte_niet: "De eerste versie was te moeilijk: Duncan raakte niemand en vloog amper door de ringen. De tests met de automatische piloot hadden dat niet laten zien. Het model paste de besturing aan en testte daarna ook met een nagebootste beginner. Niet gemeten: hoe vlot het draait op een echte grafische kaart of een telefoon. Een controller is niet getest en het geluid is bij het bouwen niet beluisterd. Topkwaliteit zoals van een grote studio, wat de opdracht vroeg, is dit niet: schepen, rotsen en bossen zijn minder uitgewerkt dan je eigen toestel."
+uitvoer:
+- "bestand": "uitvoer.html"
+  "naam": "Versie 3, zoals ze op 24 december online kwam"
+  "vorm": "html"
+  "volledig": false
+  "noot": "Dit bestand bevat alle code, de opmaak, het lettertype en three.js voor het 3D-beeld (MIT-licentie). De landkaarten ontbreken, omdat ze samen bijna 9 MB groot zijn. Zonder die kaarten start dit losse bestand niet; het spel achter de knop wel."
+  "eigen_pagina":
+    "href": "/stormvogel/app/"
+    "knop": "Speel Stormvogel"
+    "beeld": "/stormvogel/vlucht.webp"
+    "alt": "Een klein rood-wit gestreept vliegtuig van achteren gezien, boven zee bij zonsondergang. Voor het toestel ligt een vulkaan met een gloeiende lavastroom tot aan het water."
+    "uitleg": "In het Nederlands, liefst op een computer met muis en toetsenbord. Op een telefoon stuur je met je duimen. Hapert het beeld, zet dan bij Instellingen de beeldkwaliteit lager. Het spel verstuurt niets."
+    "privacy": "/privacy#stormvogel"
+verder:
+- "tekst": "Scherventij, een ruimteveldslag uit één zin"
+  "href": "/lab/2026-12-23-scherventij"
+- "tekst": "Takeoff, een spel over de AI-wedloop"
+  "href": "/lab/2026-12-23-takeoff"

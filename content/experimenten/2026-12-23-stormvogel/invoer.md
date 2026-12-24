@@ -1,0 +1,1 @@
+Bij bericht 3 hoorde een schermafdruk met de systeemgegevens van Duncans laptop. De afdruk zelf staat hier niet. Het model gebruikte ze om Unreal Engine af te raden: volgens het model was de laptop daar te licht voor.

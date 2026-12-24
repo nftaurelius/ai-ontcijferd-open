@@ -1,0 +1,23 @@
+// De vijf werelden: licht, weer, zee, gesteente en begroeiing.
+export const WORLDS = {
+  morgenbaai: { map: 'maps/morgenbaai.webp', sunEl: 9, sunAz: 128, sunI: 13, mie: 1.5, fog: 6.5e-5, fogH: 420, fogK: 9e-6, cBase: 850, cTop: 2300, cov: .46, cDen: .03, ground: [.02, .06, .07],
+    sea: { wind: 7.5, dir: 2.6, amp: 1 }, water: { deep: [.003, .035, .048], shal: [.05, .36, .33], abs: [.3, .075, .055] },
+    bio: { uRkA: [.30, .27, .235], uRkB: [.47, .43, .37], uGrA: [.055, .098, .022], uGrB: [.19, .175, .06], uSnd: [.62, .52, .38], uStr: [.045, .6, .15, .03], trees: .52, treeMax: 300, uFoC: [.022, .05, .016] },
+    post: { exposure: 1.15, key: .2, sat: 1.12, contrast: 1.12, lift: [.004, .004, .012], gain: [1.03, 1, .97], rays: .3, flare: 1 } },
+  krijtkloven: { map: 'maps/krijtkloven.webp', sunEl: 43, sunAz: 215, sunI: 13, mie: .8, fog: 4.5e-5, fogH: 500, fogK: 8e-6, cBase: 1000, cTop: 2500, cov: .47, cDen: .034, ground: [.02, .07, .08],
+    sea: { wind: 6.5, dir: .4, amp: .9 }, water: { deep: [.002, .055, .075], shal: [.05, .46, .43], abs: [.26, .05, .04] },
+    bio: { uRkA: [.62, .58, .50], uRkB: [.80, .77, .70], uGrA: [.05, .105, .02], uGrB: [.15, .17, .045], uSnd: [.74, .68, .55], uStr: [.09, .22, .8, .06], trees: .42, treeMax: 280, uFoC: [.02, .052, .014] },
+    post: { exposure: .82, key: .2, sat: 1.12, contrast: 1.1, lift: [0, .003, .01], gain: [1, 1, .99], rays: .25, flare: .6 } },
+  vuurberg: { map: 'maps/vuurberg.webp', sunEl: 3.6, sunAz: 200, sunI: 15, mie: 2.4, fog: 9e-5, fogH: 460, fogK: 1.1e-5, cBase: 900, cTop: 2500, cov: .5, cDen: .03, ground: [.03, .04, .05],
+    sea: { wind: 9, dir: 3.6, amp: 1 }, water: { deep: [.006, .02, .032], shal: [.06, .2, .2], abs: [.4, .13, .1] },
+    bio: { uRkA: [.055, .05, .05], uRkB: [.115, .095, .085], uGrA: [.045, .055, .02], uGrB: [.10, .085, .045], uSnd: [.07, .066, .066], uStr: [.05, .8, .1, .03], trees: .34, treeMax: 210, uFoC: [.018, .03, .012], uLava: [300, -900, 0, 1] },
+    post: { exposure: 1.5, key: .19, sat: 1.18, contrast: 1.16, lift: [.008, .002, .014], gain: [1.05, .99, .96], rays: .42, flare: 1.2 } },
+  noorderfjord: { map: 'maps/noorderfjord.webp', sunEl: 27, sunAz: 60, sunI: .55, sunTint: [.62, .78, 1.1], skyI: .13, skyTint: [.55, .8, 1.15], skyAdd: [.0018, .0045, .009], zenAdd: [.0005, .0011, .0026], mie: .8, moon: true, sunSize: .99965, discI: 2.2, night: 1, stars: 1, aurora: 1, fog: 5e-5, fogH: 300, fogK: 8e-6, fogMie: .6, cBase: 1150, cTop: 2300, cov: .33, cDen: .025, cAmb: 1.2, ground: [.02, .04, .06],
+    sea: { wind: 5, dir: 1.2, amp: .75 }, water: { deep: [.002, .014, .024], shal: [.02, .14, .16], abs: [.35, .1, .08], bio: .55 },
+    bio: { uRkA: [.10, .105, .115], uRkB: [.2, .2, .205], uGrA: [.035, .05, .03], uGrB: [.085, .08, .055], uSnd: [.22, .22, .22], uStr: [.03, 1, .05, .02], snow: 260, trees: .5, treeMax: 330, uFoC: [.013, .026, .016] },
+    post: { exposure: 11, key: .13, sat: 1.12, contrast: 1.12, lift: [0, .004, .016], gain: [.97, 1, 1.05], rays: .06, flare: .15 } },
+  oog: { map: 'maps/oog.webp', sunEl: 31, sunAz: 250, sunI: 6, sunTint: [1, .97, .85], skyI: 2.4, mie: 3, fog: 1.7e-4, fogH: 420, fogK: 2.4e-5, cBase: 520, cTop: 2700, cov: .8, cDen: .045, cAmb: .5, eye: [0, 0, 2150, 1], wet: 1, storm: 1, cShadow: 1, ground: [.02, .035, .04],
+    sea: { wind: 13.5, dir: .9, amp: 1.15 }, water: { deep: [.005, .026, .032], shal: [.05, .2, .2], abs: [.4, .12, .1], foam: 1.25 },
+    bio: { uRkA: [.05, .052, .056], uRkB: [.10, .10, .104], uGrA: [.03, .04, .022], uGrB: [.07, .07, .045], uSnd: [.1, .1, .1], uStr: [.02, 1.2, 0, .02], trees: 0 },
+    post: { exposure: 1.15, key: .1, sat: 1.05, contrast: 1.24, lift: [0, .006, .013], gain: [.92, 1.01, 1.05], rays: .55, flare: .25 } },
+};

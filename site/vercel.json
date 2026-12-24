@@ -29,6 +29,11 @@
       "permanent": false
     },
     {
+      "source": "/stormvogel",
+      "destination": "/lab/2026-12-23-stormvogel",
+      "permanent": false
+    },
+    {
       "source": "/jargon/tokens",
       "destination": "/jargon/token",
       "permanent": true

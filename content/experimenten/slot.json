@@ -64,6 +64,10 @@
     "2026-12-23-verdronken-land": {
       "datum": "2026-12-24",
       "sha256": "feacae08b0b788d6b704b496c4a8319f1d1812cbf0ee1362a4b036db6469c034"
+    },
+    "2026-12-23-stormvogel": {
+      "datum": "2026-12-24",
+      "sha256": "67104a1f27ee74cdb5f657d86e2be1dddaa2fd0be6d04d507bcfd775d272623b"
     }
   }
 }
