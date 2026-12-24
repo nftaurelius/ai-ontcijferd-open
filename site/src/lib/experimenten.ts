@@ -26,7 +26,9 @@ export const INVOER = { letterlijk: "Letterlijk bewaard", samengevat: "Samengeva
 const VORMEN = ["tekst", "html", "beeld"] as const;
 const VRIJ = ["verder", "noten"]; // mag nog veranderen na vastlegging; gelijk houden met pipeline/experimenten.py
 
-export type Uitvoer = { bestand: string; naam: string; vorm: (typeof VORMEN)[number]; volledig: boolean; noot?: string; alt?: string; /** Een spel: muis vastzetten mag, en er komt een knop voor het volledige scherm. */ schermvullend?: boolean };
+/** Een spel of tool die te groot is voor het kader: een knop naar een eigen, schermvullende pagina. */
+export type EigenPagina = { href: string; knop: string; beeld: string; alt: string; uitleg: string; privacy?: string };
+export type Uitvoer = { bestand: string; naam: string; vorm: (typeof VORMEN)[number]; volledig: boolean; noot?: string; alt?: string; /** Een spel: muis vastzetten mag, en er komt een knop voor het volledige scherm. */ schermvullend?: boolean; eigen_pagina?: EigenPagina };
 export type Model = { id: string; naam: string; maker: string };
 export type Proef = { id: string; naam: string; soort: Soort; vastgesteld: string | null; toegang: "open" | "gesloten"; hulpmiddelen: string; wat: string; opdracht: string | null; vingerafdruk: string | null; bekijken: string[] };
 export type Experiment = {
@@ -110,6 +112,7 @@ export const experimenten = eenmaal((): Experiment[] => {
       if (!fs.existsSync(path.join(MAP, slug, u.bestand))) fout(`bestand "${u.bestand}" ontbreekt`);
       if (!u.volledig && !u.noot) fout(`"${u.bestand}" is niet volledig, maar er staat niet bij wat ontbreekt`);
       if (u.vorm === "beeld" && !u.alt) fout(`beeld "${u.bestand}" heeft geen beschrijving (alt)`);
+      if (u.eigen_pagina && !fs.existsSync(repoPad("site", "public", u.eigen_pagina.href, "index.html"))) fout(`"${u.eigen_pagina.href}" bestaat niet in site/public`);
     }
     const druk = vingerafdruk(slug);
     if (slot[slug] && slot[slug].sha256 !== druk) fout("is veranderd na de vastlegging. Zet het terug, of voeg een noot toe onder `noten`.");

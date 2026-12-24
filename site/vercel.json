@@ -14,6 +14,11 @@
   ],
   "redirects": [
     {
+      "source": "/takeoff",
+      "destination": "/lab/2026-12-23-takeoff",
+      "permanent": false
+    },
+    {
       "source": "/jargon/tokens",
       "destination": "/jargon/token",
       "permanent": true

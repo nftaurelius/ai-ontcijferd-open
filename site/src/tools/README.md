@@ -17,7 +17,7 @@ Content Security Policy: geen netwerkverkeer, geen opslag. `site/src/lib/toolbou
 "Wat doet AI met mijn job?" haalt zijn gegevens uit `content/mijn-job/` (`site/src/lib/mijnjob.ts`) en heeft daarom geen `config.json`.
 
 **Hap** is een spel met een eigen bouwscript: de bron staat in `hap/` (lees `LEESMIJ.md` daar), hier staat alleen `hap/config.json`.
-Het gebouwde bestand staat in `site/public/hap/app/`. Hap bewaart als enige iets in de browser: score, verzameling en instellingen.
+Het gebouwde bestand staat in `site/public/hap/app/`. Van de tools bewaart alleen Hap iets in de browser: score, verzameling en instellingen. (Het spel Takeoff in het lab doet dat ook, zie `content/experimenten/README.md`.)
 
 ## Regels voor config.json
 

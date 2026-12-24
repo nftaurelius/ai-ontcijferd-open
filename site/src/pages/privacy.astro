@@ -7,7 +7,7 @@ import { hapServer } from "../lib/tools";
 const samen = hapServer() !== "";
 
 // Pas deze datum aan bij elke inhoudelijke wijziging van de tekst hieronder.
-const BIJGEWERKT = "23 december 2026";
+const BIJGEWERKT = "24 december 2026";
 ---
 
 <Basis titel="Privacy" beschrijving="Welke gegevens AI Ontcijferd verwerkt: je e-mailadres voor de nieuwsbrief en bezoekcijfers zonder cookies. Geen advertenties, geen profielen.">
@@ -57,7 +57,7 @@ const BIJGEWERKT = "23 december 2026";
     <div class="proza">
       <h2>Bezoekcijfers zonder cookies</h2>
       <p>
-        De site plaatst geen cookies en bewaart niets in je browser, met één uitzondering: het <a href="#hap">spel Hap</a>. We tellen bezoeken met Vercel Web Analytics. Dat
+        De site plaatst geen cookies en bewaart niets in je browser, met twee uitzonderingen: de spellen <a href="#hap">Hap</a> en <a href="#takeoff">Takeoff</a>. We tellen bezoeken met Vercel Web Analytics. Dat
         noteert de bezochte pagina, de site waar je vandaan kwam, het land, het soort toestel, het besturingssysteem en
         de browser. Bezoekers worden geteld met een code die uit het verzoek wordt afgeleid en na een dag vervalt. Je
         bent dus niet te volgen van dag tot dag of van site tot site, en wij zien alleen totalen.{" "}
@@ -128,6 +128,13 @@ const BIJGEWERKT = "23 december 2026";
           </ul>
         </>
       )}
+      <h2 id="takeoff">Takeoff, het spel in het lab</h2>
+      <p>
+        Het spel <a href="/lab/2026-12-23-takeoff">Takeoff</a> onthoudt in je browser je lopende spel, je eindes en
+        prijzen, je punten voor een volgende keer en of het geluid aanstaat. Dat blijft op je toestel en gaat niet naar
+        ons: het spel maakt met geen enkele server verbinding. "Start over" in het menu wist je lopende spel. De rest wis
+        je via de sitegegevens van je browser. Het spel werkt ook als je browser niets mag bewaren.
+      </p>
       <h2>Zoeken</h2>
       <p>
         De <a href="/zoeken">zoekfunctie</a> werkt met een index die bij het bouwen van de site op onze eigen server

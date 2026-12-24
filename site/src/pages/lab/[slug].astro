@@ -1,7 +1,8 @@
 ---
 // Eén experiment (bouwplan B50): opdracht, invoer, uitvoer zoals ze was, wat werkte en wat niet, en alle gegevens.
 // Een tool die een model bouwde, draait in een afgeschermd kader: sandbox zonder toegang tot onze site, en een
-// Content Security Policy die elk netwerkverkeer weigert. Ze start pas na een klik.
+// Content Security Policy die elk netwerkverkeer weigert. Ze start pas na een klik. Met `eigen_pagina` (een spel dat je
+// voortgang moet bewaren) komt er bovenaan een knop naar een eigen pagina, in plaats van het kader.
 import fs from "node:fs";
 import path from "node:path";
 import { marked } from "marked";
@@ -30,6 +31,13 @@ const lees = (f: string) => fs.readFileSync(path.join(e.map, f), "utf8");
       <p class="meta" style="margin-top:0"><a href="/lab">{ARCHIEF_NAAM}</a>{!e.vastgelegd && " · concept, nog niet vastgelegd"}</p>
       <h1 style="margin-top:0">{e.titel}</h1>
       <p class="lead">{e.kort}</p>
+      {e.uitvoer.map((u) => u.eigen_pagina && <>
+        <a class="ex-speel" href={u.eigen_pagina.href}>
+          <img src={u.eigen_pagina.beeld} alt={u.eigen_pagina.alt} width="1600" height="900" fetchpriority="high" />
+          <span class="knop knop-hoofd knop-groot">{u.eigen_pagina.knop}</span>
+        </a>
+        <p class="meta">{u.eigen_pagina.uitleg}{u.eigen_pagina.privacy && <> Wat je browser onthoudt, staat bij <a href={u.eigen_pagina.privacy}>privacy</a>.</>}</p>
+      </>)}
       {proef && <p>Dit is een <a href={`/lab/proef/${proef.id}`}>ijkproef</a>: elk nieuw topmodel krijgt letterlijk dezelfde opdracht.</p>}
 
       <h2>De opdracht</h2>
@@ -44,9 +52,10 @@ const lees = (f: string) => fs.readFileSync(path.join(e.map, f), "utf8");
       <h2>De uitkomst</h2>
       {e.uitvoer.map((u) => <>
         <h3>{u.naam}</h3>
+        {u.eigen_pagina && <p><a href={u.eigen_pagina.href}>{u.eigen_pagina.knop}</a></p>}
         {u.vorm === "tekst" && <div class="ex-bewaard ex-uitvoer" set:html={md(lees(u.bestand))} />}
         {u.vorm === "beeld" && <img src={bestandAdres(e, u)} alt={u.alt} loading="lazy" style="max-width:100%;height:auto" />}
-        {u.vorm === "html" && (
+        {u.vorm === "html" && !u.eigen_pagina && (
           <div class="tool-kader" data-ex-html={bestandAdres(e, u)} data-ex-titel={`${e.titel}: ${u.naam}`} data-ex-scherm={u.schermvullend ? "ja" : undefined}>
             <button type="button" class="knop">{u.schermvullend ? "Speel het hier" : "Open het resultaat hier"}</button>
             <p class="meta">Het draait afgeschermd: het kan niets versturen en niet bij de rest van deze site. {u.schermvullend ? "Het kan daardoor ook niets bewaren." : "Kopiëren, printen en deellinks kunnen daardoor weigeren."}</p>

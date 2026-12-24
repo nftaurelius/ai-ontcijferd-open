@@ -2387,6 +2387,10 @@ main:focus {
 .ex-bewaard { background: var(--vlak); padding: 0.2rem 1.1rem; margin: 0 0 0.6rem; border: 0; overflow-x: auto; overflow-wrap: anywhere; }
 .ex-bewaard table { border-collapse: collapse; font-size: var(--m-ui); width: 100%; }
 .ex-bewaard th, .ex-bewaard td { border-bottom: 1px solid var(--lijn); padding: 0.3rem 0.6rem 0.3rem 0; text-align: left; vertical-align: top; overflow-wrap: normal; }
+.ex-speel { display: block; position: relative; margin: 0 0 0.6rem; }
+.ex-speel img { display: block; width: 100%; height: auto; }
+.ex-speel .knop { position: absolute; left: 50%; bottom: 6%; transform: translateX(-50%); white-space: nowrap; }
+@media (max-width: 40rem) { .ex-speel img { aspect-ratio: 4 / 5; object-fit: cover; object-position: 55% 50%; } }
 .ex-druk { overflow-wrap: anywhere; font-size: var(--m-klein); }
 /* Een spel in het lab: vult op vraag het hele venster (boven de kop en het menu) */
 .ex-spel { display: flex; flex-direction: column; }

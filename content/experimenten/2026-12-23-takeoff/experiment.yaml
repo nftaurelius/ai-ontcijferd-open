@@ -1,0 +1,40 @@
+titel: "Een spel over de AI-wedloop"
+kort: "Takeoff: je begint met een AI-lab in een garage en bouwt een bedrijf uit tot superintelligentie, zonder het vertrouwen van de mensen te verliezen. Speelbaar in je browser, in het Engels."
+soort: "code"
+type: "los"
+datum: 2026-12-23
+datum_zeker: true
+modellen:
+- "claude-opus-5-6"
+tool: "Claude Code, in een bouwsessie in de cloud"
+toegang: "betaald"
+wie: "Gebouwd door een agent, in opdracht van Duncan Panis"
+opdracht: "exact"
+opdracht_noot: "Drie opdrachten op één dag, met de tikfouten erin. Tussendoor koos Duncan uit voorstellen van het model: alleen Engels, één tot twee uur speeltijd, verzonnen maar herkenbare bedrijven, en een eiland dat meegroeit."
+invoer: "geen"
+invoer_noot: ""
+pogingen: "Eén gesprek met drie versies. Je speelt de derde."
+tijd: "Ongeveer zeventig minuten werk van het model, verspreid over drie rondes op 23 december 2026"
+nabewerking: "Geen regel code door een mens geschreven. Duncan reageerde op elke versie met een nieuwe opdracht. Voor deze site zette het model alles in één bestand, met de lettertypes erin."
+werkte: "Het spel loopt van begin tot einde. Een computerspeler die op alle moeilijkheden speelde, won na 49 tot 78 minuten. Wie alleen op winst speelde, werd na 21 tot 27 minuten stilgelegd. Zo telt het vertrouwen van de mensen echt mee. Het eiland, de gebouwen en de geluiden ontstaan in code, zonder beelden of opnames van anderen."
+werkte_niet: "De eerste versie was speelbaar, maar vlak: Duncan vond dat beslissingen te vanzelfsprekend voorbijgingen en dat onduidelijk was waar het geld vandaan kwam. In de derde versie zat in één testronde nog altijd zeven minuten tussen twee nieuwe modellen. Het spel is nog niet getest op echte gsm's of met andere spelers. De bedrijven zijn verzonnen, en cijfers en tempo zijn vereenvoudigd om speelbaar te blijven. Gebruik het dus niet als voorspelling."
+uitvoer:
+- "bestand": "uitvoer.html"
+  "naam": "Versie 3, zoals ze op 24 december online kwam"
+  "vorm": "html"
+  "volledig": true
+  "noot": "Alles in één bestand: spel, opmaak, lettertypes en three.js voor het 3D-beeld (MIT-licentie)."
+  "eigen_pagina":
+    "href": "/takeoff/app/"
+    "knop": "Speel Takeoff"
+    "beeld": "/takeoff/eiland.webp"
+    "alt": "Een groen eiland in 3D met datacenters, koeltorens, zonnepanelen, woontorens en een raket op een lanceerplatform, met besneeuwde bergen erachter."
+    "uitleg": "In het Engels, één tot twee uur, op gsm, tablet of computer. Het spel verstuurt niets."
+    "privacy": "/privacy#takeoff"
+verder:
+- "tekst": "De leesbare code van het spel (GitHub)"
+  "href": "https://github.com/nftaurelius/AI-race-simulator"
+- "tekst": "Hap, ons spel over wat een taalmodel eet"
+  "href": "/hap"
+- "tekst": "Wat er echt gebeurt: de AI-barometer"
+  "href": "/barometer"
