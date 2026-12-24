@@ -1,0 +1,28 @@
+[Opdracht 1: alleen een bouwplan als bijlage, zonder tekst. Zie "Invoer".]
+
+[Opdracht 2, na vragen van het model]
+Akkoord met je voorstellen, de repo werd aangemaakt voor dit project
+
+[Opdracht 3, antwoord op de vraag door wiens ogen je speelt]
+Eigen ogen
+
+[Opdracht 4]
+Bouw mijlpaal 1
+
+[Opdracht 5, na de eerste speelbare versie]
+ik heb het getest maar momenteel ziet het er een beetje slecht uit en weinig te doen en heel onduidelijk
+
+[Opdracht 6, na de tweede versie]
+ja dit is echt al veel beter, alleen heb ik getest of ik stierf als mijn adem op was als de vloed kwam maar als mijn adem op was gebeurde er gewoon niets, al de rest ziet er goed uit voor een testversie, ik hoop dat de echte versie er echt hoog kwaliteit visueel uitziet.
+
+[Opdracht 7]
+Maak de vlucht eerst spannender dan mijlpaal 3
+
+[Opdracht 8]
+Ja bouw 3
+
+[Opdracht 9]
+Ik kan nu niet testen maar je mag wel gewoon verder bouwen zodat ik dan later 1 grote testrun kan doen
+
+[Opdracht 10]
+Ok ga nog maar wat verder

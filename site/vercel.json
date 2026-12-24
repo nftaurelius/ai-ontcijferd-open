@@ -19,6 +19,11 @@
       "permanent": false
     },
     {
+      "source": "/verdronken-land",
+      "destination": "/lab/2026-12-23-verdronken-land",
+      "permanent": false
+    },
+    {
       "source": "/takeoff",
       "destination": "/lab/2026-12-23-takeoff",
       "permanent": false

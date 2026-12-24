@@ -40,7 +40,8 @@ van het archief, `ARCHIEF_NAAM`).
 HTML draait op de site in een afgeschermd kader zonder netwerkverkeer, en is te downloaden als platte tekst.
 In dat kader kan een tool niets bewaren. Is dat nodig (een spel van een uur), geef de uitvoer dan een veld `eigen_pagina`
 (`href, knop, beeld, alt, uitleg, privacy`): bovenaan de pagina komt een knop naar een eigen pagina in `site/public/`, en
-het kader verdwijnt. Voorbeeld: `2026-12-23-takeoff`, gebouwd met `site/scripts/takeoff.mjs`.
+het kader verdwijnt. Voorbeelden: `2026-12-23-takeoff`, gebouwd met `site/scripts/takeoff.mjs`,
+en `2026-12-23-verdronken-land`, met `site/scripts/verdronken-land.mjs`.
 
 ## Grenzen
 

@@ -1,0 +1,38 @@
+titel: "Een survivalspel over eb en vloed, uit een bouwplan"
+kort: "Verdronken Land: plunder de zeebodem bij eb, wees boven bij vloed en bouw een dijk die je kinderen erven. Een speelbaar prototype in je browser."
+soort: "code"
+type: "los"
+datum: 2026-12-23
+datum_zeker: true
+modellen:
+- "claude-opus-5-6"
+tool: "Claude Code, in een bouwsessie in de cloud"
+toegang: "betaald"
+wie: "Gebouwd door een agent, in opdracht van Duncan Panis"
+opdracht: "exact"
+opdracht_noot: "Tien berichten uit één gesprek, met de tikfouten erin. De regels tussen [haakjes] zijn van de redactie. Weggelaten: een praktische vraag over hoe Duncan kon testen, en de vraag om het spel op deze site te zetten."
+invoer: "samengevat"
+invoer_noot: "Het bouwplan was de echte opdracht. We tonen de grote lijnen, niet de volledige tekst."
+pogingen: "Eén gesprek met verschillende versies na elkaar. Je speelt de laatste."
+tijd: "Bijna vier uur werk van het model, verspreid over één dag"
+nabewerking: "Geen regel code door een mens geschreven. Duncan speelde de eerste versies en zei wat er schortte. Voor deze site zette het model alles in één bestand en voegde het een melding toe voor wie op een telefoon kijkt."
+werkte: "Alle zeven stappen uit het plan zijn gebouwd: de vlucht voor het water, dijken die breken waar ze zwak zijn, een sluis en een molen, en een erfgenaam die twintig jaar later je dijk, bomen en graf terugvindt. Een computerspeler speelde 76 minuten en vier generaties zonder fouten. Landschap, wezens en geluid ontstaan in code, zonder beelden of opnames van anderen."
+werkte_niet: "Duncan vond dat de eerste versie er slecht uitzag, heel onduidelijk was en te weinig te doen gaf. In de tweede gebeurde er niets als je adem op was: verdrinken werkte niet. Dat is hersteld. De laatste vier bouwstappen speelde nog geen mens, voor zover we weten. De belangrijkste vraag uit het plan is dus nog open: is het leuk genoeg voor een tweede leven? Het model kon het geluid niet beluisteren en de snelheid op een echte videokaart niet meten. Water stroomt nog door muren van gebouwen. Met twee spelen kan het spel ook, maar niet in deze versie."
+uitvoer:
+- "bestand": "uitvoer.html"
+  "naam": "Het prototype, zoals het op 24 december online kwam"
+  "vorm": "html"
+  "volledig": true
+  "noot": "Alles in één bestand: spel, opmaak en three.js voor het 3D-beeld (MIT-licentie). Op het beeld bovenaan zijn de dijk, de sluis, de molen en het graan voor de foto klaargezet; in het spel bouw je ze zelf."
+  "eigen_pagina":
+    "href": "/verdronken-land/app/"
+    "knop": "Speel Verdronken Land"
+    "beeld": "/verdronken-land/baai.webp"
+    "alt": "Een baai in blokkige 3D bij eb: een dijk van klei met een sluis en een molen, graan erachter, en op de droge zeebodem een kerktoren, ruïnes en een scheepswrak."
+    "uitleg": "Alleen op een computer, met toetsenbord en muis. Een leven duurt hoogstens vier getijden van twaalf minuten. Het spel verstuurt niets."
+    "privacy": "/privacy#verdronken-land"
+verder:
+- "tekst": "Takeoff, een spel over de AI-wedloop"
+  "href": "/lab/2026-12-23-takeoff"
+- "tekst": "Scherventij, een ruimteveldslag uit één zin"
+  "href": "/lab/2026-12-23-scherventij"

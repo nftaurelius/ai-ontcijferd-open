@@ -60,6 +60,10 @@
     "2026-12-23-klokkengieterij": {
       "datum": "2026-12-24",
       "sha256": "d37f1f2998d23c5442fdc98d4d38b8a51ae504d6fa4070069dbc74e21d6654b7"
+    },
+    "2026-12-23-verdronken-land": {
+      "datum": "2026-12-24",
+      "sha256": "feacae08b0b788d6b704b496c4a8319f1d1812cbf0ee1362a4b036db6469c034"
     }
   }
 }
