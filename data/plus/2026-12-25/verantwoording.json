@@ -1,0 +1,52 @@
+[
+  {
+    "passage": "Tussen 21 december en 3 januari verdubbelt Anthropic de gebruikslimieten",
+    "beslissing": "verwerkt",
+    "toelichting": "Nu 'tot maximaal het dubbele' en toegeschreven aan Anthropic."
+  },
+  {
+    "passage": "stuurt het systeem verzoeken meestal door naar een ouder model",
+    "beslissing": "verwerkt",
+    "toelichting": "Beperkt tot bepaalde verzoeken, AI-onderzoek afgebakend tot het vooraf trainen van grote taalmodellen; Makers-passage aangepast."
+  },
+  {
+    "passage": "de test voor het opsporen van kwetsbaarheden draaide met de beveiliging uitgeschakeld",
+    "beslissing": "verwerkt",
+    "toelichting": "Nu alleen de cyber- en biologiebeveiliging genoemd, als interne test van Anthropic."
+  },
+  {
+    "passage": "Bij AutomationBench scoort Gemini 4 Neon hoger (71% tegen 63%).",
+    "beslissing": "verwerkt",
+    "toelichting": "Test uitgelegd en beide modellen benoemd; beperking behouden."
+  },
+  {
+    "passage": "Sommige doorverbonden oproepen van 112 braken af tijdens het wachten.",
+    "beslissing": "verwerkt",
+    "toelichting": "Onzekerheid over urgentie van afgebroken mobiele oproepen toegevoegd."
+  },
+  {
+    "passage": "de druk op een noodcentrum door AI-doorverwijzingen kan ook andere diensten treffen, zoals loketten en infolijnen.",
+    "beslissing": "verwerkt",
+    "toelichting": "Ongestaafde uitbreiding geschrapt, inclusief het label Lokale overheden; andere Europese antigifcentra elders vermeld."
+  },
+  {
+    "passage": "standhouders op markten en evenementen kunnen op termijn beeldregels krijgen",
+    "beslissing": "verwerkt",
+    "toelichting": "Beperkt tot Winter Wonders; klantenverlies blijft toegeschreven aan één standhouder."
+  },
+  {
+    "passage": "Het gaat om een eerste bericht",
+    "beslissing": "verwerkt",
+    "toelichting": "'Eerste' geschrapt; alleen vermeld dat Brussels Times op Bruzz steunt."
+  },
+  {
+    "passage": "België 34,5%, achter Denemarken (42,0%), Finland (37,8%) en Zweden (35,0%)",
+    "beslissing": "verwerkt",
+    "toelichting": "Onzekerheid over referentiejaar vermeld en NAKIJKEN-commentaar toegevoegd."
+  },
+  {
+    "passage": "De algemene release van Opus 5.6 werd uitgesteld",
+    "beslissing": "verwerkt",
+    "toelichting": "Jargon vervangen en cryptografie uitgelegd."
+  }
+]

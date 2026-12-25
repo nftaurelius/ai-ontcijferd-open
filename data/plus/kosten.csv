@@ -140,3 +140,6 @@ tijd,rol,leverancier,model,tokens_in,tokens_uit,proefdraai
 2026-12-24T13:46:46+01:00,dagbrief,anthropic,claude-sonnet-5-5,15705,8324,nee
 2026-12-24T13:47:31+01:00,dagcontrole,openai,gpt-6-astra,11291,2582,nee
 2026-12-24T13:48:27+01:00,dagbrief,anthropic,claude-sonnet-5-5,22739,10050,nee
+2026-12-25T13:22:07+01:00,dagbrief,anthropic,claude-sonnet-5-5,8003,4538,nee
+2026-12-25T13:22:27+01:00,dagcontrole,openai,gpt-6-astra,6156,1472,nee
+2026-12-25T13:22:50+01:00,dagbrief,anthropic,claude-sonnet-5-5,12397,4531,nee

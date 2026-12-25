@@ -1,0 +1,62 @@
+[
+  {
+    "ernst": "kritiek",
+    "passage": "Tussen 21 december en 3 januari verdubbelt Anthropic de gebruikslimieten voor bepaalde betalende abonnementen.",
+    "probleem": "Anthropic belooft een verhoging tot maximaal tweemaal de gebruikslimiet, niet een vaste verdubbeling.",
+    "voorstel": "Vervang 'verdubbelt' door 'verhoogt ... tot maximaal het dubbele' en schrijf de aankondiging aan Anthropic toe."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "bij biologie, cyberveiligheid, een deel van AI-onderzoek en cryptografie stuurt het systeem verzoeken meestal door naar een ouder model.",
+    "probleem": "De bron spreekt over bepaalde verzoeken binnen die domeinen, niet over verzoeken in het algemeen. Het beperkte onderdeel van AI-onderzoek wordt bovendien niet uitgelegd: het gaat om de voorafgaande training van grote taalmodellen, niet om gewoon programmeerwerk of machinaal leren.",
+    "voorstel": "Beperk de uitspraak tot bepaalde verzoeken en benoem de afbakening van AI-onderzoek. Pas ook de verwijzing naar 'de vier afgeschermde domeinen' bij Makers aan."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "de test voor het opsporen van kwetsbaarheden draaide met de beveiliging uitgeschakeld.",
+    "probleem": "De bron vermeldt specifiek dat de beveiligingsmaatregelen voor cyberveiligheid en biologie waren uitgeschakeld. 'De beveiliging' suggereert dat alle beveiligingsmaatregelen uit stonden.",
+    "voorstel": "Noem uitsluitend de twee uitgeschakelde categorieën en vermeld dat dit een interne test van Anthropic was."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Bij AutomationBench scoort Gemini 4 Neon hoger (71% tegen 63%).",
+    "probleem": "De tekst legt niet uit wat deze test meet en vermeldt niet expliciet dat 63% de score van Opus 5.6 is. De algemene waarschuwing over testscores vervangt die uitleg niet.",
+    "voorstel": "Noem AutomationBench 1.5, leg uit dat de test bedrijfswerkprocessen meet en benoem beide modellen. Behoud de beperking dat dit geen bewijs voor prestaties op een echte werkplek is."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Sommige doorverbonden oproepen van 112 braken af tijdens het wachten.",
+    "probleem": "Een belangrijke kanttekening ontbreekt: volgens de bron kunnen de betrokken diensten niet vaststellen of afgebroken mobiele oproepen echte noodgevallen betroffen. Zonder die nuance kan de passage suggereren dat vaststaat dat urgente hulp verloren ging.",
+    "voorstel": "Voeg de onzekerheid over de urgentie van de afgebroken mobiele oproepen toe."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "de druk op een noodcentrum door AI-doorverwijzingen kan ook andere diensten treffen, zoals loketten en infolijnen.",
+    "probleem": "De bron beschrijft vergelijkbare druk bij andere Europese antigifcentra, niet bij gemeentelijke loketten of infolijnen. De Vlaamse vertaalslag introduceert een ongestaafde uitbreiding naar andere diensten.",
+    "voorstel": "Schrap deze uitbreiding of onderbouw haar met een aanvullende bron. Gebruik anders de gemelde gevolgen voor de bereikbaarheid van het Belgische Antigifcentrum."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "standhouders op markten en evenementen kunnen op termijn beeldregels krijgen, en AI-beelden zijn goedkoop maar kunnen klanten afschrikken.",
+    "probleem": "Het aangekondigde plan betreft alleen Winter Wonders. Klantenverlies is de inschatting van één standhouder. De samenvatting veralgemeent beide naar markten, evenementen en AI-beelden in het algemeen.",
+    "voorstel": "Beperk de mogelijke regels tot Winter Wonders en behoud bij het klantenverlies de expliciete toeschrijving aan één standhouder."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "Het gaat om een eerste bericht",
+    "probleem": "De bronnen geven geen publicatiegeschiedenis waarmee kan worden vastgesteld dat dit het eerste bericht is.",
+    "voorstel": "Schrap 'eerste' en benoem alleen dat Brussels Times zich op berichtgeving van Bruzz baseert."
+  },
+  {
+    "ernst": "klein",
+    "passage": "België 34,5%, achter Denemarken (42,0%), Finland (37,8%) en Zweden (35,0%)",
+    "probleem": "Het referentiejaar ontbreekt. Daardoor blijft onduidelijk op welke meetperiode de percentages betrekking hebben. De radarpost is bovendien geen rechtstreekse Eurostat-bron.",
+    "voorstel": "Vermeld dat de meetperiode nog niet is bevestigd en laat de eindredactie het referentiejaar en de oorspronkelijke Eurostat-publicatie controleren via een HTML-commentaar."
+  },
+  {
+    "ernst": "klein",
+    "passage": "De algemene release van Opus 5.6 werd uitgesteld",
+    "probleem": "'Release' is onnodig jargon. Ook termen als 'runs' en 'cryptografie' blijven elders zonder uitleg staan.",
+    "voorstel": "Gebruik 'algemene beschikbaarstelling' en 'eigen testuitvoeringen'. Leg cryptografie bij het eerste gebruik kort uit als technieken voor onder meer versleuteling."
+  }
+]
