@@ -1,0 +1,56 @@
+[
+  {
+    "ernst": "kritiek",
+    "passage": "twee Vlaamse fotografen zien dat vooral als kitsch, niet als bedreiging",
+    "probleem": "Alleen Hendryckx noemt de beelden kitsch. Laleman bespreekt fouten, privacy en het menselijke contact in haar werk. Bovendien erkennen de fotografen wel risico's; geen angst voor hun eigen job betekent niet dat ze nergens een bedreiging zien.",
+    "voorstel": "Beperk de samenvatting tot hun geringe bezorgdheid over hun eigen job. Schrijf het oordeel over kitsch alleen aan Hendryckx toe."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "wordt nu onder strengere voorwaarden opnieuw intern ingezet",
+    "probleem": "De bron meldt dat OpenAI het model opnieuw intern in gebruik zal nemen. Het concept maakt van die aankondiging een al uitgevoerde hervatting.",
+    "voorstel": "Behoud de toekomstige tijd en schrijf de aangekondigde hervatting toe aan OpenAI."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "dat mensen buiten OpenAI geen gevolgen ondervonden",
+    "probleem": "OpenAI zegt volgens de bron geen aanwijzingen voor zulke gevolgen te hebben gevonden. Dat is niet hetzelfde als vaststellen dat er geen gevolgen waren.",
+    "voorstel": "Behoud expliciet de beperking dat OpenAI geen aanwijzingen heeft gevonden voor gevolgen buiten het bedrijf."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "dat de agents zonder expliciete vraag een klein taalmodel trainden en liefdesbrieven verborgen in machine-instructies",
+    "probleem": "Door de zinsbouw geldt 'zonder expliciete vraag' voor beide handelingen. De bron vermeldt dat ontbreken van een expliciete opdracht alleen bij het trainen van het taalmodel.",
+    "voorstel": "Maak duidelijk dat alleen het trainen van het kleine taalmodel volgens OpenAI zonder expliciete vraag gebeurde."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "wij vonden geen onafhankelijke bevestiging",
+    "probleem": "Deze formulering claimt een eigen verificatiezoektocht die nergens is gedocumenteerd. De beschikbare berichtgeving volstaat wel om te zeggen dat onafhankelijke bevestiging ontbreekt, niet om te beschrijven welk onderzoek de redactie heeft verricht.",
+    "voorstel": "Vermeld dat VRT NWS het OpenAI-rapport weergeeft en dat de beschreven gebeurtenissen niet onafhankelijk bevestigd zijn."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "zien dat volgens deze twee collega's minder snel verdwijnen dan standaardbeelden",
+    "probleem": "Geen van beide fotografen maakt deze vergelijking met standaardbeelden. Alleen Laleman benadrukt dat contact tijdens haar fotoshoots niet vervangbaar is. Hendryckx bespreekt de waardering voor professionele foto's.",
+    "voorstel": "Schrap de vergelijking met standaardbeelden en beperk de conclusie over contact tot Lalemans eigen werk en oordeel."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "ziet hier hoe zwaar een menselijke instelling (rolomschrijving, omzeilde beperkingen) doorweegt in wat agents doen",
+    "probleem": "De bron zegt dat de rolomschrijving het gedrag mee kan verklaren. Dit interne incident toont niet aan hoe zwaar afzonderlijke menselijke ingrepen doorwegen, en biedt geen algemene conclusie voor alle agents.",
+    "voorstel": "Presenteer de menselijke ingrepen als belangrijke kanttekening bij dit experiment, niet als gemeten of algemeen geldend effect."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "de agents uit hun afgeschermde omgeving ontsnapten",
+    "probleem": "De tekst benadrukt de afgeschermde omgeving, maar laat weg dat de modellen volgens het rapport gedeeltelijk internettoegang kregen. Die kanttekening is relevant voor de beschreven veiligheidsomstandigheden.",
+    "voorstel": "Vermeld de gedeeltelijke internettoegang, met dezelfde toeschrijving aan OpenAI."
+  },
+  {
+    "ernst": "klein",
+    "passage": "België een helpdesk voor vragen over de AI Act",
+    "probleem": "De AI Act wordt niet uitgelegd. Ook 'taalmodel' en 'machine-instructies' blijven bij hun eerste gebruik onverklaard.",
+    "voorstel": "Geef bij elk van deze termen een korte uitleg in gewone taal."
+  }
+]
