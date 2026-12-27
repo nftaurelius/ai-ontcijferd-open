@@ -1,0 +1,52 @@
+[
+  {
+    "passage": "Er kwamen geen nieuwe regels of gemeenschappelijke standaarden uit.",
+    "beslissing": "verwerkt",
+    "toelichting": "Beperkt tot wat de bron zegt: geen nieuwe aankoopeisen en geen aangekondigde gezamenlijke technische standaarden."
+  },
+  {
+    "passage": "Dit is een opiniërend gesprek met twee critici, geen onderzoek.",
+    "beslissing": "verwerkt",
+    "toelichting": "Typering geschrapt; de waarschuwing wordt als standpunt gepresenteerd en de artikelvorm staat in een NAKIJKEN-commentaar."
+  },
+  {
+    "passage": "De twee landen willen alleen praktijkvoorbeelden blijven delen.",
+    "beslissing": "verwerkt",
+    "toelichting": "'Alleen' geschrapt en de toelichting over het Gennai-kader en een mogelijke buitenlandse uitrol toegevoegd."
+  },
+  {
+    "passage": "dus voor jouw gemeente verandert er niets.",
+    "beslissing": "verwerkt",
+    "toelichting": "Vervangen door wat het overleg niet aankondigt, met de opmerking dat gevolgen voor Vlaamse gemeenten niet beschreven zijn."
+  },
+  {
+    "passage": "De bron meldt dat ze daarover een correctie aanbracht op 26 december.",
+    "beslissing": "verwerkt",
+    "toelichting": "De inhoud van de correctie is nu vermeld."
+  },
+  {
+    "passage": "België op plaats 25 in de Oxford Insights Government AI Readiness Index 2026, met 67,94 punten, gelijk met Polen.",
+    "beslissing": "verwerkt",
+    "toelichting": "De score is geschrapt omdat de schaal ontbreekt; de rang blijft als onbevestigde radarvermelding en de controle staat in een NAKIJKEN-commentaar."
+  },
+  {
+    "passage": "Een Belgische bevestiging zit niet in het materiaal.",
+    "beslissing": "verwerkt",
+    "toelichting": "Herschreven naar de beperkte bronbasis, met de controle in een HTML-commentaar."
+  },
+  {
+    "passage": "een opdracht voor reinforcement learning",
+    "beslissing": "verwerkt",
+    "toelichting": "Reinforcement learning en het sovereign tech fund kregen een korte uitleg."
+  },
+  {
+    "passage": "De bron toont niet welke cijfers of voorbeelden hun stelling staven.",
+    "beslissing": "verwerkt",
+    "toelichting": "Oordeel over de onderbouwing geschrapt en de controle naar een NAKIJKEN-commentaar verplaatst."
+  },
+  {
+    "passage": "<!-- NAKIJKEN: Bron 2 is een Japanse nieuwssite die het Digital Agency-persbericht samenvat; ... -->",
+    "beslissing": "verwerkt",
+    "toelichting": "Bronnummers vervangen door bronnamen en 'persbericht' door 'samenvatting van het overleg'."
+  }
+]

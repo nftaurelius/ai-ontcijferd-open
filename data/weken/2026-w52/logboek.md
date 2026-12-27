@@ -1,0 +1,7 @@
+- Verkenner en triage: 12 kandidaat-onderwerpen uit de periode 19/12 tot 25/12/2026.
+- Analist: koos de onderwerpen en schreef het concept.
+- Vertaler: maakte de tekst leesbaar voor leken (vaktermen uitgelegd: 6).
+- Tegenspreker: bevindingen 20, waarvan kritiek 7.
+- Revisie: 20 bevindingen verwerkt, 0 gemotiveerd niet.
+- Concept voor een LinkedIn-post klaargezet (data/weken/<week>/linkedin.md).
+- LET OP: de hype-meter staat 4 keer op "Overroepen". Kijk na of dat klopt.

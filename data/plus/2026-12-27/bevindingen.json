@@ -1,0 +1,62 @@
+[
+  {
+    "ernst": "kritiek",
+    "passage": "Er kwamen geen nieuwe regels of gemeenschappelijke standaarden uit.",
+    "probleem": "De bron zegt specifieker dat geen nieuwe aankoopeisen werden vastgesteld en geen gezamenlijke technische standaarden werden aangekondigd. Dat onderbouwt niet de ruimere bewering dat er geen nieuwe regels kwamen.",
+    "voorstel": "Beperk de samenvatting tot het ontbreken van nieuwe aankoopeisen en aangekondigde gezamenlijke technische standaarden."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "Dit is een opiniërend gesprek met twee critici, geen onderzoek.",
+    "probleem": "De beschikbare bronpassage bevestigt niet dat dit een interview of opiniërend gesprek is. Ze toont evenmin of de uitspraken op onderzoek steunen. Ook 'geen onderzocht feit' in de opening gaat daardoor te ver.",
+    "voorstel": "Presenteer de waarschuwing als een standpunt van Klein en Taylor. Schrap de onbevestigde typering van het artikel en het oordeel over de onderzoeksbasis. Laat de artikelvorm via een HTML-commentaar controleren."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "De twee landen willen alleen praktijkvoorbeelden blijven delen.",
+    "probleem": "De bron zegt dat beide landen praktijkvoorbeelden blijven delen, niet dat dit hun enige voornemen is. Ze noemt ook uitleg over beheer, informatiebeveiliging, veiligheid en mogelijke buitenlandse uitrol van Gennai.",
+    "voorstel": "Schrap 'alleen' en beperk de zin tot het aangekondigde vervolg."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "dus voor jouw gemeente verandert er niets.",
+    "probleem": "Het ontbreken van aangekondigde eisen bewijst niet dat er voor gemeenten helemaal niets verandert. De bron beschrijft een federaal overleg en onderzoekt geen gevolgen voor Vlaamse gemeenten.",
+    "voorstel": "Beperk de Vlaamse vertaalslag tot wat dit overleg niet aankondigt: nieuwe aankoopeisen of gezamenlijke technische standaarden. Maak duidelijk dat concrete gevolgen voor Vlaamse gemeenten niet worden beschreven."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "De bron meldt dat ze daarover een correctie aanbracht op 26 december.",
+    "probleem": "De inhoud van de correctie ontbreekt. AI Keizai had ten onrechte geschreven dat beide onderwerpen voor het eerst formeel op de agenda kwamen. Overheidscloud was al in eerdere overleggen besproken.",
+    "voorstel": "Vermeld wat werd rechtgezet: overheidscloud was geen nieuw gespreksonderwerp, maar werd in mei 2026 als prioritair samenwerkingsgebied toegevoegd."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "België op plaats 25 in de Oxford Insights Government AI Readiness Index 2026, met 67,94 punten, gelijk met Polen.",
+    "probleem": "De rang en score worden alleen door een X-post gedragen. De verplichte uitleg ontbreekt over wat de index meet en niet meet, evenals de schaal en betekenis van 67,94 punten. 'Nog niet bevestigd' vervangt die context niet.",
+    "voorstel": "Publiceer rang en score pas na controle van het oorspronkelijke rapport en de methodologie. Voeg dan de meetschaal en beperkingen toe; schrap de cijferclaim zolang die informatie ontbreekt."
+  },
+  {
+    "ernst": "klein",
+    "passage": "Een Belgische bevestiging zit niet in het materiaal.",
+    "probleem": "Dit beschrijft de interne werkwijze in plaats van wat de lezer over de bronzekerheid moet weten. Hetzelfde geldt voor 'Een onafhankelijke bevestiging van de kernclaim zit niet in het materiaal'.",
+    "voorstel": "Benoem de beperkte bronbasis rechtstreeks, zonder verwijzing naar 'het materiaal'. Zet de nog uit te voeren controle bij Belgische bronnen in een HTML-commentaar."
+  },
+  {
+    "ernst": "klein",
+    "passage": "een opdracht voor reinforcement learning",
+    "probleem": "Het vakwoord wordt niet uitgelegd bij het eerste gebruik. Ook 'sovereign tech fund' blijft onvertaald en onverklaard.",
+    "voorstel": "Leg reinforcement learning kort uit als een vorm van machinaal leren met beloningssignalen. Omschrijf het voorgestelde fonds op basis van de post als een Vlaams fonds dat zelf robots en AI-productiemiddelen bezit."
+  },
+  {
+    "ernst": "klein",
+    "passage": "De bron toont niet welke cijfers of voorbeelden hun stelling staven.",
+    "probleem": "Deze formulering kan suggereren dat het volledige artikel geen onderbouwing bevat. Dat kan op basis van de beschikbare korte bronpassage niet worden vastgesteld.",
+    "voorstel": "Schrap het oordeel over de onderbouwing van het volledige artikel. Laat eventuele cijfers, voorbeelden en tegenstemmen via een HTML-commentaar controleren."
+  },
+  {
+    "ernst": "klein",
+    "passage": "<!-- NAKIJKEN: Bron 2 is een Japanse nieuwssite die het Digital Agency-persbericht samenvat; controleer of er een primaire bron (digital.go.jp of BOSA) beschikbaar is voor publicatie. -->",
+    "probleem": "De bronnummers in beide controlecommentaren zijn omgewisseld tegenover de gepubliceerde bronnenlijst. Bovendien spreekt de Japanse bron over een gepubliceerde samenvatting van het overleg, niet expliciet over een persbericht.",
+    "voorstel": "Gebruik in de commentaren de bronnamen in plaats van nummers en vervang 'persbericht' door 'samenvatting van het overleg'."
+  }
+]

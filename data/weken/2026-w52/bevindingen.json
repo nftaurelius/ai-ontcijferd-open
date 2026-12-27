@@ -1,0 +1,122 @@
+[
+  {
+    "ernst": "kritiek",
+    "passage": "De Ceukelaire noemt de recyclageparken een tiener uit Frankrijk.",
+    "probleem": "Deze zin identificeert de recyclageparken als een persoon. Volgens VRT zegt De Ceukelaire dat een Franse tiener achter de hack zat.",
+    "voorstel": "Herstel het onderwerp: het gaat om de dader van de hack, volgens De Ceukelaire."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "De Ceukelaire zegt dat werk van dagen of weken nu in uren kan.",
+    "probleem": "VRT formuleert deze tijdwinst in de journalistieke tekst, niet als uitspraak van De Ceukelaire. De persoonlijke toeschrijving wordt niet gedragen door de bron.",
+    "voorstel": "Schrijf deze claim toe aan VRT en behoud de kanttekening dat geen meting wordt gegeven."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "de productiecapaciteit ligt al vier jaar onder 80 procent",
+    "probleem": "De bron gaat over de benutting van de productiecapaciteit, niet over de capaciteit zelf. Hetzelfde onderscheid ontbreekt bij het cijfer van 74 procent.",
+    "voorstel": "Benoem bij beide percentages de benutting van de productiecapaciteit."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Het banenverlies komt dus elders vandaan.",
+    "probleem": "Hier wordt Agoria's schatting alsnog een vaststaande causale conclusie. Bovendien beschrijft het nettoverlies niet hoeveel banen afzonderlijk verdwijnen en ontstaan door AI.",
+    "voorstel": "Beperk de conclusie tot Agoria's schatting van de netto-impact. Trek daaruit geen zelfstandige conclusie over de oorzaak van alle verdwenen banen."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "die niemand onafhankelijk bevestigt, terwijl maar 6 procent van de bedrijven AI volledig integreerde",
+    "probleem": "De bronnen tonen niet aan dat niemand de schatting bevestigt. Ook weerlegt beperkte volledige integratie niet vanzelf de geschatte omzetwinst of netto-impact op banen.",
+    "voorstel": "Behoud eventueel Overroepen, maar motiveer dit met het ontbreken van een onafhankelijke bevestiging in de berichtgeving en een controleerbare onderbouwing van de schatting. Gebruik het integratiepercentage niet als tegenbewijs."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "bij honderd eerlijke opstellen duidt zo'n regel er gemiddeld één onterecht aan",
+    "probleem": "Dit veralgemeent het resultaat voor de Transformers-regel op Amerikaanse testteksten naar honderd willekeurige opstellen. Juist in de Vlaamse vertaalslag kan dat worden gelezen als een lokaal verwacht foutpercentage.",
+    "voorstel": "Koppel het percentage expliciet aan de onderzochte Amerikaanse opstellen en de specifieke regel. Vermeld hier dat de studie geen foutpercentage voor Nederlandstalige schoolopstellen vaststelt."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "Engelstalige leerlingen die Engels leren",
+    "probleem": "De bron spreekt over English learners en hun klasgenoten. Dat de leerlingen Engelstalig zijn, staat er niet en kan de betekenis van de onderzochte groep veranderen.",
+    "voorstel": "Laat 'Engelstalige' weg en behoud de afbakening tot leerlingen die Engels leren in de Amerikaanse testset."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "regels die herhaalde woordparen tellen",
+    "probleem": "De studie spreekt over tokenparen. Tokens zijn niet noodzakelijk volledige woorden; de vertaling verandert dus wat de detectieregels tellen.",
+    "voorstel": "Gebruik tokenparen en leg tokens bij het eerste gebruik kort uit als tekstbrokjes."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "dit is één studie, zonder onafhankelijke herhaling",
+    "probleem": "De bron vermeldt geen onafhankelijke herhaling, maar toont niet aan dat er geen bestaat. De formulering maakt van ontbrekende bevestiging een absolute vaststelling.",
+    "voorstel": "Beperk de claim tot één studie en vermeld dat een onafhankelijke herhaling hier niet wordt aangehaald."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "Hoe lager dat getal, hoe meer je een aanduiding kunt vertrouwen.",
+    "probleem": "Het aandeel vals-positieven volstaat niet om de betrouwbaarheid van een positieve aanduiding te bepalen. De zin volgt niet uit de bron en negeert onder meer hoeveel gewatermerkte teksten de detector mist.",
+    "voorstel": "Schrap deze conclusie. Beperk de uitleg tot wat een lager vals-positiefpercentage betekent: minder onterechte aanduidingen bij teksten zonder het gezochte watermerk."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "bijvoorbeeld een eerlijk geschreven opstel als AI-tekst",
+    "probleem": "In deze studie zoeken de detectors een specifiek tekstwatermerk. De formulering laat dat onderscheid met algemene AI-tekstdetectie verdwijnen.",
+    "voorstel": "Maak in het voorbeeld duidelijk dat de detector ten onrechte het gezochte watermerk meent te vinden. Stel watermerkdetectie niet gelijk aan het herkennen van alle AI-tekst."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Google lanceert Gemini Helium, met vooral cijfers van Google zelf.",
+    "probleem": "De lancering dateert van 18 december, vóór de editieperiode van 19 tot en met 25 december. Alleen de cyberupdate van 23 december valt erin. De weekopening presenteert de oorspronkelijke lancering als nieuws van deze week.",
+    "voorstel": "Maak de update van 23 december de actuele aanleiding en dateer de oorspronkelijke lancering expliciet."
+  },
+  {
+    "ernst": "klein",
+    "passage": "Een studie toont dat detectors voor AI-watermerken eerlijke teksten vaker aanduiden dan beloofd.",
+    "probleem": "De studie verscheen op 18 december. In 'De week in één alinea' blijft onzichtbaar dat dit onderzoek van net vóór de editieperiode is.",
+    "voorstel": "Dateer de studie zichtbaar of presenteer haar expliciet als achtergrond bij deze editie, niet alleen in een HTML-commentaar."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Google schat de kosten in zijn eigen codeertests 20 tot 30 procent lager",
+    "probleem": "De bron beperkt deze schatting tot interne live-codeertests op het middelste denkniveau, tegenover Hydrogen. Beide vergelijkingsvoorwaarden ontbreken bij de Vlaamse vertaalslag.",
+    "voorstel": "Noem het middelste denkniveau en Hydrogen als referentie. Maak duidelijk dat dit geen algemene besparing voor elke toepassing is."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "SWE-sweep, dat het zoeken en herstellen van bugs in volledige codebases meet: 9,1 procent tegenover 5,3 procent. Dat zijn lage absolute scores.",
+    "probleem": "Dit zijn de resultaten op het hoogste denkniveau met de mini-SWE-testopstelling. Google noemt daarnaast 18,9 tegenover 13,5 procent met een andere opstelling en parallelle agents. Die context ontbreekt, terwijl de tekst de lage absolute scores benadrukt.",
+    "voorstel": "Vermeld de testopstelling en het denkniveau. Neem de tweede opstelling mee of licht toe dat slechts één opstelling wordt besproken. Leid uit de percentages geen algemene prestatie bij programmeerwerk af."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "de test is niet openbaar",
+    "probleem": "Google noemt TrustyWebBench een interne evaluatie. Daaruit volgt niet dat de test niet openbaar is; de bron bevestigt dat niet.",
+    "voorstel": "Beperk de kwalificatie tot 'interne evaluatie volgens Google'. Zet controle van de openbaarheid zo nodig in een HTML-commentaar."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Wat de index precies meet, legt Google niet uit.",
+    "probleem": "De beperking wordt benoemd, maar de score van 55 tegenover 50 blijft staan zonder uitleg van wat de index meet en niet meet. Ook bij HLE-Diamond en TrustyWebBench ontbreken expliciete grenzen aan de interpretatie. Dat voldoet niet aan de benchmarkregel.",
+    "voorstel": "Laat scores zonder voldoende testcontext weg of controleer eerst de oorspronkelijke benchmarkdocumentatie. Vermeld bij behouden scores wat ze wel en niet aantonen."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "zonder onafhankelijke bevestiging",
+    "probleem": "Bij Helium maakt de tekst onvoldoende onderscheid tussen Googles interne tests en Googles weergave van externe ranglijsten, zoals Artificial Analysis en Arena. Die externe resultaten zijn hier niet rechtstreeks gecontroleerd; dat is niet hetzelfde als vaststellen dat onafhankelijke bevestiging ontbreekt.",
+    "voorstel": "Behoud Overroepen voor de brede superioriteitsclaim, maar benoem dat Google zowel interne tests als externe ranglijsten aanhaalt en dat de externe scores niet rechtstreeks zijn geverifieerd."
+  },
+  {
+    "ernst": "klein",
+    "passage": "een functie die veel 4-grammen (reeksen van vier opeenvolgende tokens) op dezelfde seed afbeeldt",
+    "probleem": "De uitleg introduceert twee nieuwe vakwoorden zonder uitleg: tokens en seed. Ook elders blijven ICT en codebases onverklaard. De verdieping is daardoor niet zelfstandig leesbaar voor een geïnteresseerde leek.",
+    "voorstel": "Leg noodzakelijke vakwoorden bij hun eerste gebruik kort uit. Laat technische details weg als ze zonder extra broncontrole niet helder kunnen worden uitgelegd."
+  },
+  {
+    "ernst": "klein",
+    "passage": "Het CCB zegt: \"Men moet zorgen dat men een plan heeft.\"",
+    "probleem": "Uit hetzelfde VRT-artikel wordt in de hype-uitleg ook 'niemand voorbereid is' geciteerd. Daarmee overschrijdt het onderdeel de regel van hoogstens één kort citaat per bron.",
+    "voorstel": "Behoud één citaat en parafraseer het andere."
+  }
+]

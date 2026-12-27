@@ -326,5 +326,20 @@
     "uitleg_leek": "Mensen helpen om op een andere manier te gaan werken: uitleggen waarom, samen uitproberen en zorgen dat het blijft.",
     "voorbeeld": "Voor een school een AI-tool invoert, kiest het team zelf voor welke taak ze hem een maand uitprobeert.",
     "verdieping": "Bekende modellen zijn de acht stappen van Kotter en ADKAR. Ze steunen meer op ervaring dan op onderzoek; inspraak en vertrouwen in de leiding zijn beter onderbouwd."
+  },
+  {
+    "term": "Watermerk (bij AI-tekst)",
+    "uitleg_leek": "Een verborgen patroon in de woordkeuze van een tekst dat een detector later kan terugvinden om te zien of een AI de tekst schreef.",
+    "voorbeeld": "Een school laat een detector een opstel controleren op zo'n verborgen patroon."
+  },
+  {
+    "term": "Vals-positief",
+    "uitleg_leek": "Een detector duidt iets aan wat er niet is, zoals een eerlijk opstel dat als AI-tekst wordt gemarkeerd.",
+    "voorbeeld": "Een leerling schrijft zelf een opstel, maar de detector meldt dat het van AI komt."
+  },
+  {
+    "term": "4-gram",
+    "uitleg_leek": "Een reeks van vier opeenvolgende tokens in een tekst.",
+    "voorbeeld": "In een programma komt dezelfde reeks van vier tokens vaak terug, waardoor de detector die telt als herhaling."
   }
 ]

@@ -1,0 +1,102 @@
+[
+  {
+    "passage": "De Ceukelaire noemt de recyclageparken een tiener uit Frankrijk.",
+    "beslissing": "verwerkt",
+    "toelichting": "Onderwerp hersteld: volgens De Ceukelaire was de hack bij de recyclageparken het werk van een tiener uit Frankrijk."
+  },
+  {
+    "passage": "De Ceukelaire zegt dat werk van dagen of weken nu in uren kan.",
+    "beslissing": "verwerkt",
+    "toelichting": "De tijdwinst is nu toegeschreven aan VRT en nog steeds als beschrijving, niet als meting, gemarkeerd."
+  },
+  {
+    "passage": "de productiecapaciteit ligt al vier jaar onder 80 procent",
+    "beslissing": "verwerkt",
+    "toelichting": "Beide percentages (80 en 74) gaan nu expliciet over de benutting van de productiecapaciteit."
+  },
+  {
+    "passage": "Het banenverlies komt dus elders vandaan.",
+    "beslissing": "verwerkt",
+    "toelichting": "Zin geschrapt; de tekst beperkt zich tot Agoria's netto-schatting en zegt dat die de 4.000 verdwenen jobs niet verklaart of opsplitst."
+  },
+  {
+    "passage": "die niemand onafhankelijk bevestigt, terwijl maar 6 procent van de bedrijven AI volledig integreerde",
+    "beslissing": "verwerkt",
+    "toelichting": "Overroepen blijft, maar nu gemotiveerd met de ontbrekende toelichting van de berekening en de ontbrekende onafhankelijke bevestiging in de berichtgeving; de 6 procent is geen tegenbewijs meer."
+  },
+  {
+    "passage": "bij honderd eerlijke opstellen duidt zo'n regel er gemiddeld één onterecht aan",
+    "beslissing": "verwerkt",
+    "toelichting": "Het percentage is gekoppeld aan de Transformers-regel en de Amerikaanse testopstellen, met de vermelding dat de studie niets zegt over Nederlandstalige opstellen."
+  },
+  {
+    "passage": "Engelstalige leerlingen die Engels leren",
+    "beslissing": "verwerkt",
+    "toelichting": "'Engelstalige' geschrapt; het gaat nu om leerlingen die Engels leren (English learners) in de Amerikaanse testset."
+  },
+  {
+    "passage": "regels die herhaalde woordparen tellen",
+    "beslissing": "verwerkt",
+    "toelichting": "Vervangen door tokenparen, met tokens uitgelegd als tekstbrokjes."
+  },
+  {
+    "passage": "dit is één studie, zonder onafhankelijke herhaling",
+    "beslissing": "verwerkt",
+    "toelichting": "Herschreven tot: één studie, een onafhankelijke herhaling wordt hier niet aangehaald."
+  },
+  {
+    "passage": "Hoe lager dat getal, hoe meer je een aanduiding kunt vertrouwen.",
+    "beslissing": "verwerkt",
+    "toelichting": "Zin geschrapt en vervangen door wat een lager vals-positiefpercentage wel betekent."
+  },
+  {
+    "passage": "bijvoorbeeld een eerlijk geschreven opstel als AI-tekst",
+    "beslissing": "verwerkt",
+    "toelichting": "Voorbeeld herschreven: de detector meent ten onrechte een watermerk te vinden, en dat is niet hetzelfde als alle AI-tekst herkennen."
+  },
+  {
+    "passage": "Google lanceert Gemini Helium, met vooral cijfers van Google zelf.",
+    "beslissing": "verwerkt",
+    "toelichting": "De update van 23 december is nu de aanleiding en de lancering van 18 december is expliciet gedateerd, ook in de sectiekop en de intro."
+  },
+  {
+    "passage": "Een studie toont dat detectors voor AI-watermerken eerlijke teksten vaker aanduiden dan beloofd.",
+    "beslissing": "verwerkt",
+    "toelichting": "De publicatiedatum 18 december staat nu zichtbaar in de weekalinea en in de sectie."
+  },
+  {
+    "passage": "Google schat de kosten in zijn eigen codeertests 20 tot 30 procent lager",
+    "beslissing": "verwerkt",
+    "toelichting": "Middelste denkniveau, Hydrogen als referentie en het ontbreken van een algemene besparing zijn toegevoegd."
+  },
+  {
+    "passage": "SWE-sweep, dat het zoeken en herstellen van bugs in volledige codebases meet: 9,1 procent tegenover 5,3 procent. Dat zijn lage absolute scores.",
+    "beslissing": "verwerkt",
+    "toelichting": "Beide testopstellingen en het denkniveau staan erbij, 'lage absolute scores' is geschrapt en 'codebases' is vervangen door 'softwareprojecten'."
+  },
+  {
+    "passage": "de test is niet openbaar",
+    "beslissing": "verwerkt",
+    "toelichting": "Beperkt tot 'interne evaluatie van Google'; de vraag naar openbaarheid staat in een NAKIJKEN-commentaar."
+  },
+  {
+    "passage": "Wat de index precies meet, legt Google niet uit.",
+    "beslissing": "verwerkt",
+    "toelichting": "De Intelligence Index-score is geschrapt omdat we niet kunnen uitleggen wat ze meet; bij de behouden scores staat wat ze wel en niet tonen."
+  },
+  {
+    "passage": "zonder onafhankelijke bevestiging",
+    "beslissing": "verwerkt",
+    "toelichting": "Overroepen blijft voor de brede superioriteitsclaim, maar de hype-uitleg en verdieping onderscheiden nu interne tests van externe ranglijsten die Google aanhaalt en wij niet rechtstreeks controleerden."
+  },
+  {
+    "passage": "een functie die veel 4-grammen (reeksen van vier opeenvolgende tokens) op dezelfde seed afbeeldt",
+    "beslissing": "verwerkt",
+    "toelichting": "Tokens zijn bij het eerste gebruik uitgelegd, seed is toegelicht als startwaarde, ICT is voluit geschreven en een NAKIJKEN-opmerking is toegevoegd."
+  },
+  {
+    "passage": "Het CCB zegt: \"Men moet zorgen dat men een plan heeft.\"",
+    "beslissing": "verwerkt",
+    "toelichting": "Het citaat 'niemand voorbereid is' is in de hype-uitleg geparafraseerd, zodat er één citaat uit VRT overblijft."
+  }
+]

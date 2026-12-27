@@ -1,0 +1,32 @@
+[
+  {
+    "term": "AI-agent",
+    "uitleg_leek": "Een AI-programma dat zelfstandig een reeks stappen uitvoert om een taak af te werken, zonder dat je elke stap aanstuurt.",
+    "voorbeeld": "Een AI-agent doet zelf een reeks beveiligingstests op de computersystemen van een bedrijf."
+  },
+  {
+    "term": "Watermerk (bij AI-tekst)",
+    "uitleg_leek": "Een verborgen patroon in de woordkeuze van een tekst dat een detector later kan terugvinden om te zien of een AI de tekst schreef.",
+    "voorbeeld": "Een school laat een detector een opstel controleren op zo'n verborgen patroon."
+  },
+  {
+    "term": "Vals-positief",
+    "uitleg_leek": "Een detector duidt iets aan wat er niet is, zoals een eerlijk opstel dat als AI-tekst wordt gemarkeerd.",
+    "voorbeeld": "Een leerling schrijft zelf een opstel, maar de detector meldt dat het van AI komt."
+  },
+  {
+    "term": "Token",
+    "uitleg_leek": "Een tekstbrokje, vaak een woord of woorddeel, waarin een AI-model tekst verwerkt en waarop de prijs gebaseerd is.",
+    "voorbeeld": "Een webshop die een chatbot gebruikt, betaalt per miljoen tokens."
+  },
+  {
+    "term": "Benchmark",
+    "uitleg_leek": "Een standaardtest waarmee je AI-modellen kunt vergelijken op één soort taak.",
+    "voorbeeld": "Google meet met een benchmark hoe goed Helium bugs in programmeercode oplost."
+  },
+  {
+    "term": "4-gram",
+    "uitleg_leek": "Een reeks van vier opeenvolgende tokens in een tekst.",
+    "voorbeeld": "In een programma komt dezelfde reeks van vier tokens vaak terug, waardoor de detector die telt als herhaling."
+  }
+]
