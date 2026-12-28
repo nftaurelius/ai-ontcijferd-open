@@ -164,35 +164,44 @@ keuzes: plaatsen, aanpassen, overslaan.
 Wat er op de site moet staan voor we naar buiten gaan. Op maandag 28 december kijken we de lijst na; ontbreekt er
 iets wezenlijks, dan beslist Duncan of de start verschuift.
 
+**Nagekeken op 28/12/2026:** per punt in de repo nagegaan of de pagina, het pakket of de functie bestaat, niet alleen
+of het afgevinkt was. Alles staat er, behalve het jaaroverzicht: dat is af (december aangevuld, nagekeken, "Mijn
+inschatting" van Duncan op 22/12, pull request #84 samengevoegd op 28/12), maar staat nog als privéconcept en wordt
+op 4 januari als dossier gepubliceerd. Niets wezenlijks ontbreekt; de start op 4 januari verschuift niet.
+
 **Leren en lesgeven**
-- [x] De AI-proeverij als downloadbaar pakket (24/11: door Duncan afgewerkt, v1.0, online op /materiaal/ai-proeverij).
+- [x] De AI-proeverij als downloadbaar pakket (24/11: door Duncan afgewerkt, v1.0, online op /materiaal/ai-proeverij). 28/12: v2.0 van 8/12, zestien bestanden.
 - [x] AI-geletterdheid in een doos (artikel 4 van de AI Act): afsprakenkaart, sessie van een uur,
-      aanwezigheidslijst, zelftest, lijst van gebruikte tools (23/11, versie 1.0, `/materiaal/ai-geletterdheid-in-een-doos`).
-- [x] Meer pakketten: Echt of nep?, Chatbot zonder risico, AI-afspraken op school, Briefing voor raadsleden, Wanneer geen AI? (23/11, v1.0, nog niet getest). De AI-cursus staat online op `/cursus` (23/11).
-- [x] Een pagina "Begin hier" (23/11).
+      aanwezigheidslijst, zelftest, lijst van gebruikte tools (23/11, versie 1.0, `/materiaal/ai-geletterdheid-in-een-doos`). 28/12: v1.1.2, zes bestanden.
+- [x] Meer pakketten: Echt of nep?, Chatbot zonder risico, AI-afspraken op school, Briefing voor raadsleden, Wanneer geen AI? (23/11, v1.0, nog niet getest). De AI-cursus staat online op `/cursus` (23/11). 28/12: alle vijf beschikbaar (briefing nu v1.1), de cursus in editie 2027; in totaal 22 pakketten op /materiaal, waarvan zes in versie 0.9 of 0.10 (nog niet gegeven).
+- [x] Een pagina "Begin hier" (23/11). 28/12: `begin-hier.astro` bestaat.
 
 **Doen**
-- [x] Bijsluiters van AI-tools, uit de gegevens die al in de Plakcheck zitten (23/11, `/bijsluiters`).
-- [x] Eerste werkwijzen: drie prompts en een skill (23/11, `/werkwijzen`). Agents volgen.
+- [x] Bijsluiters van AI-tools, uit de gegevens die al in de Plakcheck zitten (23/11, `/bijsluiters`). 28/12: ook de bijsluiters van open alternatieven (23/12).
+- [x] Eerste werkwijzen: drie prompts en een skill (23/11, `/werkwijzen`). Agents volgen. 28/12: zeven werkwijzen in `content/werkwijzen/`.
 
 **Volgen**
-- [x] Het stuk over 2 december en een nagekeken AI Act-kompas (23/11).
+- [x] Het stuk over 2 december en een nagekeken AI Act-kompas (23/11). 28/12: dossier `status: klaar`, kompas nagekeken op 2/12.
 - [ ] Het jaaroverzicht 2026, klaar om op 4 januari mee naar buiten te gaan. Concept met tien ontwikkelingen en wat 2027 brengt staat klaar (24/11, privé); eind december aanvullen met december, nakijken, "Mijn inschatting" van Duncan.
+      28/12: december aangevuld en nagekeken, "Mijn inschatting" met Duncans aanvullingen van 22/12; PR #84
+      samengevoegd op 28/12. Nog: de drie open punten uit #84 nakijken (VRT- en vlaanderen.be-pagina's met de hand,
+      productaansprakelijkheid in het Staatsblad, stand federale regering), en op 4/1 verplaatsen naar
+      `content/plus/dossiers/2027-01-04-jaaroverzicht-2026.md` met `status: klaar` (agents).
 
 **Doorgeven**
-- [x] Pagina `/overnemen` en een blok "Neem dit over" bij elke editie.
+- [x] Pagina `/overnemen` en een blok "Neem dit over" bij elke editie. 28/12: ook bij elk dossier.
 - [x] Huisstijl 1.0 doorgevoerd op site, mails, cursus en pakketten, met sjablonen op `/merk` (23/11).
-- [x] Een deelafbeelding per editie, dossier, dagbrief, tool en pakket (23/11, `/deel/...png`).
-- [x] Menu en startpagina volgens de vier ingangen (Volgen, Leren, Doen, Lesgeven) (23/11).
-- [x] De publieke repo leesbaar voor buitenstaanders (LEESMIJ, bijdragen, pagina "Meedoen").
+- [x] Een deelafbeelding per editie, dossier, dagbrief, tool en pakket (23/11, `/deel/...png`). 28/12: ook per vaste pagina.
+- [x] Menu en startpagina volgens de vier ingangen (Volgen, Leren, Doen, Lesgeven) (23/11). 28/12: sinds 16/12 vijf, met Onderzoek.
+- [x] De publieke repo leesbaar voor buitenstaanders (LEESMIJ, bijdragen, pagina "Meedoen"). 28/12: `README.md`, `CONTRIBUTING.md` en `meedoen.astro` bestaan.
 
 ## Volgorde
 
 **Stap 0, tot 4 januari: uitbouwen en voorbereiden**
-- [ ] De startlijst hierboven.
+- [ ] De startlijst hierboven. Nagekeken op 28/12: alles klaar; het jaaroverzicht wordt op 4/1 gepubliceerd.
 - [x] Contactenboek, eerste versie (klaar op 23/11, 33 organisaties): een voorstel van organisaties per doelgroep; Duncan schrapt en
       vult aan.
-- [x] De eerste drie voorstellen, klaar om op 4 januari te versturen (concepten in `data/verspreiding/voorstellen/`, 23/11).
+- [x] De eerste drie voorstellen, klaar om op 4 januari te versturen (concepten in `data/verspreiding/voorstellen/`, 23/11). 28/12: vier voorstellen en de bevragingsberichten nagekeken (AI Act, versies, adressen).
 - [x] De Verpakker (23/11): bij elke gepubliceerde editie een pakket in `data/weken/<week>/verspreiding/pakket.md` (overneemblok, berichtendienst, luisterscript, links naar mail en deelafbeelding, LinkedIn-concept). Zonder model: alles komt uit de gepubliceerde editie. Workflow `verpakker.yml`.
 - [x] De Meter (23/11): elke maandag de inschrijvingen per Brevo-lijst en de laatste campagnes in de privé cijfers (workflow `meter.yml`, secret `BREVO_API_KEY`).
 - [ ] De nulmeting op 4 januari: Meter plus bezoeken en verwijzers uit Vercel Web Analytics (met de hand).
