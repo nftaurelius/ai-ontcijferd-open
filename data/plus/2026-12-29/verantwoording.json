@@ -1,0 +1,72 @@
+[
+  {
+    "passage": "Anthropic haalde een verborgen controle op toestelgegevens uit Claude Desktop en bood excuses aan.",
+    "beslissing": "verwerkt",
+    "toelichting": "De excuses zijn nu toegeschreven aan medewerker Osmani en de helppagina heeft ze niet."
+  },
+  {
+    "passage": "sleutels van de beveiligingschip te hebben verzameld, vooral als gehasht (onomkeerbaar omgezet) bestand",
+    "beslissing": "verwerkt",
+    "toelichting": "Publieke sleutels benoemd, 'bestand' geschrapt en hashen vóór verzending onderscheiden van de ene sleutel die vóór opslag werd gehasht."
+  },
+  {
+    "passage": "Wie Claude Desktop met een Pro- of Max-abonnement gebruikt, behoorde tot de accounts waarop de test liep.",
+    "beslissing": "verwerkt",
+    "toelichting": "Herschreven naar 'mogelijke doelgroep', met de vermelding dat minder dan 10% van de groep werd bereikt."
+  },
+  {
+    "passage": "Onafhankelijke ontwikkelaars (LiteLoaderCC) lieten de code offline draaien en kregen 136 velden terug.",
+    "beslissing": "verwerkt",
+    "toelichting": "De telling van toetsaanslagen en muisgebeurtenissen is toegevoegd, met de kanttekening dat verzending bij echte gebruikers niet is aangetoond."
+  },
+  {
+    "passage": "Onderzoekers tonen dat een heel kleine groep neuronen bepaalt of een taalmodel breed ontspoort",
+    "beslissing": "verwerkt",
+    "toelichting": "Kop en opening schrijven de conclusie nu toe aan de auteurs en beperken haar tot de onderzochte modellen."
+  },
+  {
+    "passage": "met de eigen tests van de auteurs voor morele keuzes en AI-risico",
+    "beslissing": "verwerkt",
+    "toelichting": "'Eigen tests' staat niet in het abstract en is geschrapt."
+  },
+  {
+    "passage": "Het zegt niets over commerciële chatbots die je dagelijks gebruikt.",
+    "beslissing": "verwerkt",
+    "toelichting": "Beperkt tot wat niet is aangetoond: het abstract noemt geen commerciële chatbots en generaliseert niet."
+  },
+  {
+    "passage": "Een onafhankelijke herhaling ontbreekt voorlopig.",
+    "beslissing": "verwerkt",
+    "toelichting": "Vervangen door de vaststelling dat de conclusie op één voorpublicatie rust zonder tweede onafhankelijke bron."
+  },
+  {
+    "passage": "al is er geen kant-en-klare tool",
+    "beslissing": "verwerkt",
+    "toelichting": "Geschrapt, want de bron zegt niets over beschikbare tools."
+  },
+  {
+    "passage": "Wie modellen zelf bijtraint, krijgt een mogelijke aanwijzing om afwijkend gedrag vroeg te signaleren",
+    "beslissing": "verwerkt",
+    "toelichting": "Het verankeren van de neuronen is toegevoegd als mogelijke preventie, toegeschreven aan de auteurs en beperkt tot hun experimenten."
+  },
+  {
+    "passage": "De auteurs noemen wetenschap, geneeskunde, recht en financiën als terreinen waar bijgetrainde modellen worden ingezet",
+    "beslissing": "verwerkt",
+    "toelichting": "Gekoppeld aan een expliciet hypothetisch voorbeeld van een Vlaamse organisatie die zelf bijtraint, met onderscheid van gewone chatbotgebruikers."
+  },
+  {
+    "passage": "Voor status \"Bevestigd\" is een tweede onafhankelijke bron of de helppagina met link nodig.",
+    "beslissing": "verwerkt",
+    "toelichting": "Het commentaar zegt nu dat de helppagina primaire verificatie geeft maar geen onafhankelijke bevestiging vervangt."
+  },
+  {
+    "passage": "Vandaag in het kort",
+    "beslissing": "verwerkt",
+    "toelichting": "De informatie is gemarkeerd als update van 29 december, met een NAKIJKEN-opmerking voor de eindredactie over het tijdvenster."
+  },
+  {
+    "passage": "van 4 tot 70 miljard parameters",
+    "beslissing": "verwerkt",
+    "toelichting": "'Neuronen' en 'parameters' zijn bij het eerste gebruik kort uitgelegd."
+  }
+]

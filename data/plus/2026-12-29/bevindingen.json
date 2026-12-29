@@ -1,0 +1,86 @@
+[
+  {
+    "ernst": "belangrijk",
+    "passage": "Anthropic haalde een verborgen controle op toestelgegevens uit Claude Desktop en bood excuses aan.",
+    "probleem": "De excuses kwamen van medewerker Addy Osmani. TNW benadrukt dat de officiële helppagina van Anthropic geen excuses bevat. De openingszin maakt dat onderscheid niet.",
+    "voorstel": "Schrijf de excuses expliciet toe aan Osmani, niet aan Anthropic als bedrijf."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "sleutels van de beveiligingschip te hebben verzameld, vooral als gehasht (onomkeerbaar omgezet) bestand",
+    "probleem": "TNW spreekt specifiek over publieke sleutels, niet over sleutels in het algemeen. De bron beschrijft evenmin een gehasht bestand: de meeste identificatoren werden vóór verzending gehasht. Eén door de app aangemaakte sleutel werd pas vóór opslag gehasht.",
+    "voorstel": "Benoem publieke sleutels expliciet, schrap 'bestand' en onderscheid het hashen vóór verzending van de uitzondering vóór opslag."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Wie Claude Desktop met een Pro- of Max-abonnement gebruikt, behoorde tot de accounts waarop de test liep.",
+    "probleem": "Dit suggereert dat alle gebruikers met deze abonnementen deelnamen. Volgens Anthropic bereikte de test minder dan 10% van de gezamenlijke groep Free-, Pro-, Max- en Ultra-accounts die de app gebruiken. TNW geeft geen percentage per abonnement.",
+    "voorstel": "Maak duidelijk dat deze gebruikers tot de mogelijke doelgroep behoorden, niet noodzakelijk tot de werkelijk getroffen accounts."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Onafhankelijke ontwikkelaars (LiteLoaderCC) lieten de code offline draaien en kregen 136 velden terug.",
+    "probleem": "Een relevante discrepantie ontbreekt: volgens TNW kon de code ook vijf seconden lang toetsaanslagen en muisgebeurtenissen tellen, zonder vast te leggen welke toetsen werden gebruikt. Anthropic noemt die telling niet in zijn lijst. Dat is belangrijk voor het onderscheid tussen de mogelijkheden van de code en de gemelde verzameling.",
+    "voorstel": "Vermeld deze discrepantie, met de uitdrukkelijke kanttekening dat daarmee niet is aangetoond dat zulke tellingen van echte gebruikers zijn verstuurd."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Onderzoekers tonen dat een heel kleine groep neuronen bepaalt of een taalmodel breed ontspoort",
+    "probleem": "De formulering presenteert een algemene, vaststaande conclusie. Het abstract rapporteert causale effecten binnen negen onderzochte modellen en drie domeinen. 'Bepaalt of een taalmodel' gaat verder dan die afbakening; de latere kanttekeningen herstellen de stellige opening onvoldoende.",
+    "voorstel": "Schrijf de conclusie toe aan de auteurs en beperk haar direct tot de onderzochte modellen en omstandigheden. Controleer ook de kop op dezelfde veralgemening."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "met de eigen tests van de auteurs voor morele keuzes en AI-risico",
+    "probleem": "Het abstract noemt beslissingen over moraal en AI-risico, maar zegt niet dat daarvoor eigen tests van de auteurs zijn gebruikt.",
+    "voorstel": "Schrap 'eigen tests' of verifieer de herkomst en opzet van de evaluaties in het volledige onderzoek."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Het zegt niets over commerciële chatbots die je dagelijks gebruikt.",
+    "probleem": "Dit is te absoluut. Het abstract onderbouwt geen rechtstreekse conclusie over dagelijks gebruikte commerciële chatbots, maar daaruit volgt niet dat het onderzoek er niets over zegt. De modelnamen staan bovendien niet in het abstract.",
+    "voorstel": "Beperk de kanttekening tot wat niet is aangetoond: dat dezelfde ingreep en effecten ook gelden voor de commerciële chatbot die de lezer gebruikt."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "Een onafhankelijke herhaling ontbreekt voorlopig.",
+    "probleem": "Het abstract vermeldt geen onafhankelijke herhaling. Dat bewijst niet dat er geen bestaat. De status 'Eén bron' rechtvaardigt deze bredere feitelijke uitspraak niet.",
+    "voorstel": "Zeg dat de conclusie hier op één voorpublicatie rust en niet door een tweede onafhankelijke bron is bevestigd."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "al is er geen kant-en-klare tool",
+    "probleem": "De bron zegt niet of er een bruikbare tool beschikbaar is. Het ontbreken van een toolbeschrijving in het abstract ondersteunt deze uitspraak niet.",
+    "voorstel": "Schrap de uitspraak of controleer de code- en projectpublicaties voordat je iets over beschikbaarheid zegt."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Wie modellen zelf bijtraint, krijgt een mogelijke aanwijzing om afwijkend gedrag vroeg te signaleren",
+    "probleem": "De praktische samenvatting mist een belangrijk resultaat uit het abstract: volgens de auteurs onderdrukt het voorzichtig verankeren van deze neuronen brede ontsporing, terwijl leren voor de specifieke taak behouden blijft. Dat is voor makers minstens zo relevant als signalering.",
+    "voorstel": "Neem ook deze mogelijke preventieve toepassing op, duidelijk toegeschreven aan de auteurs en beperkt tot hun experimenten."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "De auteurs noemen wetenschap, geneeskunde, recht en financiën als terreinen waar bijgetrainde modellen worden ingezet",
+    "probleem": "Dit herhaalt algemene toepassingsgebieden, maar maakt niet concreet waarom een Vlaamse werknemer of organisatie iets aan dit onderzoek heeft. Het maakt ook onvoldoende onderscheid tussen zelf modellen bijtrainen en een bestaande chatbot gebruiken.",
+    "voorstel": "Koppel de relevantie aan een expliciet hypothetische Vlaamse organisatie die zelf een model laat bijtrainen. Presenteer dat niet als een gedocumenteerd praktijkgeval."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Voor status \"Bevestigd\" is een tweede onafhankelijke bron of de helppagina met link nodig.",
+    "probleem": "De redactionele instructie behandelt de helppagina van Anthropic als alternatief voor onafhankelijke bevestiging. Die pagina kan bedrijfsuitspraken rechtstreeks staven, maar is geen onafhankelijke bron voor claims over de eigen gegevensverzameling.",
+    "voorstel": "Pas het commentaar aan: de helppagina levert primaire bronverificatie, maar vervangt de vereiste onafhankelijke bevestiging niet."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Vandaag in het kort",
+    "probleem": "De dagbrief is afgebakend tot het etmaal vóór 29 december 2026, terwijl TNW zijn update over de excuses en verzamelde gegevens op 29 december dateert. Het concept maakt niet duidelijk dat deze informatie buiten dat tijdvenster valt.",
+    "voorstel": "Markeer de informatie als een update van 29 december of laat de eindredactie het tijdvenster van de dagbrief aanpassen."
+  },
+  {
+    "ernst": "klein",
+    "passage": "van 4 tot 70 miljard parameters",
+    "probleem": "Het vakwoord 'parameters' wordt niet uitgelegd. Ook 'neuronen' blijft voor de geïnteresseerde leek ongeduid; de uitleg van de feed-forward-lagen verduidelijkt niet wat die afzonderlijke eenheden zijn.",
+    "voorstel": "Geef bij het eerste gebruik een korte uitleg van beide begrippen."
+  }
+]
