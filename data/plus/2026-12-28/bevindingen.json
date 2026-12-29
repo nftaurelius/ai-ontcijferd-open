@@ -1,0 +1,62 @@
+[
+  {
+    "ernst": "kritiek",
+    "passage": "Een Belgische CEO",
+    "probleem": "De bron noemt Nico Huybrechts als oprichter en CEO van Datashift, maar vermeldt zijn nationaliteit niet.",
+    "voorstel": "Schrap de nationaliteit en gebruik zijn naam en functie."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "De kraamhouders zeggen dat vooral jongeren en enkele influencers de kritiek voeden.",
+    "probleem": "Alleen Maxim noemt jongeren als voornaamste critici en schrijft hun mening toe aan influencers. Drugmand noemt influencers, maar doet geen uitspraak over jongeren.",
+    "voorstel": "Schrijf de uitspraak over jongeren en de invloed van influencers specifiek aan Maxim toe."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "Van het stuk is enkel de inleiding beschikbaar",
+    "probleem": "De bron bevat een korte samenvatting. Daaruit blijkt niet dat dit de inleiding is of dat alleen die publiek beschikbaar is. De zin beschrijft bovendien de redactionele informatiepositie in plaats van het onderwerp.",
+    "voorstel": "Verwijder deze beschikbaarheidsclaim. Behoud de waarschuwing dat het een opiniestelling betreft en zet de controle van voorstellen en cijfermatige onderbouwing uitsluitend in een HTML-commentaar. Pas ook de vergelijkbare formulering in de openingssamenvatting aan."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Laat het die regel vallen, dan is de chat waarschijnlijk uit het spoor",
+    "probleem": "De maker zegt dat je bij een gemiste regel de overige antwoorden moet controleren. De bron onderbouwt niet dat de chat dan waarschijnlijk inhoudelijk ontspoord is.",
+    "voorstel": "Beperk de weergave tot het advies van de maker om andere antwoorden te controleren wanneer Claude de regel vergeet."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Bruikbaar voor zelfstandigen en leerkrachten die lange chats voeren.",
+    "probleem": "Dit is een eigen bruikbaarheidsclaim terwijl de betrouwbaarheid van de methode niet is aangetoond. De plaatsing onder 'Om te proberen' versterkt de indruk van een getoetste aanbeveling.",
+    "voorstel": "Schrap het bruikbaarheidsoordeel en presenteer de techniek uitsluitend als een onbevestigde tip van de maker."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "De video toont niet of de methode betrouwbaar is.",
+    "probleem": "Alleen de beschrijving van de maker is beschikbaar voor controle. Die biedt geen grond voor een uitspraak over wat de video zelf wel of niet toont.",
+    "voorstel": "Beperk de kanttekening tot de beschrijving: die bevat geen betrouwbaarheidsmeting of onafhankelijke bevestiging."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "Een gemiste regel bewijst bovendien niet dat de inhoud fout is, en omgekeerd garandeert een gevolgde regel niet dat de antwoorden kloppen.",
+    "probleem": "Dit is een relevante waarschuwing, maar de twee algemene uitspraken worden niet gedragen door de genoemde bron. Ook voor eigen technische duiding vereist het statuut een bron.",
+    "voorstel": "Voeg een passende onderbouwende bron toe, of beperk de waarschuwing tot het ontbreken van bewijs voor de betrouwbaarheid van deze methode."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "Een leerkracht klaagt",
+    "probleem": "De bron noemt Goele en haar kritiek, maar vermeldt niet dat zij leerkracht is.",
+    "voorstel": "Gebruik de naam of accountnaam zonder beroepsaanduiding."
+  },
+  {
+    "ernst": "klein",
+    "passage": "Een \"kanarielijn\" om hallucinaties in lange Claude-chats te herkennen.",
+    "probleem": "Het vakwoord 'hallucinaties' wordt bij het eerste gebruik niet uitgelegd.",
+    "voorstel": "Voeg een korte uitleg toe, bijvoorbeeld dat het om verzonnen of onjuiste informatie in AI-antwoorden gaat."
+  },
+  {
+    "ernst": "klein",
+    "passage": "Wim Demeere som cyberincidenten",
+    "probleem": "De persoonsvorm is onjuist.",
+    "voorstel": "Vervang 'som' door 'somt'."
+  }
+]

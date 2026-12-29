@@ -1,0 +1,52 @@
+[
+  {
+    "passage": "Een Belgische CEO",
+    "beslissing": "verwerkt",
+    "toelichting": "Nationaliteit staat niet in de bron; vervangen door naam en functie."
+  },
+  {
+    "passage": "De kraamhouders zeggen dat vooral jongeren en enkele influencers de kritiek voeden.",
+    "beslissing": "verwerkt",
+    "toelichting": "Jongeren en invloed van influencers zijn nu aan Maxim toegeschreven; Drugmand noemt enkel influencers."
+  },
+  {
+    "passage": "Van het stuk is enkel de inleiding beschikbaar",
+    "beslissing": "verwerkt",
+    "toelichting": "Beschikbaarheidsclaim geschrapt en vervangen door wat de samenvatting niet vermeldt; de controle staat in het HTML-commentaar."
+  },
+  {
+    "passage": "Laat het die regel vallen, dan is de chat waarschijnlijk uit het spoor",
+    "beslissing": "verwerkt",
+    "toelichting": "Beperkt tot het advies van de maker om de rest te controleren."
+  },
+  {
+    "passage": "Bruikbaar voor zelfstandigen en leerkrachten die lange chats voeren.",
+    "beslissing": "verwerkt",
+    "toelichting": "Bruikbaarheidsoordeel geschrapt; de tip staat nu als onbevestigd."
+  },
+  {
+    "passage": "De video toont niet of de methode betrouwbaar is.",
+    "beslissing": "verwerkt",
+    "toelichting": "Kanttekening beperkt tot de beschrijving van de maker."
+  },
+  {
+    "passage": "Een gemiste regel bewijst bovendien niet dat de inhoud fout is, en omgekeerd garandeert een gevolgde regel niet dat de antwoorden kloppen.",
+    "beslissing": "verwerkt",
+    "toelichting": "Ongebronde algemene uitspraken geschrapt; enkel het ontbreken van bewijs en bevestiging blijft."
+  },
+  {
+    "passage": "Een leerkracht klaagt",
+    "beslissing": "verwerkt",
+    "toelichting": "Beroepsaanduiding niet in de bron; vervangen door naam en accountnaam, met nakijknotitie."
+  },
+  {
+    "passage": "Een \"kanarielijn\" om hallucinaties in lange Claude-chats te herkennen.",
+    "beslissing": "verwerkt",
+    "toelichting": "Hallucinaties uitgelegd bij het eerste gebruik."
+  },
+  {
+    "passage": "Wim Demeere som cyberincidenten",
+    "beslissing": "verwerkt",
+    "toelichting": "'som' vervangen door 'somt'."
+  }
+]
