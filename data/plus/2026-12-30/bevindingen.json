@@ -1,0 +1,68 @@
+[
+  {
+    "ernst": "kritiek",
+    "passage": "de code, niet de getrainde modelgewichten",
+    "probleem": "De bronnen melden dat broncode is gekopieerd, maar sluiten niet uit dat ook modelgewichten zijn buitgemaakt. De tekst maakt van ontbrekende informatie een uitsluiting.",
+    "voorstel": "Schrap de uitsluiting. Vermeld dat broncode is gekopieerd en dat niet duidelijk is of ook modelgewichten of gebruikersgegevens zijn geraakt."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Volgens Google haalt Helium dezelfde intelligentiescore als Hydrogen met meer dan 40% minder outputtokens",
+    "probleem": "De cijfers zijn correct overgenomen, maar de verplichte duiding van de score ontbreekt. Google specificeert hier niet welke intelligentietest is gebruikt of wat die meet. De score bewijst geen gelijkwaardige prestaties op alle taken.",
+    "voorstel": "Benoem dat de test en meetmethode niet worden toegelicht en dat deze vergelijking geen bewijs is voor dezelfde kwaliteit op jouw taken."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "in een test met Googles eigen Chrome-team 5x meer geverifieerde kwetsbaarheden vinden dan vergelijkbare modellen",
+    "probleem": "De bron beschrijft een test met de CodeMender-agent van het Chrome-team, niet alleen een losse modelvergelijking. De tekst vermeldt evenmin wat deze test niet aantoont: algemene beveiligingskwaliteit of prestaties buiten die testopstelling.",
+    "voorstel": "Vermeld de testopstelling met CodeMender, uitgelegd als software die het model taken laat uitvoeren. Begrens de uitkomst tot gevonden en geverifieerde kwetsbaarheden in die opstelling."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Ook de \"20 tot 30% lagere codeerkosten\" komt uit interne tests.",
+    "probleem": "Google spreekt over geschatte kosten voor live programmeren. Door zowel 'geschatte' als de specifieke toepassing weg te laten, wordt de claim breder en stelliger.",
+    "voorstel": "Behoud beide beperkingen en maak duidelijk dat het om Googles eigen interne tests gaat, niet om aangetoonde besparingen op een volledige programmeeropdracht."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "tokens zijn de woordstukjes die een model schrijft en waarvoor je betaalt",
+    "probleem": "Deze definitie en de algemene betalingsclaim worden niet onderbouwd door de bronnen. Bovendien maakt de zin geen onderscheid tussen tokens in het algemeen en outputtokens, terwijl de blog ook inputtokens noemt.",
+    "voorstel": "Leg specifiek outputtokens uit als de teksteenheden die het model produceert en voeg daarvoor een primaire documentatiebron toe. Schrap de algemene claim dat je ervoor betaalt."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "de prijs- en snelheidswinst van Helium",
+    "probleem": "Hier worden bedrijfsclaims alsnog als vaststaande winst gepresenteerd. De bron geeft een interne kostenschatting en een claim over lagere vertraging, geen onafhankelijk bevestigde prijs- en snelheidswinst.",
+    "voorstel": "Label dit ook hier als door Google geclaimde kosten- en snelheidswinst. Behoud het advies om die op eigen taken te toetsen."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "Europese regels zoals de AI-verordening gelden los hiervan.",
+    "probleem": "Dit is een juridische bewering waarvoor geen bron is opgenomen. De aangehaalde berichtgeving over de Amerikaanse hoorzitting onderbouwt haar niet.",
+    "voorstel": "Voeg een officiële Europese bron toe en omschrijf nauwkeurig wat die ondersteunt, of schrap deze zin."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "de uitkomst bepaalt mee de voorwaarden van Amerikaanse leveranciers",
+    "probleem": "Geen bron legt dit causale verband. Een uitnodiging voor een hoorzitting bewijst niet dat leveranciersvoorwaarden veranderen.",
+    "voorstel": "Schrap het voorspelde gevolg. Benoem alleen dat de bron geen concrete gevolgen voor Vlaamse gemeenten vaststelt."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Voor Vlaanderen is dit vooral een signaal over de Amerikaanse richting.",
+    "probleem": "De Vlaamse vertaalslag blijft algemeen. Er wordt geen concrete relevantie voor een Vlaamse burger of gemeente aangetoond. Het label Lokale overheden steunt verder op de ongefundeerde voorspelling over leveranciersvoorwaarden.",
+    "voorstel": "Maak duidelijk dat een concrete Vlaamse impact nog niet is aangetoond. Behoud het label Lokale overheden alleen als aanvullende bronnen een relevante toepassing of consequentie onderbouwen."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "gevaarlijker naarmate je langer blijft aandringen",
+    "probleem": "De bruikbare kop spreekt over 'tegenpruttelen', niet over langer aandringen in het algemeen. De parafrase verruimt daarmee de beschreven situatie. Alleen de kop is beschikbaar als signaal.",
+    "voorstel": "Blijf bij tegenspreken of tegenpruttelen en behoud de expliciete toeschrijving aan de kop. Trek geen bredere conclusie over langdurige medische gesprekken."
+  },
+  {
+    "ernst": "klein",
+    "passage": "mogelijke gevolgen voor de API",
+    "probleem": "API wordt bij het eerste gebruik niet uitgelegd. Dat is niet helder voor de geïnteresseerde leek.",
+    "voorstel": "Leg API bij het eerste gebruik uit als de koppeling waarmee software Gemini kan gebruiken."
+  }
+]

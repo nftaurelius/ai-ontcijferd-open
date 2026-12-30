@@ -1,0 +1,57 @@
+[
+  {
+    "passage": "de code, niet de getrainde modelgewichten",
+    "beslissing": "verwerkt",
+    "toelichting": "Uitsluiting geschrapt; de tekst zegt nu dat onduidelijk is of modelgewichten of gebruikersgegevens zijn geraakt."
+  },
+  {
+    "passage": "Volgens Google haalt Helium dezelfde intelligentiescore als Hydrogen met meer dan 40% minder outputtokens",
+    "beslissing": "verwerkt",
+    "toelichting": "Toegevoegd dat Google test en meetmethode niet toelicht en dat dit geen bewijs is voor gelijke kwaliteit op eigen taken."
+  },
+  {
+    "passage": "in een test met Googles eigen Chrome-team 5x meer geverifieerde kwetsbaarheden vinden",
+    "beslissing": "verwerkt",
+    "toelichting": "CodeMender-opstelling vermeld en uitgelegd, en de uitkomst tot die opstelling begrensd."
+  },
+  {
+    "passage": "Ook de \"20 tot 30% lagere codeerkosten\" komt uit interne tests.",
+    "beslissing": "verwerkt",
+    "toelichting": "Herschreven naar 'geschatte' kosten voor live programmeren uit interne tests, geen aangetoonde besparing."
+  },
+  {
+    "passage": "tokens zijn de woordstukjes die een model schrijft en waarvoor je betaalt",
+    "beslissing": "verwerkt",
+    "toelichting": "Definitie beperkt tot outputtokens en de betalingsclaim geschrapt; een extra documentatiebron ontbreekt in het materiaal en kon niet worden toegevoegd."
+  },
+  {
+    "passage": "de prijs- en snelheidswinst van Helium",
+    "beslissing": "verwerkt",
+    "toelichting": "Nu gelabeld als door Google geclaimde kosten- en snelheidswinst."
+  },
+  {
+    "passage": "Europese regels zoals de AI-verordening gelden los hiervan.",
+    "beslissing": "verwerkt",
+    "toelichting": "Zin geschrapt omdat er geen bron voor is in het bronmateriaal."
+  },
+  {
+    "passage": "de uitkomst bepaalt mee de voorwaarden van Amerikaanse leveranciers",
+    "beslissing": "verwerkt",
+    "toelichting": "Voorspeld gevolg geschrapt, inclusief de bijbehorende Voor wie-regel."
+  },
+  {
+    "passage": "Voor Vlaanderen is dit vooral een signaal over de Amerikaanse richting.",
+    "beslissing": "verwerkt",
+    "toelichting": "Vervangen door de vaststelling dat concrete Vlaamse impact niet is aangetoond; label Lokale overheden geschrapt."
+  },
+  {
+    "passage": "gevaarlijker naarmate je langer blijft aandringen",
+    "beslissing": "verwerkt",
+    "toelichting": "Parafrase aangepast naar 'tegenpruttelt' met behoud van de toeschrijving aan de kop."
+  },
+  {
+    "passage": "mogelijke gevolgen voor de API",
+    "beslissing": "verwerkt",
+    "toelichting": "API bij eerste gebruik uitgelegd in een bijzin."
+  }
+]
