@@ -1,0 +1,38 @@
+[
+  {
+    "ernst": "kritiek",
+    "passage": "met een gelekte werknemersreferentie",
+    "probleem": "Google noemt een kwetsbaarheid waarbij een inloggegeven van een werknemer betrokken was. De bron zegt niet dat dit gegeven gelekt was. 'Werknemersreferentie' is bovendien geen heldere vertaling van 'employee credential'.",
+    "voorstel": "Beschrijf uitsluitend een kwetsbaarheid rond een inloggegeven van een werknemer, zonder een lek als oorzaak vast te stellen."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Volgens Google zijn er geen klant- of trainingsgegevens geraakt.",
+    "probleem": "Google meldt geen aanwijzingen voor ongeoorloofde toegang. Dat is minder stellig dan vaststellen dat er geen gegevens geraakt zijn. Dezelfde overdrijving keert terug bij de doelgroepen en bij de onuitgebrachte modellen.",
+    "voorstel": "Behoud overal de beperking dat Google geen aanwijzingen heeft gevonden voor toegang tot die gegevens of modellen."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "hoeft volgens dat bericht niets te wijzigen",
+    "probleem": "Google geeft geen advies over wijzigingen die API-gebruikers wel of niet moeten uitvoeren. Dat producten en bedrijfsactiviteiten normaal functioneren, onderbouwt deze concrete handelingsinstructie niet.",
+    "voorstel": "Schrap de instructie en de toeschrijving ervan aan Google. Beperk de passage tot wat Google over de werking van zijn producten meldt."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Sony mag PlayStation-gegevens gebruiken voor AI-training",
+    "probleem": "De kop presenteert een bepaling in Sony's privacybeleid als een vaststaand recht om gegevens te gebruiken. The Verge beschrijft wat het beleid toestaat, maar bevestigt niet dat dit gebruik juridisch toegestaan is voor Belgische gebruikers.",
+    "voorstel": "Maak in de kop en de samenvatting duidelijk dat Sony dit gebruik in zijn privacybeleid heeft opgenomen. Trek daaruit geen conclusie over juridische toelaatbaarheid."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Je geboortedatum en e-mailadres horen bij de gegevens die Sony verzamelt en volgens het beleid mag inzetten.",
+    "probleem": "De bron zegt dat verzamelde gegevens deze categorieën kunnen omvatten. De directe aanspreking maakt daarvan een zekerheid voor Vlaamse jongeren, terwijl het concept zelf erkent dat de toepassing op België en kinderaccounts onbekend is.",
+    "voorstel": "Behoud de voorwaardelijkheid van de bron en trek geen specifieke conclusie voor Vlaamse jongeren zolang regionale bepalingen en regels voor kinderaccounts niet zijn nagekeken."
+  },
+  {
+    "ernst": "klein",
+    "passage": "Een onafhankelijke bevestiging is er in dit materiaal niet.",
+    "probleem": "De formulering verwijst naar de interne bronselectie in plaats van naar wat de lezer over de berichtgeving moet weten.",
+    "voorstel": "Benoem dat de berichtgeving hier uitsluitend op Googles eigen verklaring steunt, zonder naar 'dit materiaal' te verwijzen."
+  }
+]
