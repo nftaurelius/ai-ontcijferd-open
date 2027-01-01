@@ -1,0 +1,92 @@
+[
+  {
+    "passage": "Drie onderzoeksvoorstellen gaan over hoe je AI-agents controleert",
+    "beslissing": "verwerkt",
+    "toelichting": "Samenvatting maakt nu onderscheid tussen twee onderzoeken over agentcontrole en één over documentbeschrijving."
+  },
+  {
+    "passage": "verzamelde de test apparaatgegevens zoals serienummers",
+    "beslissing": "verwerkt",
+    "toelichting": "Hashing vóór verzending (en de uitzondering voor de eigen sleutel) is toegevoegd, met de opmerking dat hashing geen anonimisering is."
+  },
+  {
+    "passage": "Gesprekken, documenten en getypte tekst las de test niet.",
+    "beslissing": "verwerkt",
+    "toelichting": "Nu expliciet 'volgens Anthropic' en als niet onafhankelijk bevestigd geformuleerd."
+  },
+  {
+    "passage": "De oplossing zit in een update",
+    "beslissing": "verwerkt",
+    "toelichting": "Vermeldt dat de test al uitstaat en dat de update alleen inactieve code verwijdert."
+  },
+  {
+    "passage": "weet dat apparaatgegevens zoals hardware en VPN-gebruik tijdelijk zijn verzameld",
+    "beslissing": "verwerkt",
+    "toelichting": "Nu voorwaardelijk: alleen als je account tot de minder dan 10% behoorde."
+  },
+  {
+    "passage": "Noteer dat in je verwerkingsregister als je klantgegevens op dat toestel hebt.",
+    "beslissing": "verwerkt",
+    "toelichting": "Juridisch advies geschrapt; alleen een neutrale suggestie om het intern te noteren blijft."
+  },
+  {
+    "passage": "Die tests meten gespecialiseerd engineeringwerk in de eigen bedrijfsomgeving van xAI.",
+    "beslissing": "verwerkt",
+    "toelichting": "Kwalificatie beperkt tot de SpaceX- en TeslaBench-tests; AA Briefcase apart besproken."
+  },
+  {
+    "passage": "er is nog geen onafhankelijke test voor dat soort werk",
+    "beslissing": "verwerkt",
+    "toelichting": "Onafhankelijke eerste plaats van Grok 5 op AA Briefcase toegevoegd, gescheiden van niet bevestigde kosten- en snelheidsclaims."
+  },
+  {
+    "passage": "Onafhankelijke bevestiging van de sterkste claims staat niet in onze bronnen.",
+    "beslissing": "verwerkt",
+    "toelichting": "Vervangen door concrete benoeming van welke claims alleen van xAI komen."
+  },
+  {
+    "passage": "1,8 biljoen parameters, training op 220.000 GPU's in 11 dagen",
+    "beslissing": "verwerkt",
+    "toelichting": "Technische specificaties geschrapt omdat ze zonder uitleg weinig bijdragen; beta en API worden wel uitgelegd."
+  },
+  {
+    "passage": "Zijn gegevens bleven wel in databasebestanden, het schrijflogboek en oudere back-ups staan.",
+    "beslissing": "verwerkt",
+    "toelichting": "VACUUM FULL en 'latere exports' toegevoegd; logboek en back-ups apart genoemd."
+  },
+  {
+    "passage": "de offline verificatie met een door de auditor bewaarde export 15",
+    "beslissing": "verwerkt",
+    "toelichting": "Twee niet-detecteerbare aanvallen vermeld en verduidelijkt dat de test detectie meet, geen naleving; offline verificatie uitgelegd."
+  },
+  {
+    "passage": "Bij agents die dossiers van inwoners raken, botsen logplicht en wisrecht.",
+    "beslissing": "verwerkt",
+    "toelichting": "Voorwaardelijk herschreven als technisch aandachtspunt met verwijzing naar toetsing aan de wettekst."
+  },
+  {
+    "passage": "Met het raamwerk steeg het aandeel bevindingen dat gesimuleerde ingenieurs als echt aanvaardden van 68% naar 87%.",
+    "beslissing": "verwerkt",
+    "toelichting": "Uitgangssituatie (agent alleen), kennisdekking van 54 van 72 fouten en de beperking van wat de score meet toegevoegd."
+  },
+  {
+    "passage": "laat een agent pas alleen concluderen nadat hij fouten bewees te vinden",
+    "beslissing": "verwerkt",
+    "toelichting": "Nu per foutgroep geformuleerd, met de operationele beslissing bij de ingenieur."
+  },
+  {
+    "passage": "Het is bruikbaar voor zelfstandigen en kleine webwinkels die alleen naar de totale uitgaven kijken.",
+    "beslissing": "verwerkt",
+    "toelichting": "Herschreven als mogelijke proef; zegt uitdrukkelijk dat werkzaamheid niet is aangetoond."
+  },
+  {
+    "passage": "de video toont geen resultaten en noemt geen kosten",
+    "beslissing": "verwerkt",
+    "toelichting": "Beperkt tot de beschrijving van de maker, plus NAKIJKEN-commentaar om de video te bekijken."
+  },
+  {
+    "passage": "een tweede artikel",
+    "beslissing": "verwerkt",
+    "toelichting": "Links samengevoegd als koppen, zonder te beweren dat het twee artikelen zijn; controleopdracht in HTML-commentaar."
+  }
+]

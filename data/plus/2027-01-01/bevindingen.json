@@ -1,0 +1,110 @@
+[
+  {
+    "ernst": "kritiek",
+    "passage": "Drie onderzoeksvoorstellen gaan over hoe je AI-agents controleert",
+    "probleem": "Van de drie besproken onderzoeken gaan er twee over controle op AI-agents. Het metadataonderzoek gaat over het ontwikkelen van beschrijvingsvelden met menselijke begeleiding, niet over agentcontrole. Ook de gezamenlijke conclusie dat controle vooral beperkt lukt, wordt daardoor niet gedragen.",
+    "voorstel": "Maak in de samenvatting onderscheid tussen de twee onderzoeken naar agentcontrole en het onderzoek naar documentbeschrijving."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "verzamelde de test apparaatgegevens zoals serienummers",
+    "probleem": "De bron zegt dat apparaatidentificatoren, waaronder serienummers, vóór verzending op het toestel werden gehasht. Eén door de app aangemaakte publieke sleutel werd pas vóór opslag gehasht. Deze ontbrekende nuance wekt de indruk dat Anthropic ruwe serienummers verzamelde.",
+    "voorstel": "Vermeld dat de identificatoren volgens Anthropic werden omgezet naar hashwaarden, doorgaans vóór verzending. Stel hashing niet gelijk aan anonimisering."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Gesprekken, documenten en getypte tekst las de test niet.",
+    "probleem": "Dit is een verklaring van Anthropic, geen onafhankelijk vastgesteld feit. Het statuslabel en de latere kanttekening helpen, maar deze stellige zin maakt de bedrijfsclaim alsnog tot een feit.",
+    "voorstel": "Schrijf bij deze specifieke privacyclaim expliciet dat dit volgens Anthropic zo is."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "De oplossing zit in een update",
+    "probleem": "Volgens Anthropic was de test al voor iedereen uitgeschakeld. De update verwijdert inactieve code; hij stopt niet pas de gegevensverzameling. Dat onderscheid ontbreekt voor de desktop-app.",
+    "voorstel": "Maak duidelijk dat de desktoptest volgens Anthropic al uitstaat en dat de update alleen de achtergebleven code verwijdert."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "weet dat apparaatgegevens zoals hardware en VPN-gebruik tijdelijk zijn verzameld",
+    "probleem": "De aanspreking suggereert dat bij iedere lezer gegevens zijn verzameld. Volgens Anthropic bereikte de test minder dan 10% van de betrokken persoonlijke accounts die Claude Desktop gebruikten.",
+    "voorstel": "Maak de verzameling voorwaardelijk: alleen als het account aan de test deelnam. Behoud de relevante afbakening tot desktopgebruikers."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "Noteer dat in je verwerkingsregister als je klantgegevens op dat toestel hebt.",
+    "probleem": "Geen bron ondersteunt dit juridische handelingsadvies. De aanwezigheid van klantgegevens op hetzelfde toestel bewijst niet dat die gegevens bij deze test zijn verwerkt. Anthropic zegt juist geen documenten te hebben gelezen.",
+    "voorstel": "Schrap de instructie over het verwerkingsregister, tenzij een passende juridische bron de toepasselijkheid onderbouwt."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "Die tests meten gespecialiseerd engineeringwerk in de eigen bedrijfsomgeving van xAI.",
+    "probleem": "De voorafgaande alinea noemt ook AA Briefcase. Die test meet volgens de bron professioneel kenniswerk, zoals analyses en financiële rapporten, en is niet een test van engineeringwerk in de eigen bedrijfsomgeving.",
+    "voorstel": "Beperk deze kwalificatie tot de SpaceX- en Tesla-tests. Bespreek AA Briefcase afzonderlijk en vermeld dat deze test geen bewijs levert voor prestaties op concrete Nederlandstalige kmo-taken."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "er is nog geen onafhankelijke test voor dat soort werk",
+    "probleem": "Artificial Analysis meldt in RADAR 6 onafhankelijk van xAI een eerste plaats voor Grok 5 op AA Briefcase. Dat is juist een test voor professioneel kenniswerk. De bron bevestigt daarmee niet automatisch de specifieke kosten- of snelheidsclaims, maar de algemene ontkenning van een onafhankelijke test klopt niet.",
+    "voorstel": "Neem de onafhankelijke AA-Briefcase-melding mee met de link naar Artificial Analysis. Scheid die prestatiemeting van de niet onafhankelijk bevestigde kosten- en snelheidsclaims en van dagelijks Vlaams documentwerk."
+  },
+  {
+    "ernst": "klein",
+    "passage": "Onafhankelijke bevestiging van de sterkste claims staat niet in onze bronnen.",
+    "probleem": "De formulering beschrijft de redactionele werkwijze in plaats van de bewijskracht voor de lezer. Bovendien blijft onduidelijk welke claims worden bedoeld.",
+    "voorstel": "Benoem concreet welke claims alleen van xAI komen, zoals de kostenvergelijking en de resultaten op interne engineeringtests."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Zijn gegevens bleven wel in databasebestanden, het schrijflogboek en oudere back-ups staan.",
+    "probleem": "De bron maakt een belangrijk onderscheid: gegevens bleven in databasebestanden staan totdat VACUUM FULL werd uitgevoerd. Daarnaast verwijderde het wisverzoek de gegevens uit latere exports, niet uit alle bestaande exports. Beide nuances ontbreken.",
+    "voorstel": "Vermeld de opruimbewerking voor databasebestanden en specificeer dat het om latere exports gaat. Houd oudere back-ups en het schrijflogboek als afzonderlijke resterende opslagplaatsen."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "de offline verificatie met een door de auditor bewaarde export 15",
+    "probleem": "De bron meldt expliciet twee soorten wijzigingen die geen enkele onderzochte controle kan ontdekken. De cijfers laten wel een tekort zien, maar de structurele beperking blijft onbenoemd. Ook is niet expliciet dat deze detectietest geen volledige juridische conformiteit bewijst.",
+    "voorstel": "Vermeld de twee niet-detecteerbare wijzigingsklassen als beperking, zonder technische details toe te voegen die de bron niet geeft. Maak duidelijk dat de test detectie meet, geen volledige naleving van de genoemde wetten."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "Bij agents die dossiers van inwoners raken, botsen logplicht en wisrecht.",
+    "probleem": "Dit presenteert een algemeen juridisch conflict voor gemeentelijke agents. De bron onderbouwt niet dat elke dergelijke toepassing onder een logplicht valt of dat elk wisverzoek zonder uitzonderingen moet worden uitgevoerd. Het noemen van artikel 12 en DORA bewijst die toepasselijkheid niet.",
+    "voorstel": "Formuleer dit als een voorwaardelijke technische aandachtspunt bij toepassingen waarvoor beide verplichtingen gelden. Onderbouw een concrete juridische verplichting voor gemeenten met de toepasselijke wetstekst."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Met het raamwerk steeg het aandeel bevindingen dat gesimuleerde ingenieurs als echt aanvaardden van 68% naar 87%.",
+    "probleem": "De vergelijking mist de expliciete uitgangssituatie: 68% gold voor een agent alleen. Ook ontbreekt dat de expliciete technische kennis 54 van de 72 verborgen fouten dekte. De volgende alinea relativeert de simulatie terecht, maar verklaart niet dat deze score geen algemene betrouwbaarheid of foutdetectiegraad meet.",
+    "voorstel": "Voeg de uitgangssituatie en kennisdekking toe. Benoem dat het om aanvaarding door gesimuleerde ingenieurs gaat, niet om bewezen veiligheid in echte installaties."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "laat een agent pas alleen concluderen nadat hij fouten bewees te vinden",
+    "probleem": "Het voorstel uit de studie is strenger dan een eenmalig bewijs dat een agent fouten kan vinden. Detectiekansen en hun statistische ondergrenzen bepalen per foutgroep waar zelfstandig concluderen mag. Een menselijke ingenieur behoudt bovendien de operationele beslissing.",
+    "voorstel": "Benoem dat kwalificatie per foutgroep gebeurt en beperk zelfstandig concluderen tot dat geteste bereik. Vermeld ook dat de uiteindelijke operationele beslissing bij de ingenieur blijft."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "Het is bruikbaar voor zelfstandigen en kleine webwinkels die alleen naar de totale uitgaven kijken.",
+    "probleem": "De maker stelt een werkwijze voor, maar toont in de beschikbare beschrijving geen resultaten waarmee de bruikbaarheid is vastgesteld. De tekst verandert een promotioneel voorstel in een eigen werkzaamheidsoordeel.",
+    "voorstel": "Presenteer dit als een mogelijke proef voor deze doelgroep, niet als bewezen bruikbaar. Houd de toeschrijving aan de maker vast."
+  },
+  {
+    "ernst": "kritiek",
+    "passage": "de video toont geen resultaten en noemt geen kosten",
+    "probleem": "Er is alleen een beschrijving van de maker beschikbaar. Daaruit kan niet worden vastgesteld wat de video zelf wel of niet toont of vermeldt.",
+    "voorstel": "Beperk de uitspraak tot de beschrijving van de maker, of laat de video controleren voordat je iets over de inhoud ervan beweert."
+  },
+  {
+    "ernst": "belangrijk",
+    "passage": "een tweede artikel",
+    "probleem": "De twee De Morgen-links hebben hetzelfde artikel-ID, be14d190. Daarmee is niet aangetoond dat het om twee afzonderlijke artikelen gaat; het kunnen verschillende titelvarianten van dezelfde publicatie zijn.",
+    "voorstel": "Controleer de bestemming van beide links. Presenteer ze tot die controle niet als twee afzonderlijke artikelen en zet de controleopdracht in een HTML-commentaar."
+  },
+  {
+    "ernst": "klein",
+    "passage": "1,8 biljoen parameters, training op 220.000 GPU's in 11 dagen",
+    "probleem": "Parameters en GPU's worden niet uitgelegd bij het eerste gebruik. Elders geldt hetzelfde voor onder meer AI-agents, beta en offline verificatie. Dat botst met de toegankelijkheidsregel.",
+    "voorstel": "Leg noodzakelijke vakwoorden bij het eerste gebruik kort uit. Schrap technische specificaties die zonder extra uitleg weinig bijdragen aan de analyse."
+  }
+]
